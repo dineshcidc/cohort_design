@@ -1,0 +1,271 @@
+import { useEffect, useState } from "react";
+import { Mark } from "../ui/Wordmark";
+import { ChevronDownIcon } from "../icons";
+import { NAV } from "../../config/navigation";
+import { product } from "../../config/institution";
+
+/* ============================================================================
+   SIDEBAR — a floating rail, not a wall
+   ----------------------------------------------------------------------------
+   THE DIRECTION. The default admin shell is a dark column flush to the left
+   edge, a header flush along the top, and content filling whatever is left.
+   It is everywhere, it is fine, and it is instantly datable.
+
+   This is three floating cards on the warm sand ground instead — a teal rail,
+   a header, a content sheet, each with its own corner radius and a 12px gap of
+   ground showing between them. That does two things at once: it is the
+   language the sign-in page already established (a rounded card floating in a
+   frame on sand), so the app feels like the page you signed in from; and the
+   rail reads as an object you could pick up rather than an edge of the window.
+
+   THE ACTIVE STATE is the detail worth arguing about. The obvious moves are a
+   left-edge stripe (dated) or a lighter teal plate (weak at this size). This
+   uses neither: the selected item's plate is the SAND GROUND colour, so the
+   rail appears punched through to the page behind it, and its icon flips to
+   teal.
+
+   That is doing real work, not just looking different:
+
+     · it is the highest-contrast state available — teal-600 on sand is 5.73:1
+       where a white-on-teal plate manages about half that
+     · it ties the rail to the content sheet, so the selected item reads as
+       physically connected to what is on screen
+     · it survives greyscale printing and a monochrome monitor, because the
+       difference is VALUE, not hue
+
+   DENSITY. Rows are 36px with 18px icons and 12px labels. The first pass ran
+   44px/20px/13.5px, which is the comfortable default for a nav that is the
+   whole page — and too loose for a rail that is chrome beside a dense grid.
+   Eight rows at 36px read as one compact object; at 44px they read as a list.
+
+   COLLAPSED IS THE DEFAULT because it is what gives the Progression Tracker
+   its width — 68px of chrome instead of 248px, on a grid that has to show 40+
+   course columns. Expanding is a deliberate, temporary act.
+
+   Which means the tooltips are not a nicety, they are the labels. An icon-only
+   rail without them is a memory test. They appear on hover AND on keyboard
+   focus, because a keyboard user needs the label more than a mouse user does.
+   ========================================================================= */
+
+/* Tooltips must escape the rail to be readable, so the scroll container that
+   would clip them is only applied when the rail is expanded — which is exactly
+   when tooltips are not needed, because the labels are visible. The eight
+   collapsed rows always fit without scrolling. */
+function railScroll(collapsed) {
+  return collapsed ? "" : "overflow-y-auto";
+}
+
+function Tooltip({ children }) {
+  return (
+    <span
+      role="tooltip"
+      className={[
+        "pointer-events-none absolute left-[calc(100%+10px)] top-1/2 z-50 -translate-y-1/2",
+        "whitespace-nowrap rounded-md bg-sand-900 px-2.5 py-1.5",
+        "text-label text-sand-0 shadow-dropdown",
+        "opacity-0 transition-opacity duration-quick ease-out-soft",
+        "group-hover:opacity-100 group-focus-visible:opacity-100",
+      ].join(" ")}
+    >
+      {children}
+    </span>
+  );
+}
+
+function NavRow({ item, active, collapsed, open, onToggleOpen }) {
+  const Icon = item.icon;
+  const hasChildren = Boolean(item.children);
+  const subId = `${item.id}-submenu`;
+
+  return (
+    /* The chevron is a SIBLING of the link, not a child of it. A button inside
+       an anchor is invalid HTML and behaves unpredictably; positioning it
+       absolutely over the row keeps both controls real and independent —
+       clicking the row navigates, clicking the chevron only folds. */
+    <div className="relative">
+      <a
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={[
+          "group relative flex h-9 items-center rounded-md",
+          "transition-colors duration-quick ease-out-soft",
+          collapsed ? "w-9 justify-center" : "gap-2.5 px-2.5",
+          !collapsed && hasChildren ? "pr-8" : "",
+          active
+            ? /* The punch-through: the plate is the page's own ground colour. */
+              "bg-app-bg text-action"
+            : "text-teal-100 hover:bg-white/10 hover:text-sand-0",
+        ].join(" ")}
+      >
+        <Icon size={18} />
+
+        {!collapsed && (
+          <span className="min-w-0 flex-1 truncate text-label">{item.label}</span>
+        )}
+
+        {collapsed && <Tooltip>{item.label}</Tooltip>}
+      </a>
+
+      {!collapsed && hasChildren && (
+        <button
+          type="button"
+          onClick={onToggleOpen}
+          aria-expanded={open}
+          aria-controls={open ? subId : undefined}
+          aria-label={`${open ? "Collapse" : "Expand"} ${item.label} submenu`}
+          className={[
+            "absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center",
+            "rounded transition-colors duration-quick ease-out-soft",
+            active
+              ? "text-action hover:bg-sand-200"
+              : "text-teal-200 hover:bg-white/15 hover:text-sand-0",
+          ].join(" ")}
+        >
+          <ChevronDownIcon
+            size={14}
+            className={[
+              "transition-transform duration-quick ease-out-soft",
+              open ? "rotate-180" : "",
+            ].join(" ")}
+          />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* The group eyebrow becomes a hairline when the words are gone. Grouping still
+   has to be legible in the collapsed rail, and five labels' worth of meaning
+   survives surprisingly well as four dividers. */
+function GroupBreak({ label, collapsed }) {
+  if (collapsed) return <div className="mx-auto my-1.5 h-px w-5 bg-white/15" />;
+  return (
+    /* THE EYEBROW CANNOT GO DARKER. Dinesh asked for these titles a shade
+       darker so they read differently from the menu items, and on this
+       surface that is not available: teal-200 is 5.28:1 on the rail's lit
+       top and the next stop down, teal-300, is 3.92:1 — below AA for 11px
+       text. Measured, not assumed.
+
+       So the difference was made the other way round. The eyebrow holds at
+       teal-200 and the ITEM LABELS moved up to teal-100 (6.33:1), which
+       makes the titles read as the dimmer, quieter layer — the same
+       relationship, arrived at from the legible end. It is also the correct
+       hierarchy: labels are what you read and click, titles only organise
+       them.
+
+       pb-2 rather than pb-1 for the gap beneath. */
+    <p className="px-2.5 pb-2 pt-3.5 text-micro uppercase text-teal-200">
+      {label}
+    </p>
+  );
+}
+
+export default function Sidebar({ collapsed, activeId, activeChildId }) {
+  /* Which parents are unfolded. The active one starts open; the rest stay
+     folded so the rail opens compact rather than as a wall of links. */
+  const [openIds, setOpenIds] = useState(() => [activeId]);
+
+  useEffect(() => {
+    setOpenIds((ids) => (ids.includes(activeId) ? ids : [...ids, activeId]));
+  }, [activeId]);
+
+  const toggleOpen = (id) =>
+    setOpenIds((ids) =>
+      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
+    );
+
+  return (
+    <aside
+      className={[
+        "rail-surface sticky top-shell flex shrink-0 flex-col rounded-xl",
+        "h-[calc(100vh_-_2*var(--spacing-shell))]",
+        "transition-[width] duration-panel ease-out-soft",
+        collapsed ? "w-rail" : "w-rail-open",
+      ].join(" ")}
+    >
+      {/* Brand. 64px so the mark lines up with the header card beside it, then
+          the nav starts 12px lower. The 64px block is doing most of the work
+          separating the two — the first pass had no block at all and Dashboard
+          almost touched the logo, which read as one thing instead of two. */}
+      <div
+        className={[
+          "flex h-16 shrink-0 items-center",
+          collapsed ? "justify-center" : "gap-2.5 px-4",
+        ].join(" ")}
+      >
+        <Mark size={26} onDark />
+        {!collapsed && (
+          <span className="truncate text-h3 text-sand-0">{product.name}</span>
+        )}
+      </div>
+
+      <nav
+        aria-label="Main"
+        className={[
+          "flex min-h-0 flex-1 flex-col pb-3 pt-3",
+          /* 68 − 2×16 = 36, exactly the collapsed row, so the plate fills its
+             column instead of floating inside a wider one. */
+          collapsed ? "px-4" : "px-3",
+          railScroll(collapsed),
+        ].join(" ")}
+      >
+        {NAV.map((item) => {
+          const active = item.id === activeId;
+          const open = openIds.includes(item.id);
+
+          return (
+            <div key={item.id} className="contents">
+              {item.section && (
+                <GroupBreak label={item.section} collapsed={collapsed} />
+              )}
+
+              {/* 6px top and bottom, so 12px between rows. Compact rows
+                  need MORE separation than tall ones, not less: at 36px the
+                  plate no longer supplies its own breathing room, so the
+                  space has to come from outside it. Applies in both states. */}
+              <div className="py-1.5">
+                <NavRow
+                  item={item}
+                  active={active}
+                  collapsed={collapsed}
+                  open={open}
+                  onToggleOpen={() => toggleOpen(item.id)}
+                />
+              </div>
+
+              {/* In the collapsed rail a submenu would need a flyout, which is
+                  deferred — nothing in the shell depends on it yet. */}
+              {!collapsed && open && item.children && (
+                <ul
+                  id={`${item.id}-submenu`}
+                  className="mb-1 ml-[1.375rem] mt-0.5 space-y-0.5 border-l border-white/15 pl-2.5"
+                >
+                  {item.children.map((child) => {
+                    const on = child.id === activeChildId;
+                    return (
+                      <li key={child.id}>
+                        <a
+                          href={child.href}
+                          aria-current={on ? "page" : undefined}
+                          className={[
+                            "block truncate rounded-md px-2.5 py-1.5 text-label",
+                            "transition-colors duration-instant ease-out-soft",
+                            on
+                              ? "bg-white/12 text-sand-0"
+                              : "text-teal-200 hover:bg-white/8 hover:text-sand-0",
+                          ].join(" ")}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}

@@ -1,0 +1,360 @@
+# 🗺️ Easy Cohort — Design Roadmap
+
+> **The map for the whole design phase.** Every screen, in the order we design them, from the first to the last.
+> Open this file, find the next ⬜, design it, mark it ✅, move on.
+
+**Started:** 2026-09-03 · **Order source:** [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) — Part 2
+
+---
+
+## Progress
+
+| | |
+|---|---|
+| **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
+| **Phase 1 scope** | **59 screens** — 9 deferred to Phase 2, see below |
+| **Screens designed** | **4 / 59** — 🔐 Authentication + 🧱 App Shell |
+| **Currently on** | 🟡 **#7 Dashboard — built 2026-09-04 over four review rounds, awaiting Dinesh's sign-off.** Not counted as done until reviewed at 1280/1024 with a keyboard pass. #8 Progression Tracker stays blocked on client **Q1–Q4**. |
+
+```
+Design system  ████████████████████  done
+Screens        █░░░░░░░░░░░░░░░░░░░  4/59
+```
+
+| Section | Screens | Done |
+|---|---|---|
+| 🔐 Authentication | 3 *(2 removed)* | **3** ✅ |
+| 🧱 App Shell | 1 | **1** ✅ |
+| 1️⃣ Dashboard | 1 | 0 |
+| 2️⃣ Progression Tracker 🔥 | 1 | 0 |
+| 3️⃣ Cohorts | 6 | 0 |
+| 4️⃣ Students | 4 | 0 |
+| ~~5️⃣ Graduates & Outcomes~~ | ⏸️ 6 | — |
+| 6️⃣ Reports — Analytics | 8 | 0 |
+| 6️⃣ Reports — ACEN | 5 | 0 |
+| 6️⃣ Reports — ABN | 4 | 0 |
+| 7️⃣ Setup | 8 *(2 deferred)* | 0 |
+| 8️⃣ Administration | 11 *(1 deferred)* | 0 |
+| 9️⃣ Data Import & First-Run | 6 | 0 |
+| 🔍 Global | 1 | 0 |
+| **Total — Phase 1** | **59** | **4** |
+
+---
+
+## ⏸️ Phase 1 scope — what was deferred, and why
+
+**Dinesh's call, 2026-09-03.** Six weeks is not enough to design 68 screens
+well, and trying to would produce a broad, shallow pass instead of one
+complete end-to-end flow. Three sidebar entries came out. They are **hidden,
+not cancelled** — the screens below are struck through in place so the
+numbering that ~115 cross-references depend on stays valid.
+
+### The core flow this protects
+
+```
+Set up program + courses  →  Create cohort, define semesters + course list
+   →  Add students  →  ENTER GRADES IN BULK EACH TERM  ←  the hero
+   →  Handle exceptions: fail, withdraw, opt out, reinstate
+   →  Advance cohort to next semester  →  Graduate cohort
+   →  See where everything stands (Dashboard, Student timeline)
+```
+
+Everything else is output (reports), aftermath (outcomes), or day-one only
+(import).
+
+### What came out
+
+| Deferred | Screens | Why it was safe |
+|---|---|---|
+| **Graduates & Outcomes** | #19–24 | Three independent reasons agreed. The client is **not doing this today** — the licensure fields in their own workbook are blank. Our own plan flagged #23 as *"nothing in any client file supports this; a new habit we're asking them to form"*, and client **Q10** is still unanswered. And the PM's DB schema has **no tables for any of it** — he reached the same conclusion separately. |
+| **Academic Terms** | #51, #52 | Folded into Cohorts. Reviewing the PM's schema showed there is **no institution-wide terms table** — semesters belong to one cohort, with a free-text name. So the top-level menu had nothing distinct to manage. |
+| **Audit Log** | #65 | **Never a client requirement.** Our own understanding doc says *"audit logs required? Given 'never lose history', **we assume yes**"* — our assumption, not their ask. The history users actually need is the **Student Profile timeline (#16)**, which stays and which the page list calls *"the emotional core of never lose history"*. |
+
+### 🔴 Three data requirements that MUST survive the cut
+
+Hiding a screen is free. Dropping a requirement is not — each of these captures
+something that **cannot be reconstructed later**.
+
+| # | Requirement | Where it now lives |
+|---|---|---|
+| 1 | **A corrected grade must not erase the original.** The client docs are explicit: *"the audit trail must handle a corrected grade without erasing the original."* Also our page list: *"repeat attempts side by side rather than overwriting."* | Backend spec + the Tracker cell (#8) and Student Profile grades tab (#16). ⚠️ The PM's `STUDENTCOURSEGRADES` currently overwrites — flagged to him. |
+| 2 | **`census_date` and first day of classes must be stored.** *"Without census dates stored as real data, neither regulatory number can be reproduced or defended."* ABN counts enrolment at first day of classes; ACEN at a census date. | Moves onto the cohort semester — **#46 Semester Requirements Editor**. The PM's `COHORTSEMESTERS` already carries `start_date`/`end_date`. |
+| 3 | **On-time vs late graduation must be captured at the moment of graduation.** ACEN requires the distinction, and it cannot be derived afterwards without knowing each programme's advertised length *at the time*. | **#13 Graduate Cohort** — which stays, under Cohorts. |
+
+### Knock-on: the header term chip was removed
+
+The shell's **"Fall 2026"** selector went with Academic Terms. It was well
+argued — the agreed page list named *academic term context* as one of four
+always-visible header elements — but with no global terms table behind it, a
+control that cannot work is worse than no control. Recorded in `Header.jsx`
+so the reasoning survives if a `TERMS` table ever lands.
+
+### Not cut, but worth knowing
+
+**Reports is the larger saving if six weeks gets tight** — Analytics (8) +
+ACEN (5) + ABN (4, where **#41 is *"Pages ×17"***). ABN is the single biggest
+chunk in the project and 8 of its modules are already conditional on an
+unanswered client question. Left in Phase 1 because the two annual reports are
+the client's highest-stakes output and arguably why they are buying this —
+but it is the next place to look, not the three menus above.
+
+---
+
+## How to use this file
+
+| Mark | Meaning |
+|---|---|
+| ⬜ | Not started |
+| 🟡 | In progress |
+| ✅ | Done — meets the definition below |
+| ⏸️ | Deferred post-v1 |
+
+**When a screen is finished:** change its ⬜ to ✅, update the two counters at the top, and move to the next ⬜.
+
+### A screen is ✅ only when all of these are true
+
+1. **Built from the design system** — no invented colours, sizes or spacing. Tokens only.
+2. **Designed at 1440px**, checked at 1280px. Read-only screens checked at 1024px.
+3. **Its states are designed, not just the happy path** — empty, loading, error, and read-only wherever the screen can be in that condition. Section 17 of the page list lists which apply.
+4. **Keyboard works** — visible focus everywhere, and tab order follows reading order.
+5. **Print checked** — for any screen that gets printed or emailed (the Tracker, reports, rosters).
+6. **Reviewed by Dinesh.**
+
+> A screen that looks right but has no empty state isn't done. That's where most prototypes quietly cheat, and it's called out in the page list for exactly that reason.
+
+---
+
+## ⚠️ One thing to decide before we start
+
+**This order is the navigation order — the order a user walks through the app.** That's a good order to design in: it builds momentum, it matches how you think about the product, and each screen sets up the next.
+
+But it conflicts with the design order we agreed this morning in **one place**, and it's worth knowing now rather than discovering it at screen #7.
+
+**The Dashboard sits at #7 — before Cohorts, Students, Graduates and Reports.** Its entire job is showing numbers that drill through into those screens. Section 21 of the page list says: *"Design it after the detail screens, so its numbers link somewhere real."* Designing it now means inventing figures that point nowhere, then reworking it once the real screens exist.
+
+**Suggested fix, which keeps your order intact:** when we reach #7, design the Dashboard's **structure** — layout, tile anatomy, the Needs Attention queue — then come back for a short **numbers pass** after Reports (#33) is done, when every figure has a real destination. Marked in the table below.
+
+Everything else in this order is sound. Auth first is a good warm-up: low risk, exercises the new design system, and gives us a finished screen quickly.
+
+---
+
+# 🔐 AUTHENTICATION
+
+*Getting the four internal staff securely in. Students never log in.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 1 | **Login** | Page | ✅ | Built as a 6/6 split — hero panel left, form right, 62/32px frame. Six states designed: idle · field validation · submitting · wrong credentials (warns before lockout) · deactivated · locked out with a live countdown. ⚠️ **`DEMO_ALWAYS_SUCCEEDS` is on** for review, so any submit signs in and none of the failure states can be reached from the form — they are built and styled, only their triggers are gated. Must be off before wiring a real endpoint. |
+| 2 | **Forgot Password** | Page | ✅ | Built. Request + confirmation. **Never discloses whether an address has an account** — same wording either way. 60s resend cooldown, and "use a different email" because a mistyped address otherwise waits forever for mail. |
+| 3 | **Reset Password** | Page | ✅ | Built. Form + expired + invalid + done. Live requirement checklist, one reveal toggle across both fields. ⏳ **Minimum length is 6** (Dinesh's call for the prototype) — see the client-answers table. |
+| ~~4~~ | ~~**Set Password** *(first sign-in)*~~ | — | ↩️ | **Removed — Dinesh's call, 2026-09-03.** A newly invited staff member is sent through **#2 → #3** instead: the admin creates the account, the person uses *Forgot password*. Two known costs, accepted: there is no place to confirm the spelling of their own name before it enters the audit trail permanently, and an invitation link inherits the 30-minute reset expiry, which is short for mail read the next morning. |
+| ~~5~~ | ~~**Session Expired** *(modal)*~~ | — | ↩️ | **Removed from design — Dinesh's call, 2026-09-03; handled in development.** The modal itself is only re-authentication. ⚠️ **The part that matters does not go away:** §554 of the page list covered session recovery as *A5 + TR8*, so it now rests on **TR8 alone** — unsaved-changes recovery mid-bulk-entry, a stated requirement of **#8 Progression Tracker**. If #8 ships without TR8, nothing protects a half-entered cohort. |
+
+### ⚠️ Carried out of Authentication — must be handled before this ships
+
+| Item | Where | What has to happen |
+|---|---|---|
+| `DEMO_ALWAYS_SUCCEEDS = true` | `LoginPage.jsx:63` | Any submit signs in and no failure state can be reached from the form. All of them are still built and styled — only their triggers are gated. **Must be `false` before Login is wired to an endpoint.** |
+| "Open reset link" button | `ForgotPasswordPage.jsx:118` | Stands in for clicking the emailed link. **Delete when the mailer is real** — production has no such button. |
+| `MIN_LENGTH = 6` | `ResetPasswordPage.jsx:43` | Prototype value. 6 is inside brute-force range; the earlier proposal was 12, length-first per NIST SP 800-63B. Needs the college's own IT policy. |
+| `institution.name = ""` | `institution.js:27` | The college's real name is in no client file. Blank on purpose so no invented name reaches a demo. Needed for #59 and the ABN report header too — one for Betty. |
+
+---
+
+# 🧱 APP SHELL
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 6 | **App Shell** | Frame | ✅ | Sidebar + header, signed off 2026-09-03. **Three floating cards on the sand ground**, continuing the sign-in language: teal rail, header, content sheet, 12px gap. Rail collapsed by default at 68px (248px open), active item is a **sand-coloured punch-through** with a teal icon, 36px rows, tooltips on hover *and* focus, chevrons on the three parents with submenus, group eyebrows become hairlines when collapsed. Header: rail toggle *(teal when open, grey when closed)* · centred pill search with a live Ctrl/⌘K · user menu with photo. ⏸️ **No notification bell** — restores the page list's own rule. ⏸️ **No term chip** — deferred with Academic Terms.<br><br>🔄 **AMENDED 2026-09-04, designing #7 — Dinesh's call.** Two corrections the shell could not have tested before there was content in it: **(1) the gaps opened up.** 12px → **24px** (`--spacing-shell`) for the page frame and the header-to-content gap, then **32px** (`--spacing-section`) for the rail against everything beside it. The original argument — every pixel belongs to the Tracker — lost to a simpler one: at 12px the three cards read as one slab with seams, and even at a flat 24px the rail read as the left edge of the main column rather than as its own floating card. Costs the Tracker ~56px of width, under 4% at 1440. **(2) The single white content sheet was removed.** It wrapped every page in one card, so every screen became a box of boxes with no room left to say which part mattered. The main area is now transparent and a page composes its **own white sections directly onto the sand**, 32px apart (`--spacing-section`). Consistent padding moves from `AppShell` to the `Panel` component.<br><br>🔄 **AMENDED AGAIN 2026-09-04 — the rail toggle's teal ON state came out.** At teal-100 it read as a mint chip between a warm sand user chip and a cool-grey search field: three fills, three temperatures, in 200px of header. It now takes `surface-alt`, the **same fill as the user chip**, so the header's controls read as one family. That leaves the toggle *lighter* when open than when closed, which is right: collapsed, the rail is 68px of unlabelled icons and this control is the only affordance explaining how to fix that, so it should be findable; open, 248px of expanded teal rail already announces the state at full volume, and a loud toggle on top of it is the same fact told twice. |
+
+---
+
+# 1️⃣ DASHBOARD
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 7 | **Dashboard** | Page | 🟡 | **Built 2026-09-04 over four review rounds — awaiting sign-off.** Four sections on the sand ground, 32px apart: **page header** *(24px bold title, 12px live date, and a small **white icon tile** with a teal glyph, on **no surface of its own**)* → **four stat cards** → **Needs attention** beside **Recent changes** (380px) → **Cohorts in flight**, full width.<br><br>**The decisions worth keeping:** the queue leads the body because it is the product's *only* internal alerting channel, and it **sets the height of its row** — the feed is absolutely positioned inside its cell so it contributes no intrinsic height and scrolls inside instead. That scrollbar is **hidden**, safe here *only* because the row height never lands on a multiple of a row, so the last one is always cut mid-way and the content itself signals more below. ⚠️ Does **not** transfer to #8, where 40+ columns run off-screen with no cut row to hint at them — that is what `scrollbar-visible` is for. Stats cut from seven figures to **four**, each one a decision. **No chart, deliberately** — the two plottable figures move once a term. Cohorts table is `table-fixed`, six equal columns, counts centred not right-aligned. Empty state built (`DEMO_EMPTY` in `NeedsAttention.jsx`).<br><br>**The page header took six passes**, and the last one is the lesson: teal gradient *(too much colour at the top of a screen that already has a teal rail)* → bare text *(too little)* → light left-to-right sweep *(a gradient across a 1200×90 band has no room to travel; reads as a colour that could not commit)* → flat teal-50 *(right structure, **wrong temperature** — a cool near-white between a warm ground and warm-bordered white panels reads as a dirty white, the trap `index.css` documents in reverse for `--color-field`)* → flat sand-100 with a dot texture → **no surface at all.** The colour was never going to be right because the CARD was the problem: above a teal rail and a white header, a sixth surface is one too many whatever colour it wears. What is left is a title row on open ground with the accent spent where it belongs — a 48px solid teal mark, ~2,300px² instead of ~100,000. `welcome-surface`/`welcome-dots` were **deleted from `index.css`** rather than left as dead spec.<br><br>⚠️ Numbers invented, metric set provisional — **numbers pass returns at #33**. Licensure queue row gated behind `PENDING_Q13_LICENSURE` until the client answers Q13. Still to check: 1280 / 1024, keyboard pass, Dinesh's sign-off. |
+
+---
+
+# 2️⃣ PROGRESSION TRACKER 🔥
+
+*The hero screen. The reason the product exists.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 8 | **Progression Tracker** | Page | ⬜ | 🔥 **The one that matters.** Frozen identity columns · course columns scrolling · nursing vs academic visually distinct · only exceptions tinted · inline cell editor · **bulk entry mode** · status legend · unsaved-changes recovery. **Never grey out a "future" column** — academic courses are taken out of order. **The bar: if a secretary keeps Excel open beside it, we failed.** |
+
+---
+
+# 3️⃣ COHORTS
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 9 | **Cohorts List** | Page | ⬜ | Identified by expected graduation month/year — `0825`, `1224`. |
+| 10 | **Cohort Detail** | Page + tabs | ⬜ | Overview · Roster · Progress by semester. Roster must distinguish **original members from reinstated joiners** — the ACEN formula depends on it permanently. |
+| 11 | **Create / Edit Cohort** | Modal | ⬜ | Includes the frozen census-date headcount. |
+| 12 | **Advance Cohort to Next Semester** | Modal | ⬜ | 🔥 The button that replaces their worksheet-renaming ritual. |
+| 13 | **Graduate Cohort** | Modal | ⬜ | 🔴 **Must capture on-time vs late** — the distinction ACEN requires. Now the ONLY place it is captured, since #19–24 were deferred, and it cannot be derived afterwards without knowing the programme's advertised length at the time. |
+| 14 | **Add Students to Cohort** | Drawer | ⬜ | As original intake, or as reinstated joiners entering mid-programme. |
+
+---
+
+# 4️⃣ STUDENTS
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 15 | **Students List** | Page | ⬜ | Dense, sortable, filterable. |
+| 16 | **Student Profile** | Page + tabs | ⬜ | 🔥 Overview · Course & grades · **Timeline & cohort history** · ~~Post-graduation~~ *(deferred with #19–24)*. The timeline is the emotional core of "never lose history" — and with #65 deferred it is now the **only** place history is visible. Grades tab must show **repeat attempts side by side**. |
+| 17 | **Add / Edit Student** | Modal | ⬜ | |
+| 18 | **Status Change Drawer** | Drawer ×12 | ⬜ | 🔥 **Twelve events, one skeleton:** who · what · effective date · reason · **impact preview**. Exceptions are 30–50% of rows, so this is the main event, not a side path. Includes **Reinstate** — now known to involve **testing through prior semesters**, with a *restart* path if unsuccessful. |
+
+---
+
+# 5️⃣ GRADUATES & OUTCOMES
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| ~~19~~ | ~~**Graduated Cohorts List**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** |
+| ~~20~~ | ~~**Cohort Outcomes Detail**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** |
+| ~~21~~ | ~~**Record Licensure Results**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** The licensure fields in the client's own workbook are **blank** — they are not doing this today. |
+| ~~22~~ | ~~**Record Official State Pass Rate**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** |
+| ~~23~~ | ~~**Employment Follow-Up Survey**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** Our own plan already flagged it: *"nothing in any client file supports this today."* Client **Q10** unanswered. |
+| ~~24~~ | ~~**Record Graduate Employment Outcome**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** |
+| ~~25~~ | ~~Missing Outcomes Queue~~ | — | ↩️ | Folded into #19 as a saved filter. |
+
+---
+
+# 6️⃣ REPORTS — Analytics
+
+*Replaces the client's hand-maintained Program Data workbook.*
+*Governing rule: **every figure computed, never typed.** We found hand-totals that don't reconcile in two of three term sheets.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 26 | **Reports Home** | Page | ⬜ | |
+| 27 | **Term Progression Report** | Page | ⬜ | Structured reason breakdown replacing free-text notes. |
+| 28 | **Cohort Completion Report** | Page | ⬜ | ACEN's definition — **on-time**, against census-date intake. |
+| 29 | **Graduation Rates Report** | Page | ⬜ | Disaggregated and aggregated. |
+| 30 | **Retention & Progression Report** | Page | ⬜ | |
+| 31 | **Attrition & Exit Reasons Report** | Page | ⬜ | |
+| 32 | **Enrolment As-At-Date Report** | Page | ⬜ | 🔥 Headcount on **any** past date — the two regulators count at three different moments. |
+| 33 | **Report Filters & Export** | Panel + modal | ⬜ | ↩️ **Return to #7 here** for the Dashboard numbers pass. |
+
+---
+
+# 6️⃣ REPORTS — ACEN Annual Report
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 34 | **ACEN Reports List** | Page | ⬜ | |
+| 35 | **ACEN Report Builder** | Page | ⬜ | Every field labelled with **its own period** and **its source** — computed / configured / external / entered. |
+| 36 | **Field Source & Trace** | Drawer | ⬜ | Click a figure, see the students behind it. This is what makes the report defensible. |
+| 37 | **ACEN Preview & Print** | Page | ⬜ | |
+| 38 | **ACEN Submitted Archive** | Page | ⬜ | Immutable record of exactly what was submitted. |
+
+---
+
+# 6️⃣ REPORTS — ABN Annual Report
+
+*Legally required. 30-day window. Typed into **their** portal, frozen once submitted — so we build a copy-ready worksheet, **not a PDF**.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 39 | **ABN Reports List** | Page | ⬜ | |
+| 40 | **ABN Module Navigator** | Page | ⬜ | The 17 modules in portal order. The spine of this flow. |
+| 41 | **ABN Module Screens** | Pages ×17 | ⬜ | 🔑 **Design ONE pattern, instantiate 17 times.** The *Carry-Forward Annual Form*: pre-fill last year → confirm or amend → report completeness. 8 of these are 🔵 conditional on the client's scope answer. |
+| 42 | **ABN Preview & Submission Record** | Page | ⬜ | |
+
+---
+
+# 7️⃣ SETUP
+
+*Programs, courses, sites and terms. Everything else depends on these being right.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 43 | **Programs List** | Page | ⬜ | Client's words: **RN · PN · Transition**. |
+| 44 | **Program Detail** | Page | ⬜ | Includes the PN exit point for 1plus1 programmes. |
+| 45 | **Add / Edit Program** | Modal | ⬜ | |
+| 46 | **Semester Requirements Editor** | Drawer | ⬜ | Nursing vs required academic kept separate — the client treats them differently. 🔴 **Also inherits #52's fields:** first day of classes + **census date** per semester, since Academic Terms was deferred. |
+| 47 | **Course Catalogue** | Page | ⬜ | ⏳ Contents depend on client Q4. |
+| 48 | **Add / Edit Course** | Modal | ⬜ | Fields are **exactly ABN's mandated list** — number, title, credit, theory hours, lab hours, description. |
+| 49 | **Sites List** | Page | ⬜ | Martin · Bibb. Student count per site is computed. |
+| 50 | **Add / Edit Site** | Modal | ⬜ | |
+| ~~51~~ | ~~**Academic Terms List**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** Folded into Cohorts — the PM's schema has no institution-wide terms table. |
+| ~~52~~ | ~~**Add / Edit Term**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** 🔴 **But its two fields must not be lost:** first day of classes and the **census date** move onto the cohort semester at **#46**. Without them stored as real data, neither regulator's number is defensible. |
+
+---
+
+# 8️⃣ ADMINISTRATION
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 53 | **Users List** | Page | ⬜ | |
+| 54 | **Invite / Add User** | Modal | ⬜ | Creates the account and assigns a role. ~~Triggers #4~~ — #4 was removed, so the invitee reaches a password through **#2 Forgot Password → #3**. |
+| 55 | **Edit User & Role** | Modal | ⬜ | ⏳ Permission model depends on client Q9. |
+| 56 | **Deactivate User** | Modal | ⬜ | Revokes access, keeps their history in the audit trail. |
+| 57 | **My Profile** | Page | ⬜ | |
+| 58 | **Settings Home** | Page | ⬜ | |
+| 59 | **Institution Profile** | Page | ⬜ | Includes NCLEX program codes — the ABN portal identifier. |
+| 60 | **Statuses & Colours** | Page | ⬜ | 🔥 Editing here propagates through the whole app, **including the Tracker grid**. Also the white-label lever. |
+| 61 | **ELA Targets** | Page | ⬜ | Configured once, not retyped each year. |
+| 62 | **Completion Rules** | Page | ⬜ | Advertised length + census rule. ⏳ Values from client Q12–13. |
+| ~~63~~ | ~~Branding~~ | — | ⏸️ | Deferred post-v1. |
+| 64 | **Data Export** | Page | ⬜ | So records are never trapped in the system. |
+| ~~65~~ | ~~**Audit Log**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** Never a client requirement — our understanding doc says *"we assume yes"*. The visible history users need is **#16**'s timeline. 🔴 **The trail must still be written**, specifically *"a corrected grade without erasing the original."* |
+
+---
+
+# 9️⃣ DATA IMPORT & FIRST-RUN
+
+*How the college's existing reality gets in on day one. ⏳ Whole section depends on client Q8.*
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| 66 | **First-Run Setup Checklist** | Page | ⬜ | Four staff, no IT department — the empty state has to lead somewhere. |
+| 67 | **Import Wizard — Upload & Scope** | Page | ⬜ | |
+| 68 | **Column Mapping** | Step | ⬜ | Their sheets already carry ID, names, course columns and Notes — mostly pre-matched. |
+| 69 | **Validation & Conflict Resolution** | Step | ⬜ | 🔥 **The screen that matters most in this section.** A reinstated student is two unlinked rows in two worksheets. If they import as two students, we've rebuilt the exact bug we exist to fix — inside our own database, on day one. |
+| 70 | **Preview & Commit** | Step | ⬜ | Nothing written until confirmed. |
+| 71 | **Import History & Rollback** | Page | ⬜ | A bad import found on day three must be undoable without hand-deleting 200 students. |
+
+---
+
+# 🔍 GLOBAL
+
+| # | Screen | Type | Status | Note |
+|---|---|---|---|---|
+| — | **Global Search Results** | Page | ⬜ | Reachable from any screen. Finding a student by name is the most common single action in the app. |
+
+---
+
+## ⏳ Screens waiting on client answers
+
+None of these are blocked from being designed — the shapes are settled and only the contents are open. Listed so we know where to return once answers arrive.
+
+| Screens | Waiting on |
+|---|---|
+| #8, #18 | Q1–3 — what a grade cell holds, what the asterisk means, whether repeats overwrite |
+| #8, #47, #48 | Q4 — the real course list. Grid is being designed for 40+ columns, the worst realistic case. |
+| #18 | Q6, Q7 — Withdrew vs Opted Out; how reinstatement testing works |
+| #66–71 | Q8 — whether the existing spreadsheets get imported |
+| #55, #7 | Q9 — permissions, and which screen each role lands on |
+| #23, #24 | Q10 — whether graduate employment follow-up happens today |
+| #41 | Q11 — full ABN report or student modules only |
+| #62 | Q12, Q13 — advertised programme length and census-date rule |
+| #3 | 🆕 **Password policy.** Nothing in any client file states one. Currently **6 characters minimum** — Dinesh's call so a reviewer is not fighting the form. Flagged rather than argued: 6 is inside brute-force range, and the earlier proposal was 12, length-first per NIST SP 800-63B with no composition rules. The college may already have an IT policy we must inherit; when it lands only `MIN_LENGTH` and `REQUIREMENTS` in `ResetPasswordPage.jsx` change. |
+
+Questions: [`docs/06-client-questions/ENGLISH-QUESTIONS.md`](docs/06-client-questions/ENGLISH-QUESTIONS.md)
+
+---
+
+## Related
+
+| Document | What it holds |
+|---|---|
+| [`docs/03-planning/02-design-system/DESIGN-SYSTEM.md`](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) | Stage 0 — the tokens every screen is built from |
+| [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) | What goes inside each screen |
+| [`docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed version — purposes, confidence ratings, cross-cutting states |
+| [`status.md`](status.md) | Where we stopped, updated once at the close of each day |

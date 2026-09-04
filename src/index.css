@@ -1,0 +1,649 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   EASY COHORT — DESIGN SYSTEM
+   ----------------------------------------------------------------------------
+   Every colour, size and rule the application uses is declared here.
+   Nothing in a component may invent a value that isn't in this file.
+
+   Spec and rationale: docs/03-planning/02-design-system/DESIGN-SYSTEM.md
+
+   Two things about this system are unusual, and both come from the client:
+
+   1. The eight STATUS colours are inherited, not chosen. They come from the
+      client's own COLOR CODES worksheet, staff already read them fluently,
+      and their meanings are fixed. They are pale FILLS.
+
+   2. The PRIMARY is deep teal precisely because no status uses that hue.
+      System colours are dark and saturated; status colours are pale fills.
+      That difference in value — not just hue — is what stops them colliding.
+   ========================================================================= */
+
+@theme static {
+  /* --------------------------------------------------------------------
+     TYPEFACES
+     DM Sans for the interface. DM Mono wherever digits must align:
+     grade cells, student IDs, cohort codes, percentages, counts.
+     -------------------------------------------------------------------- */
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --------------------------------------------------------------------
+     PRIMARY — Deep Teal
+     600 is the primary. 700 for hover, 800 for active/pressed.
+     50-200 for washes and selected rows. 300-400 for dark-surface use.
+     -------------------------------------------------------------------- */
+  --color-teal-50:  #F1F9F8;
+  --color-teal-100: #DEF2F1;
+  --color-teal-200: #BBE2E0;
+  --color-teal-300: #87C9C6;
+  --color-teal-400: #43B1AC;
+  --color-teal-500: #1D8B85;
+  --color-teal-600: #0F6C68;
+  --color-teal-700: #0A5753;
+  --color-teal-800: #074642;
+  --color-teal-900: #043431;
+
+  /* --------------------------------------------------------------------
+     NEUTRALS — warm-biased
+     Deliberately warm (hue ~40) rather than the usual cool grey. The warm
+     ground against the cool teal accent is what keeps this from reading
+     like every other admin tool.
+     -------------------------------------------------------------------- */
+  --color-sand-0:   #FFFFFF;
+  --color-sand-25:  #FCFBF8;
+  --color-sand-50:  #F7F5F0;
+  --color-sand-100: #F0EDE5;
+  --color-sand-200: #E4E0D6;
+  --color-sand-300: #D0CBBE;
+  --color-sand-400: #ADA79A;
+  --color-sand-500: #878174;
+  --color-sand-600: #666157;
+  --color-sand-700: #4C483F;
+  --color-sand-800: #34312B;
+  --color-sand-900: #22201C;
+  --color-sand-950: #151411;
+
+  /* --------------------------------------------------------------------
+     FIELD GREY — the one deliberately NEUTRAL value in a warm ramp
+     Dinesh's call, 2026-09-03. At this lightness a warm fill reads as
+     beige, not grey: sand-100 is #F0EDE5, eleven points warm. #F3F4F6 is
+     three points cool, which reads as clean grey without going blue.
+
+     Filled input surfaces only. Everything structural stays on the sand
+     ramp — this is not a second neutral ramp, it is one value.
+     -------------------------------------------------------------------- */
+  --color-field: #F3F4F6;
+
+  /* The hairline that goes with it. Cool for the same reason the fill is:
+     a warm border (sand-200, #E4E0D6) against a cool fill reads as a
+     mismatch at exactly the size where a border is meant to disappear.
+     Still not a ramp — two values, both for filled inputs only. */
+  --color-field-line: #E5E7EB;
+
+  /* --------------------------------------------------------------------
+     STATUS COLOURS — the client's eight, redrawn
+     Each has THREE tokens, and all three are needed:
+
+       -fill   pale row background. Stays close to the client's original
+               so staff recognise it instantly.
+       -edge   saturated stripe / border. Carries the meaning in greyscale
+               when these sheets are printed and emailed.
+       -text   dark label text. AA on its own fill.
+
+     Colour is NEVER the only signal. Fill + edge + written label, always.
+     -------------------------------------------------------------------- */
+
+  /* Unsuccessful — nursing course (client: bright red) */
+  --color-st-nursing-fill: #FDE8E6;
+  --color-st-nursing-edge: #C8372A;
+  --color-st-nursing-text: #8E2318;
+
+  /* Unsuccessful — required academic course (client: orange) */
+  --color-st-academic-fill: #FBEBD2;
+  --color-st-academic-edge: #B0761C;
+  --color-st-academic-text: #78500D;
+
+  /* Withdrew (client: yellow) */
+  --color-st-withdrew-fill: #FBF3D0;
+  --color-st-withdrew-edge: #927C0E;
+  --color-st-withdrew-text: #635307;
+
+  /* Withdrawal in process (client: pale peach) */
+  --color-st-withdrawing-fill: #FCEAE4;
+  --color-st-withdrawing-edge: #C07357;
+  --color-st-withdrawing-text: #874634;
+
+  /* Incomplete grade — course level, not student level (client: light blue) */
+  --color-st-incomplete-fill: #E3F0F9;
+  --color-st-incomplete-edge: #2B7BA8;
+  --color-st-incomplete-text: #17567A;
+
+  /* Reinstated — permanent, never cleared (client: grey) */
+  --color-st-reinstated-fill: #EDEBE6;
+  --color-st-reinstated-edge: #7C766B;
+  --color-st-reinstated-text: #514D45;
+
+  /* Opted out — temporarily, carries an intended return term (client: plum) */
+  --color-st-optedtemp-fill: #F2E7F5;
+  --color-st-optedtemp-edge: #8E56A3;
+  --color-st-optedtemp-text: #653A76;
+
+  /* Opted out — permanently (client: light green) */
+  --color-st-optedperm-fill: #E4F2E4;
+  --color-st-optedperm-edge: #4A8A4E;
+  --color-st-optedperm-text: #2F5F33;
+
+  /* --------------------------------------------------------------------
+     SYSTEM COLOURS — for the app's own voice, not a student's state
+     Deliberately dark and saturated so they can never be mistaken for a
+     pale status fill. These appear on buttons, banners and validation.
+     -------------------------------------------------------------------- */
+  --color-danger-50:  #FDF2F0;
+  --color-danger-500: #B7331F;
+  --color-danger-600: #9A2A19;
+  --color-danger-700: #7C2214;
+
+  --color-warn-50:  #FDF6E9;
+  --color-warn-500: #9A6209;
+  --color-warn-600: #7F5007;
+
+  --color-info-50:  #EEF5F9;
+  --color-info-500: #1F6B94;
+
+  /* Confirmation reuses the primary. We do NOT add a ninth green — the
+     status palette already owns green, and "saved" is not a student state. */
+
+  /* --------------------------------------------------------------------
+     TYPE SCALE
+     Base is 15px, not 16 — this is a dense administrative tool, and every
+     screen is read at a desk. Grid cells drop to 13px.
+     -------------------------------------------------------------------- */
+  --text-display: 1.875rem;      /* 30px — page title, used sparingly */
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-h1: 1.5rem;             /* 24px */
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: 1.1875rem;          /* 19px */
+  --text-h2--line-height: 1.28;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1rem;               /* 16px */
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.006em;
+  --text-h3--font-weight: 600;
+
+  --text-body: 0.9375rem;        /* 15px — base */
+  --text-body--line-height: 1.55;
+
+  --text-sm: 0.84375rem;         /* 13.5px — secondary copy, table text */
+  --text-sm--line-height: 1.5;
+
+  --text-label: 0.75rem;         /* 12px — form labels, chips */
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 500;
+
+  --text-micro: 0.6875rem;       /* 11px — column headers, eyebrows */
+  --text-micro--line-height: 1.2;
+  --text-micro--letter-spacing: 0.11em;
+  --text-micro--font-weight: 500;
+
+  --text-data: 0.8125rem;        /* 13px — grade cells, IDs, figures */
+  --text-data--line-height: 1.3;
+
+  /* --------------------------------------------------------------------
+     RADIUS — restrained. A data tool shouldn't look like a toy.
+     -------------------------------------------------------------------- */
+  --radius-xs: 2px;    /* grid cell focus, tiny chips */
+  --radius-sm: 3px;    /* grid cells, badges, inline editors */
+  --radius-field: 8px; /* form inputs and buttons. 3px was right for a grid
+                          cell and wrong for a 44px field — at that size a
+                          hairline radius reads as unfinished, not restrained. */
+  --radius-md: 5px;    /* dropdowns, menus, small chips */
+  --radius-lg: 8px;    /* cards, panels, drawers */
+  /* Also small ICON TILES — the 48px teal square in a page header. At that
+     size 16px is a third of the width, which is the proportion a launcher
+     icon uses and the reason it reads as a mark rather than as a button. 8px
+     on a 48px square reads as a small panel, which is what it must not be. */
+  --radius-xl: 16px;   /* full-height hero panels. Reads as generous against
+                          the 52px page frame; anything smaller looks like a
+                          mistake at that scale. */
+  --radius-full: 999px;
+
+  /* --------------------------------------------------------------------
+     ELEVATION — only for things that genuinely float.
+     Tables, panels and cards use BORDERS, not shadows. If everything is
+     lifted, nothing is.
+     -------------------------------------------------------------------- */
+  --shadow-dropdown: 0 4px 12px -2px rgb(34 32 28 / 0.12), 0 2px 4px -2px rgb(34 32 28 / 0.08);
+  --shadow-overlay:  0 16px 40px -12px rgb(34 32 28 / 0.22), 0 4px 10px -4px rgb(34 32 28 / 0.10);
+  --shadow-frozen:   6px 0 8px -6px rgb(34 32 28 / 0.16);  /* frozen grid columns */
+
+  /* --------------------------------------------------------------------
+     MOTION — quick and unobtrusive. These users are typing, not admiring.
+     -------------------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-instant: 90ms;    /* hover, cell focus */
+  --duration-quick: 140ms;     /* buttons, chips, toggles */
+  --duration-panel: 200ms;     /* drawers, modals */
+
+  /* --------------------------------------------------------------------
+     GRID DENSITY — the Progression Tracker's own measurements
+     -------------------------------------------------------------------- */
+  --grid-row-h: 34px;
+  --grid-row-h-compact: 28px;
+  --grid-cell-px: 8px;
+  --grid-id-col-w: 84px;
+  --grid-name-col-w: 148px;
+  --grid-grade-col-w: 62px;
+
+  /* --------------------------------------------------------------------
+     PAGE FRAME
+     The inset full-bleed screens sit inside. Wider than it is tall on
+     purpose: vertical space is the scarce one — the hero panel and the form
+     column both compete for it — while horizontal space is what makes the
+     52px-square version look cramped at the sides. Named rather than
+     repeated, because the hero card's corner radius is tuned against it.
+     -------------------------------------------------------------------- */
+  --spacing-frame-x: 62px;
+  --spacing-frame-y: 32px;
+
+  /* --------------------------------------------------------------------
+     APP SHELL
+     The frame and the gaps between the three floating cards — rail,
+     header, content. ONE value, so the ground showing at the window edge
+     and the ground showing between the cards are the same width; two
+     different values there reads as a mistake, not a hierarchy.
+
+     ⚠️ WAS 12px, and the first pass argued hard for it: "every pixel here
+     is one the Progression Tracker does not get." Raised to 24px on
+     Dinesh's call, 2026-09-04, reviewing the Dashboard — at 12px the
+     three cards read as one crowded slab rather than as objects floating
+     on the ground, which is the whole point of the direction. The Tracker
+     loses 36px of width in total (12 at each edge, 12 in the gap); at
+     1440 that is 2.5%, and it buys the shell its air back.
+
+     The rail's two widths. Collapsed is the default state precisely
+     because it is what gives the grid maximum width; expanded is a
+     deliberate, temporary act.
+     -------------------------------------------------------------------- */
+  --spacing-shell: 24px;
+  --spacing-rail: 68px;
+  --spacing-rail-open: 248px;
+
+  /* --------------------------------------------------------------------
+     MAJOR BREAK — 32px, against the shell's 24px
+
+     Two values, and the rule for choosing between them is what one thing
+     ending and another beginning actually means on screen:
+
+       24px  the page frame · the header sitting above its own content ·
+             pieces that belong together, like a row of stat cards or a
+             queue beside its feed
+
+       32px  the RAIL against everything else — it is a separate object
+             on a different axis, not a lid on the column beneath it ·
+             and one content section ending before the next begins
+
+     Raised for the rail on Dinesh's call, 2026-09-04. At a flat 24px the
+     rail read as the left edge of the main column rather than as its own
+     floating card, which is the whole direction.
+     -------------------------------------------------------------------- */
+  --spacing-section: 32px;
+
+  /* --------------------------------------------------------------------
+     HERO TYPE — for full-height marketing-weight panels only
+     The display size (30px) is right for a page title inside the app
+     chrome. A half-screen hero panel needs a step above it, or the
+     heading reads as a caption of the panel rather than its subject.
+     Never used inside the app shell.
+     -------------------------------------------------------------------- */
+  --text-hero: 2.5rem;            /* 40px */
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.032em;
+  --text-hero--font-weight: 600;
+
+  /* --------------------------------------------------------------------
+     FOCUS + DEPTH for form controls
+     A 1px border going teal is a real focus indicator but a thin one.
+     Pairing it with a soft 3px halo gives the indicator area without
+     the hard 2px offset ring, which looks wrong on a large tinted field.
+     The halo is decoration; the border carries the contrast (6.24:1).
+     -------------------------------------------------------------------- */
+  --shadow-focus-ring: 0 0 0 3px rgb(15 108 104 / 0.16);
+  --shadow-field:      0 1px 2px rgb(34 32 28 / 0.04);
+  --shadow-action:     0 1px 2px rgb(4 52 49 / 0.22);
+  --shadow-hero:       0 24px 60px -28px rgb(4 52 49 / 0.35);
+}
+
+/* ============================================================================
+   SEMANTIC ALIASES
+   Components reference THESE, not the raw ramp above. One indirection means
+   the palette can shift without touching a single component.
+   ========================================================================= */
+@theme static {
+  --color-app-bg:        var(--color-sand-50);
+  --color-surface:       var(--color-sand-0);
+  --color-surface-sunk:  var(--color-sand-25);
+  --color-surface-alt:   var(--color-sand-100);
+
+  --color-line:          var(--color-sand-200);
+  --color-line-soft:     var(--color-sand-100);
+  --color-line-strong:   var(--color-sand-300);
+
+  --color-ink:           var(--color-sand-900);
+  --color-ink-2:         var(--color-sand-700);
+  --color-ink-muted:     var(--color-sand-600);
+  /* ⚠️ NOT a text colour. 3.87:1 on white, 3.55:1 on the sand ground — below
+     AA. Measured while building screen #1. Four text greys is one more than a
+     warm near-white ground can carry: ink, ink-2 and ink-muted are the three
+     that pass. ink-faint is for INCIDENTAL use only — disabled controls (which
+     WCAG 1.4.3 exempts, and which should look inactive) and decorative rules.
+     Informative text of any size uses ink-muted. Hierarchy below ink-muted is
+     made with SIZE and WEIGHT, never by fading text below legibility. */
+  --color-ink-faint:     var(--color-sand-500);
+  --color-ink-invert:    var(--color-sand-0);
+
+  --color-action:        var(--color-teal-600);
+  --color-action-hover:  var(--color-teal-700);
+  --color-action-press:  var(--color-teal-800);
+  --color-action-wash:   var(--color-teal-50);
+  --color-action-edge:   var(--color-teal-200);
+
+  --color-focus:         var(--color-teal-600);
+  --color-selected:      var(--color-teal-50);
+}
+
+/* ============================================================================
+   CUSTOM UTILITIES
+   ----------------------------------------------------------------------------
+   Tailwind v4 has no theme namespace behind the `duration-*` utility — it only
+   accepts bare numbers or arbitrary values. So the three motion tokens above,
+   used as classes, compiled to nothing at all. Found while building screen #1.
+
+   These declarations make the motion tokens behave like every other token in
+   this file: referenced by name, defined in one place.
+   ========================================================================= */
+@utility duration-instant {
+  transition-duration: var(--duration-instant);
+}
+
+@utility duration-quick {
+  transition-duration: var(--duration-quick);
+}
+
+@utility duration-panel {
+  transition-duration: var(--duration-panel);
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================= */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-app-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings never carry a default margin — layout owns spacing, via gap. */
+  h1, h2, h3, h4, p, figure, blockquote {
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  /* Every digit that could sit in a column lines up. */
+  table, .tabular, input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ------------------------------------------------------------------
+     FOCUS
+     This matters more here than in most apps. End-of-semester bulk entry
+     is entirely keyboard-driven — arrows, Tab, Enter, down a whole column.
+     If the caret is ever ambiguous, a secretary types a grade into the
+     wrong student's row.
+     ------------------------------------------------------------------ */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Inside the grid the ring goes INWARD, so it can't overlap the
+     neighbouring cell and make two cells look active at once. */
+  [data-grid-cell]:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+    background-color: var(--color-selected);
+  }
+
+  ::selection {
+    background-color: var(--color-teal-100);
+    color: var(--color-teal-900);
+  }
+
+  /* Placeholder must not be mistaken for an entered value — but it is still
+     real guidance ("you@example.edu" tells you the format), so it has to pass
+     AA. ink-faint is 3.87:1 and cannot carry text; ink-muted is 6.15:1 and is
+     still obviously lighter than an entered value at 16.26:1. */
+  ::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   MOTION PREFERENCES
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   PRINT
+   These sheets get printed and emailed. That is a stated requirement, not a
+   nicety — so status has to survive losing its colour entirely.
+   ========================================================================= */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+  }
+
+  /* Keep the pale fills if the printer has colour... */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ...but never rely on it. Every status row keeps a left stripe, and the
+     written label is always present in the markup. */
+  [data-status] {
+    border-left: 3px solid currentColor;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+    break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+}
+
+/* ============================================================================
+   HERO SURFACE — the sign-in panel
+   ----------------------------------------------------------------------------
+   Three layers, not a two-stop gradient. A single linear gradient across a
+   half-screen panel bands visibly and reads flat; the light has to come from
+   somewhere. So:
+
+     1  a teal-400 bloom in the top-left, where the light source is
+     2  a warm sand bloom in the bottom-right, which is the only thing tying
+        this dark panel back to the sand ground the rest of the app sits on
+     3  a 152deg base from teal-800 down to teal-900
+
+   The bloom is capped at 0.20 for a measured reason: it lifts the panel's
+   lightest point to #135b57, which is the lightest this surface can go and
+   still carry teal-200 text at AA (5.66:1). At 0.34 the peak was #1d7671 and
+   every tinted text colour on the panel failed. Light is worth having, but
+   not at the cost of the words sitting on it.
+
+   The dot grid is masked to the top-left and bottom-right corners, mirrored
+   across the diagonal. An unmasked grid across the whole panel is the version
+   everyone ships; fading it out through the vertical middle keeps the texture
+   from competing with the heading and the cards.
+   ========================================================================= */
+@utility hero-surface {
+  background-color: var(--color-teal-900);
+  background-image:
+    radial-gradient(ellipse 120% 95% at 6% 2%, rgb(67 177 172 / 0.20) 0%, rgb(67 177 172 / 0) 58%),
+    radial-gradient(ellipse 95% 75% at 97% 100%, rgb(247 245 240 / 0.11) 0%, rgb(247 245 240 / 0) 62%),
+    linear-gradient(152deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);
+}
+
+@utility hero-dots {
+  background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.07) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  /* Two regions, mirrored across the diagonal — the same ellipse at the
+     top-left and at the bottom-right, so the texture reads as deliberate
+     rather than as one corner that got treated. Multiple mask layers union
+     by default (mask-composite: add), which is what we want here. The
+     top-right and bottom-left corners stay clear, and so does the vertical
+     middle where the heading and the cards sit. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 85% 75% at 10% 6%, #000 0%, transparent 72%),
+    radial-gradient(ellipse 85% 75% at 90% 94%, #000 0%, transparent 72%);
+  mask-image:
+    radial-gradient(ellipse 85% 75% at 10% 6%, #000 0%, transparent 72%),
+    radial-gradient(ellipse 85% 75% at 90% 94%, #000 0%, transparent 72%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+/* ============================================================================
+   SCROLLBARS — hidden app-wide
+   ----------------------------------------------------------------------------
+   Hiding the bar does not disable scrolling; wheel, trackpad, arrow keys,
+   Page Up/Down and Home/End all still work, and the scroll container keeps
+   its keyboard focusability.
+
+   ⚠️ One real cost, and it lands on the hero screen: a hidden scrollbar also
+   hides the only passive signal that there is more content out of view. That
+   is harmless on a page whose content is all visible, and NOT harmless on the
+   Progression Tracker, where 40+ course columns run off to the right and the
+   scrollbar is how a secretary knows they are there.
+
+   So the Tracker's own scroll container opts back in with `scrollbar-visible`.
+   Anything else that scrolls a long way in a direction the user cannot guess
+   should do the same, or replace the bar with an explicit affordance.
+   ========================================================================= */
+@layer base {
+  * {
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* legacy Edge */
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Opt back in, for the few places the bar is carrying information. */
+@utility scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-400) transparent;
+  -ms-overflow-style: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-sand-400);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: var(--radius-full);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-sand-500);
+    background-clip: content-box;
+  }
+}
+
+/* ============================================================================
+   AUTOFILL — left at the browser default, deliberately
+   ----------------------------------------------------------------------------
+   Chrome paints its own pale yellow-blue over any field it fills. Dinesh's
+   call, 2026-09-03: leave it. Recorded because it is a visible artefact that
+   will get flagged again, and because the fix is not obvious if it is ever
+   wanted — Chrome ignores both `background-color` and `color` on an
+   autofilled field, so the only levers are a large INSET box-shadow plus
+   `-webkit-text-fill-color`, declared UNLAYERED (Tailwind's utilities layer
+   beats @layer base regardless of specificity) and redeclaring the focus ring
+   in the focused case, since that ring is a box-shadow too.
+   ========================================================================= */
+
+/* ============================================================================
+   RAIL SURFACE — the sidebar
+   ----------------------------------------------------------------------------
+   The same family as `hero-surface` on the sign-in panel, so the app feels
+   like the page you signed in from — but retuned, not reused. The hero's light
+   comes from a bloom at 6% 2%, which is right across a 650px panel and wrong
+   down a 68px rail: at that width the ellipse becomes a thin vertical smear.
+
+   So the rail gets its light from ABOVE — one wide, shallow bloom centred just
+   off the top edge, over a vertical teal-800 → teal-900 base. It reads as a
+   single lit column rather than a slice of the login panel.
+
+   No dot texture. At 68px a 22px grid is three dots across, which is noise
+   rather than craft.
+   ========================================================================= */
+@utility rail-surface {
+  background-color: var(--color-teal-900);
+  background-image:
+    radial-gradient(ellipse 200% 46% at 50% -4%, rgb(67 177 172 / 0.24) 0%, rgb(67 177 172 / 0) 62%),
+    linear-gradient(180deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);
+}
