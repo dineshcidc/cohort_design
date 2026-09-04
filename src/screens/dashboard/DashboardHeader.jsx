@@ -57,9 +57,16 @@ import { DashboardIcon } from "../../components/icons";
    ========================================================================= */
 
 /* Live, not hard-coded. A stale date on the screen someone opens every single
-   morning is the fastest way to make a prototype look dead. */
+   morning is the fastest way to make a prototype look dead.
+
+   en-US, corrected 2026-09-04. It was en-GB, which renders "4 September 2026"
+   — day first. The college is in Alabama and files with ABN and ACEN, so the
+   convention is month first: "September 4, 2026". The same correction went
+   through demoData.js, where every short date was day-first too ("12 Dec" →
+   "Dec 12"). Fixed here rather than at #9 because this is the first dated
+   screen and every screen after it copies whatever this one does. */
 function today() {
-  return new Date().toLocaleDateString("en-GB", {
+  return new Date().toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",

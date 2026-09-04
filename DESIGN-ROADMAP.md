@@ -14,7 +14,8 @@
 | **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
 | **Phase 1 scope** | **59 screens** — 9 deferred to Phase 2, see below |
 | **Screens designed** | **4 / 59** — 🔐 Authentication + 🧱 App Shell |
-| **Currently on** | 🟡 **#7 Dashboard — built 2026-09-04 over four review rounds, awaiting Dinesh's sign-off.** Not counted as done until reviewed at 1280/1024 with a keyboard pass. #8 Progression Tracker stays blocked on client **Q1–Q4**. |
+| **Currently on** | 🟡 **#7 Dashboard — built 2026-09-04 over four review rounds, awaiting Dinesh's sign-off.** ✅ Keyboard pass **done** — four corrections applied (focus ring on the stretched row link · queue made a real list · corrected the hidden-scrollbar rationale · US date format). ⬜ Still open: the **visual** 1280/1024 review in a browser *(the layout arithmetic checks out; only the look has not been seen)* and Dinesh's sign-off. |
+| **Next up** | 🗣️ **#9 Cohorts List — discussion first, then design.** Dinesh's call at the close of Day 4: **#8 is skipped**, not delayed by choice — client **Q1–Q4** define what a single grade cell holds, and that cell is the atom the whole 40+ column grid is built from. Answers were expected 2026-09-04 and did not arrive. Cohorts is safe to design: every structural fact #9–14 needs is settled, and the one open content item (**Q13**, NCLEX figures) gets a gated placeholder exactly as the Dashboard already does. |
 
 ```
 Design system  ████████████████████  done

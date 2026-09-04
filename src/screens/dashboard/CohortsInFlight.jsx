@@ -150,10 +150,28 @@ export default function CohortsInFlight() {
                 <td className={CELL}>
                   {/* One stretched link per row: the whole row is clickable and
                       there is still exactly one tab stop and one accessible
-                      name — which a row of nested links would destroy. */}
+                      name — which a row of nested links would destroy.
+
+                      THE FOCUS RING GOES ON THE PSEUDO-ELEMENT, corrected
+                      2026-09-04. The base `:focus-visible` rule outlines the
+                      element itself, and this element is an inline box holding
+                      the code and the programme — about 180px. So a keyboard
+                      user got a ring around a sixth of the thing that
+                      activates, while a mouse user's hover lit the whole row.
+                      The `after` layer already spans the row exactly, so it is
+                      the correct thing to ring: the element's own outline is
+                      suppressed and the ring is drawn INSIDE the row bounds
+                      (`-outline-offset-2`), which matters because the Panel
+                      clips — an outward ring would lose its top and bottom
+                      edges on the first and last rows. */}
                   <a
                     href="#/cohorts"
-                    className="after:absolute after:inset-0 after:content-['']"
+                    className={[
+                      "after:absolute after:inset-0 after:content-['']",
+                      "focus-visible:outline-none",
+                      "focus-visible:after:outline-2 focus-visible:after:outline-focus",
+                      "focus-visible:after:-outline-offset-2",
+                    ].join(" ")}
                   >
                     <span className="font-mono text-body font-medium text-ink">
                       {cohort.code}

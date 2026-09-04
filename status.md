@@ -52,35 +52,58 @@ One entry per working day. Newest day at the top.
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
-| **Phase 1 scope** | **59 screens** · 4 done (#1–3 Auth, #6 App Shell) · 9 deferred to Phase 2 |
-| **App state** | Design system + Authentication (#1–3) + App Shell (#6) built and compiling. Hash routing across all sections; content sheets are empty by design. |
-| **Blocked on** | **Nothing.** 12 client questions are outstanding, but every screen's shape is settled — only contents are open. |
+| **Phase 1 scope** | **59 screens** · 4 done (#1–3 Auth, #6 App Shell) · **#7 Dashboard built, 🟡 awaiting sign-off** · 9 deferred to Phase 2 |
+| **App state** | Design system + Auth (#1–3) + App Shell (#6) + **Dashboard (#7)** built and compiling. Hash routing across all sections; sections not yet designed are empty by design. |
+| **Blocked on** | **#8 only.** Client **Q1–Q4** are genuinely blocking the Progression Tracker. Everything else — including all of Cohorts — is designable. |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### 🎨 Design **#7 Dashboard — structure only.**
+> ### 🗣️ Discuss **#9 Cohorts List** — talk it through BEFORE designing.
 >
-> Everything needed is ready. Auth (#1–3) and the App Shell (#6) are signed
-> off, the design system is built, and the Phase 1 flow is settled.
+> Dinesh's explicit instruction at the close of Day 4: **#8 is skipped, we
+> start the Cohorts menu, and the discussion comes before the design.** Do not
+> open an editor first.
 >
-> **Structure only** — layout, tile anatomy, the Needs Attention queue. The
-> numbers come back at #33, when every figure has a real screen to drill into.
+> **Why we are at #9 and not #8** — settled on Day 4, do not re-litigate:
+> **#8 Progression Tracker is skipped, not delayed by choice.** Client
+> **Q1–Q4** decide what a single grade cell holds — letter vs percentage, what
+> the asterisk means, whether a repeat overwrites, and the real course list.
+> The cell is the atom the whole 40+ column grid is built from, so designing
+> around a guess means rebuilding it when the answers land. The questions went
+> out 2026-09-03; answers were expected 2026-09-04 and **had not arrived** by
+> the close of Day 4.
+>
+> **Why Cohorts is safe** — the Day 3 rule holds: *structural unknowns block
+> design, content unknowns do not.* Every structural fact #9–14 needs is
+> settled. The one open content item is **Q13** (NCLEX tested/passed), which
+> lands on #10's overview and #13's graduate flow — design the place for it and
+> gate it behind a flag, exactly as the Dashboard already does with
+> `PENDING_Q13_LICENSURE`.
 
-**Before touching anything, two things to know:**
+**The Cohorts menu — what is already settled going in (#9–14)**
 
-1. ⛔ **Do NOT design #8 Progression Tracker yet.** It is blocked on client
-   **Q1–Q4** — what a grade cell holds, what the asterisk means, whether
-   repeats overwrite, and the real course list. Those four decide what goes
-   inside the grid cell. The questions went to the client on 2026-09-03;
-   answers expected 2026-09-04. Everything else is designable today.
+| Screen | The structural fact that is already decided |
+|---|---|
+| **#9 Cohorts List** | Identity is the code — `0825`, `1226` — **MMYY of expected graduation**. ⚠️ The code alone is **not** an identifier: an RN and a PN cohort can both be `1226`, so programme can never be dropped to save a column. |
+| **#10 Cohort Detail** | Overview · Roster · Progress by semester. Roster **must** distinguish original intake from **reinstated joiners** — the ACEN formula depends on it permanently. |
+| **#11 Create / Edit Cohort** | Carries the frozen **census-date headcount**. |
+| **#12 Advance to Next Semester** | 🔥 The button that replaces their worksheet-renaming ritual. |
+| **#13 Graduate Cohort** | 🔴 Must capture **on-time vs late** — the ONLY place it is captured since #19–24 were deferred, and it cannot be derived afterwards. |
+| **#14 Add Students to Cohort** | As original intake, **or** as reinstated joiners entering mid-programme. |
 
-2. 🔴 **One decision is still open** — see *Pending* at the end of the Day 3
-   entry. Whether to fold **licensure capture** onto the cohort record. It is
-   the last gap between our flow and the client's *Program Data Excel*, and it
-   should be closed before the Phase 1 flow is frozen.
+**A head start already exists.** The Dashboard's `CohortsInFlight` is literally
+this menu's index page, and `src/screens/dashboard/demoData.js` already holds
+real cohort shapes — six cohorts, two sites (Martin · Bibb), three programmes
+(RN 5 sem · PN 3 · Transition 2–3), the shared-code case, and per-cohort
+student and exception counts. **Reuse it; do not invent a second set of demo
+cohorts that disagrees with the Dashboard.**
 
-**To run the app:** `npm run dev` — the background server from the last
-session was stopped.
+⚠️ **#7 is not signed off yet.** Two things were never done: the **visual**
+review at 1280 / 1024 in a real browser (only the layout arithmetic was
+checked), and Dinesh's explicit sign-off. Both are quick. Decide at the start
+of Day 5 whether to clear them first or carry them.
+
+**To run the app:** `npm run dev` — no background server is running.
 
 **Start-here documents**
 
@@ -95,6 +118,103 @@ session was stopped.
 | [`docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
 | [`docs/06-client-questions/ENGLISH-QUESTIONS.md`](docs/06-client-questions/ENGLISH-QUESTIONS.md) | The 12 questions ready to send to Betty |
 | [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+
+---
+
+# 📅 2026-09-04 (Day 4)
+
+### ✅ Completed today
+
+**🎨 #7 Dashboard built** — four sections on the sand ground, 32px apart:
+page header → four stat cards → Needs attention beside Recent changes (380px)
+→ Cohorts in flight, full width. Built over four review rounds. Full record of
+every decision and every rejected pass is in `DESIGN-ROADMAP.md` row #7 —
+**not repeated here**, because that is the roadmap's job.
+
+The three things worth carrying forward:
+
+- **The queue leads the body and sets its row height.** It is the product's
+  only internal alerting channel, so it gets the weight; the feed beside it is
+  absolutely positioned and scrolls inside instead of stretching the row.
+- **No chart, deliberately.** The two plottable figures move once a term.
+- **The page header ended with no surface at all**, after six passes. Above a
+  teal rail and a white header card, a sixth surface is one too many whatever
+  colour it wears. `welcome-surface` / `welcome-dots` were deleted from
+  `index.css` rather than left as dead spec.
+
+**🧱 The App Shell (#6) was amended twice while designing #7** — gaps opened
+from 12px to 24px/32px, and the single white content sheet was removed so each
+page composes its own white sections onto the sand. Both are recorded in the
+roadmap's #6 row. Neither could have been tested before there was content in
+the shell.
+
+**✅ Verification pass on #7 — token/build check and layout arithmetic**
+
+- **All tokens resolve.** Built and grepped the output CSS for every custom
+  class, including the two silent-failure risks: the colgroup's
+  `w-[calc(16.6667%_-_8px)]` and all 16 `bg-st-*-edge` / `ring-st-*-fill`
+  classes built from the `STATUS_TOKENS` map. No dead classes.
+- **1280 / 1024 arithmetic holds.** One tight spot found: at **1024 with the
+  rail open**, main is 696px and `CohortsInFlight`'s `min-w-[680px]` leaves
+  **16px of headroom**. It fits today — but it is the constraint to remember
+  the moment #9's table wants to be wider.
+
+**🔧 Four corrections applied to #7** — found by a keyboard/a11y pass, all four
+carrying a dated `corrected 2026-09-04` note in place:
+
+| | Fix | Where |
+|---|---|---|
+| 1 | **Focus ring moved onto the stretched link's `::after`.** The row was clickable across its full width but `:focus-visible` outlined only the inline `<a>` box — the code plus programme, ~180px. Drawn *inside* the bounds (`-outline-offset-2`) because `Panel` clips, so an outward ring would lose its edge on the first and last rows. | `CohortsInFlight.jsx` |
+| 2 | **Needs attention is a real `<ul>`/`<li>`.** It was bare links in a flex div, so a screen reader got no count and no row boundaries — on the product's ONLY alerting channel, while the feed beside it was already a proper list. | `NeedsAttention.jsx` |
+| 3 | **Corrected a false claim in the hidden-scrollbar rationale.** It said the scroll container "keeps its keyboard focusability" — it does not; a div with `overflow-y-auto` and no `tabIndex` is in no browser's tab order. What actually carries the keyboard is that every row is a link. `tabIndex={0}` deliberately NOT added: it buys a second route to content tab order already reaches and charges a dead tab stop for it. | `RecentChanges.jsx` |
+| 4 | **Dates switched to US format.** `en-GB` rendered "4 September 2026" — day first — and every short date in the demo data was day-first too. Now `en-US`: "September 4, 2026", `Dec 12`, `Jan 5`, `Sep 2`. The college is in **Alabama** and files with ABN and ACEN. | `DashboardHeader.jsx` · `demoData.js` |
+
+⚠️ **One trap checked rather than assumed** on fix 1: `focus-visible:outline-none`
+sets `--tw-outline-style: none`, and the `::after` ring resolves
+`outline-style: var(--tw-outline-style)` — which would have silently killed the
+ring. Tailwind v4 registers that property as `inherits: false`, so the
+pseudo-element falls back to `solid`. Confirmed in the built CSS. **Worth
+remembering: this pattern is one property declaration away from failing
+silently, and it will be reused on every clickable table row from #9 onward.**
+
+### 🔄 In progress
+
+Nothing mid-flight. Clean stopping point — build compiles, no uncommitted
+half-work.
+
+### ⏭️ Next up
+
+1. **🗣️ Discuss #9 Cohorts List, then design it.** Dinesh's instruction:
+   discussion first, design second. See *NEXT ACTION* above for everything
+   already settled about #9–14.
+2. **Close out #7** — visual check at 1280/1024 in a browser, and Dinesh's
+   sign-off. Then #7 goes ⬜ → ✅ and the roadmap counters move.
+3. **#8 Progression Tracker** the moment Q1–Q4 land. It is the only screen
+   genuinely blocked.
+4. **Chase the PM** on the `cohort_status` / `course_status` enum values. Still
+   outstanding from Day 3, and it now matters sooner — **#9 and #10 render
+   cohort status**, so this stopped being a #8-only question today.
+5. Before anything is shown to the client: turn off `DEMO_ALWAYS_SUCCEEDS` in
+   `LoginPage.jsx` and replace the hotlinked Unsplash photo.
+
+### 🔑 Decisions made
+
+| Decision | Note |
+|---|---|
+| **Skip #8, go to Cohorts** | Not a delay by choice. Q1–Q4 define what a grade cell holds, and the cell is the atom the whole grid is built from. Designing around a guess means rebuilding it. |
+| **Cohorts is safe to design without Q13** | The Day 3 rule again — structural unknowns block, content unknowns don't. Design the place for the NCLEX figures and gate it behind a flag, as the Dashboard already does. |
+| **Discussion before design, from now on** | Dinesh's call. #7 took four review rounds and six passes on the page header alone; talking the screen through first is cheaper than discovering it in the browser. |
+| **Dates are US format** | Alabama college, ABN and ACEN filings. Fixed at #7 rather than #9 because this was the first dated screen and every screen after it copies whatever this one does. |
+| **Reuse the Dashboard's demo cohorts** | `demoData.js` already holds six cohorts, two sites, three programmes and the shared-code case. A second, disagreeing set would be a bug on two screens at once. |
+
+### ⏸️ Pending / blocked
+
+| | |
+|---|---|
+| ⛔ **Client Q1–Q4** | Blocks **#8 only**. Expected today, **did not arrive.** |
+| ⏳ **Client Q13** | NCLEX tested/passed. Does **not** block Cohorts — gate it, as agreed. *(This supersedes Day 3's 🔴 open licensure decision: it was resolved into question 13 and sent to the client, and the Dashboard already carries a gated queue row for it.)* |
+| ❓ **PM: enum values** | `cohort_status` / `course_status`. Needed for #9–10, not just #8. |
+| 🟡 **#7 sign-off** | Visual 1280/1024 pass and Dinesh's sign-off outstanding. |
 
 ---
 
@@ -264,7 +384,17 @@ Nothing mid-flight. Clean stopping point.
 
 ### ⏸️ Pending / blocked
 
-## 🔴 OPEN DECISION — fold licensure onto the cohort record?
+## ✅ RESOLVED 2026-09-04 — fold licensure onto the cohort record?
+
+> **Closed. Do not re-open this on Day 5.** It became **client question 13**,
+> which went out with the rest, and the answer now decides the *values*, not
+> the shape. The Dashboard already carries the gated queue row for it
+> (`PENDING_Q13_LICENSURE` in `demoData.js`), and **#10 Cohort Detail** will
+> carry the capture fields behind the same flag. The write-up below is kept
+> because it is still the argument for those two fields — only the *awaiting a
+> yes/no* at the end of it is spent.
+
+### The original write-up, kept for the reasoning
 
 The only thing standing between our flow and a full replacement of the
 client's *Program Data Excel*.
@@ -297,8 +427,8 @@ RN and PN separately.
 | #23, #24 Employment survey | genuinely unsupported today; client Q10 still open |
 | #22 Official State Pass Rate | the Board's published figure — needed for ACEN, not for replacing this workbook |
 
-👉 **Awaiting Dinesh's yes/no.** If yes: fold it in, update the roadmap and the
-Tamil understanding doc, then the Phase 1 flow is frozen.
+~~👉 **Awaiting Dinesh's yes/no.**~~ → **Answered by routing it to the client as
+Q13.** Design the place for it, gate it behind the flag, move on.
 
 ---
 

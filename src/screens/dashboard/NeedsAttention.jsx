@@ -35,6 +35,13 @@ import { openAttentionItems, STATUS_TOKENS } from "./demoData";
    The EMPTY STATE is built, not described. In a four-person college most weeks
    are quiet, so "nothing needs you" is a state these two people will see more
    often than a full queue — and it is the state most prototypes skip.
+
+   IT IS A REAL LIST, corrected 2026-09-04. The rows were bare links in a flex
+   div, so a screen reader announced six unrelated links with no count and no
+   boundaries between them — while Recent changes, the panel beside it, was
+   already a proper ul/li. That is the wrong way round for the product's only
+   alerting channel: "list, 5 items" IS the summary a non-visual user gets of
+   how much is waiting, and it was the panel that matters that went without it.
    ========================================================================= */
 
 /* Flip to true to review the empty state. */
@@ -44,57 +51,58 @@ function QueueRow({ item }) {
   const tokens = STATUS_TOKENS[item.status];
 
   return (
-    <a
-      href={item.href}
-      className={[
-        "group flex items-start gap-3.5 px-5 py-4",
-        "border-b border-line-soft last:border-b-0",
-        "transition-colors duration-instant ease-out-soft hover:bg-surface-sunk",
-      ].join(" ")}
-    >
-      <span
-        aria-hidden="true"
+    <li className="border-b border-line-soft last:border-b-0">
+      <a
+        href={item.href}
         className={[
-          "mt-2 size-2 shrink-0 rounded-full ring-4",
-          tokens.edge,
-          tokens.ring,
+          "group flex items-start gap-3.5 px-5 py-4",
+          "transition-colors duration-instant ease-out-soft hover:bg-surface-sunk",
         ].join(" ")}
-      />
-
-      <span className="min-w-0 flex-1">
-        <span className="block text-body font-medium text-ink">
-          {item.headline}
-        </span>
-        <span className="mt-1 block truncate text-sm text-ink-muted">
-          {item.detail}
-        </span>
-      </span>
-
-      {item.due && (
+      >
         <span
+          aria-hidden="true"
           className={[
-            "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1",
-            "font-mono text-data whitespace-nowrap",
-            /* Urgency is the APP's voice, not a student's state, so it wears a
-               system colour. The client's palette stays on the dot. */
-            item.urgent
-              ? "bg-danger-50 text-danger-600"
-              : "bg-surface-alt text-ink-2",
+            "mt-2 size-2 shrink-0 rounded-full ring-4",
+            tokens.edge,
+            tokens.ring,
           ].join(" ")}
-        >
-          <ClockIcon size={13} className="shrink-0" />
-          {item.due}
-        </span>
-      )}
+        />
 
-      <ChevronRightIcon
-        size={16}
-        className={[
-          "mt-1 shrink-0 text-ink-faint transition-colors duration-instant",
-          "group-hover:text-action",
-        ].join(" ")}
-      />
-    </a>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body font-medium text-ink">
+            {item.headline}
+          </span>
+          <span className="mt-1 block truncate text-sm text-ink-muted">
+            {item.detail}
+          </span>
+        </span>
+
+        {item.due && (
+          <span
+            className={[
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1",
+              "font-mono text-data whitespace-nowrap",
+              /* Urgency is the APP's voice, not a student's state, so it wears a
+                 system colour. The client's palette stays on the dot. */
+              item.urgent
+                ? "bg-danger-50 text-danger-600"
+                : "bg-surface-alt text-ink-2",
+            ].join(" ")}
+          >
+            <ClockIcon size={13} className="shrink-0" />
+            {item.due}
+          </span>
+        )}
+
+        <ChevronRightIcon
+          size={16}
+          className={[
+            "mt-1 shrink-0 text-ink-faint transition-colors duration-instant",
+            "group-hover:text-action",
+          ].join(" ")}
+        />
+      </a>
+    </li>
   );
 }
 
@@ -124,11 +132,11 @@ export default function NeedsAttention() {
       {items.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="flex flex-col">
+        <ul className="flex flex-col">
           {items.map((item) => (
             <QueueRow key={item.id} item={item} />
           ))}
-        </div>
+        </ul>
       )}
     </Panel>
   );

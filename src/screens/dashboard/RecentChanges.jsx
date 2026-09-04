@@ -39,9 +39,23 @@ import { RECENT_CHANGES, STATUS_TOKENS } from "./demoData";
    through the middle by the card's edge. A half-visible row is the same
    signal a scrollbar gives, made out of the content itself.
 
-   Wheel, trackpad, arrow keys, Page Up/Down and Home/End all still work, and
-   the container keeps its keyboard focusability — hiding the bar hides the
-   indicator, not the behaviour.
+   Wheel and trackpad still work — hiding the bar hides the indicator, not the
+   behaviour.
+
+   ⚠️ CORRECTED 2026-09-04. This paragraph used to also claim arrow keys,
+   Page Up/Down and Home/End, and that "the container keeps its keyboard
+   focusability". It does not: a plain div with `overflow-y-auto` and no
+   `tabIndex` is not in the tab order in any browser, so there is no way to put
+   focus on it and press a key. What actually carries the keyboard here is that
+   EVERY ROW IS A LINK — tabbing walks them and the browser scrolls each one
+   into view, so nothing in the feed is unreachable. The scroll behaviour is
+   fine; the reason given for it was wrong.
+
+   `tabIndex={0}` on the container would make the old claim true, and it is
+   deliberately not being added: it buys a keyboard user a second route to
+   content the tab order already reaches, and charges every keyboard user a
+   dead tab stop before the first row to do it. Worth revisiting only if a
+   future version of this panel holds rows that are not links.
 
    ⚠️ That reasoning is specific to this panel, and does NOT transfer to the
    Progression Tracker. There the hidden thing is 40+ course columns running

@@ -116,7 +116,7 @@ export const NEEDS_ATTENTION = [
     status: "reinstated",
     headline: "3 planned reinstatements for Spring 2027 need a decision",
     detail: "Each must test through the semesters already passed",
-    due: "before 5 Jan",
+    due: "before Jan 5",
     href: "#/students",
   },
   {
@@ -152,12 +152,12 @@ export function openAttentionItems() {
    December. That is how their codes really work, and it is exactly why
    Programme cannot be dropped from the table to save a column. */
 export const COHORTS_IN_FLIGHT = [
-  { id: "1226-rn", code: "1226", program: "RN",         site: "Martin", semester: 5, of: 5, students: 31, exceptions: 3, milestone: "Graduate",         when: "12 Dec" },
-  { id: "1226-pn", code: "1226", program: "PN",         site: "Bibb",   semester: 3, of: 3, students: 18, exceptions: 2, milestone: "Graduate",         when: "12 Dec" },
-  { id: "0527-rn", code: "0527", program: "RN",         site: "Martin", semester: 3, of: 5, students: 36, exceptions: 4, milestone: "Advance to Sem 4", when: "5 Jan" },
-  { id: "0527-tr", code: "0527", program: "Transition", site: "Martin", semester: 2, of: 3, students: 11, exceptions: 2, milestone: "Advance to Sem 3", when: "5 Jan" },
-  { id: "0527-pn", code: "0527", program: "PN",         site: "Martin", semester: 1, of: 3, students: 22, exceptions: 0, milestone: "Advance to Sem 2", when: "5 Jan" },
-  { id: "1227-rn", code: "1227", program: "RN",         site: "Bibb",   semester: 1, of: 5, students: 42, exceptions: 1, milestone: "Advance to Sem 2", when: "5 Jan" },
+  { id: "1226-rn", code: "1226", program: "RN",         site: "Martin", semester: 5, of: 5, students: 31, exceptions: 3, milestone: "Graduate",         when: "Dec 12" },
+  { id: "1226-pn", code: "1226", program: "PN",         site: "Bibb",   semester: 3, of: 3, students: 18, exceptions: 2, milestone: "Graduate",         when: "Dec 12" },
+  { id: "0527-rn", code: "0527", program: "RN",         site: "Martin", semester: 3, of: 5, students: 36, exceptions: 4, milestone: "Advance to Sem 4", when: "Jan 5" },
+  { id: "0527-tr", code: "0527", program: "Transition", site: "Martin", semester: 2, of: 3, students: 11, exceptions: 2, milestone: "Advance to Sem 3", when: "Jan 5" },
+  { id: "0527-pn", code: "0527", program: "PN",         site: "Martin", semester: 1, of: 3, students: 22, exceptions: 0, milestone: "Advance to Sem 2", when: "Jan 5" },
+  { id: "1227-rn", code: "1227", program: "RN",         site: "Bibb",   semester: 1, of: 5, students: 42, exceptions: 1, milestone: "Advance to Sem 2", when: "Jan 5" },
 ];
 
 /* ── recent changes ──────────────────────────────────────────────────────
@@ -172,9 +172,9 @@ export const RECENT_CHANGES = [
   { id: "c1", status: "withdrew",    student: "Marcus Teague",  event: "Withdrew",                   context: "0527 RN · Semester 3", by: "Betty Wilson", when: "2h ago" },
   { id: "c2", status: "reinstated",  student: "Dana Whitfield", event: "Reinstated into Semester 2", context: "1227 RN",              by: "Betty Wilson", when: "Yesterday" },
   { id: "c3", status: "withdrawing", student: "Cole Bassett",   event: "Withdrawal started",         context: "0527 RN · Semester 3", by: "Anita Cross",  when: "Yesterday" },
-  { id: "c4", status: "optedtemp",   student: "Priya Nandan",   event: "Opted out temporarily",      context: "returning Fall 2027",  by: "Anita Cross",  when: "2 Sep" },
-  { id: "c5", status: "incomplete",  student: "Ashley Rowe",    event: "Incomplete recorded",        context: "NUR 204",              by: "Anita Cross",  when: "2 Sep" },
-  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 210",     context: "1226 RN · Semester 5", by: "Betty Wilson", when: "1 Sep" },
+  { id: "c4", status: "optedtemp",   student: "Priya Nandan",   event: "Opted out temporarily",      context: "returning Fall 2027",  by: "Anita Cross",  when: "Sep 2" },
+  { id: "c5", status: "incomplete",  student: "Ashley Rowe",    event: "Incomplete recorded",        context: "NUR 204",              by: "Anita Cross",  when: "Sep 2" },
+  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 210",     context: "1226 RN · Semester 5", by: "Betty Wilson", when: "Sep 1" },
 ];
 
 /* One place maps a status key onto its three tokens, so no component has to
