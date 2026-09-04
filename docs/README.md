@@ -39,7 +39,7 @@ Both are **drafts to be validated**, not settled documents. The complete version
 | [`02-design-system/DESIGN-SYSTEM.md`](03-planning/02-design-system/DESIGN-SYSTEM.md) | ⭐ **Stage 0 deliverable.** Why the palette is what it is, the eight status colours redrawn, the type scale, focus and print rules, and every decision recorded. |
 | [`../src/index.css`](../src/index.css) | **The implementation** — the single source of truth. Every token, base rule, focus behaviour and print rule. Compiling. |
 
-Primary is **deep teal `#0F6C68`** on a **warm sand ground**, set in **DM Sans** with **DM Mono** for data. The client asked us to propose the branding, so this is ours to present.
+Primary is **Azure Blue `#2A58B2`** on a **cool near-white ground `#F6F7F9`**, set in **DM Sans** with **DM Mono** for data. The client asked us to propose the branding, so this is ours to present. *(Changed 2026-09-04 at the client's request, replacing deep teal `#0F6C68` on warm sand — colour only, no UI change. The neutral ramp went cool in the same pass and was renamed `sand-*` → `slate-*`.)*
 
 ## 04 — Client Docs
 

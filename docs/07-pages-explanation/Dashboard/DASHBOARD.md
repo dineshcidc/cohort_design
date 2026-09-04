@@ -67,7 +67,7 @@ Idhu romba mukkiyam, edhanaala-na **indha oru fact thaan screen-oda layout-a dec
 └──────────────────────────────────────────────────────────────┘
 ```
 
-**Section gap 32px, ulla irukkura pieces gap 24px.** Sand ground-la thaani thaani white card-a irukku — oru periya white sheet-ukkulla box-ukkulla box illa.
+**Section gap 32px, ulla irukkura pieces gap 24px.** Slate ground-la thaani thaani white card-a irukku — oru periya white sheet-ukkulla box-ukkulla box illa.
 
 ---
 
@@ -77,7 +77,7 @@ Idhu romba mukkiyam, edhanaala-na **indha oru fact thaan screen-oda layout-a dec
 
 ### Enna irukku
 Left: **"Dashboard"** title (24px bold) + keezha **innaikki date** (12px).
-Right: oru chinna **white icon tile** (48px) — ulla teal glyph.
+Right: oru chinna **white icon tile** (48px) — ulla azure glyph.
 
 ### Yen indha section
 1. **Page title orientation kuduthudhu.** Screen reader mudhalla idhai thaan sollum, and sidebar-la "Dashboard" highlight aagirundhaalum, page-ku sondhamaa oru thalaippu venum.
@@ -97,8 +97,8 @@ Edhuvum illa — idhu **orientation** mattum. Action illa.
 
 ### Design decisions
 - **"Welcome back, Betty" nu illa, "Dashboard" nu.** Greeting-a oru thadava padipaanga, apparam paakka maattaanga. Indha rendu peru **dhinamum kaalaila** indha screen-a open panraanga. Page title thaan orient pannum.
-- **Indha section-ku background illa.** Idhu **6 pass** pona vishayam — teal gradient → bare text → light sweep → flat teal-50 → flat sand-100 → **surface-e illa**. Kadaisi kathukkitta paadam: teal rail + white header card-oda mela, **aarumaavadhu surface romba adhigam, enna colour-a irundhaalum.** Colour thappi illa — **card-e thaan** problem.
-- **Icon tile white.** teal-50 podumbodhu sand ground-la **karaijiduchu** (#F1F9F8 vs #F7F5F0 — rendum kittathatta same value, but different temperature). Solid teal-600 podumbodhu **button maari** theriyuchu. Dark gradient podumbodhu **logo maari** theriyuchu (wordmark already rail-la irukku). White thaan velaikku aagum — sand-ku edhira **value-la** thaan separate aagudhu, temperature argument-e illa.
+- **Indha section-ku background illa.** Idhu **6 pass** pona vishayam — teal gradient → bare text → light sweep → flat teal-50 → flat sand-100 → **surface-e illa**. Kadaisi kathukkitta paadam: azure rail + white header card-oda mela, **aarumaavadhu surface romba adhigam, enna colour-a irundhaalum.** Colour thappi illa — **card-e thaan** problem.
+- **Icon tile white.** azure-50 podumbodhu slate ground-la **karaijiduchu** — 2026-09-04-la re-measure panninom, verdict innum **strong** aayiduchu: #F2F7FF vs #F6F7F9 = **1.00:1**, same value, ippo same temperature-um. (Teal-la #F1F9F8 vs #F7F5F0 irundhuchu — atleast warmth-la vithyasam irundhuchu.) Solid azure-600 podumbodhu **button maari** theriyuchu. Dark gradient podumbodhu **logo maari** theriyuchu (wordmark already rail-la irukku). White thaan velaikku aagum — warm sand-ku edhira-um cool slate-ku edhira-um **value-la** thaan separate aagudhu. Adhaan idhu palette change-a thaangi nikkudhu: temperature argument-e illama irundhadhaala, edhaiyum izhakkala.
 
 ---
 
@@ -312,12 +312,12 @@ Idhu oru mukkiyamaana list. Yaaraavadhu *"idhu yen illa?"* nu kettaa, indha tabl
 | Decision | Reasoning |
 |---|---|
 | **Queue mudhalla, counts kammiyaa** | Template order = 6 KPI card mele, actionable list keezha fold-ku appuram. Adhu *"counts thaan point"* nu solludhu. Illa: counts onnu rendaa thaan move aagum, aana queue thaan product-oda **onnе onnu** internal alerting channel. Weight-um width-um adhukku. |
-| **Thanithani white card, oru periya sheet illa** | `AppShell` munnadi ovvoru page-aiyum **oru white card**-ukkulla wrap panniduchu — so ella screen-um "box-ukkulla box-ukkulla box" aayiduchu, edhu mukkiyam-nu solla idame illa. Ippo main area **transparent**, page adhoda sondha section-a **neradiyaa sand ground mela** vaikkudhu. Hierarchy-a **idaiveli (ground)** carry pannudhu, nested border illa. |
+| **Thanithani white card, oru periya sheet illa** | `AppShell` munnadi ovvoru page-aiyum **oru white card**-ukkulla wrap panniduchu — so ella screen-um "box-ukkulla box-ukkulla box" aayiduchu, edhu mukkiyam-nu solla idame illa. Ippo main area **transparent**, page adhoda sondha section-a **neradiyaa slate ground mela** vaikkudhu. Hierarchy-a **idaiveli (ground)** carry pannudhu, nested border illa. |
 | **Gap: 24px vs 32px** | 24 = page frame, header-ku keezha adhoda sondha content, **serndhu irukkura pieces** (4 stat card, queue+feed). 32 = **rail** matha ellathukkum edhira *(rail vera axis-la irukkura vera object — pakkathula irukkura column-oda moodi illa)*, and **oru section mudinju adutha section aarambikkiradhu**. |
 | **Layout width** | Queue `1fr`, feed `380px` fixed. 50/50 panna, queue-oda headline-gal ellame rendu line-a wrap aagum — timestamp-ku epavum thevaipadaadha idam kudukka. **Queue-oda row-gal vaakkiyam, vaakkiyathukku measure venum.** |
 | **1280-ku keezha** | Ondru column-a stack aagum. 1024 read-only support (page list commitment). |
 | **Ovvoru figure-um link** | *"A dashboard number nobody can verify is a number nobody trusts."* Indha numbers ACEN/ABN submission-ukkulla poidum. |
-| **Hover = border + very light fill** | Stat card-la `surface-sunk` (sand-25, white-la irundhu 2 point). Check pannirukkom: rendaavadhu line **6.09:1** — AA-ku mela. *(Header-oda search field border-only hover edukkuradhu oru real contrast reason-ku — anga fill dark aagi placeholder 3.80:1-ku poyiduchu. Inga andha constraint kadikkala.)* |
+| **Hover = border + very light fill** | Stat card-la `surface-sunk` (slate-25, white-la irundhu 2 point). Check pannirukkom: rendaavadhu line **6.09:1** — AA-ku mela. *(Header-oda search field border-only hover edukkuradhu oru real contrast reason-ku — anga fill dark aagi placeholder 3.80:1-ku poyiduchu. Inga andha constraint kadikkala.)* |
 | **Design system-la irundhu mattum** | Puthusaa oru colour-o size-o invent pannala. Naama use panna ella token-um `index.css`-la irukku, and **build aana CSS-la emit aaguthaanu grep panni verify pannirukkom** — Day 3-la `duration-*` onnume compile aagaama poduchu, adhe thappu thirumba varakoodaadhu. |
 
 ### Shell-la naama pannina rendu amendment (⚠️ #6 already sign-off aanadhu)
@@ -326,7 +326,7 @@ Idhu oru mukkiyamaana list. Yaaraavadhu *"idhu yen illa?"* nu kettaa, indha tabl
 |---|---|
 | Shell gap **12px → 24px**, rail gap **32px** | 12px-la moonu card **oru slab-la seam potta maadhiri** theriyuchu — direction-oda mothap-porule adhu illa. Tracker ~56px width izhakkudhu (1440-la 4%-ku kammi). |
 | **Content sheet remove** | Mele solla reason. Padding guarantee `AppShell`-la irundhu **`Panel` component**-ku poyiduchu. |
-| **Rail toggle-oda teal ON state remove** | teal-100-la adhu warm sand user chip-kum cool grey search field-kum naduvula oru **mint chip** aa theriyuchu — 200px header-la **moonu fill, moonu temperature**. Ippo `surface-alt` — user chip-oda **same fill**. Open-la light, closed-la dark: closed-la rail 68px unlabelled icons, so toggle thaan **onnе onnu affordance** — adhu theriyanum. Open-la 248px teal rail already state-a full volume-la solludhu. |
+| **Rail toggle-oda teal ON state remove** | teal-100-la adhu warm sand user chip-kum cool grey search field-kum naduvula oru **mint chip** aa theriyuchu — 200px header-la **moonu fill, moonu temperature**. Ippo `surface-alt` — user chip-oda **same fill**. Open-la light, closed-la dark: closed-la rail 68px unlabelled icons, so toggle thaan **onnе onnu affordance** — adhu theriyanum. Open-la 248px azure rail already state-a full volume-la solludhu. |
 
 ---
 

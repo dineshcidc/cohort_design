@@ -28,7 +28,7 @@ import { STATS } from "./demoData";
    The one deliberate override of a type token on this screen.
 
    ONE CARD IS TINTED. "In exception" carries the warm academic fill on its
-   icon square, and the other three are teal. That is the Progression Tracker's
+   icon square, and the other three are azure. That is the Progression Tracker's
    own rule arriving a screen early — only exceptions are tinted — so the warm
    square means the same thing here that it will mean in the grid. Four
    different accent colours would be the template again: decoration wearing the
@@ -58,7 +58,7 @@ function StatCard({ stat }) {
            The header's search field takes border-only hover for a real
            contrast reason — darkening a fill under static muted text is what
            pushed its placeholder below AA. That constraint does not bite here:
-           surface-sunk is sand-25 (#FCFBF8), two points off white, and the
+           surface-sunk is slate-25 (#FCFBF8), two points off white, and the
            second line stays at 6.09:1. Checked rather than assumed, because
            the same move on a heavier fill is exactly the bug we already fixed
            once. */

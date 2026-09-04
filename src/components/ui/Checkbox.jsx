@@ -26,7 +26,7 @@ export default function Checkbox({
         id={id}
         className={[
           "mt-0.5 size-4 shrink-0 rounded-sm",
-          "accent-teal-600",
+          "accent-azure-600",
           "border border-line-strong",
           "cursor-pointer disabled:cursor-not-allowed disabled:opacity-45",
         ].join(" ")}

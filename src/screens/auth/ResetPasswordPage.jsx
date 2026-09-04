@@ -93,7 +93,7 @@ function TickIcon() {
       <circle cx="8" cy="8" r="7" fill="currentColor" />
       <path
         d="M5 8.25 7 10.2l4-4.4"
-        stroke="var(--color-sand-0)"
+        stroke="var(--color-slate-0)"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"

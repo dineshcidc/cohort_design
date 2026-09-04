@@ -2,7 +2,7 @@
    Panel — one content section
 
    Since the App Shell stopped wrapping pages in a single white sheet, THIS is
-   the white card. A page is a stack of these on the sand ground, and that
+   the white card. A page is a stack of these on the slate ground, and that
    makes this component the thing that stops twenty screens drifting apart on
    padding — a job the shell used to do.
 
@@ -15,7 +15,7 @@
 
      Borders, never shadows. The design system's elevation rule, and it is
      load-bearing here: these cards already sit on the ground with 32px of
-     sand around them, so they are separated by SPACE. Adding shadow on top
+     ground around them, so they are separated by SPACE. Adding shadow on top
      of that is the look of a template that does not trust its own layout.
 
    `flush` exists for the one case where the body must run edge to edge — a

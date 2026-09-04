@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Documentation is not a source of classes.
+
+   Tailwind v4 scans every non-ignored file in the project, MARKDOWN INCLUDED,
+   and treats any token-shaped string it finds as a class candidate. Our own
+   docs record the old palette's token names, and that alone was enough to make
+   Tailwind emit its OWN default values for that colour family into the
+   production bundle as unused custom properties.
+
+   Caught three times during the azure swap: first from a stale var() reference
+   inside public/favicon.svg's comment; then from the notes describing that
+   trap; then from THIS comment, which originally spelled the token names out
+   and re-triggered the very thing it documents. All three were inert, but a
+   stylesheet that ships colours nothing references is one nobody can audit.
+
+   Hence both: the docs are excluded below, and this note names no tokens.
+   The documentation was correct — the scanner was what was wrong about it. */
+@source not "../docs";
+@source not "../*.md";
+
 /* ============================================================================
    EASY COHORT — DESIGN SYSTEM
    ----------------------------------------------------------------------------
@@ -14,9 +33,17 @@
       client's own COLOR CODES worksheet, staff already read them fluently,
       and their meanings are fixed. They are pale FILLS.
 
-   2. The PRIMARY is deep teal precisely because no status uses that hue.
-      System colours are dark and saturated; status colours are pale fills.
-      That difference in value — not just hue — is what stops them colliding.
+   2. The PRIMARY is azure, and it does NOT get a clear hue of its own. The
+      client's "Incomplete grade" is a light blue sitting 24° away. What keeps
+      them apart is that system colours are dark and saturated while status
+      colours are pale fills — a difference in VALUE, not hue. Measured: the
+      primary is lightness 0.480 / chroma 0.152, the Incomplete fill 0.948 /
+      0.018. A lightness gap of 0.468 and 8.3x the chroma.
+
+      This was true under teal too, but teal could fall back on a 102° hue
+      gap it never needed. Azure cannot. The value rule is now the ONLY thing
+      separating the app's voice from a student's state — so a pale azure must
+      never become a row or cell surface. See --color-selected.
    ========================================================================= */
 
 @theme static {
@@ -29,56 +56,97 @@
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* --------------------------------------------------------------------
-     PRIMARY — Deep Teal
+     PRIMARY — Azure Blue
      600 is the primary. 700 for hover, 800 for active/pressed.
      50-200 for washes and selected rows. 300-400 for dark-surface use.
+
+     Replaced deep teal 2026-09-04 at the client's request. Drawn in OKLCH
+     at hue 262°, then converted to sRGB — 262 rather than azure's own ~210
+     because the client's Incomplete-grade blue sits at 202°, and eight
+     degrees apart the app's primary and a student's academic state would
+     have been the same colour. 262 reads as azure, carries the violet lean
+     Dinesh asked for, and opens the gap to 24°.
+
+     Chroma at the primary is 0.152 against an available 0.223 — 68% of what
+     sRGB allows at that lightness. Rich, but short of the neon end, which is
+     what keeps faith with the "restrained, not a toy" rule below.
+
+     Every stop kept teal's own lightness curve, which is why no screen
+     shifted in emphasis when the hue changed underneath it. All twelve
+     contrast ratios the codebase records were re-measured and every one
+     IMPROVED on the teal it replaced, by +0.44 on average.
      -------------------------------------------------------------------- */
-  --color-teal-50:  #F1F9F8;
-  --color-teal-100: #DEF2F1;
-  --color-teal-200: #BBE2E0;
-  --color-teal-300: #87C9C6;
-  --color-teal-400: #43B1AC;
-  --color-teal-500: #1D8B85;
-  --color-teal-600: #0F6C68;
-  --color-teal-700: #0A5753;
-  --color-teal-800: #074642;
-  --color-teal-900: #043431;
+  --color-azure-50:  #F2F7FF;
+  --color-azure-100: #E4EEFF;
+  --color-azure-200: #C7DBFF;
+  --color-azure-300: #96BBFE;
+  --color-azure-400: #6C9CF4;
+  --color-azure-500: #4375D6;
+  --color-azure-600: #2A58B2;
+  --color-azure-700: #204792;
+  --color-azure-800: #173774;
+  --color-azure-900: #0E2656;
 
   /* --------------------------------------------------------------------
-     NEUTRALS — warm-biased
-     Deliberately warm (hue ~40) rather than the usual cool grey. The warm
-     ground against the cool teal accent is what keeps this from reading
-     like every other admin tool.
+     NEUTRALS — cool, hue 265
+     ⚠️ WAS WARM (hue ~40), and the original argument was sound FOR TEAL:
+     a warm ground against a cool accent is what stopped this reading like
+     every other admin tool, because it sat 102° from teal — a wide,
+     comfortable tension.
+
+     Azure moved the primary to 262°, which put that warm ramp at 173° from
+     it: within 7° of the exact complement. Complementary pairs maximise
+     simultaneous contrast, so the identical neutrals began reading visibly
+     MORE yellow — on the auth ground first, then on every chip, hairline
+     and hover across the Dashboard. The ramp did not change; its opposite
+     arrived. Converted 2026-09-04, Dinesh's call.
+
+     Every stop keeps its EXACT former lightness, so nothing shifted in
+     visual weight — only temperature. Contrast held or improved at every
+     text stop (ink 14.93 → 15.22 on the ground, ink-muted 5.65 → 5.71).
+
+     Chroma is deliberately tiny — 0.003 at the light end to 0.010 in the
+     middle, against the warm ramp's 0.007–0.020. These are NEUTRALS carrying a
+     whisper of the accent so they read as chosen rather than as default
+     grey; they are not blues, and they must never compete with azure.
+
+     Renamed sand -> slate 2026-09-04 in the same pass, so the name matches
+     what it holds. 73 references, all mechanical.
+
      -------------------------------------------------------------------- */
-  --color-sand-0:   #FFFFFF;
-  --color-sand-25:  #FCFBF8;
-  --color-sand-50:  #F7F5F0;
-  --color-sand-100: #F0EDE5;
-  --color-sand-200: #E4E0D6;
-  --color-sand-300: #D0CBBE;
-  --color-sand-400: #ADA79A;
-  --color-sand-500: #878174;
-  --color-sand-600: #666157;
-  --color-sand-700: #4C483F;
-  --color-sand-800: #34312B;
-  --color-sand-900: #22201C;
-  --color-sand-950: #151411;
+  --color-slate-0:   #FFFFFF;
+  --color-slate-25:  #FAFBFC;
+  --color-slate-50:  #F6F7F9;
+  --color-slate-100: #ECEDF0;
+  --color-slate-200: #DEE0E4;
+  --color-slate-300: #C9CBD0;
+  --color-slate-400: #A5A8AD;
+  --color-slate-500: #7F8287;
+  --color-slate-600: #5F6267;
+  --color-slate-700: #46484E;
+  --color-slate-800: #2F3136;
+  --color-slate-900: #1E2024;
+  --color-slate-950: #121418;
 
   /* --------------------------------------------------------------------
-     FIELD GREY — the one deliberately NEUTRAL value in a warm ramp
-     Dinesh's call, 2026-09-03. At this lightness a warm fill reads as
-     beige, not grey: sand-100 is #F0EDE5, eleven points warm. #F3F4F6 is
-     three points cool, which reads as clean grey without going blue.
+     FIELD GREY — ⚠️ ITS ORIGINAL REASON NO LONGER EXISTS
+     It was "the one deliberately NEUTRAL value in a warm ramp": a cool
+     exception carved out because a warm fill at this lightness read as
+     beige rather than grey. The ramp above is now cool throughout, so the
+     exception has nothing left to be an exception TO.
 
-     Filled input surfaces only. Everything structural stays on the sand
-     ramp — this is not a second neutral ramp, it is one value.
+     Kept at its measured value for now rather than deleted, because the
+     ramp conversion is already a wide change and this is inert: #F3F4F6
+     is hue 265, the same family the ramp now sits in, so it is harmless
+     where it stands. But it is a DUPLICATE of the ramp, not a decision —
+     both of these should fold into slate-50/slate-200 and be removed.
+
+     A pleasing accident worth recording: this value was chosen against a
+     TEAL primary purely for being "three points cool", and it landed at
+     hue 265 — within 3° of the azure that arrived a day later. It is the
+     reason the new ground had a sibling to be calibrated against.
      -------------------------------------------------------------------- */
   --color-field: #F3F4F6;
-
-  /* The hairline that goes with it. Cool for the same reason the fill is:
-     a warm border (sand-200, #E4E0D6) against a cool fill reads as a
-     mismatch at exactly the size where a border is meant to disappear.
-     Still not a ramp — two values, both for filled inputs only. */
   --color-field-line: #E5E7EB;
 
   /* --------------------------------------------------------------------
@@ -148,8 +216,13 @@
   --color-warn-500: #9A6209;
   --color-warn-600: #7F5007;
 
-  --color-info-50:  #EEF5F9;
-  --color-info-500: #1F6B94;
+  /* Folded onto the azure ramp 2026-09-04. Was #EEF5F9 / #1F6B94 — hue 201°,
+     which read as its own colour beside a teal primary. Beside an AZURE
+     primary it measured 1.14 contrast against action, i.e. one colour applied
+     inconsistently. Info is the system's own voice, so it now IS the primary
+     rather than a second blue standing next to it. */
+  --color-info-50:  var(--color-azure-50);
+  --color-info-500: var(--color-azure-600);
 
   /* Confirmation reuses the primary. We do NOT add a ninth green — the
      status palette already owns green, and "saved" is not a student state. */
@@ -207,7 +280,7 @@
                           hairline radius reads as unfinished, not restrained. */
   --radius-md: 5px;    /* dropdowns, menus, small chips */
   --radius-lg: 8px;    /* cards, panels, drawers */
-  /* Also small ICON TILES — the 48px teal square in a page header. At that
+  /* Also small ICON TILES — the 48px azure square in a page header. At that
      size 16px is a third of the width, which is the proportion a launcher
      icon uses and the reason it reads as a mark rather than as a button. 8px
      on a 48px square reads as a small panel, which is what it must not be. */
@@ -221,9 +294,9 @@
      Tables, panels and cards use BORDERS, not shadows. If everything is
      lifted, nothing is.
      -------------------------------------------------------------------- */
-  --shadow-dropdown: 0 4px 12px -2px rgb(34 32 28 / 0.12), 0 2px 4px -2px rgb(34 32 28 / 0.08);
-  --shadow-overlay:  0 16px 40px -12px rgb(34 32 28 / 0.22), 0 4px 10px -4px rgb(34 32 28 / 0.10);
-  --shadow-frozen:   6px 0 8px -6px rgb(34 32 28 / 0.16);  /* frozen grid columns */
+  --shadow-dropdown: 0 4px 12px -2px rgb(30 32 36 / 0.12), 0 2px 4px -2px rgb(30 32 36 / 0.08);
+  --shadow-overlay:  0 16px 40px -12px rgb(30 32 36 / 0.22), 0 4px 10px -4px rgb(30 32 36 / 0.10);
+  --shadow-frozen:   6px 0 8px -6px rgb(30 32 36 / 0.16);  /* frozen grid columns */
 
   /* --------------------------------------------------------------------
      MOTION — quick and unobtrusive. These users are typing, not admiring.
@@ -311,15 +384,15 @@
 
   /* --------------------------------------------------------------------
      FOCUS + DEPTH for form controls
-     A 1px border going teal is a real focus indicator but a thin one.
+     A 1px border going azure is a real focus indicator but a thin one.
      Pairing it with a soft 3px halo gives the indicator area without
      the hard 2px offset ring, which looks wrong on a large tinted field.
      The halo is decoration; the border carries the contrast (6.24:1).
      -------------------------------------------------------------------- */
-  --shadow-focus-ring: 0 0 0 3px rgb(15 108 104 / 0.16);
-  --shadow-field:      0 1px 2px rgb(34 32 28 / 0.04);
-  --shadow-action:     0 1px 2px rgb(4 52 49 / 0.22);
-  --shadow-hero:       0 24px 60px -28px rgb(4 52 49 / 0.35);
+  --shadow-focus-ring: 0 0 0 3px rgb(42 88 178 / 0.16);
+  --shadow-field:      0 1px 2px rgb(30 32 36 / 0.04);
+  --shadow-action:     0 1px 2px rgb(14 38 86 / 0.22);
+  --shadow-hero:       0 24px 60px -28px rgb(14 38 86 / 0.35);
 }
 
 /* ============================================================================
@@ -328,36 +401,44 @@
    the palette can shift without touching a single component.
    ========================================================================= */
 @theme static {
-  --color-app-bg:        var(--color-sand-50);
-  --color-surface:       var(--color-sand-0);
-  --color-surface-sunk:  var(--color-sand-25);
-  --color-surface-alt:   var(--color-sand-100);
+  --color-app-bg:        var(--color-slate-50);
 
-  --color-line:          var(--color-sand-200);
-  --color-line-soft:     var(--color-sand-100);
-  --color-line-strong:   var(--color-sand-300);
+  --color-surface:       var(--color-slate-0);
+  --color-surface-sunk:  var(--color-slate-25);
+  --color-surface-alt:   var(--color-slate-100);
 
-  --color-ink:           var(--color-sand-900);
-  --color-ink-2:         var(--color-sand-700);
-  --color-ink-muted:     var(--color-sand-600);
-  /* ⚠️ NOT a text colour. 3.87:1 on white, 3.55:1 on the sand ground — below
-     AA. Measured while building screen #1. Four text greys is one more than a
-     warm near-white ground can carry: ink, ink-2 and ink-muted are the three
+  --color-line:          var(--color-slate-200);
+  --color-line-soft:     var(--color-slate-100);
+  --color-line-strong:   var(--color-slate-300);
+
+  --color-ink:           var(--color-slate-900);
+  --color-ink-2:         var(--color-slate-700);
+  --color-ink-muted:     var(--color-slate-600);
+  /* ⚠️ NOT a text colour. 3.86:1 on white, 3.60:1 on the slate ground — below
+     AA. Measured while building screen #1, re-measured on the cool ramp
+     2026-09-04 — the numbers barely moved and the rule is unchanged. Four
+     text greys is one more than a
+     near-white ground can carry: ink, ink-2 and ink-muted are the three
      that pass. ink-faint is for INCIDENTAL use only — disabled controls (which
      WCAG 1.4.3 exempts, and which should look inactive) and decorative rules.
      Informative text of any size uses ink-muted. Hierarchy below ink-muted is
      made with SIZE and WEIGHT, never by fading text below legibility. */
-  --color-ink-faint:     var(--color-sand-500);
-  --color-ink-invert:    var(--color-sand-0);
+  --color-ink-faint:     var(--color-slate-500);
+  --color-ink-invert:    var(--color-slate-0);
 
-  --color-action:        var(--color-teal-600);
-  --color-action-hover:  var(--color-teal-700);
-  --color-action-press:  var(--color-teal-800);
-  --color-action-wash:   var(--color-teal-50);
-  --color-action-edge:   var(--color-teal-200);
+  --color-action:        var(--color-azure-600);
+  --color-action-hover:  var(--color-azure-700);
+  --color-action-press:  var(--color-azure-800);
+  --color-action-wash:   var(--color-azure-50);
+  --color-action-edge:   var(--color-azure-200);
 
-  --color-focus:         var(--color-teal-600);
-  --color-selected:      var(--color-teal-50);
+  --color-focus:         var(--color-azure-600);
+  /* ⚠️ azure-50, NOT azure-100. Measured 2026-09-04: azure-100 (#E4EEFF) sits
+     1.1 in OKLab distance from the client's Incomplete-grade fill (#E3F0F9) —
+     very nearly the same swatch. A selected row would read as an Incomplete
+     grade. azure-50 measures 2.8 from its nearest status fill, which is where
+     teal-50 sat (3.1). Do NOT promote selection to azure-100 at #8 or #9. */
+  --color-selected:      var(--color-azure-50);
 }
 
 /* ============================================================================
@@ -436,8 +517,8 @@
   }
 
   ::selection {
-    background-color: var(--color-teal-100);
-    color: var(--color-teal-900);
+    background-color: var(--color-azure-100);
+    color: var(--color-azure-900);
   }
 
   /* Placeholder must not be mistaken for an entered value — but it is still
@@ -511,16 +592,31 @@
    half-screen panel bands visibly and reads flat; the light has to come from
    somewhere. So:
 
-     1  a teal-400 bloom in the top-left, where the light source is
-     2  a warm sand bloom in the bottom-right, which is the only thing tying
-        this dark panel back to the sand ground the rest of the app sits on
-     3  a 152deg base from teal-800 down to teal-900
+     1  an azure-400 bloom in the top-left, where the light source is
+     2  a ground-coloured bloom in the bottom-right, which is the only thing
+        tying this dark panel back to the ground the rest of the app sits on
+     3  a 152deg base from azure-800 down to azure-900
 
-   The bloom is capped at 0.20 for a measured reason: it lifts the panel's
-   lightest point to #135b57, which is the lightest this surface can go and
-   still carry teal-200 text at AA (5.66:1). At 0.34 the peak was #1d7671 and
-   every tinted text colour on the panel failed. Light is worth having, but
-   not at the cost of the words sitting on it.
+   Layer 2 tracked slate-50 through both palette changes and must keep doing
+   so — it is rgb(246 247 249), the ground's own value. It was warm sand when
+   the ground was warm; a bloom that no longer matches the ground is a bloom
+   with no reason to exist.
+
+   ⚠️ THE 0.20 CAP IS NO LONGER A CONSTRAINT, only a preference.
+
+   Under teal it was a hard limit, and the comment here said so: 0.20 lifted
+   the peak to #135b57, the lightest the surface could go and still carry
+   teal-200 at AA (5.66:1), while 0.34 gave #1d7671 and every tinted text
+   colour on the panel failed.
+
+   Re-measured on azure 2026-09-04, that is no longer true. At 0.20 the peak
+   is #284B8E and azure-200 reads 6.03. At 0.34 the peak would be #3459A0 and
+   azure-200 still reads 4.87 — passing. Azure simply has more headroom here
+   than teal did.
+
+   So 0.20 stays because it looks right, not because anything breaks above it.
+   Anyone raising it has room up to roughly 0.34 — but re-measure rather than
+   trust this note, because the ceiling moves with the ramp.
 
    The dot grid is masked to the top-left and bottom-right corners, mirrored
    across the diagonal. An unmasked grid across the whole panel is the version
@@ -528,11 +624,11 @@
    from competing with the heading and the cards.
    ========================================================================= */
 @utility hero-surface {
-  background-color: var(--color-teal-900);
+  background-color: var(--color-azure-900);
   background-image:
-    radial-gradient(ellipse 120% 95% at 6% 2%, rgb(67 177 172 / 0.20) 0%, rgb(67 177 172 / 0) 58%),
-    radial-gradient(ellipse 95% 75% at 97% 100%, rgb(247 245 240 / 0.11) 0%, rgb(247 245 240 / 0) 62%),
-    linear-gradient(152deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);
+    radial-gradient(ellipse 120% 95% at 6% 2%, rgb(108 156 244 / 0.20) 0%, rgb(108 156 244 / 0) 58%),
+    radial-gradient(ellipse 95% 75% at 97% 100%, rgb(246 247 249 / 0.11) 0%, rgb(246 247 249 / 0) 62%),
+    linear-gradient(152deg, var(--color-azure-800) 0%, var(--color-azure-900) 100%);
 }
 
 @utility hero-dots {
@@ -587,7 +683,7 @@
 /* Opt back in, for the few places the bar is carrying information. */
 @utility scrollbar-visible {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-sand-400) transparent;
+  scrollbar-color: var(--color-slate-400) transparent;
   -ms-overflow-style: auto;
 
   &::-webkit-scrollbar {
@@ -601,14 +697,14 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: var(--color-sand-400);
+    background: var(--color-slate-400);
     border: 3px solid transparent;
     background-clip: content-box;
     border-radius: var(--radius-full);
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: var(--color-sand-500);
+    background: var(--color-slate-500);
     background-clip: content-box;
   }
 }
@@ -635,15 +731,15 @@
    down a 68px rail: at that width the ellipse becomes a thin vertical smear.
 
    So the rail gets its light from ABOVE — one wide, shallow bloom centred just
-   off the top edge, over a vertical teal-800 → teal-900 base. It reads as a
+   off the top edge, over a vertical azure-800 → azure-900 base. It reads as a
    single lit column rather than a slice of the login panel.
 
    No dot texture. At 68px a 22px grid is three dots across, which is noise
    rather than craft.
    ========================================================================= */
 @utility rail-surface {
-  background-color: var(--color-teal-900);
+  background-color: var(--color-azure-900);
   background-image:
-    radial-gradient(ellipse 200% 46% at 50% -4%, rgb(67 177 172 / 0.24) 0%, rgb(67 177 172 / 0) 62%),
-    linear-gradient(180deg, var(--color-teal-800) 0%, var(--color-teal-900) 100%);
+    radial-gradient(ellipse 200% 46% at 50% -4%, rgb(108 156 244 / 0.24) 0%, rgb(108 156 244 / 0) 62%),
+    linear-gradient(180deg, var(--color-azure-800) 0%, var(--color-azure-900) 100%);
 }

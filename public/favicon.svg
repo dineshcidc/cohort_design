@@ -4,23 +4,23 @@
     but INVERTED: the tile carries the theme background and the bars carry the
     primary. Dinesh's call, 2026-09-03.
 
-    Why it works in a tab strip: teal-600 on sand-50 is 5.73:1, so the bars
+    Why it works in a tab strip: azure-600 on sand-50 is 6.14:1, so the bars
     stay legible at 16px. And a light tile reads more cleanly against a dark
-    browser theme than a teal one, which goes muddy there.
+    browser theme than an azure one, which goes muddy there.
 
     One known property, so it is not mistaken for a bug: on a LIGHT browser
     theme the sand tile is 1.04:1 against the white tab, so the tile edge
-    disappears and the mark reads as three teal bars with no square around it.
+    disappears and the mark reads as three azure bars with no square around it.
     That is a clean favicon in its own right, but it does mean the mark's
     silhouette changes with the viewer's browser theme.
 
     Colours are hardcoded because a favicon is fetched as a standalone
-    document with no stylesheet, so var(--color-teal-600) would not resolve.
-    They are sand-50 (#F7F5F0) and teal-600 (#0F6C68) from src/index.css —
+    document with no stylesheet, so var(--color-azure-600) would not resolve.
+    They are sand-50 (#F7F5F0) and azure-600 (#2A58B2) from src/index.css —
     if either token moves, this file has to move with it by hand.
   -->
   <rect width="28" height="28" rx="7" fill="#F7F5F0"/>
-  <g fill="#0F6C68">
+  <g fill="#2A58B2">
     <rect x="7" y="16" width="4" height="5" rx="1"/>
     <rect x="12" y="12" width="4" height="9" rx="1"/>
     <rect x="17" y="7" width="4" height="14" rx="1"/>

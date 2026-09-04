@@ -31,7 +31,7 @@ Two separations, working together:
 | **Role** | A student's state | The app's own voice |
 | **Value** | Pale fills | Dark and saturated |
 | **Where** | Row backgrounds, chips | Buttons, banners, validation |
-| **Hue** | Red, orange, yellow, peach, blue, grey, plum, green | Teal, crimson, amber, ocean |
+| **Hue** | Red, orange, yellow, peach, blue, grey, plum, green | Azure, crimson, amber, ocean |
 
 **Hue separation alone would not have been enough** — the gaps in the wheel are narrow. It is the difference in *value* that does the real work: a pale wash can never be mistaken for a saturated button, even in a neighbouring hue.
 
@@ -39,32 +39,46 @@ Two separations, working together:
 
 ## 2. Colour
 
-### Primary — Deep Teal `#0F6C68`
+### Primary — Azure Blue `#2A58B2`
 
-Chosen because no status uses that hue, and because teal reads as clinical without reading as sterile — it's the colour of scrubs and theatre, so it says *healthcare* to these users without anyone explaining it.
+> **Changed 2026-09-04 at the client's request**, replacing deep teal `#0F6C68`. No UI, layout, component or flow changed — the swap was colour only. The full analysis is published at [Easy Cohort Azure](https://claude.ai/code/artifact/58eb3665-2961-438c-80bd-5446e26a66ab).
 
-| Token | Value | Use |
-|---|---|---|
-| `teal-50` | `#F1F9F8` | Selected row, subtle wash |
-| `teal-100` | `#DEF2F1` | Hover wash, selection highlight |
-| `teal-200` | `#BBE2E0` | Borders on tinted surfaces |
-| `teal-300` | `#87C9C6` | Disabled primary, dark-surface text |
-| `teal-400` | `#43B1AC` | Dark-surface accent |
-| `teal-500` | `#1D8B85` | Secondary accents |
-| **`teal-600`** | **`#0F6C68`** | **Primary. Buttons, active nav, links, focus ring** |
-| `teal-700` | `#0A5753` | Hover |
-| `teal-800` | `#074642` | Pressed |
-| `teal-900` | `#043431` | Text on teal washes |
+Drawn in **OKLCH at hue 262°**, then converted to sRGB. Not azure's own ~210°, because the client's inherited **Incomplete grade** status blue sits at 202° — eight degrees apart, the app's primary and a student's academic state would have been the same colour. 262° reads unmistakably as azure, carries a slight violet lean, and opens the gap to **24°**.
 
-Contrast: **6.2:1** on white — passes AA for normal text and as a button fill with white label.
+Chroma at the primary is **0.152 against an available 0.223** — 68% of what sRGB allows at that lightness. Rich, but short of the neon end.
 
-### Neutrals — warm, on purpose
+Every stop kept teal's own lightness curve, which is why no screen shifted in emphasis when the hue changed underneath it.
 
-The neutral ramp is biased warm (hue ≈ 40), not the usual cool grey.
+| Token | Value | Was (teal) | Use |
+|---|---|---|---|
+| `azure-50` | `#F2F7FF` | `#F1F9F8` | Selected row, subtle wash |
+| `azure-100` | `#E4EEFF` | `#DEF2F1` | Dark-surface text ⚠️ *see below* |
+| `azure-200` | `#C7DBFF` | `#BBE2E0` | Borders on tinted surfaces |
+| `azure-300` | `#96BBFE` | `#87C9C6` | Disabled primary, graphics only |
+| `azure-400` | `#6C9CF4` | `#43B1AC` | Dark-surface accent, gradient blooms |
+| `azure-500` | `#4375D6` | `#1D8B85` | Secondary accents |
+| **`azure-600`** | **`#2A58B2`** | `#0F6C68` | **Primary. Buttons, active nav, links, focus ring** |
+| `azure-700` | `#204792` | `#0A5753` | Hover |
+| `azure-800` | `#173774` | `#074642` | Pressed |
+| `azure-900` | `#0E2656` | `#043431` | Rail and hero grounds, text on washes |
 
-**This is the deliberate move of the whole system.** Almost every admin tool pairs a cool accent with a cool grey. Pairing a cool accent with a *warm* ground is what stops Easy Cohort reading like a template — and it costs nothing. It also preserves the one genuinely good instinct in the Solar Dusk reference Dinesh shared.
+Contrast: **6.69:1** on white (teal gave 6.24), **6.24:1** on the app ground. All twelve ratios the codebase records were re-measured; every one improved, by **+0.44 on average**.
 
-`sand-0` → `sand-950`. App background is `sand-50` `#F7F5F0`. Body text `sand-900`. Muted text `sand-600` (5.65:1 on the app background — passes AA).
+> ⚠️ **`azure-100` must never be a grid row or cell surface.** At `#E4EEFF` it sits **1.1** in OKLab distance from the client's Incomplete-grade fill `#E3F0F9` — very nearly the same swatch, so a selected row would read as an Incomplete grade. Selection stays on `azure-50`, which measures 2.8 from its nearest status fill (`teal-50` sat at 3.1). This is the one new rule the azure palette creates.
+
+### Neutrals — cool, hue 265
+
+> **Converted 2026-09-04**, from warm (hue ≈ 40) to cool. Renamed `sand-*` → `slate-*` in the same pass.
+
+The original warm-ground argument was sound **for teal**: pairing a cool accent with a warm ground is what stopped Easy Cohort reading like a template, and sand sat a comfortable **102°** from teal.
+
+Azure moved the primary to 262°, which put sand at **173°** from it — within 7° of the exact complement. Complementary pairs maximise simultaneous contrast, so the *identical* sand began reading visibly more yellow: first as the auth ground, then on every chip, hairline and hover across the Dashboard. **The sand did not change; its opposite arrived.**
+
+Every stop keeps its **exact former lightness**, so nothing shifted in visual weight — only temperature. Chroma is deliberately tiny (0.003–0.010 against the warm ramp's 0.007–0.020): these are neutrals carrying a whisper of the accent so they read as *chosen* rather than as default grey. They are not blues, and they must never compete with azure.
+
+`slate-0` → `slate-950`. App background is `slate-50` `#F6F7F9`. Body text `slate-900` `#1E2024`. Muted text `slate-600` `#5F6267` (**5.71:1** on the app background — passes AA, up from 5.65).
+
+**The auth screens and the portal share one ground.** An earlier pass gave auth its own tinted ground (`#EEF1F7`) and its own neutral overrides; the ramp conversion made all of that redundant and it was deleted. One system, no special case.
 
 ### The eight status colours
 
@@ -106,7 +120,7 @@ Dark and saturated, so they can never read as a status fill.
 | `danger-*` | Destructive confirmations. Deliberately deeper and browner than the nursing-failure red. |
 | `warn-*` | Form validation, missing-data banners. Never used as a row tint. |
 | `info-*` | Neutral system notices. |
-| *(confirmation)* | **Reuses the primary teal.** We do not add a ninth green — the status palette already owns green, and "Saved" is not a student state. |
+| *(confirmation)* | **Reuses the primary azure.** We do not add a ninth green — the status palette already owns green, and "Saved" is not a student state. |
 
 ---
 
@@ -158,7 +172,7 @@ If the caret is ever ambiguous, **a secretary types a grade into the wrong stude
 
 So:
 
-- Global focus is a **2px teal ring, 2px offset**.
+- Global focus is a **2px azure ring, 2px offset**.
 - Inside the grid the ring goes **inward** (`outline-offset: -2px`) so it can never overlap a neighbouring cell and make two cells look active at once.
 - A focused grid cell also takes the `selected` wash, so the active cell is legible from across the desk.
 
@@ -193,7 +207,7 @@ Sized so a five-semester programme's full course width fits at 1440px with the i
 
 | Decision | Reasoning |
 |---|---|
-| **Primary is deep teal `#0F6C68`** | The only workable hue gap; reads clinical without being sterile |
+| **Primary is azure `#2A58B2`** | Client request 2026-09-04, replacing deep teal `#0F6C68`. Hue 262° not 210° so it clears the client's Incomplete-grade blue by 24°. Separation from status is by VALUE, not hue. |
 | **Neutrals are warm, not cool** | The warm-ground / cool-accent pairing is what makes this not look templated |
 | **DM Sans + DM Mono** | Modern and open for the interface; disambiguated and aligned for data |
 | **Base type is 15px** | Dense desk tool, not a marketing site |
@@ -223,7 +237,7 @@ this section records why, so none of them creep back.
 | # | Was | Now | Why |
 |---|---|---|---|
 | 1 | `duration-instant` · `-quick` · `-panel` | Same names, added as `@utility` | Tailwind v4 has **no theme namespace behind `duration-*`** — it takes bare numbers or arbitrary values only. All three motion tokens compiled to **nothing at all** when used as classes. Every transition in the system was silently instant. |
-| 2 | `ink-faint` used as a text colour | ⚠️ **Not a text colour.** Incidental use only | Measured at **3.87:1** on white and **3.55:1** on the sand ground — below AA. A warm near-white ground carries **three** text greys, not four: `ink`, `ink-2`, `ink-muted`. Placeholders moved to `ink-muted` (6.15:1, still obviously lighter than an entered value at 16.26:1). Disabled control text keeps `ink-faint` — WCAG 1.4.3 exempts inactive components, and disabled *should* look inactive. |
+| 2 | `ink-faint` used as a text colour | ⚠️ **Not a text colour.** Incidental use only | Measured at **3.86:1** on white and **3.60:1** on the slate ground — below AA. A near-white ground carries **three** text greys, not four: `ink`, `ink-2`, `ink-muted`. Placeholders moved to `ink-muted` (6.15:1, still obviously lighter than an entered value at 16.26:1). Disabled control text keeps `ink-faint` — WCAG 1.4.3 exempts inactive components, and disabled *should* look inactive. |
 | 3 | `radius-sm: 3px /* inputs, cells, badges */` | `radius-field: 8px` for inputs and buttons; `radius-sm: 3px` keeps grid cells, badges and inline editors | 3px is right for a 34px grid cell and wrong for a 44px field. At that size a hairline radius reads as unfinished rather than restrained. |
 | 4 | — | `radius-xl: 16px` · `spacing-frame-x: 62px` / `spacing-frame-y: 32px` · `text-hero: 40px` · `shadow-focus-ring` · `shadow-field` · `shadow-action` · `shadow-hero` | New values the sign-in split needed. Named rather than inlined, because #2–4 reuse the same frame. |
 
@@ -235,34 +249,50 @@ this section records why, so none of them creep back.
 > the panel's lightest point and its darkest are five stops apart, so any
 > `/70` that works at one end fails at the other.
 
-**The teal corollary, measured twice.** On any lit teal surface — the sign-in
-hero, the sidebar rail — **`teal-300` is not a text colour.** It lands at
-3.92:1 on the rail's lit top and failed the hero panel's audit too. The three
-that carry text on teal are **`sand-0`, `teal-100` and `teal-200`**; teal-300
-and below are for graphics and dividers only. Group eyebrows use teal-200 and
-take their hierarchy from being 11px tracked caps against 13.5px labels.
+**The dark-surface corollary, measured three times.** On any lit azure surface
+— the sign-in hero, the sidebar rail — **`azure-300` is not a text colour.** It
+lands at **4.10:1** on the rail's lit top, still short of 4.5. The three that
+carry text there are **`slate-0`, `azure-100` (6.80:1) and `azure-200`
+(5.68:1)**; azure-300 and below are for graphics and dividers only. Group
+eyebrows use azure-200 and take their hierarchy from being 11px tracked caps
+against 13.5px labels.
+
+*Re-measured on the azure ramp 2026-09-04. Under teal the same three were
+6.33 / 5.28 / 3.92 — azure lifted all of them, but not enough to change the
+conclusion: 300 is still not available here.*
 
 ### The hero surface
 
 `hero-surface` and `hero-dots` are the sign-in panel, and they are in the
 design system rather than in the component because #2–4 share them.
 
-Three layers, not a two-stop gradient: a teal-400 bloom top-left where the
-light is, a warm sand bloom bottom-right (the only thing tying the dark panel
-back to the sand ground), and a 152° base from teal-800 to teal-900. The dot
-grid is masked to the top-left quadrant so texture never competes with the
-heading.
+Three layers, not a two-stop gradient: an azure-400 bloom top-left where the
+light is, a **ground-coloured** bloom bottom-right (the only thing tying the
+dark panel back to the ground the app sits on), and a 152° base from azure-800
+to azure-900. The dot grid is masked to the top-left quadrant so texture never
+competes with the heading.
 
-**The bloom is capped at `0.20`.** That puts the panel's lightest point at
-`#135b57` — the lightest this surface can go and still carry `teal-200` text
-at AA (5.66:1). The first pass used `0.34`, which lifted the peak to `#1d7671`
-and put **five** of the panel's text colours below AA. Light is worth having,
-but not at the cost of the words sitting on it.
+That second bloom has tracked the ground's own value through both palette
+changes and must keep doing so — it is `rgb(246 247 249)`, i.e. `slate-50`. It
+was warm sand when the ground was warm. **A bloom that no longer matches the
+ground is a bloom with no reason to exist.**
+
+**The bloom is capped at `0.20` — but that is now a preference, not a limit.**
+Under teal it was a hard constraint: 0.20 put the peak at `#135b57`, the
+lightest the surface could go and still carry `teal-200` at AA (5.66:1), while
+0.34 lifted it to `#1d7671` and put five text colours below AA.
+
+Re-measured on azure 2026-09-04, that is **no longer true.** At 0.20 the peak
+is `#284B8E` and `azure-200` reads **6.03**. At 0.34 the peak would be
+`#3459A0` and azure-200 still reads **4.87** — passing. Azure simply has more
+headroom here than teal did. So 0.20 stays because it looks right; anyone
+raising it has room to roughly 0.34. **Re-measure rather than trust this note
+— the ceiling moves with the ramp.**
 
 Stat cards on the panel are **recessed** (`bg-black/20`), not lifted glass.
 Lifting them put the figure at 6.47:1 and its note at 2.41:1; darkening puts
 the figure at 10.19:1 — and a dark inset card with a hairline edge reads
-crisper on teal than a glowing one does.
+crisper on azure than a glowing one does.
 
 ### Scrollbars — hidden app-wide
 

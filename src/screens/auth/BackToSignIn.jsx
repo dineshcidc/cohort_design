@@ -12,14 +12,14 @@
    KIND of thing — navigation, not the action of the screen.
 
    Deliberately SMALL and GREY: 36px against the primary's 44px, filled with
-   sand-200 rather than white. The fill is what earns the size — a white chip
-   on the sand ground is 1.06:1 and effectively invisible, so it had to borrow
+   slate-200 rather than white. The fill is what earns the size — a white chip
+   on the ground is 1.06:1 and effectively invisible, so it had to borrow
    presence from a teal label instead. Filled, it reads as a control on its own
    and the label can go back to neutral ink, which keeps it from competing with
    the screen's real action.
 
-   sand-200 and not surface-alt: surface-alt is only 1.07:1 against the app
-   ground, which is not a grey chip, it is a chip you cannot see. sand-200 is
+   slate-200 and not surface-alt: surface-alt is only 1.07:1 against the app
+   ground, which is not a grey chip, it is a chip you cannot see. slate-200 is
    the first stop that actually reads as filled.
 
    The arrow shifts 2px left on hover. It costs nothing and it points.
@@ -54,10 +54,10 @@ export default function BackToSignIn({ label = "Back to sign in" }) {
         href="#/"
         className={[
           "group inline-flex h-9 items-center gap-1.5 rounded-full px-3.5",
-          "border border-line-strong bg-sand-200",
+          "border border-line-strong bg-slate-200",
           "text-label text-ink-2",
           "transition-colors duration-quick ease-out-soft",
-          "hover:border-sand-400 hover:bg-sand-300 hover:text-ink",
+          "hover:border-slate-400 hover:bg-slate-300 hover:text-ink",
         ].join(" ")}
       >
         <ArrowLeft />

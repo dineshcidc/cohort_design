@@ -54,15 +54,23 @@ One entry per working day. Newest day at the top.
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
 | **Phase 1 scope** | **59 screens** · 4 done (#1–3 Auth, #6 App Shell) · **#7 Dashboard built, 🟡 awaiting sign-off** · 9 deferred to Phase 2 |
 | **App state** | Design system + Auth (#1–3) + App Shell (#6) + **Dashboard (#7)** built and compiling. Hash routing across all sections; sections not yet designed are empty by design. |
+| **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
 | **Blocked on** | **#8 only.** Client **Q1–Q4** are genuinely blocking the Progression Tracker. Everything else — including all of Cohorts — is designable. |
 
 ## 👉 NEXT ACTION — start here after a restart
 
 > ### 🗣️ Discuss **#9 Cohorts List** — talk it through BEFORE designing.
 >
-> Dinesh's explicit instruction at the close of Day 4: **#8 is skipped, we
-> start the Cohorts menu, and the discussion comes before the design.** Do not
-> open an editor first.
+> Dinesh's explicit instruction, restated at the close of Day 5: **#8 is
+> skipped, we start the Cohorts menu, and the discussion comes before the
+> design.** Do not open an editor first.
+>
+> ✅ **The palette work is DONE and is not a blocker.** Day 5 swapped teal →
+> Azure Blue across every screen, converted the neutrals to cool, renamed
+> `sand-*` → `slate-*`, and updated every doc. It went to the client for
+> confirmation; **that answer is not needed to start #9.** Do not re-open the
+> palette tomorrow — if the client asks for changes they land on tokens in
+> `src/index.css`, and the screens do not move.
 >
 > **Why we are at #9 and not #8** — settled on Day 4, do not re-litigate:
 > **#8 Progression Tracker is skipped, not delayed by choice.** Client
@@ -98,12 +106,23 @@ real cohort shapes — six cohorts, two sites (Martin · Bibb), three programmes
 student and exception counts. **Reuse it; do not invent a second set of demo
 cohorts that disagrees with the Dashboard.**
 
-⚠️ **#7 is not signed off yet.** Two things were never done: the **visual**
-review at 1280 / 1024 in a real browser (only the layout arithmetic was
-checked), and Dinesh's explicit sign-off. Both are quick. Decide at the start
-of Day 5 whether to clear them first or carry them.
+⚠️ **#7 is still not signed off — and the visual review found something.**
 
-**To run the app:** `npm run dev` — no background server is running.
+The **visual pass at 1280 / 1024 is now DONE** (Day 5, during the palette
+change). Dinesh's explicit sign-off is still outstanding, and there is now one
+open item to decide first:
+
+> 🟠 **At 1024 with the rail open, `Cohorts in flight` wraps badly.** Main is
+> 696px against the table's `min-w-[680px]`; `table-fixed` splits six equal
+> columns at ~113px each, and **"5 of 5" breaks across three lines**, as does
+> "Advance to Sem 4". Nothing clips or overflows — Day 4's arithmetic was right
+> that it *fits* — but fitting and reading well are different things.
+>
+> **Pre-existing and identical in teal; not a palette bug.** Recommendation:
+> decide it inside #9's discussion rather than patching now, since #9's table
+> will set the pattern for every list after it. **Dinesh's call.**
+
+**To run the app:** `npm run dev` — no background server is running. It comes up on **5173**, or 5174 if that is taken.
 
 **Start-here documents**
 
@@ -118,6 +137,118 @@ of Day 5 whether to clear them first or carry them.
 | [`docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
 | [`docs/06-client-questions/ENGLISH-QUESTIONS.md`](docs/06-client-questions/ENGLISH-QUESTIONS.md) | The 12 questions ready to send to Betty |
 | [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+
+---
+
+# 📅 2026-09-04 (Day 5 — second session, same date)
+
+> Day 4 had already closed when **client feedback arrived**, so this is a
+> separate session on the same calendar date rather than a new working day.
+
+### ✅ Completed today
+
+**🎨 THE PALETTE CHANGED — deep teal → Azure Blue. Colour only.**
+
+The client asked for an Azure Blue theme. **No workflow, feature, layout,
+component, spacing or flow changed** — that was the constraint Dinesh set and
+it held throughout. Run as five agreed steps, one at a time, each reviewed
+before the next began.
+
+Full record in `DESIGN-ROADMAP.md` under **🎨 PALETTE CHANGE** — not repeated
+here, because that is the roadmap's job. Published analysis:
+[Easy Cohort Azure](https://claude.ai/code/artifact/58eb3665-2961-438c-80bd-5446e26a66ab).
+
+| | Was | Now |
+|---|---|---|
+| Primary | `teal-600` `#0F6C68` | **`azure-600` `#2A58B2`**, OKLCH hue 262° |
+| Ground | warm sand `#F7F5F0` | **cool `#F6F7F9`** |
+| Neutral ramp | `sand-*`, warm ≈40° | **`slate-*`, cool 265°** |
+| Sidebar active | ground-coloured punch-through | **pure white** — a lift, not a hole |
+| `info-*` | `#1F6B94` | folded onto the azure ramp |
+
+**The method that made it safe.** The colour maths was validated *first* by
+reproducing the six contrast ratios already written in the codebase against
+the existing teal — all six to the decimal, including reconstructing the hero
+panel's lit peak to `#135B57`, exactly the value `index.css` records. Only
+then was it turned on azure. **Every one of the twelve recorded ratios
+improved, by +0.44 on average.**
+
+**Both ramps kept their exact lightness curve**, which is why no screen shifted
+in emphasis. Only hue and temperature moved.
+
+### 🔑 Decisions made
+
+| Decision | Note |
+|---|---|
+| **Hue 262°, not azure's own 210°** | The client's inherited **Incomplete grade** blue sits at 202°. Eight degrees apart, the app's primary and a student's academic state would have been the same colour. 262 still reads azure, carries the violet lean Dinesh asked for, and opens the gap to 24°. |
+| **Chroma 0.152 of an available 0.223** | 68% of gamut. Rich, but short of the neon end — keeps faith with "restrained, not a toy". |
+| **Neutrals go cool** | Not a preference. Sand sat **173°** from azure — within 7° of the exact complement — so the *identical* sand began reading more yellow beside blue than it ever did beside teal. The sand did not change; its opposite arrived. |
+| **Auth and portal share one ground** | An interim pass gave auth its own tinted ground `#EEF1F7` and its own neutral overrides. Dinesh rejected the tint as too heavy — correctly, it read as a blue *field* rather than a ground. The ramp conversion then made the whole scaffold redundant and it was **deleted**. |
+| **`sand-*` renamed `slate-*`** | 73 references. A ramp named for a colour it no longer holds is the same landmine `--color-teal-600` briefly was. |
+| **Status colours untouched** | All 24 status tokens and all danger/warn tokens verified unchanged. The amber "In exception" card stays amber — it is a semantic warning, not theme colour. |
+
+### ⚠️ Three rules this created — live from #8 onward
+
+1. **`azure-100` is NEVER a grid row or cell surface.** It measures **1.1** in OKLab distance from the client's Incomplete-grade fill `#E3F0F9` — very nearly the same swatch, so a selected row would read as an Incomplete grade. Selection stays on `azure-50` (2.8 from its nearest status fill; `teal-50` sat at 3.1). Written into `--color-selected` in `index.css`.
+2. **Separation from status is now by VALUE alone.** Teal had a 102° hue gap it never needed. Azure has 24°. The dark-and-saturated vs pale-fill rule is the *only* thing left doing that work.
+3. **The hero bloom's `0.20` cap is no longer a limit**, only a preference — azure has headroom to ~0.34 where teal broke AA. Re-measure rather than trust the note; the ceiling moves with the ramp.
+
+### 🪤 Traps found — all four would have shipped silently
+
+| | Trap |
+|---|---|
+| 1 | **Nine `rgb()` triples encoded palette values numerically** — five teal (shadows, blooms), four warm-sand (`rgb(34 32 28)`). A search for "teal" or "sand" finds none of them. |
+| 2 | **`public/favicon.svg` hardcodes its colours** and lives outside `src/`. Its own comment warned *"if either token moves, this file has to move with it by hand"* — and the first sweep still missed it. |
+| 3 | **Tailwind v4 scans comments.** A stale `var(--color-teal-600)` inside that favicon comment was injecting a dead token into the production bundle. Fixing the comment cleared it. |
+| 4 | **Four `var(--color-teal-800/900)` references lived inside `index.css` itself**, in the hero and rail gradients. A component-scoped grep missed them; the sign-in panel and sidebar would both have fallen back to transparent. |
+
+### 🔎 Found by the visual pass — NOT a colour bug
+
+**At 1024 with the rail open, `Cohorts in flight` degrades.** Main is 696px
+against the table's `min-w-[680px]`; with `table-fixed` splitting six equal
+columns that leaves ~113px each, and **"5 of 5" breaks across three lines**, as
+does "Advance to Sem 4". Nothing clips and nothing overflows — Day 4's
+arithmetic was right that it *fits* — but fitting and reading well are
+different things, and only a visual check could show it.
+
+**This is pre-existing and identical in teal.** It is exactly what #7's
+outstanding visual review existed to catch. Day 4 already flagged 1024-rail-open
+as *"the constraint to remember the moment #9's table wants to be wider"* — and
+#9 is next.
+
+### 🔄 In progress
+
+Nothing mid-flight. Build compiles, no half-finished work, working tree is all
+intentional change.
+
+**📤 The azure theme went to the client for confirmation at the close of Day 5.**
+Dinesh is sending it. **We are NOT waiting on that answer to continue** — the
+theme is applied throughout, the app is consistent, and #9 Cohorts is design
+work that sits on top of the palette rather than inside it. If the client comes
+back with changes, they land on the token file, not on the screens.
+
+### ⏭️ Next up
+
+> ### 🎯 TOMORROW = #9 COHORTS LIST. Discussion first, then design.
+
+1. **🗣️ Discuss #9 Cohorts List, then design it.** Unchanged from Day 4 — discussion first, design second. Everything already settled about #9–14 is in *NEXT ACTION* at the top of this file. **This is the day's main work.**
+2. **Decide the 1024 table wrap.** Recommendation: fold it into #9's discussion rather than patching now, since #9's table sets the pattern for every list after it. **Dinesh's call.**
+3. **Close out #7** — the visual review is now done (and found the item above); Dinesh's sign-off is still outstanding.
+4. **#8 Progression Tracker** the moment Q1–Q4 land.
+5. **Chase the PM** on the `cohort_status` / `course_status` enum values. Still outstanding since Day 3.
+6. Before anything is shown to the client: turn off `DEMO_ALWAYS_SUCCEEDS` in `LoginPage.jsx` and replace the hotlinked Unsplash photo.
+
+### ⏸️ Pending / blocked
+
+| | |
+|---|---|
+| 📤 **Client: azure theme confirmation** | Sent at the close of Day 5. **Does NOT block #9 or anything else** — if changes come back they land on `index.css` tokens, not on screens. The palette-change method is repeatable: measure the existing ratios first, match the lightness curve, then sweep for the numerically-encoded values a name search cannot find. |
+| ⛔ **Client Q1–Q4** | Blocks **#8 only.** Still not arrived. |
+| ⏳ **Client Q13** | NCLEX tested/passed. Does not block Cohorts — gated behind `PENDING_Q13_LICENSURE`. |
+| ❓ **PM: enum values** | `cohort_status` / `course_status`. Needed for #9–10. |
+| 🟡 **#7 sign-off** | Visual pass **done**; Dinesh's sign-off outstanding. |
+| 🟠 **1024 rail-open table** | Decision needed. Pre-existing, not palette-related. |
+| 🧹 **`--color-field` / `--color-field-line`** | Now duplicates of the cool ramp — their "one neutral value in a warm ramp" reason is gone. Should fold into `slate-50`/`slate-200` and be deleted. Inert, so not urgent. |
 
 ---
 

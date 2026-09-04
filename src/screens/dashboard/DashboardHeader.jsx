@@ -5,14 +5,14 @@ import { DashboardIcon } from "../../components/icons";
 
    NO SURFACE, and that was the hard-won part. Five passes went into a coloured
    band here — teal gradient, bare text, light sweep, flat teal-50, flat
-   sand-100 — and the conclusion the failures were pointing at all along is
-   that above a teal rail and a white header card, a sixth surface is one too
+   slate-100 — and the conclusion the failures were pointing at all along is
+   that above an azure rail and a white header card, a sixth surface is one too
    many whatever colour it wears. The colour was never going to be right
    because the CARD was the problem. Full history in DESIGN-ROADMAP.md, kept
    because the temperature lesson inside it applies to every screen after this
    one.
 
-   So: heading left, one line under it, one mark right, on the open sand.
+   So: heading left, one line under it, one mark right, on the open ground.
 
    THE TITLE IS "DASHBOARD", NOT A GREETING. A greeting is read once and
    ignored forever after; these two people open this screen every working
@@ -32,14 +32,17 @@ import { DashboardIcon } from "../../components/icons";
    more. Every figure below is answered against a moment. When a real terms
    table lands, "Fall 2026 · week 3" belongs on this exact line.
 
-   THE MARK IS A WHITE TILE with a sand hairline and a teal glyph. Four fills
+   THE MARK IS A WHITE TILE with a slate hairline and an azure glyph. Four fills
    were tried on this 48px square and three of them failed for reasons that
    are worth keeping, because each one is a different mistake:
 
-     teal-50    dissolved. #F1F9F8 against a #F7F5F0 ground is two
-                near-identical values in different temperatures, which is the
-                welcome card's whole problem again at 1/500th the size.
-     teal-600   read as a BUTTON. Solid primary at 48px next to a heading is
+     azure-50   dissolved. Re-measured 2026-09-04 and the verdict got
+                STRONGER, not weaker: #F2F7FF against the cool #F6F7F9 ground
+                is 1.00:1 — the same value, now in the same temperature too.
+                Under teal it was #F1F9F8 on #F7F5F0, which at least differed
+                in warmth. This is the welcome card's whole problem again at
+                1/500th the size.
+     azure-600  read as a BUTTON. Solid primary at 48px next to a heading is
                 the shape of something you press, and there is nothing here
                 to press.
      dark
@@ -49,9 +52,11 @@ import { DashboardIcon } from "../../components/icons";
                 not one — the wordmark already lives in the rail.
 
    White works because it is the only light value on this screen that owes
-   nothing to temperature. Against warm sand it separates on VALUE alone, so
-   there is no warm/cool argument to lose; and it is the same material as
-   every panel below — white with a sand-200 hairline — so the mark reads as
+   nothing to temperature. It separated on VALUE alone against warm sand and
+   does so again against cool slate — which is exactly why it survived a
+   palette change that broke other choices on this page: there was never a
+   warm/cool argument for it to lose. And it is the same material as
+   every panel below — white with a slate-200 hairline — so the mark reads as
    part of the page rather than as a badge stuck on top of it. The accent
    stays exactly where an accent belongs: the glyph.
    ========================================================================= */

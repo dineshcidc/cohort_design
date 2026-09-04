@@ -43,7 +43,7 @@ import RecentChanges from "./RecentChanges";
 
    SEPARATE CARDS ON THE GROUND, not one sheet with boxes inside it. Sections
    are 32px apart; pieces that belong together — the four stats, the queue
-   beside the feed — are 24px apart. Hierarchy is carried by the sand showing
+   beside the feed — are 24px apart. Hierarchy is carried by the ground showing
    between things rather than by nesting borders inside borders.
 
    WIDTHS. 896 / 380 at 1440, stacking to one column below 1280. The feed holds

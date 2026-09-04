@@ -35,7 +35,7 @@ import { institution } from "../../config/institution";
    The cards are RECESSED, not lifted glass. Lifting them with white/8 put the
    figure at 6.47:1 and the note at 2.41:1 over the panel's lit region — washy,
    and in the note's case below AA. Darkening instead puts the figure at
-   10.19:1, and a dark inset card with a hairline edge reads crisper on a teal
+   10.19:1, and a dark inset card with a hairline edge reads crisper on an azure
    panel than a glowing one does.
 
    Every tinted colour here is a solid token with no opacity modifier. Fading
@@ -77,11 +77,11 @@ const CARD = "rounded-lg border border-white/18 bg-black/20";
 function StatCard({ value, label, note }) {
   return (
     <div className={`${CARD} px-3.5 py-3`}>
-      <p className="font-mono text-h1 font-medium tabular-nums text-sand-0">
+      <p className="font-mono text-h1 font-medium tabular-nums text-slate-0">
         {value}
       </p>
-      <p className="mt-1.5 text-label text-teal-100">{label}</p>
-      <p className="mt-0.5 text-micro uppercase text-teal-200">{note}</p>
+      <p className="mt-1.5 text-label text-azure-100">{label}</p>
+      <p className="mt-0.5 text-micro uppercase text-azure-200">{note}</p>
     </div>
   );
 }
@@ -92,12 +92,12 @@ function StatCard({ value, label, note }) {
 function WideStatCard({ value, label, note }) {
   return (
     <div className={`${CARD} flex items-center gap-3.5 px-3.5 py-3`}>
-      <p className="w-7 shrink-0 font-mono text-h1 font-medium tabular-nums text-sand-0">
+      <p className="w-7 shrink-0 font-mono text-h1 font-medium tabular-nums text-slate-0">
         {value}
       </p>
       <div className="min-w-0">
-        <p className="text-label text-teal-100">{label}</p>
-        <p className="mt-0.5 text-micro uppercase text-teal-200">{note}</p>
+        <p className="text-label text-azure-100">{label}</p>
+        <p className="mt-0.5 text-micro uppercase text-azure-200">{note}</p>
       </div>
     </div>
   );
@@ -131,7 +131,7 @@ export default function AuthHero({ className = "" }) {
           precisely BECAUSE this block is not. */}
       <div className="relative flex flex-1 flex-col justify-center py-5 xl:py-6">
         <div className="w-full max-w-lg">
-          <p className="mt-6 text-micro uppercase text-teal-200">
+          <p className="mt-6 text-micro uppercase text-azure-200">
             Nursing program management
           </p>
 
@@ -139,7 +139,7 @@ export default function AuthHero({ className = "" }) {
               imperative so the verb lands on its own beat and the object
               stays whole — breaking after "a" would leave a hanging article
               at the end of a 40px line, which is the one place it shows. */}
-          <h2 className="mt-4 text-display text-sand-0 xl:text-hero">
+          <h2 className="mt-4 text-display text-slate-0 xl:text-hero">
             Never lose
             <br />
             a student&rsquo;s history.
@@ -148,7 +148,7 @@ export default function AuthHero({ className = "" }) {
           {/* Two lines, not three. This only has to state the span of the
               journey, and the ~23px saved is what pays for the quote's
               height at the bottom of the panel. */}
-          <p className="mt-4 text-body text-teal-100">
+          <p className="mt-4 text-body text-azure-100">
             Admission through to licensure, across every semester, failure,
             re-entry and transfer.
           </p>
@@ -177,7 +177,7 @@ export default function AuthHero({ className = "" }) {
           mt-5 sits on this wrapper, so the 20px lands ABOVE the rule and
           pushes it clear of the cards. The quote keeps pt-5 off the rule. */}
       <div className="relative mt-6  shrink-0 border-t border-white/12 pt-4">
-        <blockquote className="text-center text-body italic text-teal-100">
+        <blockquote className="text-center text-body italic text-azure-100">
           &ldquo;Every semester, every setback, every return &mdash;
           <br />
           all of it kept, none of it overwritten.&rdquo;

@@ -40,7 +40,7 @@ import { currentUser } from "../../config/session";
 
 ── TWO TONES, SPLIT BY ROLE ─────────────────────────────────────────────
    This took three passes to settle, and the failed ones are worth recording.
-   All-sand-200 read as a mistake rather than a hierarchy. Then four separate
+   All-slate-200 read as a mistake rather than a hierarchy. Then four separate
    treatments — one of them a teal-tinted term chip — read as four unrelated
    objects. What works is two tones and one rule:
 
@@ -49,7 +49,7 @@ import { currentUser } from "../../config/session";
                         40px pills. Identical, because they do the same job:
                         one scopes by name, the other by time.
 
-     THE RAIL TOGGLE    sand-200, borderless, 8px radius, 36px square
+     THE RAIL TOGGLE    slate-200, borderless, 8px radius, 36px square
                         Chrome, not content. Darker and squarer so it never
                         reads as part of the pair.
 
@@ -89,16 +89,16 @@ import { currentUser } from "../../config/session";
    backwards written down and is right on screen, because the rail is not
    silent about its own state:
 
-     CLOSED   sand-200. The rail is 68px of icons with no labels, so this
+     CLOSED   slate-200. The rail is 68px of icons with no labels, so this
               control is the only affordance that explains how to fix that.
               It should be findable.
 
-     OPEN     surface-alt, quiet. 248px of expanded teal rail is now sitting
+     OPEN     surface-alt, quiet. 248px of expanded azure rail is now sitting
               on screen announcing the state at full volume. A loud toggle on
               top of that is the same fact told twice, and the second telling
               is the one that looks like decoration.
 
-   Still not solid teal-600 in either state — that would read as the header's
+   Still not solid azure-600 in either state — that would read as the header's
    primary action, which a sidebar toggle is emphatically not. */
 function RailToggle({ collapsed, onClick }) {
   return (
@@ -112,8 +112,8 @@ function RailToggle({ collapsed, onClick }) {
         "inline-flex h-9 w-9 items-center justify-center rounded-md",
         "transition-colors duration-quick ease-out-soft",
         collapsed
-          ? "bg-sand-200 text-ink-2 hover:bg-sand-300 hover:text-ink"
-          : "bg-surface-alt text-ink hover:bg-sand-200",
+          ? "bg-slate-200 text-ink-2 hover:bg-slate-300 hover:text-ink"
+          : "bg-surface-alt text-ink hover:bg-slate-200",
       ].join(" ")}
     >
       <PanelToggleIcon size={18} />
@@ -156,7 +156,7 @@ function SearchBar() {
         className={[
           "h-10 w-full rounded-full pl-11 pr-4",
           /* Filled, not outlined, and on the one NEUTRAL grey in the system.
-             sand-200 at this size read as beige; --color-field is the same
+             slate-200 at this size read as beige; --color-field is the same
              lightness without the warm cast. See index.css for why it exists
              as a single value rather than a second ramp. */
           "border border-field-line bg-field",
@@ -166,7 +166,7 @@ function SearchBar() {
              the text did not. A border-only hover cannot do that. */
           "hover:border-line",
           /* No focus styling here on purpose. The global :focus-visible rule
-             in index.css already draws a 2px teal outline, which is a stronger
+             in index.css already draws a 2px azure outline, which is a stronger
              indicator than the 16% halo this used to carry — and removing the
              resting border means the halo would have been the ONLY signal. */
           "[&::-webkit-search-cancel-button]:hidden",
@@ -195,7 +195,7 @@ function UserChip() {
             "inline-flex h-10 items-center gap-2.5 rounded-full pl-1.5 pr-4",
             "bg-surface-alt",
             "transition-colors duration-quick ease-out-soft",
-            "hover:bg-sand-200",
+            "hover:bg-slate-200",
           ].join(" ")}
         >
           <ProfilePhoto size={28} />

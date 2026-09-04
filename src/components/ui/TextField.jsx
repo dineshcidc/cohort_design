@@ -7,7 +7,7 @@ import { forwardRef, useId } from "react";
    the hint or the error, never both stacked. Stacked messages make a form
    jump as you fill it in, and this form is filled in every morning.
 
-   Focus replaces the global 2px offset outline with a teal border plus a soft
+   Focus replaces the global 2px offset outline with an azure border plus a soft
    halo. The offset ring is correct on a grid cell, where it must not bleed
    into the neighbouring cell; on a 44px field it floats away from the edge
    and looks like a mistake. The border carries the contrast, the halo carries
@@ -46,7 +46,7 @@ const TextField = forwardRef(function TextField(
             "border transition-[color,background-color,border-color,box-shadow] duration-instant ease-out-soft",
             error
               ? "border-danger-500 hover:border-danger-600"
-              : "border-line-strong hover:border-sand-400",
+              : "border-line-strong hover:border-slate-400",
             "focus-visible:outline-none focus-visible:border-action focus-visible:shadow-focus-ring",
             error && "focus-visible:border-danger-500",
             "disabled:cursor-not-allowed disabled:bg-surface-sunk disabled:text-ink-faint disabled:shadow-none",

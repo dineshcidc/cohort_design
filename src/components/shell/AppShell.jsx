@@ -5,7 +5,7 @@ import Sidebar from "./Sidebar";
 /* ============================================================================
    APP SHELL — screen #6
    ----------------------------------------------------------------------------
-   Floating cards on the sand ground: the teal rail, the header, and then the
+   Floating cards on the slate ground: the azure rail, the header, and then the
    page's own sections. 32px of ground between the rail and everything else,
    24px between the header and the content below it — see the note on the flex
    row itself for why those are different numbers.
@@ -26,8 +26,8 @@ import Sidebar from "./Sidebar";
       inside mattered more.
 
       Now the main area is TRANSPARENT and a page composes its own sections
-      directly onto the sand ground — each its own white card, 32px apart. The
-      sand between them is what separates one subject from the next, so the
+      directly onto the slate ground — each its own white card, 32px apart. The
+      ground between them is what separates one subject from the next, so the
       hierarchy is carried by the ground rather than by nested borders.
 
       What this file gives up is the guarantee that twenty screens cannot

@@ -11,25 +11,32 @@ import { product } from "../../config/institution";
    edge, a header flush along the top, and content filling whatever is left.
    It is everywhere, it is fine, and it is instantly datable.
 
-   This is three floating cards on the warm sand ground instead — a teal rail,
-   a header, a content sheet, each with its own corner radius and a 12px gap of
-   ground showing between them. That does two things at once: it is the
+   This is three floating cards on the cool slate ground instead — an azure
+   rail, a header, a content sheet, each with its own corner radius and a gap
+   of ground showing between them. That does two things at once: it is the
    language the sign-in page already established (a rounded card floating in a
-   frame on sand), so the app feels like the page you signed in from; and the
-   rail reads as an object you could pick up rather than an edge of the window.
+   frame), so the app feels like the page you signed in from; and the rail
+   reads as an object you could pick up rather than an edge of the window.
 
    THE ACTIVE STATE is the detail worth arguing about. The obvious moves are a
-   left-edge stripe (dated) or a lighter teal plate (weak at this size). This
-   uses neither: the selected item's plate is the SAND GROUND colour, so the
-   rail appears punched through to the page behind it, and its icon flips to
-   teal.
+   left-edge stripe (dated) or a lighter azure plate (weak at this size). This
+   uses neither: the selected item's plate is PURE WHITE and its icon flips to
+   azure.
+
+   ⚠️ It was the GROUND colour until 2026-09-04 — a literal punch-through, the
+   rail appearing to open onto the page behind it. That worked while the ground
+   was warm sand and clearly distinct from white. Once the ground became cool
+   near-white (slate-50, #F6F7F9) the plate and white were nearly the same
+   value, so the metaphor stopped paying for itself. Dinesh's call: go to white
+   outright and let it read as a LIFT rather than a hole.
 
    That is doing real work, not just looking different:
 
-     · it is the highest-contrast state available — teal-600 on sand is 5.73:1
-       where a white-on-teal plate manages about half that
-     · it ties the rail to the content sheet, so the selected item reads as
-       physically connected to what is on screen
+     · it is the highest-contrast plate available — white is 7.95:1 on the
+       rail's lit top where the old ground plate gives 7.41, and the azure
+       label on it holds 6.69
+     · a lift is the correct metaphor for an active item: it sits above the
+       page rather than continuing it
      · it survives greyscale printing and a monochrome monitor, because the
        difference is VALUE, not hue
 
@@ -61,8 +68,8 @@ function Tooltip({ children }) {
       role="tooltip"
       className={[
         "pointer-events-none absolute left-[calc(100%+10px)] top-1/2 z-50 -translate-y-1/2",
-        "whitespace-nowrap rounded-md bg-sand-900 px-2.5 py-1.5",
-        "text-label text-sand-0 shadow-dropdown",
+        "whitespace-nowrap rounded-md bg-slate-900 px-2.5 py-1.5",
+        "text-label text-slate-0 shadow-dropdown",
         "opacity-0 transition-opacity duration-quick ease-out-soft",
         "group-hover:opacity-100 group-focus-visible:opacity-100",
       ].join(" ")}
@@ -92,9 +99,18 @@ function NavRow({ item, active, collapsed, open, onToggleOpen }) {
           collapsed ? "w-9 justify-center" : "gap-2.5 px-2.5",
           !collapsed && hasChildren ? "pr-8" : "",
           active
-            ? /* The punch-through: the plate is the page's own ground colour. */
-              "bg-app-bg text-action"
-            : "text-teal-100 hover:bg-white/10 hover:text-sand-0",
+            ? /* WAS the page ground (a literal punch-through: the plate was
+                 the same value as the page beyond the rail). Pure WHITE since
+                 2026-09-04, Dinesh's call.
+
+                 It is no longer a punch-through but a LIFT, and that is the
+                 better read: white is a step brighter than the ground, so the
+                 active item sits above the page rather than continuing it —
+                 which is what an active state should do. Measured on the
+                 rail's lit top: white 7.95:1 against the ground plate's 7.41.
+                 The azure label on it holds 6.69. */
+              "bg-surface text-action"
+            : "text-azure-100 hover:bg-white/10 hover:text-slate-0",
         ].join(" ")}
       >
         <Icon size={18} />
@@ -117,8 +133,8 @@ function NavRow({ item, active, collapsed, open, onToggleOpen }) {
             "absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center",
             "rounded transition-colors duration-quick ease-out-soft",
             active
-              ? "text-action hover:bg-sand-200"
-              : "text-teal-200 hover:bg-white/15 hover:text-sand-0",
+              ? "text-action hover:bg-slate-200"
+              : "text-azure-200 hover:bg-white/15 hover:text-slate-0",
           ].join(" ")}
         >
           <ChevronDownIcon
@@ -142,19 +158,21 @@ function GroupBreak({ label, collapsed }) {
   return (
     /* THE EYEBROW CANNOT GO DARKER. Dinesh asked for these titles a shade
        darker so they read differently from the menu items, and on this
-       surface that is not available: teal-200 is 5.28:1 on the rail's lit
-       top and the next stop down, teal-300, is 3.92:1 — below AA for 11px
-       text. Measured, not assumed.
+       surface that is not available: azure-200 is 5.68:1 on the rail's lit
+       top and the next stop down, azure-300, is 4.10:1 — below AA for 11px
+       text. Measured, not assumed. (Under teal these were 5.28 and 3.92; the
+       azure ramp lifted both, but not enough to change the conclusion —
+       azure-300 is still short of 4.5 and still not available here.)
 
        So the difference was made the other way round. The eyebrow holds at
-       teal-200 and the ITEM LABELS moved up to teal-100 (6.33:1), which
+       azure-200 and the ITEM LABELS moved up to azure-100 (6.80:1), which
        makes the titles read as the dimmer, quieter layer — the same
        relationship, arrived at from the legible end. It is also the correct
        hierarchy: labels are what you read and click, titles only organise
        them.
 
        pb-2 rather than pb-1 for the gap beneath. */
-    <p className="px-2.5 pb-2 pt-3.5 text-micro uppercase text-teal-200">
+    <p className="px-2.5 pb-2 pt-3.5 text-micro uppercase text-azure-200">
       {label}
     </p>
   );
@@ -195,7 +213,7 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
       >
         <Mark size={26} onDark />
         {!collapsed && (
-          <span className="truncate text-h3 text-sand-0">{product.name}</span>
+          <span className="truncate text-h3 text-slate-0">{product.name}</span>
         )}
       </div>
 
@@ -251,8 +269,8 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
                             "block truncate rounded-md px-2.5 py-1.5 text-label",
                             "transition-colors duration-instant ease-out-soft",
                             on
-                              ? "bg-white/12 text-sand-0"
-                              : "text-teal-200 hover:bg-white/8 hover:text-sand-0",
+                              ? "bg-white/12 text-slate-0"
+                              : "text-azure-200 hover:bg-white/8 hover:text-slate-0",
                           ].join(" ")}
                         >
                           {child.label}

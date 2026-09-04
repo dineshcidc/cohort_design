@@ -42,6 +42,46 @@ Screens        █░░░░░░░░░░░░░░░░░░░  4/5
 
 ---
 
+## 🎨 PALETTE CHANGE — 2026-09-04 · teal → Azure Blue
+
+> **Read this before the screen rows below confuse you.** Every entry in this
+> file that mentions *teal*, *sand* or a warm ground is a **faithful record of
+> the decision as it was made**, and is left standing on purpose. The roadmap
+> is a history, not a spec — `docs/03-planning/02-design-system/DESIGN-SYSTEM.md`
+> and `src/index.css` are the current truth.
+
+The client asked for an **Azure Blue** theme in place of deep teal. **No
+workflow, feature, layout, component or flow changed** — the swap was colour
+only. Published analysis: [Easy Cohort Azure](https://claude.ai/code/artifact/58eb3665-2961-438c-80bd-5446e26a66ab).
+
+| | Was | Now |
+|---|---|---|
+| Primary | `teal-600` `#0F6C68` | **`azure-600` `#2A58B2`** — OKLCH hue 262° |
+| Ground | warm sand `#F7F5F0` | **cool `#F6F7F9`** |
+| Neutral ramp | `sand-*`, warm hue ≈40 | **`slate-*`, cool hue 265** |
+| Sidebar active plate | the ground colour *(punch-through)* | **pure white** *(a lift)* |
+| `info-*` | `#1F6B94`, its own blue | **folded onto the azure ramp** |
+
+**What was measured, not assumed:**
+
+- All **twelve** contrast ratios recorded across the codebase were re-measured against azure. Every one **improved**, by **+0.44 on average**.
+- The ramp kept teal's **exact lightness curve**, so no screen shifted in emphasis. The neutral ramp likewise kept its former lightness stop for stop.
+- **262° not 210°** because the client's inherited Incomplete-grade blue sits at 202°; azure proper would have collided with a student status.
+
+**Three rules this created, all live from #8 onward:**
+
+1. ⚠️ **`azure-100` is never a grid row or cell surface** — 1.1 OKLab from the Incomplete-grade fill. Selection stays on `azure-50`.
+2. ⚠️ **Separation from status is now by VALUE alone.** Teal had a 102° hue gap it never needed; azure has 24°. The dark-and-saturated vs pale-fill rule is the only thing left doing that work.
+3. ⚠️ **The hero bloom's `0.20` cap is no longer a limit**, only a preference — azure has headroom to ~0.34 where teal did not.
+
+**Traps found during the swap, worth remembering:**
+
+- **Five `rgb()` triples encoded the palette numerically** (shadows, blooms) and a search for "teal" found none of them. The same trap recurred with the neutral ramp — four more shadows encoded warm `rgb(34 32 28)`.
+- **`public/favicon.svg` hardcodes its colours** and sits outside `src/`. Its own comment warned about this; the first sweep still missed it.
+- **Tailwind v4 scans comments.** A stale `var(--color-teal-600)` inside a favicon comment was injecting a dead token into the production bundle.
+
+---
+
 ## ⏸️ Phase 1 scope — what was deferred, and why
 
 **Dinesh's call, 2026-09-03.** Six weeks is not enough to design 68 screens

@@ -11,7 +11,7 @@ import { product } from "../../config/institution";
    and small: it appears at 20px in the sidebar far more often than it appears
    at sign-in, so it has to survive being tiny.
 
-   `onDark` is a real variant, not a tint. On the teal hero panel a teal-600
+   `onDark` is a real variant, not a tint. On the azure hero panel an azure-600
    tile disappears into the background, so the tile becomes a translucent
    white plate and the bars go solid white.
 
@@ -34,10 +34,10 @@ export function Mark({ size = 28, onDark = false, className = "" }) {
         width="28"
         height="28"
         rx="7"
-        fill={onDark ? "rgb(255 255 255 / 0.14)" : "var(--color-teal-600)"}
+        fill={onDark ? "rgb(255 255 255 / 0.14)" : "var(--color-azure-600)"}
         stroke={onDark ? "rgb(255 255 255 / 0.20)" : "transparent"}
       />
-      <g fill={onDark ? "#FFFFFF" : "var(--color-teal-100)"}>
+      <g fill={onDark ? "#FFFFFF" : "var(--color-azure-100)"}>
         <rect x="7" y="16" width="4" height="5" rx="1" />
         <rect x="12" y="12" width="4" height="9" rx="1" />
         <rect x="17" y="7" width="4" height="14" rx="1" />
@@ -56,11 +56,11 @@ export default function Wordmark({
     <div className={`flex items-center gap-2.5 ${className}`}>
       <Mark size={size} onDark={onDark} />
       <div className="min-w-0">
-        <p className={`text-h2 ${onDark ? "text-sand-0" : "text-ink"}`}>
+        <p className={`text-h2 ${onDark ? "text-slate-0" : "text-ink"}`}>
           {product.name}
         </p>
         {sub && (
-          <p className={`text-label ${onDark ? "text-teal-200" : "text-ink-muted"}`}>
+          <p className={`text-label ${onDark ? "text-azure-200" : "text-ink-muted"}`}>
             {sub}
           </p>
         )}
