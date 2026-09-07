@@ -1,4 +1,5 @@
 import Panel from "../../components/ui/Panel";
+import SemesterTrack from "../../components/cohort/SemesterTrack";
 import { ChevronRightIcon } from "../../components/icons";
 import { COHORTS_IN_FLIGHT } from "./demoData";
 
@@ -22,13 +23,13 @@ import { COHORTS_IN_FLIGHT } from "./demoData";
    against the far edge of a column that had grown wide, leaving them stranded
    half a screen from the headings they belong to.
 
-   Now the table is `table-fixed` with a colgroup: six columns of exactly equal
-   width, plus a 48px lane for the chevron. Even rhythm, and it no longer
-   changes when the data does — a longer milestone string used to reflow every
-   column to its left.
+   The first fix was `table-fixed` with a colgroup — six exactly equal columns.
+   It bought even rhythm and cost legibility at 1024, and was replaced on
+   2026-09-07 by decision D4: content-driven widths over a `min-w` floor, with
+   the container scrolling below it. The full argument is at the table below.
 
-   The two counts are CENTRED in their own equal columns rather than pushed to
-   the end. Centring a numeric column normally breaks digit alignment, which
+   The two counts are CENTRED in their own columns rather than pushed to the
+   end. Centring a numeric column normally breaks digit alignment, which
    the design system cares about; it does not bite here because every value in
    both columns is one or two digits. `tabular-nums` still holds them on the
    same grid. The four text columns stay left-aligned — centring a cohort code
@@ -57,26 +58,9 @@ const COLUMNS = [
 
 const CELL = "px-5 py-3.5";
 
-function SemesterTrack({ semester, of }) {
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <span className="inline-flex gap-[3px]" aria-hidden="true">
-        {Array.from({ length: of }, (_, i) => (
-          <span
-            key={i}
-            className={[
-              "h-1.5 w-2.5 rounded-xs",
-              i < semester ? "bg-action" : "bg-line",
-            ].join(" ")}
-          />
-        ))}
-      </span>
-      <span className="font-mono text-data text-ink-2">
-        {semester} of {of}
-      </span>
-    </span>
-  );
-}
+/* SemesterTrack moved to components/cohort/ on 2026-09-07, when #9 needed the
+   same thing. It was already right here; the second copy is what would have
+   been wrong. */
 
 export default function CohortsInFlight() {
   return (
@@ -99,25 +83,32 @@ export default function CohortsInFlight() {
       }
     >
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[680px] table-fixed border-collapse">
-          {/* Six equal columns and a fixed 48px lane for the chevron. Each
-              column is a sixth of the table minus a sixth of that lane —
-              16.6667% - 8px. Six flat percentages plus a fixed column would
-              overflow 100% and the browser would quietly rescale all of them,
-              which is the uneven-rhythm problem again with extra steps.
+        {/* ⚠️ WAS `table-fixed` WITH A COLGROUP — six columns of exactly equal
+            width. Replaced 2026-09-07 by decision D4, taken while designing #9.
 
-              ⚠️ Written as a subtraction on purpose. The obvious form,
-              `calc((100% - 48px)/6)`, compiles to NOTHING: Tailwind v4 reads
-              the `/` in an arbitrary value as the opacity modifier, drops the
-              class, and reports no error — the table just silently goes back
-              to auto layout. Caught by grepping the built CSS. */}
-          <colgroup>
-            {COLUMNS.map((column) => (
-              <col key={column.key} className="w-[calc(16.6667%_-_8px)]" />
-            ))}
-            <col className="w-12" />
-          </colgroup>
+            Equal columns were the right fix for the problem they solved:
+            auto-sizing had given `Site` the width of the word "Martin" and
+            dumped every leftover pixel into `Next`, so the columns had no
+            rhythm and a longer milestone string reflowed everything to its
+            left. But they created the item the Day 5 visual pass found and
+            left open — at 1024 with the rail expanded, main is 696px against
+            this table's 680px minimum, six equal columns come out at ~113px
+            each, and "5 of 5" broke across THREE LINES. Nothing clipped, so
+            Day 4's arithmetic was right that it fits; fitting and reading well
+            are different things.
 
+            It was never a palette bug — identical in teal — and it was never
+            really a Dashboard bug either. Dividing too little width into six
+            equal parts gives the widest content the same room as a column of
+            single digits. So the pattern changed rather than this instance
+            being patched: content-driven widths, a floor via `min-w-*`, and
+            the container scrolls below it. #9's table sets this for every list
+            after it.
+
+            The old rhythm problem is held off by the floor plus
+            `whitespace-nowrap` on the cells that must never wrap, rather than
+            by forcing every column to one width. */}
+        <table className="w-full min-w-[720px] border-collapse">
           <thead>
             <tr className="border-b border-line-soft">
               {COLUMNS.map((column) => (
@@ -125,7 +116,7 @@ export default function CohortsInFlight() {
                   key={column.key}
                   scope="col"
                   className={[
-                    "px-5 py-3 text-micro font-medium uppercase text-ink-muted",
+                    "whitespace-nowrap px-5 py-3 text-micro font-medium uppercase text-ink-muted",
                     column.align,
                   ].join(" ")}
                 >
@@ -165,7 +156,7 @@ export default function CohortsInFlight() {
                       clips — an outward ring would lose its top and bottom
                       edges on the first and last rows. */}
                   <a
-                    href="#/cohorts"
+                    href={`#/cohorts/${cohort.id}`}
                     className={[
                       "after:absolute after:inset-0 after:content-['']",
                       "focus-visible:outline-none",
@@ -184,19 +175,19 @@ export default function CohortsInFlight() {
                   </a>
                 </td>
 
-                <td className={[CELL, "text-sm text-ink-muted"].join(" ")}>
+                <td className={[CELL, "whitespace-nowrap text-sm text-ink-muted"].join(" ")}>
                   {cohort.site}
                 </td>
 
-                <td className={CELL}>
+                <td className={[CELL, "whitespace-nowrap"].join(" ")}>
                   <SemesterTrack semester={cohort.semester} of={cohort.of} />
                 </td>
 
-                <td className={[CELL, "text-center font-mono text-body text-ink"].join(" ")}>
+                <td className={[CELL, "whitespace-nowrap text-center font-mono text-body text-ink"].join(" ")}>
                   {cohort.students}
                 </td>
 
-                <td className={[CELL, "text-center"].join(" ")}>
+                <td className={[CELL, "whitespace-nowrap text-center"].join(" ")}>
                   {cohort.exceptions > 0 ? (
                     /* Deliberately NOT tinted. An exception count is a mix of
                        several statuses, so borrowing any one of the client's
@@ -211,7 +202,7 @@ export default function CohortsInFlight() {
                   )}
                 </td>
 
-                <td className={CELL}>
+                <td className={[CELL, "whitespace-nowrap"].join(" ")}>
                   <span className="block text-sm text-ink-2">{cohort.milestone}</span>
                   <span className="block font-mono text-data text-ink-muted">
                     {cohort.when}

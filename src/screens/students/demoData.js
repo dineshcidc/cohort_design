@@ -1,0 +1,221 @@
+import { sortKey } from "../../components/cohort/StudentIdentity";
+import {
+  allRosterStudents,
+  EXITED_STUDENTS,
+  UNASSIGNED_STUDENTS,
+} from "../cohorts/demoData";
+
+/* ============================================================================
+   STUDENTS — DEMO DATA for #15
+
+   ⚠️ DERIVED, NOT DECLARED. Every student here comes out of a cohort roster.
+   There is no second list of people.
+
+   That matters more than it sounds. #10 shows one cohort at a time, so a
+   per-cohort roster was enough — and it hid a defect for three screens:
+   the filler-name pool was shared across all ten cohorts, so "Ferdinand
+   Achebe" existed NINE times and two different students shared the id
+   `274100`. #15 is the first screen that puts all 239 people in one list, and
+   it surfaced immediately. Fixed in cohorts/demoData.js by making the whole
+   system the unit of uniqueness rather than one cohort.
+
+   The lesson is the rule: **a student list must be derived from the rosters.**
+   A hand-written second list would drift from them within a day.
+
+   ── THREE KINDS OF STUDENT, AND ALL THREE BELONG HERE ───────────────────
+     IN A COHORT     239 people across ten cohorts — active, in an exception
+                     state, or graduated
+     NO COHORT       8 admitted students not yet placed. Client Q8 makes this
+                     the go-live state for everyone: create the cohort, then
+                     add students to it
+     EXITED ELSEWHERE  4 people who left cohorts outside the demo set. They
+                     have no current cohort but they are still student
+                     records — and #18's Reinstate drawer offers them
+
+   A withdrawn student stays on this list forever. That is the whole point of
+   the product: the client's spreadsheets lose people, and this one does not.
+   ========================================================================= */
+
+/* `status` here is the student's CURRENT state, the same vocabulary as the
+   roster: active · incomplete · nursing · academic · withdrawing · withdrew ·
+   optedtemp · optedperm. Plus two that only exist at this level, because they
+   describe a student's relationship to a COHORT rather than to a course:
+
+     unassigned   admitted, no cohort yet
+     graduated    finished — the cohort itself is graduated
+
+   ⚠️ `graduated` is derived from the COHORT, not stored on the student. A
+   student in a graduated cohort has graduated; there is no separate flag to
+   fall out of sync. */
+function studentsFromRosters() {
+  return allRosterStudents().map((s) => ({
+    id: s.id,
+    name: s.name,
+    membership: s.membership,
+    entrySemester: s.entrySemester,
+    note: s.note,
+    cohort: s.cohort,
+    program: s.cohort.program,
+    track: s.cohort.track,
+    site: s.cohort.site,
+    semester: s.cohort.status === "graduated" ? null : s.cohort.semester,
+    status: s.cohort.status === "graduated" ? "graduated" : s.status,
+  }));
+}
+
+function unassignedStudents() {
+  return UNASSIGNED_STUDENTS.map((s) => ({
+    id: s.id,
+    name: s.name,
+    membership: "original",
+    entrySemester: null,
+    note: `Admitted ${s.enteredTerm}`,
+    cohort: null,
+    program: null,
+    track: null,
+    site: null,
+    semester: null,
+    status: "unassigned",
+  }));
+}
+
+/* Only the four whose cohorts are outside the demo set. Anyone who exited a
+   cohort we DO have is already in `studentsFromRosters` with their real id —
+   adding them again is how Marcus Teague ended up as two people. */
+function exitedElsewhere() {
+  const known = new Set(allRosterStudents().map((s) => s.id));
+  return EXITED_STUDENTS.filter((e) => !known.has(e.id)).map((e) => ({
+    id: e.id,
+    name: e.name,
+    membership: "original",
+    entrySemester: null,
+    note: `Left ${e.originalCohort} · Semester ${e.exitedFrom}`,
+    cohort: null,
+    program: e.originalCohort.split(" ")[1] ?? null,
+    track: null,
+    site: e.originalCohort.split("· ")[1] ?? null,
+    semester: null,
+    status: e.exitStatus,
+  }));
+}
+
+/* Surname order, once, here. Every screen that lists students inherits it
+   rather than sorting again — and it is the order the client's own worksheets
+   are in, so a secretary looks where she already looks. */
+export const ALL_STUDENTS = [
+  ...studentsFromRosters(),
+  ...unassignedStudents(),
+  ...exitedElsewhere(),
+].sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
+
+/* ── THE LENSES ──────────────────────────────────────────────────────────
+   Same pattern as #9's cohort lens, and for the same reason: 251 students is
+   too many to open on, and the answer to "who needs attention today" is not
+   "everyone". Default is Active.
+
+   ⚠️ `In exception` is a LENS, not a status. It gathers the six states the
+   client's colour key treats as problems — which is exactly the Dashboard's
+   `In exception` figure, now clickable. */
+export const EXCEPTION_STATUSES = [
+  "nursing",
+  "academic",
+  "incomplete",
+  "withdrawing",
+];
+
+/* ⚠️ FIVE LENSES, AND TOGETHER THEY MUST COVER EVERYONE.
+   The first set had an explicit "Left" listing three exit statuses, and two
+   students fell through every lens except All: Georgia Pemberton and Perpetua
+   Nightingale left cohorts outside the demo set carrying course-failure
+   statuses, so they matched neither "active" nor any named exit.
+
+   A student reachable only by switching to All is a student the staff will
+   never find. So the last lens is defined by SUBTRACTION — not active, not
+   graduated — which cannot leave a gap however many statuses exist later.
+
+   `No cohort` therefore holds two groups that are genuinely different: the
+   eight admitted and awaiting placement, and the six who have gone. They are
+   one lens rather than two because six segments do not fit at 1024, and the
+   status column plus each row's own note tells them apart inside the list. */
+export const STUDENT_LENSES = [
+  { key: "active", label: "Active" },
+  { key: "exception", label: "In exception" },
+  { key: "graduated", label: "Graduated" },
+  { key: "nocohort", label: "No cohort" },
+  { key: "all", label: "All" },
+];
+
+export function matchesLens(student, lens) {
+  switch (lens) {
+    case "active":
+      /* TWO CONDITIONS, and both are needed. Defining this by exclusion alone
+         was wrong twice over:
+
+           · it let in Georgia Pemberton and Perpetua Nightingale, who carry
+             course-failure statuses but LEFT cohorts outside the demo set.
+             The failure is why they left, not a state they are in.
+           · and it counted Marcus Teague (withdrew) and Priya Nandan (opted
+             out) as active, because their statuses were not in the exclusion
+             list at the time it was written.
+
+         Active means: on the roster of a cohort that is STILL RUNNING, and
+         has not completed an exit. A student carrying an Incomplete or a
+         course failure IS active — they are still in the cohort, which is why
+         `exception` below is a subset of this rather than a sibling of it. */
+      return (
+        student.cohort?.status === "flight" &&
+        !["withdrew", "optedtemp", "optedperm"].includes(student.status)
+      );
+    case "exception":
+      /* ⚠️ EXCEPTION IS A SUBSET OF ACTIVE, and it has to be.
+         The first version tested the status alone and returned 14 against the
+         Dashboard's 12. The extra two were Georgia Pemberton and Perpetua
+         Nightingale — both carry a course-failure status, but both LEFT
+         cohorts outside the demo set. The failure is why they left; it is not
+         a state they are currently in.
+
+         The Dashboard counts "delayed, withdrawing or repeating" among ACTIVE
+         students, so this lens must too, or the figure a person clicks and the
+         list they land on disagree. */
+      return matchesLens(student, "active") && EXCEPTION_STATUSES.includes(student.status);
+    case "graduated":
+      return student.status === "graduated";
+    case "nocohort":
+      /* Defined by subtraction so it cannot leave anyone unreachable — see the
+         note on STUDENT_LENSES. Anyone neither still studying nor finished. */
+      return !matchesLens(student, "active") && student.status !== "graduated";
+    default:
+      return true;
+  }
+}
+
+/* Derived from the data, never typed twice — a hard-coded option list goes
+   stale the moment a value appears that nobody added to it, and the failure is
+   silent: the row simply cannot be filtered to. */
+const uniq = (key) =>
+  [...new Set(ALL_STUDENTS.map((s) => s[key]).filter(Boolean))].sort();
+
+export const STUDENT_FILTERS = [
+  { key: "program", label: "Programme", options: uniq("program") },
+  { key: "track", label: "Track", options: uniq("track") },
+  { key: "site", label: "Site", options: uniq("site") },
+];
+
+/* Cohort is its own filter because its options are cohort IDENTITIES, not
+   plain strings — and the label has to carry enough to be unique, since two
+   cohorts can share a code. */
+export function cohortFilterOptions() {
+  const seen = new Map();
+  for (const s of ALL_STUDENTS) {
+    if (s.cohort && !seen.has(s.cohort.id)) {
+      seen.set(s.cohort.id, {
+        value: s.cohort.id,
+        label: `${s.cohort.code} ${s.cohort.program}`,
+        hint: [s.cohort.track, s.cohort.site, s.cohort.sitting]
+          .filter(Boolean)
+          .join(" · "),
+      });
+    }
+  }
+  return [...seen.values()];
+}

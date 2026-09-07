@@ -32,7 +32,40 @@ Kadaisi section thaan mikka mukkiyam. Design correct-a irundhaalum, PM-oda DB sc
 |---|---|---|---|
 | 7 | **Dashboard** | [`Dashboard/DASHBOARD.md`](Dashboard/DASHBOARD.md) | ✅ Ezhudhi mudichaachu — 2026-09-04 |
 | 8 | Progression Tracker | *(design aana pinnadi)* | ⛔ Client Q1–Q4 pending |
-| 9–14 | Cohorts | *(design aana pinnadi)* | ⬜ |
+| 9–14 | **Cohorts** | [`Cohorts/COHORTS.md`](Cohorts/COHORTS.md) + 🎓 [`Cohorts/DineshExplain.md`](Cohorts/DineshExplain.md) | ✅ **Aaru screen-um build aachu — 2026-09-07.** D1–D4 decide aachu · build log irukku · ⏸️ #10-oda Progress tab mattum pending |
 | 15–18 | Students | *(design aana pinnadi)* | ⬜ |
 
 > **Rule:** design maarina, **indha file-um andha naale maathanum.** Illaati rendu naal kazhichu indha document poi sollum — adhu document-e illaadha nilaimai-ya vida mosam.
+
+## ⚠️ Oru vittiyaasam — Cohorts (`COHORTS.md`)
+
+Melе irukkura rule *"design pannitta pinnadi ezhudhu"* nu solludhu. **Cohorts
+adhukku விதிவிலக்கு**, and adhukku kaaranam irukku:
+
+Cohorts-la **aaru screen** irukku, and adhula **moonu (#12 Advance · #13
+Graduate · #14 Add)** cohort-oda **ella student-oda record-aiyum onnaa maathura**
+transition. Antha moonu, oru **lifecycle**-a serndhu உருvaakkudhu — so oru
+screen-a thaniyaa design panna mudiyaadhu; flow-a mudhalla mudikkanum.
+
+So `COHORTS.md` **rendu velai** seiyum:
+
+| Eppo | Adhu enna |
+|---|---|
+| **Ippo** (design-ku munnadi) | Flow **contract** — lifecycle, aaru page-oda purpose, design order, and settle aana vishayangal |
+| **Design nadakkura podhu** | Ovvoru screen mudinjadhum andha section `✅ Designed`-aa maari, real component + data details nirambum — appo idhu `DASHBOARD.md` pola full reference aagidum |
+
+**Idhu indha folder-oda pudhu default illa.** Oru module-la **bulk-write
+transitions** irundhaa mattum ippadi — normal screens-ku pazhaya rule-e.
+
+## 🎓 `DineshExplain.md` — vera oru file, vera velai
+
+`COHORTS.md` **PM / developer-ku** — schema dependency, decision rationale,
+build log.
+
+`DineshExplain.md` **Dinesh-ku** — dev team kekkura kelvi-kku badhil solla.
+**Chinna step, periya paragraph illa**, Tanglish-la. Vocabulary mudhalla:
+programme, track, site, sitting, census, progression vs completion. Apparam
+ovvoru page-um section by section.
+
+Rendum thani file-aa irukku, yenna **rendu vera reader**. Onnе file-la rendu
+tone-a kalanthaa, rendu perukkum theriyaadha file aagidum.

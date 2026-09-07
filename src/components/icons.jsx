@@ -141,11 +141,22 @@ export const ChevronDownIcon = (p) => (
   </Icon>
 );
 
-/* Currently uncalled: its only user was the term menu's tick. Any menu with
-   a chosen-item state will want it back. */
+/* In use from #9: it is the tick on a chosen filter option. Was uncalled after
+   the term menu was removed. */
 export const CheckIcon = (p) => (
   <Icon {...p}>
     <path d="M4.5 10.5 8 14l7.5-8" />
+  </Icon>
+);
+
+/* The glyph on every Create and Add control in the app. A bare plus rather
+   than a plus-in-a-circle: the circle adds a second shape at 16px that reads
+   as a target to hit, and this always sits beside its own label. Arms stop at
+   4.5/15.5 like the rest of the family, so it keeps the 2px margin and lines
+   up optically with the chevrons. */
+export const PlusIcon = (p) => (
+  <Icon {...p}>
+    <path d="M10 4.5v11M4.5 10h11" />
   </Icon>
 );
 

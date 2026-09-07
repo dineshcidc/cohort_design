@@ -6,8 +6,9 @@
 | | |
 |---|---|
 | **Screen** | #7 Dashboard — Phase 1, section 1️⃣ |
-| **Status** | 🟡 Design mudinjuduchu, Dinesh sign-off pending |
-| **Designed** | 2026-09-04 (4 review rounds) |
+| **Status** | ✅ **SIGNED OFF — 2026-09-07, Dinesh.** Visual pass + keyboard pass + cross-screen data reconciliation ellaam done. |
+| **Designed** | 2026-09-04 (4 review rounds) · signed off 2026-09-07 |
+| **Sign-off-ku munnadi enna fix aachu** | Cohorts module build panra podhu **anju data defect** kandupidichadhu — keezhе §12 paakka. #7-oda **structure edhuvum maarala**; figures and oru table pattern mattum. |
 | **Code** | [`src/screens/dashboard/`](../../../src/screens/dashboard/) |
 | **Roadmap row** | [`DESIGN-ROADMAP.md`](../../../DESIGN-ROADMAP.md) → #7 |
 | **Source of scope** | `COMPLETE-PAGE-LIST.md` → **D1** (Dashboard) + **D2** (Needs Attention queue) |

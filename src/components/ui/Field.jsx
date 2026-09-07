@@ -1,0 +1,94 @@
+/* ----------------------------------------------------------------------------
+   Field — the label/hint wrapper, and the one place a form control's look is
+   decided
+
+   ── EMPTY AND FILLED LOOK DIFFERENT, ON PURPOSE ─────────────────────────
+   Dinesh's call at #11, and it earns its keep on a form with eight controls:
+   an admin filling this in should be able to see what is left to do without
+   reading a single label.
+
+     EMPTY   sunken — slate-25 ground, the soft hairline, placeholder in
+             ink-muted. Reads as a slot waiting for something.
+     FILLED  raised — white ground, the STRONG hairline, ink text at medium
+             weight. Reads as settled.
+
+   So a half-finished form is legible as a pattern of grey gaps in a column of
+   white, from across a desk.
+
+   ⚠️ THE DIFFERENCE IS NEVER COLOUR ALONE, and this is where a tinted-empty
+   pattern usually goes wrong: grey commonly signals DISABLED. Three things
+   keep these apart, and all three are needed —
+
+     · the border gets STRONGER when filled, not just the fill lighter, so the
+       change is visible in greyscale and to a colour-blind reader
+     · the text goes from ink-muted placeholder to ink at font-medium
+     · a genuinely disabled control drops to 45% opacity and loses its
+       pointer, which neither of these states does
+
+   There is precedent in the system rather than invention: the App Shell's
+   global search is a filled grey input by default, so "grey ground means an
+   empty input" is already vocabulary here.
+
+   ── WHY THE CLASSES LIVE IN A FUNCTION ──────────────────────────────────
+   `fieldClass` is shared by the text input, the number input, the date input
+   AND the custom Select's trigger button. A Select whose trigger is a pixel
+   off from the input beside it is the thing that makes a form look assembled
+   rather than designed — so there is exactly one definition and everything
+   reads from it.
+   -------------------------------------------------------------------------- */
+
+export function fieldClass({ filled, invalid = false, mono = false } = {}) {
+  return [
+    /* 44px. The design system's rule: 44 is for controls you FILL IN, 36 for
+       controls that act on content. This is the former. */
+    "block h-11 w-full rounded-field border px-3 text-left text-sm",
+    "transition-[color,background-color,border-color,box-shadow] duration-instant ease-out-soft",
+    mono ? "font-mono" : "",
+
+    invalid
+      ? "border-danger-500 bg-surface text-ink hover:border-danger-600"
+      : filled
+        ? "border-line-strong bg-surface font-medium text-ink hover:border-slate-400"
+        : "border-line bg-surface-sunk text-ink-muted hover:border-line-strong hover:bg-surface",
+
+    "focus:border-action focus:bg-surface focus:shadow-focus-ring focus:outline-none",
+    "focus-visible:outline-none",
+    "disabled:cursor-not-allowed disabled:opacity-45",
+  ].join(" ");
+}
+
+export default function Field({
+  label,
+  hint,
+  htmlFor,
+  required = false,
+  /* Shown instead of `hint` when set, in danger tone. Errors replace guidance
+     rather than stacking under it — two lines of small text below a control,
+     one of them wrong, is how people miss the one that matters. */
+  error,
+  children,
+  className = "",
+}) {
+  return (
+    <div className={["min-w-0", className].join(" ")}>
+      <label htmlFor={htmlFor} className="block text-label text-ink-2">
+        {label}
+        {required && (
+          <span className="ml-0.5 text-danger-500" aria-hidden="true">
+            *
+          </span>
+        )}
+        {/* The asterisk is decorative; the input carries `required` for
+            assistive tech. Announcing "star" on every label is noise. */}
+      </label>
+
+      <div className="mt-1.5">{children}</div>
+
+      {error ? (
+        <p className="mt-1.5 text-data text-danger-600">{error}</p>
+      ) : hint ? (
+        <p className="mt-1.5 text-data text-ink-muted">{hint}</p>
+      ) : null}
+    </div>
+  );
+}

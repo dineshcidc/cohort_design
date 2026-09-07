@@ -1,0 +1,690 @@
+import { useMemo, useState } from "react";
+import Breadcrumbs from "../../components/ui/Breadcrumbs";
+import Button from "../../components/ui/Button";
+import Select from "../../components/ui/Select";
+import CohortIdentity from "../../components/cohort/CohortIdentity";
+import MembershipMarker from "../../components/cohort/MembershipMarker";
+import { ChevronDownIcon } from "../../components/icons";
+import { STATUS_TOKENS } from "../dashboard/demoData";
+import { cohortById, COHORT_DETAIL, rosterFor } from "./demoData";
+import { addTerms, parseTerm, termLabel, termOptions } from "./terms";
+
+/* ============================================================================
+   ADVANCE COHORT TO NEXT SEMESTER — screen #12
+
+   🔥 THE SCREEN THIS MODULE EXISTS FOR. The client's current practice, from
+   their own workbook:
+
+     they RENAME the worksheet each term.  "1226 Sem 3" becomes "1226 Sem 4"
+
+   Renaming the container stores the cohort's position in the container's NAME,
+   so the previous term is overwritten rather than archived and a student's row
+   in the old sheet has no link to their row in the new one. That is the exact
+   mechanism by which their history is lost. This screen is the cure: position
+   becomes DATA, and advancing becomes a transition that APPENDS history
+   instead of a rename that destroys it.
+
+   ⚠️ A PAGE, NOT A MODAL. The page list says modal and it was built as one
+   first; changed 2026-09-07 on Dinesh's call, and the reason is stronger here
+   than it was for #11.
+
+   A modal earns its interruption when the decision is SHORT. This one is not:
+   a 36-student cohort produces four groups, a per-student control on every
+   contested row, an effective term, and an impact preview carrying the
+   fraction that goes into a regulatory submission. In a modal all of that
+   scrolls inside a box while the live counts and the impact — the two things
+   you are working against — scroll away with it.
+
+   As a page it gets what #11 got: the working list on the left, and a STICKY
+   ASIDE holding the counts, the impact and the commit. So the four numbers
+   re-add in front of you as you change dispositions, and "Semester 4 closes
+   34/36 = 94%" stays on screen while you decide the rows that produce it.
+
+   #13 Graduate went the same way, and this note used to claim it would stay a
+   modal because it was "short: a list of completions and an on-time flag".
+   That was wrong: 1226 RN graduates 28 students, each needing a completion date
+   and an on-time decision. Corrected when #13 was built.
+
+   ── DEFAULT IS "EVERYONE ADVANCES". ONLY EXCEPTIONS ARE TOUCHED. ────────
+   The client's own instinct, stated in their colour key and honoured
+   everywhere else in this design: active students stay plain, only exceptions
+   are marked. Applied to a form, a cohort of 36 should need three decisions,
+   not thirty-six — and nobody should scroll past 31 rows that need nothing to
+   reach the three that do. Hence the four groups, in this order:
+
+     1  NEEDS A DECISION   failed a nursing course, or carrying an unresolved
+                           Incomplete. Expanded, one control each.
+     2  NOT ADVANCING      already exited, or a withdrawal mid-flight.
+                           REPORTED, never chosen — see below.
+     3  JOINING            planned reinstatements, opt-in.
+     4  ADVANCING          everyone else. Collapsed, expandable to override.
+
+   ── THE DISPOSITIONS ARE ADVANCE OR REPEAT. NOTHING ELSE. ───────────────
+   The page list asks this screen to show "who advances, who repeats, who has
+   EXITED, and who joins as a reinstatement" — and the tense of the third one
+   is the design. Exiting is past tense: it already happened, through Flow 9.
+   So it is reported here, never chosen.
+
+   That boundary matters. Offering "Exit" as a disposition would let someone
+   withdraw a student from inside this screen with no effective date, no reason
+   and no impact preview — the four things every Flow 9 drawer exists to
+   capture. A withdrawal invented as a side effect of a term boundary is a
+   withdrawal nobody can audit.
+
+   Withdrawal-in-process is the interesting case and is also not a choice: you
+   cannot advance someone whose withdrawal is half-finished. It is listed under
+   NOT ADVANCING with the reason, and the answer is to finish or cancel that
+   withdrawal first (SC7), not to guess here.
+
+   ── DEFAULTS COME FROM THE CLIENT'S OWN LOGIC ───────────────────────────
+     Unsuccessful, NURSING course    → REPEATS. Their docs: a nursing failure
+                                       "breaks the cohort sequence; prompts the
+                                       repeat-or-exit decision".
+     Unsuccessful, ACADEMIC course   → ADVANCES. Tracked separately "because
+                                       the consequence differs" — an academic
+                                       course does not gate the nursing
+                                       sequence, and they are taken out of order.
+     Unresolved Incomplete           → ADVANCES, flagged. The `I` carries a
+                                       ~30-day deadline and may resolve after
+                                       the term boundary.
+     Active                          → ADVANCES.
+
+   All overridable. Defaults, not rules.
+
+   ── IT CLOSES A TERM, WHICH IS WHERE THE PROGRESSION RATE IS BORN ───────
+   Advancing does not only move the cohort forward — it CLOSES the term behind
+   it, and that is the moment Started / Ended / progression % for that semester
+   is recorded. Those three figures are the client's Program Data workbook, and
+   #10's Progress-by-semester tab reports them. So the impact preview shows the
+   fraction that will be written, not just the semester change: it is the one
+   number on this screen that ends up in a regulatory submission, and this is
+   the last moment a person can check it.
+   ========================================================================= */
+
+/* One place decides what a status means at a term boundary, so the groups, the
+   counts and the impact preview cannot disagree about a student. */
+const RULES = {
+  active: { group: "advancing", disposition: "advance" },
+  incomplete: { group: "decide", disposition: "advance" },
+  nursing: { group: "decide", disposition: "repeat" },
+  academic: { group: "decide", disposition: "advance" },
+  withdrawing: {
+    group: "blocked",
+    reason: "Withdrawal in process — finish or cancel it first",
+  },
+  withdrew: { group: "gone", reason: "Withdrew" },
+  optedtemp: { group: "gone", reason: "Opted out — temporarily" },
+  optedperm: { group: "gone", reason: "Opted out — permanently" },
+};
+
+const ruleFor = (status) => RULES[status] ?? RULES.active;
+
+const TERM_OPTIONS = termOptions().map((t) => ({
+  value: termLabel(t),
+  label: t.season,
+  group: String(t.year),
+}));
+
+function StatusChip({ status }) {
+  const token = STATUS_TOKENS[status];
+  if (!token) return null;
+  return (
+    <span
+      data-status={status}
+      className={[
+        "inline-flex w-fit shrink-0 items-center rounded-sm border-l-2 py-0.5 pl-1.5 pr-1.5 text-label",
+        token.border,
+        token.fill,
+        token.text,
+      ].join(" ")}
+    >
+      {token.label}
+    </span>
+  );
+}
+
+/* Two options, inline, 32px. A Select would hide behind a click what a glance
+   already shows — and these rows are read down a column, so the chosen value
+   has to be visible without opening anything. */
+function Disposition({ value, onChange, nextSemester }) {
+  const OPTIONS = [
+    { key: "advance", label: `Sem ${nextSemester}` },
+    { key: "repeat", label: "Repeats" },
+  ];
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Disposition"
+      className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-field bg-surface-alt p-0.5"
+    >
+      {OPTIONS.map((o) => {
+        const on = value === o.key;
+        return (
+          <button
+            key={o.key}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(o.key)}
+            className={[
+              "h-7 whitespace-nowrap rounded-[5px] px-2.5 text-data",
+              "transition-colors duration-quick ease-out-soft",
+              on
+                ? "border border-line bg-surface font-medium text-ink shadow-field"
+                : "border border-transparent text-ink-muted hover:text-ink",
+            ].join(" ")}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Row({ student, children }) {
+  return (
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2.5">
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-sm font-medium text-ink">{student.name}</span>
+          <span className="font-mono text-data text-ink-muted">{student.id}</span>
+        </span>
+        {student.note && (
+          <span className="mt-0.5 block font-mono text-data text-ink-muted">
+            {student.note}
+          </span>
+        )}
+      </span>
+      {children}
+    </li>
+  );
+}
+
+function Group({ title, count, tone, children, collapsible = false, note }) {
+  const [open, setOpen] = useState(!collapsible);
+
+  return (
+    <section className="min-w-0 overflow-hidden rounded-lg border border-line bg-surface">
+      <header
+        className={[
+          "flex items-center gap-3 border-b px-5 py-3.5",
+          tone === "attention"
+            ? "border-warn-500/25 bg-warn-50"
+            : "border-line-soft bg-surface-sunk",
+        ].join(" ")}
+      >
+        <div className="min-w-0 flex-1">
+          <p
+            className={[
+              "text-h3",
+              tone === "attention" ? "text-warn-600" : "text-ink",
+            ].join(" ")}
+          >
+            {title}
+            <span className="ml-2 font-mono text-body font-normal text-ink-muted">
+              {count}
+            </span>
+          </p>
+          {note && (
+            <p className="mt-1 max-w-[74ch] text-sm text-ink-muted">{note}</p>
+          )}
+        </div>
+
+        {collapsible && (
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className={[
+              "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-label",
+              "text-action transition-colors duration-quick ease-out-soft",
+              "hover:bg-action-wash",
+            ].join(" ")}
+          >
+            {open ? "Hide" : "Review"}
+            <ChevronDownIcon size={13} className={open ? "rotate-180" : ""} />
+          </button>
+        )}
+      </header>
+
+      {open && children}
+    </section>
+  );
+}
+
+export default function AdvanceCohortPage({ cohortId }) {
+  const cohort = cohortById(cohortId);
+  const detail = cohort ? COHORT_DETAIL[cohort.id] : null;
+  const roster = useMemo(
+    () => (cohort && detail ? rosterFor(cohort) : []),
+    [cohort, detail],
+  );
+
+  const nextSemester = (cohort?.semester ?? 0) + 1;
+
+  /* The term this takes effect in, derived from the cohort's own intake plus
+     its current position — right without being typed, and editable because a
+     cohort advanced late is a real thing. */
+  const currentTerm = useMemo(() => {
+    const intake = parseTerm(detail?.intakeTerm);
+    return intake ? addTerms(intake, cohort.semester - 1) : null;
+  }, [detail, cohort]);
+
+  const [effective, setEffective] = useState(() =>
+    currentTerm ? termLabel(addTerms(currentTerm, 1)) : "",
+  );
+
+  /* Only CHANGED dispositions are stored. Holding all 36 would put the
+     defaults in two places — the rules table and a state object — and the two
+     would drift the first time a rule changed. */
+  const [overrides, setOverrides] = useState({});
+  const [joining, setJoining] = useState(() =>
+    Object.fromEntries((detail?.planned ?? []).map((p) => [p.name, true])),
+  );
+  const [saving, setSaving] = useState(false);
+
+  const groups = useMemo(() => {
+    const out = { decide: [], blocked: [], gone: [], advancing: [] };
+    for (const s of roster) {
+      const rule = ruleFor(s.status);
+      if (rule.group === "gone" || rule.group === "blocked") {
+        out[rule.group].push({ ...s, reason: rule.reason });
+      } else if (rule.group === "decide") {
+        out.decide.push(s);
+      } else {
+        out.advancing.push(s);
+      }
+    }
+    return out;
+  }, [roster]);
+
+  const dispositionOf = (s) => overrides[s.id] ?? ruleFor(s.status).disposition;
+
+  const counts = useMemo(() => {
+    let advance = 0;
+    let repeat = 0;
+    for (const s of [...groups.advancing, ...groups.decide]) {
+      if (dispositionOf(s) === "advance") advance += 1;
+      else repeat += 1;
+    }
+    return {
+      advance,
+      repeat,
+      notAdvancing: groups.blocked.length + groups.gone.length,
+      joins: Object.values(joining).filter(Boolean).length,
+    };
+  }, [groups, overrides, joining]);
+
+  if (!cohort || !detail) return <NotFound cohortId={cohortId} />;
+
+  const back = `#/cohorts/${cohort.id}`;
+
+  /* THE FIGURES THIS COMMIT WRITES INTO HISTORY.
+       started  everyone in the cohort when the term began
+       ended    everyone still in it at term end — advancing plus repeating.
+                The exited and mid-withdrawal students are the difference. */
+  const started = roster.length;
+  const ended = counts.advance + counts.repeat;
+  const progression = started > 0 ? Math.round((ended / started) * 100) : null;
+
+  function commit() {
+    setSaving(true);
+    window.setTimeout(() => {
+      /* Handed to the detail page through sessionStorage rather than a query
+         string. It is transient by nature — read once and cleared — and the
+         alternative would be six numbers encoded into a URL that a person
+         might then bookmark. */
+      try {
+        sessionStorage.setItem(
+          "easycohort:lastTransition",
+          JSON.stringify({
+            kind: "advance",
+            cohortId: cohort.id,
+            nextSemester,
+            effective,
+            advanced: counts.advance,
+            repeating: counts.repeat,
+            joined: counts.joins,
+            started,
+            ended,
+            progression,
+          }),
+        );
+      } catch {
+        /* Private browsing can refuse this. Losing the confirmation message is
+           survivable; failing the whole commit over it is not. */
+      }
+      setSaving(false);
+      window.location.hash = back;
+    }, 520);
+  }
+
+  const SUMMARY = [
+    { label: `To Semester ${nextSemester}`, value: counts.advance, strong: true },
+    { label: `Repeating Semester ${cohort.semester}`, value: counts.repeat },
+    { label: "Not advancing", value: counts.notAdvancing },
+    { label: "Joining", value: counts.joins },
+  ];
+
+  return (
+    <>
+      <div>
+        <Breadcrumbs
+          items={[
+            { label: "All cohorts", href: "#/cohorts" },
+            { label: `${cohort.code} ${cohort.program}`, href: back },
+            { label: `Advance to Semester ${nextSemester}` },
+          ]}
+        />
+
+        <h1 className="mt-3 text-h1 font-bold text-ink">
+          Advance to Semester {nextSemester}
+        </h1>
+        <div className="mt-1.5">
+          <CohortIdentity cohort={cohort} inline />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-shell xl:grid-cols-[minmax(0,1fr)_360px]">
+        {/* ── THE WORKING LIST ─────────────────────────────────────────── */}
+        <div className="flex min-w-0 flex-col gap-shell">
+          <section className="min-w-0 rounded-lg border border-line bg-surface p-5">
+            <label
+              htmlFor="effective-term"
+              className="block text-label text-ink-2"
+            >
+              Effective term
+            </label>
+            <div className="mt-1.5 max-w-xs">
+              <Select
+                id="effective-term"
+                value={effective}
+                onChange={setEffective}
+                options={TERM_OPTIONS}
+                placeholder="Choose a term…"
+              />
+            </div>
+            <p className="mt-1.5 text-data text-ink-muted">
+              {currentTerm ? (
+                <>Semester {cohort.semester} ran in {termLabel(currentTerm)}.</>
+              ) : (
+                <>The term this takes effect in.</>
+              )}
+            </p>
+          </section>
+
+          {groups.decide.length > 0 && (
+            <Group
+              title="Needs a decision"
+              count={groups.decide.length}
+              tone="attention"
+              note="Defaults follow the college's own rules — a failed nursing course repeats the semester, a failed academic one does not, because academic courses are taken out of order. Change any of them."
+            >
+              <ul className="divide-y divide-line-soft">
+                {groups.decide.map((s) => (
+                  <Row key={s.id} student={s}>
+                    <StatusChip status={s.status} />
+                    <Disposition
+                      value={dispositionOf(s)}
+                      nextSemester={nextSemester}
+                      onChange={(v) => setOverrides((o) => ({ ...o, [s.id]: v }))}
+                    />
+                  </Row>
+                ))}
+              </ul>
+            </Group>
+          )}
+
+          {(groups.blocked.length > 0 || groups.gone.length > 0) && (
+            <Group
+              title="Not advancing"
+              count={groups.blocked.length + groups.gone.length}
+              note="Already decided elsewhere, so there is nothing to choose here. A student part-way through a withdrawal has to have it finished or cancelled first."
+            >
+              <ul className="divide-y divide-line-soft">
+                {[...groups.blocked, ...groups.gone].map((s) => (
+                  <Row key={s.id} student={s}>
+                    <StatusChip status={s.status} />
+                    <span className="shrink-0 text-data text-ink-muted">
+                      {s.reason}
+                    </span>
+                  </Row>
+                ))}
+              </ul>
+            </Group>
+          )}
+
+          {(detail.planned ?? []).length > 0 && (
+            <Group
+              title="Joining as reinstatement"
+              count={(detail.planned ?? []).length}
+              note="Excluded from this cohort's completion rate — they count toward the cohort they originally started in. Opt each one in, because eligibility is decided by the Director of Nursing Programs and the Associate Dean."
+            >
+              <ul className="divide-y divide-line-soft">
+                {detail.planned.map((p) => (
+                  <li
+                    key={p.name}
+                    className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2.5"
+                  >
+                    <input
+                      type="checkbox"
+                      id={`join-${p.name}`}
+                      checked={!!joining[p.name]}
+                      onChange={() =>
+                        setJoining((j) => ({ ...j, [p.name]: !j[p.name] }))
+                      }
+                      className="size-4 shrink-0 rounded-sm border border-line-strong accent-azure-600"
+                    />
+                    <label
+                      htmlFor={`join-${p.name}`}
+                      className="min-w-0 flex-1 cursor-pointer"
+                    >
+                      <span className="block text-sm font-medium text-ink">
+                        {p.name}
+                      </span>
+                      <span className="mt-0.5 block text-data text-ink-muted">
+                        from {p.from} · entering Semester {p.entrySemester}
+                      </span>
+                    </label>
+
+                    <span
+                      className={[
+                        "shrink-0 rounded-sm px-2 py-0.5 text-label",
+                        p.testing === "Eligibility pending"
+                          ? "bg-warn-50 text-warn-600"
+                          : "bg-surface-alt text-ink-2",
+                      ].join(" ")}
+                    >
+                      {p.testing}
+                    </span>
+
+                    <MembershipMarker
+                      membership="reinstated"
+                      entrySemester={p.entrySemester}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Group>
+          )}
+
+          {/* Collapsed, and that is the point: 31 rows needing nothing should
+              not be scrolled past to reach the three that do. Still
+              reviewable — a default nobody can inspect is a default nobody can
+              trust. */}
+          <Group
+            title={`Advancing to Semester ${nextSemester}`}
+            count={
+              groups.advancing.filter((s) => dispositionOf(s) === "advance").length
+            }
+            collapsible
+            note="No exceptions on any of these. Expand to override."
+          >
+            <ul className="divide-y divide-line-soft">
+              {groups.advancing.map((s) => (
+                <Row key={s.id} student={s}>
+                  {s.membership === "reinstated" && (
+                    <MembershipMarker
+                      membership="reinstated"
+                      entrySemester={s.entrySemester}
+                    />
+                  )}
+                  <Disposition
+                    value={dispositionOf(s)}
+                    nextSemester={nextSemester}
+                    onChange={(v) => setOverrides((o) => ({ ...o, [s.id]: v }))}
+                  />
+                </Row>
+              ))}
+            </ul>
+          </Group>
+        </div>
+
+        {/* ── THE STICKY ASIDE ─────────────────────────────────────────────
+            The counts, the impact and the commit. This is what the page buys
+            over a modal: all three stay in front of you while you work through
+            the groups, so the four numbers re-add as you change a disposition
+            and the fraction being written never scrolls away. */}
+        <div className="min-w-0">
+          <div className="flex flex-col gap-shell xl:sticky xl:top-shell">
+            <section className="overflow-hidden rounded-lg border border-line bg-surface">
+              <p className="border-b border-line-soft px-5 py-3 text-micro uppercase text-ink-muted">
+                This transition
+              </p>
+
+              <dl className="divide-y divide-line-soft">
+                {SUMMARY.map((s) => (
+                  <div
+                    key={s.label}
+                    className="flex items-baseline justify-between gap-3 px-5 py-2.5"
+                  >
+                    <dt
+                      className={[
+                        "min-w-0 text-sm",
+                        s.strong ? "font-medium text-ink" : "text-ink-2",
+                      ].join(" ")}
+                    >
+                      {s.label}
+                    </dt>
+                    <dd
+                      className={[
+                        "shrink-0 font-mono",
+                        s.strong
+                          ? "text-h3 font-medium text-ink"
+                          : "text-body text-ink-2",
+                      ].join(" ")}
+                    >
+                      {s.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="border-t border-line bg-surface-sunk px-5 py-3.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="action"
+                    icon={null}
+                    disabled={!effective || ended === 0}
+                    loading={saving}
+                    loadingLabel="Advancing…"
+                    onClick={commit}
+                  >
+                    Advance {ended} students
+                  </Button>
+                  <Button
+                    variant="create"
+                    icon={null}
+                    onClick={() => (window.location.hash = back)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+
+                {/* Stated at the point of commit, not in a banner at the top.
+                    The client's world has no undo for this: a correction
+                    afterwards is a NEW event, never a reversal. */}
+                <p className="mt-2.5 text-data text-ink-muted">
+                  This cannot be undone. A correction afterwards is recorded as
+                  a new event.
+                </p>
+              </div>
+            </section>
+
+            {/* WHAT THIS WRITES. The semester change is the obvious half; the
+                fraction is the half that ends up in a regulatory submission,
+                and closing a term is what creates it. */}
+            <section className="rounded-lg border border-action-edge bg-action-wash px-5 py-4">
+              <p className="text-micro uppercase text-action">
+                What this will write
+              </p>
+
+              <dl className="mt-3 flex flex-col gap-2.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <dt className="text-sm text-ink-2">Cohort position</dt>
+                  <dd className="font-mono text-sm">
+                    <span className="text-ink-muted">Sem {cohort.semester}</span>
+                    <span className="mx-1.5 text-ink-faint">&rarr;</span>
+                    <span className="font-medium text-ink">
+                      Sem {nextSemester}
+                    </span>
+                  </dd>
+                </div>
+
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <dt className="text-sm text-ink-2">Roster next term</dt>
+                  <dd className="font-mono text-sm">
+                    <span className="text-ink-muted">{roster.length}</span>
+                    <span className="mx-1.5 text-ink-faint">&rarr;</span>
+                    <span className="font-medium text-ink">
+                      {ended + counts.joins}
+                    </span>
+                  </dd>
+                </div>
+
+                <div className="border-t border-action-edge pt-2.5">
+                  <dt className="text-sm font-medium text-ink">
+                    Semester {cohort.semester} closes
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm text-ink">
+                    started <span className="font-medium">{started}</span> ·
+                    ended <span className="font-medium">{ended}</span> ·{" "}
+                    <span className="text-h3 font-medium">{progression}%</span>
+                  </dd>
+                  <dd className="mt-1 text-data text-ink-muted">
+                    Recorded permanently. This is the term progression rate —
+                    not the programme completion rate, which is measured
+                    against the census intake of{" "}
+                    <span className="font-mono">{cohort.census}</span> and only
+                    settles at graduation.
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function NotFound({ cohortId }) {
+  return (
+    <div className="flex flex-col items-center rounded-lg border border-line bg-surface px-5 py-16 text-center">
+      <p className="text-h3 text-ink">That cohort could not be found</p>
+      <p className="mt-1.5 max-w-sm text-sm text-ink-muted">
+        Nothing matches <span className="font-mono text-ink-2">{cohortId}</span>.
+      </p>
+      <Button
+        variant="create"
+        icon={null}
+        className="mt-5"
+        onClick={() => (window.location.hash = "#/cohorts")}
+      >
+        Back to all cohorts
+      </Button>
+    </div>
+  );
+}

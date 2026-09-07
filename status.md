@@ -52,77 +52,63 @@ One entry per working day. Newest day at the top.
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
-| **Phase 1 scope** | **59 screens** · 4 done (#1–3 Auth, #6 App Shell) · **#7 Dashboard built, 🟡 awaiting sign-off** · 9 deferred to Phase 2 |
-| **App state** | Design system + Auth (#1–3) + App Shell (#6) + **Dashboard (#7)** built and compiling. Hash routing across all sections; sections not yet designed are empty by design. |
+| **Phase 1 scope** | **59 screens** · **12 done** — #1–3 Auth, #6 App Shell, ✅ **#7 Dashboard (signed off)**, ✅ **#9–14 Cohorts**, ✅ **#15 Students List** · 9 deferred to Phase 2 |
+| **App state** | Design system + Auth (#1–3) + App Shell (#6) + **Dashboard (#7)** + **all of Cohorts (#9–14)** + **Students List (#15)** built and compiling. Hash routing carries five parameterised routes; **a real router is now owed** — #16 makes it the fourth hand-parsed path. Sections not yet designed are still empty by design. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | **#8 only.** Client **Q1–Q4** are genuinely blocking the Progression Tracker. Everything else — including all of Cohorts — is designable. |
+| **Blocked on** | **#8 only, and now by ONE thing** — the **course list** (Q4, answered *"Will send"*, never received). Q1–Q3 settled what a grade cell holds. Also open: **#10 Progress-by-semester tab** waits on client Q14–Q16, sent 2026-09-07. |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### 🗣️ Discuss **#9 Cohorts List** — talk it through BEFORE designing.
+> ### 🔥 #16 Student Profile — Overview + Timeline tab.
 >
-> Dinesh's explicit instruction, restated at the close of Day 5: **#8 is
-> skipped, we start the Cohorts menu, and the discussion comes before the
-> design.** Do not open an editor first.
+> **Idhu thaan page list *"the heart of the product"* nu solradhu.** Timeline
+> tab-la thaan *"never lose history"* kannuku theriyum — student-oda **muzhu
+> dated payanam**, original cohort · current cohort · graduating cohort moonum
+> **permanent-aa link** aagi.
 >
-> ✅ **The palette work is DONE and is not a blocker.** Day 5 swapped teal →
-> Azure Blue across every screen, converted the neutrals to cool, renamed
-> `sand-*` → `slate-*`, and updated every doc. It went to the client for
-> confirmation; **that answer is not needed to start #9.** Do not re-open the
-> palette tomorrow — if the client asks for changes they land on tokens in
-> `src/index.css`, and the screens do not move.
+> ⚠️ **#65 Audit Log defer aachu**, so indha Timeline thaan app-la history
+> theriyura **ottha idam**.
 >
-> **Why we are at #9 and not #8** — settled on Day 4, do not re-litigate:
-> **#8 Progression Tracker is skipped, not delayed by choice.** Client
-> **Q1–Q4** decide what a single grade cell holds — letter vs percentage, what
-> the asterisk means, whether a repeat overwrites, and the real course list.
-> The cell is the atom the whole 40+ column grid is built from, so designing
-> around a guess means rebuilding it when the answers land. The questions went
-> out 2026-09-03; answers were expected 2026-09-04 and **had not arrived** by
-> the close of Day 4.
+> **Moonu tab, aana rendu mattum ippo:**
 >
-> **Why Cohorts is safe** — the Day 3 rule holds: *structural unknowns block
-> design, content unknowns do not.* Every structural fact #9–14 needs is
-> settled. The one open content item is **Q13** (NCLEX tested/passed), which
-> lands on #10's overview and #13's graduate flow — design the place for it and
-> gate it behind a flag, exactly as the Dashboard already does with
-> `PENDING_Q13_LICENSURE`.
+> | Tab | Nilai |
+> |---|---|
+> | **Overview** | ✅ Design pannalaam |
+> | **Timeline & Cohort History** 🔥 | ✅ Design pannalaam — **idhu thaan main** |
+> | **Course & Grade Progress** | ⛔ **Course list venum** (Q4) — #8-oda adhē blocker |
+> | ~~Post-graduation Outcomes~~ | ⏸️ #19–24-oda defer aachu |
+>
+> **Route:** `#/students/<id>` — #10 pola (`#/cohorts/<id>/<tab>`).
+> ⚠️ Idhu **naalaavadhu** hand-parsed route. App.jsx-la ezhudhi irukku:
+> *"a fourth hand-parsed path is the point at which this stops being cheaper
+> than a dependency."* So **real router pathi mudivu pannanum**.
+>
+> **#15-la ippo dead-end irukku** — row click pannaa `#/students`-ku thirumbudhu.
+> #16 mudinjaa antha link correct aagum.
 
-**The Cohorts menu — what is already settled going in (#9–14)**
+**Ippo enna nilai — oru glance**
 
-| Screen | The structural fact that is already decided |
+| | |
 |---|---|
-| **#9 Cohorts List** | Identity is the code — `0825`, `1226` — **MMYY of expected graduation**. ⚠️ The code alone is **not** an identifier: an RN and a PN cohort can both be `1226`, so programme can never be dropped to save a column. |
-| **#10 Cohort Detail** | Overview · Roster · Progress by semester. Roster **must** distinguish original intake from **reinstated joiners** — the ACEN formula depends on it permanently. |
-| **#11 Create / Edit Cohort** | Carries the frozen **census-date headcount**. |
-| **#12 Advance to Next Semester** | 🔥 The button that replaces their worksheet-renaming ritual. |
-| **#13 Graduate Cohort** | 🔴 Must capture **on-time vs late** — the ONLY place it is captured since #19–24 were deferred, and it cannot be derived afterwards. |
-| **#14 Add Students to Cohort** | As original intake, **or** as reinstated joiners entering mid-programme. |
+| ✅ **#7 Dashboard** | Signed off 2026-09-07 |
+| ✅ **#9–14 Cohorts** | Aaru screen-um build aachu |
+| ✅ **#15 Students List** | Build aachu — 251 student, anju lens |
+| ⏸️ **#10 Progress by semester** | Client **Q14–Q16** kaathirukku |
+| ⛔ **#8 Progression Tracker** | **Course list** mattum thevai (Q4) |
+| ⏭️ **Adutha** | **#16 Overview + Timeline** → #17 → #18 |
 
-**A head start already exists.** The Dashboard's `CohortsInFlight` is literally
-this menu's index page, and `src/screens/dashboard/demoData.js` already holds
-real cohort shapes — six cohorts, two sites (Martin · Bibb), three programmes
-(RN 5 sem · PN 3 · Transition 2–3), the shared-code case, and per-cohort
-student and exception counts. **Reuse it; do not invent a second set of demo
-cohorts that disagrees with the Dashboard.**
+**Students module-oda adutha order** *(S1–S4 decide aachu)*
 
-⚠️ **#7 is still not signed off — and the visual review found something.**
+| Step | Screen | Kurippu |
+|---|---|---|
+| 1 | ~~🅓 Student identity chip~~ | ✅ Aachu |
+| 2 | ~~#15 Students List~~ | ✅ Aachu |
+| 3 | **#16 Overview + Timeline** 🔥 | **Ippo idhu** |
+| 4 | **#17 Add / Edit Student** | **PAGE** (S1) — #11 pola |
+| 5 | **#18 Drawer shell + 12 event** | Periyadhu. `Drawer` primitive already irukku |
+| 6 | **#16 Course & Grade Progress** | ⛔ Course list vandha pinnadi |
 
-The **visual pass at 1280 / 1024 is now DONE** (Day 5, during the palette
-change). Dinesh's explicit sign-off is still outstanding, and there is now one
-open item to decide first:
-
-> 🟠 **At 1024 with the rail open, `Cohorts in flight` wraps badly.** Main is
-> 696px against the table's `min-w-[680px]`; `table-fixed` splits six equal
-> columns at ~113px each, and **"5 of 5" breaks across three lines**, as does
-> "Advance to Sem 4". Nothing clips or overflows — Day 4's arithmetic was right
-> that it *fits* — but fitting and reading well are different things.
->
-> **Pre-existing and identical in teal; not a palette bug.** Recommendation:
-> decide it inside #9's discussion rather than patching now, since #9's table
-> will set the pattern for every list after it. **Dinesh's call.**
-
-**To run the app:** `npm run dev` — no background server is running. It comes up on **5173**, or 5174 if that is taken.
+**To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
 
 **Start-here documents**
 
@@ -139,6 +125,191 @@ open item to decide first:
 | [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material + our understanding of each of the 4 topics |
 
 ---
+
+# 📅 2026-09-07 (Day 6)
+
+> Periya naal. Client-oda badhil vandhadhu, and **Cohorts module muzhukka build
+> aachu** — aaru screen. Plus #7 sign-off.
+
+### ✅ Completed today
+
+**1. Client Q1–Q12 badhil vandhadhu — `ENGLISH-QUESTIONS.md` clean pannachu.**
+File-la duplicate irundhadhu: namma 12 question, apparam client-oda
+documentation-la adhē question thirumba. Ippo structure —
+**Answered (Q1–Q12) → Pending (P1–P3) → Ready to send (Q14–Q17) → Summary.**
+Client answers **verbatim** quote pannachu, so file evidence-aa quotable-aa
+irukku. ⚠️ **Q13-ku badhil illa** — 13-la adhu mattum.
+
+**2. Cohorts flow contract ezhudhi, apparam AARU SCREEN-UM BUILD PANNACHU.**
+`docs/07-pages-explanation/Cohorts/COHORTS.md` — Tanglish, **design-ku
+munnadi** ezhudhinadhu (idhu antha folder-oda rule-ku vittiyaasam, and yen nu
+folder README-la ezhudhirukken). D1–D4 decide aachu. Apparam build:
+
+| # | Screen | Mukkiyamaana design decision |
+|---|---|---|
+| **9** | Cohorts List | **4-part identity chip** (D3) · status oru **lens**, dropdown illa · measure column lens-oda **maarudhu** (Progression / Completion) · **D4 table pattern** |
+| **10** | Cohort Detail | Overview + Roster · **tab URL-la** · **3 tab** (D1) · membership/status **rendu column** · roster-la arithmetic line |
+| **11** | Create / Edit | **PAGE** · cohort code **derive** aagudhu, type panna maattom · **collision detection** · census = **stored**, roster-la irundhu count panna maattom |
+| **12** | Advance | **PAGE** · **naalu group** (36 student-ku moonu decision) · **Advance/Repeat mattum** · term close-la **progression % ezhudhudhu** |
+| **13** | Graduate | **PAGE** · **on-time vs late per student** · **completion rate visual anchor** · academic failure inga block pannudhu, #12-la illa |
+| **14** | Add Students | Drawer · **rendu vaasal** · **candidate list door-oda maarudhu** · census past-aa irundhaa warn, block illa |
+
+**3. ✅ #7 Dashboard SIGN OFF aachu** — aana adhukku munnadi **anju data defect**
+fix pannachu (keezhе paakka). #7-oda **structure edhuvum maarala**; figures,
+oru table pattern, and oru shared component mattum.
+
+**4. Documentation sync.** COHORTS.md (modal→page, `✅ Designed`, **build log**),
+DESIGN-ROADMAP.md (rows 7 and 9–14 muzhusaa ezhudhachu), DASHBOARD.md
+(sign-off + reconciliation), status.md (idhu).
+
+### 🪤 Kandupidicha DEFECT — ellaam silent-aa ship aagirukkum
+
+| Enna thappu | Eppadi kandupidichadhu |
+|---|---|
+| Dashboard `"3 graduate in December"`, aana `Graduate` milestone **rendu** mattum | #9 adhē array-la irundhu **sondha** summary line derive panradhaala |
+| **Moonu cohort-oda semester number** code-oda match aagala — `0527-rn` sem 3-la irundhu Spring 2027-la graduate aaga **mudiyaadhu** | #11-oda term arithmetic |
+| **Mobility length** — RN-oda 5 semester Mobility cohort-ku apply aachu, so code `1225` nu vandhadhu (`0525` venum) | Code derivation **round-trip test** |
+| `0527-tr`-la **phantom `withdrew`** (roster-la Priya `optedtemp`), and **exit-a active exception-aa** ennirundhadhu | Breakdown-a roster-oda cross-check pannadhula |
+| Graduated cohort-ku `COHORT_DETAIL` entry illa → #9-la click pannaa **"not found"** | Route audit |
+| `1227-rn` roster-la **naalu student rendu thadava** (42 student, 36 name pool) | Duplicate check |
+| Dashboard census total `172`, aana per-cohort sum **175** | Cross-screen sum audit |
+| **Needs Attention-la naalu row thappu** — roster-la illaadha per (`Jordan Kessler`), `Marcus Teague`-a Incomplete-aa kaamichadhu (aana avar **withdrew**), thappaana count, illaadha cohort (`0825 RN`) | Roster-oda **full reconciliation** |
+| 🔧 `token.edge.replace("bg-","border-")` — **runtime-la class name build panradhu** | Tailwind v4 **source text** scan pannudhu, so antha class **emit aagaadhu** — error-um varaadhu. Colourless status chip ship aagirukkum. `STATUS_TOKENS`-la **anju literal class** aa maathachu |
+
+⚠️ **Dana Whitfield oru defect illa.** Feed-la `status: "reinstated"` = **event**;
+roster-la `membership: "reinstated"` + `status: "active"` = **ippo nilai**.
+Rendum correct — namma **check** thaan thappu. Comment podachu, so yaarum
+"fix" panna maattaanga.
+
+### 🔑 Decisions made
+
+| # | Decision |
+|---|---|
+| **D1** | #10 → **3 tab**. Planned reinstatements = Roster-la **panel** |
+| **D2** | `COHORTS_IN_FLIGHT` **extend**, fork illa (+track, sitting, census, progression, status) |
+| **D3** | Identity chip = **naalu pakuthi**. Client Q5 5-aavadha kondu poidhu (A/B = site) |
+| **D4** | `table-fixed` **poidhu** → content-driven + `overflow-x`. Day 5-oda **1024 item close aachu** |
+| 🆕 | **#11/#12/#13 modal illa, PAGE.** `Modal.jsx` delete (consumer illa) |
+| 🆕 | **Native `<select>` poidhu** → custom `Select` (ARIA combobox · typeahead · 2-line option) |
+| 🆕 | **Empty ≠ Filled input** — sunken vs raised. **Border-um maarudhu**, colour mattum illa |
+| 🆕 | **Create/Add button** = light azure 36px + `+` icon. Button-ku **moonu variant** |
+| 🆕 | **UI-la client question number koodaadhu** — adhu project artefact, client-ku confusion |
+| 🆕 | **Mobility = thani cohort record** (denominator logic). Q17-la confirm ketkurom |
+| 🆕 | Term model: **Spring → Summer → Fall**, code = grad term-oda month (05/08/12). Client-oda **naalu block-la verify aachu** |
+
+### ✅ Completed today — RENDAAVADHU PAKUTHI (adhē naal, later session)
+
+**5. 🎓 Tamil-la teaching file moonu ezhudhachu.**
+Dinesh-oda request: dev team kekkura kelvi-kku badhil venum.
+
+| File | Enna |
+|---|---|
+| `Cohorts/DineshExplain.md` | #9 · #10 · #14 · #11 — vocabulary mudhalla, apparam page by page |
+| `Cohorts/AdvanceExplain.md` | #12 mattum, `0527 RN` example vachu |
+| `Cohorts/GraduateExplain.md` | #13 mattum, `1226 RN` example vachu |
+
+⚠️ **Mudhal draft romba periyaa irundhadhu** (#9-ku 667 line) — Dinesh
+*"very difficult to remember"* nu sonnaar, so **152 line-aa** thirumba
+ezhudhachu. Adhē pola #12-um 427 → 252. **Padikka mudiyaadha document oru
+document illa.**
+
+Antha rendu file-la vilakkina periya confusion:
+- **#12:** list page-la `4 exception`, aana Advance page-la `3 + 2` — antha
+  4 per **rendu group-aa** pirikkum, and **Marcus (already poitaar) exception-la
+  seraadhu aana Not advancing-la varuvaar**
+- **#13:** `28 per graduate aaguraanga, aana rate 26/34` — reinstated 2 per
+  **seraadhu**
+
+**6. 📤 Q14–Q17 client-ku A/B format-la thirumba ezhudhachu.**
+Mudhal draft open question-aa irundhadhu, and Q16 **anju line** — *"always…
+and never…"* nu rendu negative-oda. Ippo **ovvondrukkum rendu option**, so
+badhil `1 = B, 2 = A, 3 = A, 4 = A` nu **naalu character**.
+
+**7. 🗣️ Students module flow discuss pannachu, S1–S4 decide aachu.**
+
+**8. ✅ 🅓 StudentIdentity + #15 Students List BUILD AACHU.**
+
+| | |
+|---|---|
+| **🅓 StudentIdentity** | Moonaavadhu shared primitive. Name + ID. **List-la surname mudhalla** (`Achebe, Ferdinand`), title-la natural order |
+| **#15 Students List** | **251 student** · **anju lens** counts-oda · search name AND id · naalu filter chip · D4 table pattern |
+
+**9. 🎨 Filter bar layout correction — #9 and #15 rendu-lum** (Dinesh-oda call).
+Result-count text (`158 students`) neekkiyaachu — antha number **tab-la
+already** irukku. And **lens idadhu ஓரம், search + filter valadhu ஓரம்**.
+#9-oda lens-la **counts serthaachu** mudhalla, illaati antha number
+poyirukkum.
+
+---
+
+### 🪤 Kandupidicha DEFECT — rendaavadhu pakuthi
+
+| Enna thappu | Eppadi kandupidichadhu |
+|---|---|
+| 🔴 **Onnē per ONBADHU thadava** — filler name pool **pathu cohort-kum share** aagirundhadhu, so `Ferdinand Achebe` onbadhu cohort-la | #15 thaan **ella 251 per-aiyum** onnaa list panra mudhal screen. #10 oru cohort mattum kaamikkum, so moonu screen-ku **maranthu poirundhadhu** |
+| 🔴 **Rendu student, ottha ID** — `Marcus Teague` (0527 RN) and `Amara Whitlock` (0527 PN) **rendum `274100`**. ID per-cohort index-la irundhadhu | Duplicate check |
+| 🔴 **Marcus Teague RENDU per-aa irundhaar** — reinstatement pool-la oru id, roster-la innoru id | Cross-check pannadhula. Ippo **roster-la irundhu derive** aagum |
+| 🔴 **Dashboard `Active students 160`** — adhu **roster size**. Marcus (withdrew) and Priya (opted out) rendum roster-la irukkaanga (**correct** — history azhikka koodaadhu), aana **active illa** | #15-oda Active lens **158** nu vandhadhu. → Dashboard-um **158**-aa correct aachu |
+| 🟠 **`withdrawing`-a reinstatement pool-la** vachirundhen | **Innum veLiyе pogala** — reinstate panna mudiyaadhu. #12-um adhē kaaranathula advance panna maattadhu |
+| 🟠 **Rendu student endha lens-lum illa** — Georgia and Perpetua, demo-ku veLiyе irukkura cohort-la irundhu ponavanga | Coverage check. Ippo kadaisi lens **subtraction-la** define aagum, so **gap varave mudiyaadhu** |
+| 🟠 **Ettu per ottha surname** (`Achebe`) — 31 surname-ku 239 student | #15 surname order-la sort aagum, so mudhal aaru row-um "Achebe". Ippo **47 surname**, max 5 per |
+
+> 💡 **Ovvoru defect-um oru pattern kaamikkudhu:** oru screen **thaniyaa**
+> paakkumbodhu correct-aa theriyum, aana **ellaathaiyum onnaa** paakkura
+> mudhal screen antha thappa kandupidikkum. #9 Dashboard-oda thappa
+> kandupidichadhu, #15 roster-oda thappa kandupidichadhu.
+
+---
+
+### 🔑 Decisions made — rendaavadhu pakuthi
+
+| # | Decision |
+|---|---|
+| **S1** | **#17 Add/Edit Student = PAGE**, modal illa. #11-oda adhē shape (~8 field) |
+| **S2** | **#18 launch #16-la and #8-la mattum.** #10-oda roster profile-ku link pannum, write drawer thirakka koodaadhu — illaati onnē action moonu edathula |
+| **S3** | **#18 = oru shell + 12 config.** Pandhrendu thani design drift aagidum |
+| **S4** | **#15-ku status lens**, #9 pola. Default **Active** |
+| 🆕 | **Filter bar: lens idadhu, tools valadhu.** Result-count text neekkiyaachu — count **tab-la**. #9-lum #15-lum onnē |
+| 🆕 | **Student name: list-la surname mudhalla.** Surname-la sort aagum list-a natural order-la kaamichaa **sort aagaadhadhu pola** theriyum |
+| 🆕 | **Student ID + name GLOBAL-aa unique.** Rendu coprime pool (30 first · 47 surname) combine aagum, global counter vachu. Per-cohort index thaan mudhal thappu |
+| 🆕 | **#15-la pagination illa.** Client-oda sheet oru neenda scroll, Ctrl-F thaan avanga thedura vazhi. Lens + search visible set-a chinnadhaa vaikkum. Aayiram aanaa **virtualisation**, page illa |
+| 🆕 | **`In exception` = `Active`-oda SUBSET**, sibling illa. Incomplete vachirukkuravar innum cohort-la irukkaar. Partition = Active + Graduated + No cohort = 251 |
+
+### ⏭️ Next up
+
+1. 🔥 **#16 Student Profile — Overview + Timeline.** Page list *"the heart of the product"* nu solradhu. **#65 Audit Log defer aana pinnadi, history theriyura ottha idam idhu.** #15-oda dead-end link-um close aagum. Route `#/students/<id>`.
+2. **#17 Add / Edit Student** — **PAGE** (S1), #11-oda adhē shape.
+3. **#18 Drawer shell + 12 event** — periyadhu, aana `Drawer` primitive already irukku. Shell mudhalla, apparam 12 config (S3).
+4. **#16 Course & Grade Progress** — ⛔ course list vandha pinnadi. Q3 (rendu attempt), Q2 (asterisk = not required), Q7 (exam-la complete) moonum indha tab-la varum.
+5. **#8 Progression Tracker** — course list vandha udanē **queue-a jump pannum**. Hero screen, nav position #2.
+6. **#10 Progress by semester** — Q14–Q16 badhil vandha udanē. **Araikkaal screen** velai.
+7. **Print roster** — #10-oda ⋯ menu-la ippo inert. `index.css`-la **full `@media print` block already irukku**, and docs *"stated requirement, not a nicety"* nu solludhu.
+
+✅ **Mudinjadhu:** Tamil teaching file moonu (`DineshExplain` · `AdvanceExplain` ·
+`GraduateExplain`) · 🅓 StudentIdentity · #15 Students List.
+
+### ⏸️ Pending / blocked
+
+| | |
+|---|---|
+| 📤 **Q14–Q17 client-ku** | 2026-09-07-la Dinesh anuppuraar. **A/B format** — badhil oru letter mattum. **Q14–Q16 #10 Progress tab-a block pannudhu** |
+| ⛔ **Q4 course list** | *"Will send"*, innum varala. **#8-ku idhu mattum thevai** |
+| 🟡 **Q13 NCLEX** | 13-la ottha badhil illaadha question. `PENDING_Q13_LICENSURE`-ku pinnadi gated |
+| 🟡 **Q9b landing screen** | Badhil illa. Q9 "same access" sonnadhaala per-role logic illa — Dashboard default |
+| ❓ **PM: `cohort_status` enum** | #9-oda lens placeholder-la odudhu |
+| ❓ **PM: `census_date` field** | Schema-la **illa**. **#11-oda mukkiya field.** Day 3-la irundhu open |
+| ❓ **PM: `SITES` table** | Q5-la Martin/Bibb confirm aachu, aana table illa |
+| ❓ **PM: `track` / `sitting` field** | `COHORTS`-la irukkaa nu theriyala |
+| ❓ **PM: programme length versioned-aa?** | #13-oda on-time default-ku |
+| 🧹 **`--color-field` / `--color-field-line`** | Innum duplicate. `Field.jsx` ippo `surface-sunk` use pannudhu, so fold panna innum easy |
+| 🔜 **Real router** | **Anju** hand-parsed route aachu (`/cohorts/new` · `/edit` · `/advance` · `/graduate` · `/cohorts/<id>`). **#16 aarum.** App.jsx-la namma ezhudhi irukkurom: *"a fourth hand-parsed path is the point at which this stops being cheaper than a dependency."* 👉 **Naalaiku #16-ku munnadi idha mudivu pannanum** |
+| 🚧 **Demo-la persistence illa** | #12/#13/#11-oda commit **save aagaadhu**. #14 mattum page state-la roster-a valarkkum. UI-la **theliva solludhu** |
+| 🔗 **#15-la dead-end link** | Row click pannaa `#/students`-ku thirumbudhu. **#16 mudinjaa correct aagum** |
+| 🔘 **Inert button** | #15-oda `Add student` (#17 venum) · #10-oda ⋯ menu-la *Open in Tracker* (#8 venum) and *Print roster* |
+| 🔴 **Client-ku kaamikkura munnadi** | `DEMO_ALWAYS_SUCCEEDS` off pannanum (`LoginPage.jsx`) · hotlinked Unsplash photo maathanum |
+
+---
+
 
 # 📅 2026-09-04 (Day 5 — second session, same date)
 
