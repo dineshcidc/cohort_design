@@ -61,9 +61,25 @@ One entry per working day. Newest day at the top.
 
 > ### 🔥 #8 PROGRESSION TRACKER — the heart of the app.
 >
-> **Ippo idhu thaan mudhal velai.** Innaikku varaikkum block-la irundhadhu —
-> course list illa. **2026-09-08-la vandhuduchu**, and padhichu cross-check
-> pannachu ([`COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md)).
+> ### ⚠️ MUDHALLA **PеCHCHU**, DESIGN ILLA.
+>
+> **Dinesh-oda kelvi (2026-09-08 day close):** *"tomorrow we start on discuss
+> on for progression tracker menu first."* So Day 8 **discussion-la**
+> aarambikkum — Claude **design panna aarambikka koodaadhu** Dinesh
+> *"design start pannu"* nu solra varaikkum.
+>
+> **Pеsa vேndiya vishayam — naanku:**
+>
+> | # | Kelvi | Yen mukkiyam |
+> |---|---|---|
+> | 1 | **Oru neram oru cohort-aa, illa niraya cohort-aa?** | Idhu grid-oda alave maathum |
+> | 2 | **Semester group** — ellaam onnaa, illa oru semester mattum? | 14 column vs 4 column |
+> | 3 | **Cell edit** — inline keyboard-aa, bulk mode-aa, rendum-aa? | Page list **rendum** kேkkudhu |
+> | 4 | **Print view** — enna print aagum? | Client **print pannuvaanga**, stated requirement |
+>
+> **Innaikku varaikkum block-la irundhadhu** — course list illa.
+> **2026-09-08-la vandhuduchu**, and padhichu cross-check pannachu
+> ([`COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md)).
 >
 > **Grid-oda alavu MAARIDUCHU** — page list *"40+ course column"* nu sonnadhu.
 > Nija number:
@@ -102,8 +118,10 @@ One entry per working day. Newest day at the top.
 | ✅ **#7 Dashboard** | Signed off 2026-09-07 |
 | ✅ **#9–14 Cohorts** | **MUZHUSAA MUDINJUDUCHU** — #10 Progress tab 2026-09-08 |
 | ✅ **#15–18 Students** | **MUZHUSAA MUDINJUDUCHU** — 2026-09-08 |
-| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker** — unblock aachu |
+| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker** — ⚠️ **mudhalla PеCHCHU**, design illa |
 | 📤 **Client-kitta** | **Aaru kelvi** (2026-09-08 batch) — edhuvum block pannala |
+| 🎓 **Explain file** | Cohorts 3 + Students 3 — [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) |
+| ❓ **Oru mudivu pending** | `No cohort` tab-oda **peru** — 14-la rendu per-ku cohort irukku. Label mattum maathanum |
 
 **Ellaa module-um oru glance-la**
 
@@ -114,7 +132,7 @@ One entry per working day. Newest day at the top.
 | Dashboard | #7 | ✅ Signed off |
 | **Cohorts** | #9–14 | ✅ **Complete** |
 | **Students** | #15–18 | ✅ **Complete** |
-| **Progression Tracker** | **#8** | 🔥 **Adutha** |
+| **Progression Tracker** | **#8** | 🔥 **Adutha — discussion mudhalla** |
 | Reports · Setup · Admin | — | ⬜ |
 
 **To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
@@ -134,6 +152,7 @@ One entry per working day. Newest day at the top.
 | [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **The six questions with Betty** — copy-paste block, ready to send |
 | [`docs/05-pages-explanation/Courses/COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
 | [`docs/05-pages-explanation/Students/STUDENTS.md`](docs/05-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
+| [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) | 🎓 **The teaching version — for answering the dev team.** Cohorts (3 files) + Students (#15 list · #16 view · #18 record change). Same screens as `05`, written for Dinesh instead of a PM |
 | [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material + our understanding of each of the 4 topics |
 
 ---
@@ -290,6 +309,56 @@ src-la cite panna **8/8 docs path** irukku, `vite build` clean.
 > mattum thedina appo thaan unmai theriyudhu. **Day 7-la naalaavadhu thadava**
 > idhே paadam: *substring illa, sari-yaana vishayathai check pannu.*
 
+### 🎓 `docs/06-Dinesh-Explantion/` — pudhu folder, and Students-ku moonu file
+
+Explain file-gal `05-pages-explanation/Cohorts/`-la `COHORTS.md` pakkathula
+irundhadhu. **Thani folder-aa pirichaachu**, kaaranam **rendu vera reader**:
+
+| Folder | Yaaruku | Enna |
+|---|---|---|
+| `05-pages-explanation/` | **PM / developer** | Schema, rationale, build log |
+| `06-Dinesh-Explantion/` | **Dinesh** | Dev team kelvi-kku badhil solla. Chinna step, Tanglish |
+
+Moonu Cohorts file `git mv` pannaachu — git **rename**-aa kandukkichu,
+history follow aagum.
+
+**Students-ku moonu pudhu file ezhudhachu:**
+
+| File | Enna cover pannudhu | Line |
+|---|---|---|
+| [`Students/StudentList.md`](docs/06-Dinesh-Explantion/Students/StudentList.md) | **#15** — 251 student engendhu, yen naalu tab, aaru column-um yen | 366 |
+| [`Students/StudentView.md`](docs/06-Dinesh-Explantion/Students/StudentView.md) | **#16** — moonu tab edhukku, and **ovvoru data-vum endha menu-la add pannaanga** | 234 |
+| [`Students/RecordChange.md`](docs/06-Dinesh-Explantion/Students/RecordChange.md) | **#18** — 12 event, **"7 of 12" edhu base pani**, aaru step flow | 256 |
+
+**Moonu file-lum irukkura ovvoru number-um script vachu verify pannachu** —
+22 + 18 + 24 = **64 check**, ellaam pass.
+
+#### Indha moonu file ezhudhurappo **aaru thappu** kandupidichadhu
+
+| Enga | Enna thappu | Eppadi theriyudhu |
+|---|---|---|
+| `StudentsTable.jsx` comment | **`NUR 204`** — **illaadha course** | Padikkumbodhu |
+| `StudentsListPage.jsx` | *"FIVE LENSES"* — ippo **naalu** | Padikkumbodhu |
+| `StudentFilters.jsx` | *"FIVE lenses instead of three"* | Padikkumbodhu |
+| `StudentsListPage.jsx` | *"#17 does not exist yet"* — **build aachu** | Padikkumbodhu |
+| `StudentProfilePage.jsx` | **`NotYet` dead code** — moonu tab-um build aana pinnadi yaarum call pannala | Padikkumbodhu |
+| `StudentProfilePage.jsx` | **Onnē comment rendu thadava** (`mt-shell`) | Padikkumbodhu |
+
+⚠️ **`NUR 204` mukkiyamaana onnu.** 2026-09-08-la **ezhu invented course
+number** fix pannen — aana adhu **data**-va thaan check pannichu. Idhu oru
+**comment**-la okkaandhirundhadhu. *Comment-la irukkura thappaana course
+number-um yaaraavadhu copy pannuvaanga.*
+
+#### Oru design kelvi — **ungaloda mudivu venum**
+
+**`No cohort` tab-la 14 per, aana 12 per-ku thaan cohort illa.**
+Marcus Teague (`0527 RN`) and Priya Nandan (`0527 Transition`) —
+**cohort column-la cohort theriyum**, aana indha tab-la irukkaanga.
+
+Tab-oda **rule sari** (Active illa + Graduated illa = yaarum thavara maatta).
+**Peru mattum thappu.** *"Not studying"* illa *"Left / unplaced"* nu
+maathalaam — **design maaraadhu, label mattum**.
+
 ### 💡 Innaikku moonu thadava thelivaana paadam
 
 > **Rendu vishayathai mudhal thadavaiyaa onnaa kaamikkura screen thaan
@@ -380,9 +449,9 @@ Dinesh-oda request: dev team kekkura kelvi-kku badhil venum.
 
 | File | Enna |
 |---|---|
-| `Cohorts/DineshExplain.md` | #9 · #10 · #14 · #11 — vocabulary mudhalla, apparam page by page |
-| `Cohorts/AdvanceExplain.md` | #12 mattum, `0527 RN` example vachu |
-| `Cohorts/GraduateExplain.md` | #13 mattum, `1226 RN` example vachu |
+| `06-Dinesh-Explantion/Cohorts/DineshExplain.md` | #9 · #10 · #14 · #11 — vocabulary mudhalla, apparam page by page |
+| `06-Dinesh-Explantion/Cohorts/AdvanceExplain.md` | #12 mattum, `0527 RN` example vachu |
+| `06-Dinesh-Explantion/Cohorts/GraduateExplain.md` | #13 mattum, `1226 RN` example vachu |
 
 ⚠️ **Mudhal draft romba periyaa irundhadhu** (#9-ku 667 line) — Dinesh
 *"very difficult to remember"* nu sonnaar, so **152 line-aa** thirumba

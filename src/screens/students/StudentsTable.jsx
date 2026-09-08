@@ -201,8 +201,14 @@ export default function StudentsTable({ students }) {
                 <StatusCell student={student} />
                 {/* The exception's detail — which course, which deadline —
                     sits under the chip. It is the difference between "this
-                    student has an Incomplete" and "NUR 204, due Oct 2", and
-                    the second one is the only version anyone can act on. */}
+                    student has an Incomplete" and "NUR 211 · due Oct 2", and
+                    the second one is the only version anyone can act on.
+
+                    ⚠️ This example used to read `NUR 204`, which is not a
+                    course. It survived the 2026-09-08 sweep that fixed seven
+                    invented course numbers in the demo notes, because that
+                    sweep checked data and this is a comment. A wrong course
+                    number in a comment is still the number someone copies. */}
                 {student.cohort && student.note && (
                   <span className="mt-0.5 block truncate font-mono text-data text-ink-muted">
                     {student.note}

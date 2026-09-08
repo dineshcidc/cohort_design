@@ -29,7 +29,7 @@ import {
      🅑 MembershipMarker     the Entry column
      🅓 StudentIdentity      NEW here, and already used by #10/#12/#13/#14
 
-   ── FIVE LENSES, AND THE COUNTS SIT IN THEM ─────────────────────────────
+   ── FOUR LENSES, AND THE COUNTS SIT IN THEM ─────────────────────────────
    #9's three lenses carried no counts; their names said enough over six rows.
    Here the counts are the information. "In exception 12" is the figure the
    Director acts on every morning — it is the Dashboard's own stat, now
@@ -161,9 +161,7 @@ function StudentsHeader({ counts }) {
         </p>
       </div>
 
-      {/* #17 does not exist yet. The button is drawn because the page list
-          calls for it and its absence would read as a missing feature; it is
-          wired when #17 is built — as a PAGE, per decision S1. */}
+      {/* ✅ Wired to #17 on 2026-09-08, which is a PAGE per decision S1. */}
       <Button
         variant="create"
         className="mt-0.5 shrink-0"

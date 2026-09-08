@@ -115,13 +115,10 @@ export default function StudentProfilePage({ studentId, tab }) {
         }
       />
 
-      {/* No top margin. `main` already puts gap-section between its
-          children, so mt-shell here was a 24px gap stacked on a 32px one —
-          the tabbed card sat noticeably further from the stats than the stats
-          sat from the title. */}
       {/* No `mt-shell` here or on the card below it — `main` already puts
-          `gap-section` between its children, so the margin was a second gap
-          stacked on the first. */}
+          `gap-section` between its children, so the margin was a 24px gap
+          stacked on a 32px one, and the tabbed card sat noticeably further
+          from the stats than the stats sat from the title. */}
       {recorded && (
         <Alert tone="info" title={`${recorded.label} — recorded`}>
           {/* Dismiss on the RIGHT, centred against the text rather than sitting
@@ -178,22 +175,6 @@ export default function StudentProfilePage({ studentId, tab }) {
         </TabPanel>
       </section>
     </>
-  );
-}
-
-/* Not a placeholder card — a stated position in a queue. The rule this
-   codebase follows is that a placeholder is a card nobody designed and
-   everybody reviews, so the tab says which one it is and when it comes. */
-function NotYet({ tab }) {
-  return (
-    <div className="px-5 py-10">
-      <p className="text-h3 text-ink">{tab}</p>
-      <p className="mt-1.5 text-sm text-ink-muted">
-        Being designed next. Overview was built first because the other two
-        depend on decisions it settles &mdash; where a student entered their
-        cohort, and which cohort they entered from.
-      </p>
-    </div>
   );
 }
 

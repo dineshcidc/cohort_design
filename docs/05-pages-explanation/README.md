@@ -32,7 +32,7 @@ Kadaisi section thaan mikka mukkiyam. Design correct-a irundhaalum, PM-oda DB sc
 |---|---|---|---|
 | 7 | **Dashboard** | [`Dashboard/DASHBOARD.md`](Dashboard/DASHBOARD.md) | ✅ Ezhudhi mudichaachu — 2026-09-04 |
 | **8** | **Progression Tracker** 🔥 | 📚 [`Courses/COURSES.md`](Courses/COURSES.md) | 🔥 **ADUTHA VELAI.** Unblock aachu 2026-09-08 — course list vandhuduchu, cross-check pannachu. Grid **14 column** (RN), 40+ illa. Nursing vs academic = **`NUR` prefix** |
-| 9–14 | **Cohorts** | [`Cohorts/COHORTS.md`](Cohorts/COHORTS.md) + 🎓 [`Cohorts/DineshExplain.md`](Cohorts/DineshExplain.md) | ✅ **Aaru screen-um build aachu — 2026-09-07.** D1–D4 decide aachu · build log irukku · ⏸️ #10-oda Progress tab mattum pending |
+| 9–14 | **Cohorts** | [`Cohorts/COHORTS.md`](Cohorts/COHORTS.md) + 🎓 [`06-Dinesh-Explantion/Cohorts/`](../06-Dinesh-Explantion/Cohorts/) | ✅ **Aaru screen-um build aachu — 2026-09-07.** D1–D4 decide aachu · build log irukku · ✅ #10-oda Progress tab-um mudinjadhu 2026-09-08 |
 | 15–18 | **Students** | [`Students/STUDENTS.md`](Students/STUDENTS.md) | ✅ **MUZHUSAA MUDINJUDUCHU 2026-09-08.** #15 list · #16 profile (3 tab) · #17 add/edit (page) · #18 status change (**page**, 4/8 split). S1–S6 ellaam decide aachu |
 
 > **Rule:** design maarina, **indha file-um andha naale maathanum.** Illaati rendu naal kazhichu indha document poi sollum — adhu document-e illaadha nilaimai-ya vida mosam.
@@ -57,15 +57,28 @@ So `COHORTS.md` **rendu velai** seiyum:
 **Idhu indha folder-oda pudhu default illa.** Oru module-la **bulk-write
 transitions** irundhaa mattum ippadi — normal screens-ku pazhaya rule-e.
 
-## 🎓 `DineshExplain.md` — vera oru file, vera velai
+## 🎓 Explain file-gal — vera folder, vera velai
 
-`COHORTS.md` **PM / developer-ku** — schema dependency, decision rationale,
-build log.
+**2026-09-08-la [`docs/06-Dinesh-Explantion/`](../06-Dinesh-Explantion/)-ku
+move pannaachu.** Munnadi `Cohorts/`-la `COHORTS.md` pakkathula irundhadhu.
 
-`DineshExplain.md` **Dinesh-ku** — dev team kekkura kelvi-kku badhil solla.
-**Chinna step, periya paragraph illa**, Tanglish-la. Vocabulary mudhalla:
-programme, track, site, sitting, census, progression vs completion. Apparam
-ovvoru page-um section by section.
+Yen thani folder: **rendu vera reader.**
 
-Rendum thani file-aa irukku, yenna **rendu vera reader**. Onnе file-la rendu
-tone-a kalanthaa, rendu perukkum theriyaadha file aagidum.
+| Folder | Yaaruku | Enna |
+|---|---|---|
+| **`05-pages-explanation/`** *(idhu)* | **PM / developer** | Schema dependency, decision rationale, build log |
+| **`06-Dinesh-Explantion/`** | **Dinesh** | Dev team kekkura kelvi-kku badhil solla. **Chinna step, periya paragraph illa**, Tanglish-la |
+
+`06`-la ippo moonu file, ellaam `Cohorts/`-la:
+
+| File | Enna cover pannudhu |
+|---|---|
+| [`DineshExplain.md`](../06-Dinesh-Explantion/Cohorts/DineshExplain.md) | Vocabulary mudhalla — programme, track, site, sitting, census, progression vs completion. Apparam #9 · #10 · #11 · #14 page by page |
+| [`AdvanceExplain.md`](../06-Dinesh-Explantion/Cohorts/AdvanceExplain.md) | #12 mattum, `0527 RN` example vachu |
+| [`GraduateExplain.md`](../06-Dinesh-Explantion/Cohorts/GraduateExplain.md) | #13 mattum, `1226 RN` example vachu |
+| [`Students/StudentList.md`](../06-Dinesh-Explantion/Students/StudentList.md) | **#15 Students List** mattum — 251 student engendhu varudhu, yen naalu tab, ovvoru column-um yen |
+| [`Students/StudentView.md`](../06-Dinesh-Explantion/Students/StudentView.md) | **#16 Student View** mattum — moonu tab edhukku, and **ovvoru data-vum endha menu-la add pannaanga** |
+| [`Students/RecordChange.md`](../06-Dinesh-Explantion/Students/RecordChange.md) | **#18 Record a Change** mattum — 12 event, **"7 of 12" edhu base pani varudhu**, and aaru step flow |
+
+Onnе file-la rendu tone-a kalanthaa, **rendu perukkum theriyaadha file aagidum**
+— adhaan mudhalla thani file, ippo thani folder.

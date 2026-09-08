@@ -22,8 +22,9 @@ import {
        state
 
    ── WHAT IS DIFFERENT FROM #9, AND WHY ──────────────────────────────────
-   FIVE lenses instead of three, and a real search box instead of a scoped
-   find.
+   FOUR lenses instead of three, and a real search box instead of a scoped
+   find. (It was five until 2026-09-08, when "All" was removed — it duplicated
+   what the other three already partition. See the note in demoData.js.)
 
    #9 opens on six rows; this opens on 158 of 251. At that size search is not
    a convenience, it is the primary way in — the client looks a student up by
