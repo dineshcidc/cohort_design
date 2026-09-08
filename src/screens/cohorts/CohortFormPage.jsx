@@ -198,7 +198,7 @@ export default function CohortFormPage({ cohortId }) {
         <h1 className="mt-3 text-h1 font-bold text-ink">
           {editing ? "Edit cohort" : "Create cohort"}
         </h1>
-        <p className="mt-1 max-w-[70ch] text-label text-ink-muted">
+        <p className="mt-1 text-label text-ink-muted">
           {editing
             ? "Identity, dates, and the census headcount every completion rate divides by."
             : "A cohort is identified by its expected graduation month — the code is worked out from it, never typed."}
@@ -353,7 +353,7 @@ export default function CohortFormPage({ cohortId }) {
 
           <Card
             title="Census"
-            note="ACEN measures completion against the headcount on the census date. Every completion rate this cohort ever reports divides by it."
+            note="Every completion rate this cohort ever reports divides by the headcount on its census date."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field
@@ -469,7 +469,14 @@ export default function CohortFormPage({ cohortId }) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 border-t border-line bg-surface-sunk px-5 py-3.5">
+              <div className="flex items-center justify-end gap-2 border-t border-line bg-surface-sunk px-5 py-3.5">
+                <Button
+                  variant="create"
+                  icon={null}
+                  onClick={() => (window.location.hash = back)}
+                >
+                  Cancel
+                </Button>
                 <Button
                   variant="action"
                   icon={null}
@@ -479,13 +486,6 @@ export default function CohortFormPage({ cohortId }) {
                   onClick={commit}
                 >
                   {editing ? "Save changes" : "Create cohort"}
-                </Button>
-                <Button
-                  variant="create"
-                  icon={null}
-                  onClick={() => (window.location.hash = back)}
-                >
-                  Cancel
                 </Button>
               </div>
 
@@ -533,7 +533,7 @@ function Card({ title, note, children }) {
       <header className="border-b border-line-soft px-5 py-3.5">
         <h2 className="text-h3 text-ink">{title}</h2>
         {note && (
-          <p className="mt-1 max-w-[70ch] text-sm text-ink-muted">{note}</p>
+          <p className="mt-1 text-sm text-ink-muted">{note}</p>
         )}
       </header>
       <div className="p-5">{children}</div>

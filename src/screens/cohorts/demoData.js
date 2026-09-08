@@ -151,6 +151,45 @@ export function cohortById(id) {
    RN's roster is a demo that gets audited instead of reviewed.
    ========================================================================= */
 
+/* ⚠️ `originalCohort` ON A REINSTATED STUDENT IS NOT DECORATION.
+
+   Client Q16, answered 2026-09-08: a reinstated student's completion counts
+   toward the cohort they ORIGINALLY started in, never the one they graduate
+   with. Betty's own words on why it is missing everywhere today:
+
+     "Students who reinstate are typically lost in the count because no one
+      really goes back to see where they started."
+
+   So this field is the completion rate's denominator seen from the student's
+   side, and #16's Timeline is the screen that finally shows it. Before
+   2026-09-08 the data had `entrySemester` — where they re-entered — but not
+   where they began, which is exactly the half that matters.
+
+   The values are demo cohorts, chosen to be POSSIBLE rather than invented:
+   same programme, same site, and running earlier than the term the student
+   re-entered at. ⚠️ The PM's schema has no `original_cohort_id` yet — see
+   STUDENTS.md §7. */
+/* ⚠️ SEVEN COURSE NAMES IN THESE NOTES WERE WRONG UNTIL 2026-09-08.
+
+   The client's course document arrived that day and #16's grade tab was the
+   first screen to put a student's note NEXT TO the curriculum it refers to.
+   The notes had been written months earlier, before we had a course list, so
+   they were plausible-looking inventions:
+
+     NUR 203 · NUR 204 · NUR 210   DO NOT EXIST. There are fifteen courses in
+                                   the whole college and none of them is these.
+     BIO 201 for a semester-3 PN   real course, wrong semester
+     NUR 209 for a semester-2 TR   real course, wrong semester
+     NUR 114 for a semester-2 RN   real course, wrong semester
+
+   Each is now a course that exists AND belongs to the semester that student is
+   sitting in — checked by a script rather than by eye, because seven of ten
+   were wrong and the three that were right looked exactly the same.
+
+   The lesson is the one this project keeps relearning: a screen that shows two
+   things TOGETHER for the first time is the screen that finds the defect. #15
+   found the duplicate students, #10's Progress tab found the census mismatch,
+   and #16's grade tab found these. */
 export const COHORT_DETAIL = {
   "1226-rn": {
     reinstated: 2,
@@ -158,11 +197,11 @@ export const COHORT_DETAIL = {
     censusDate: "Jun 4, 2025",
     intakeTerm: "Summer 2025",
     seeded: [
-      { name: "Reuben Ortiz", status: "nursing", note: "Unsuccessful · NUR 210" },
+      { name: "Reuben Ortiz", status: "nursing", note: "Unsuccessful · NUR 221" },
       { name: "Talia Brennan", status: "incomplete", note: "NUR 221 · due Oct 4" },
       { name: "Iris Kovacs", status: "withdrawing", note: "Started Sep 1" },
-      { name: "Dwayne Ferris", membership: "reinstated", entrySemester: 3 },
-      { name: "Nadia Sowell", membership: "reinstated", entrySemester: 4 },
+      { name: "Dwayne Ferris", membership: "reinstated", entrySemester: 3, originalCohort: "0526 RN · Martin" },
+      { name: "Nadia Sowell", membership: "reinstated", entrySemester: 4, originalCohort: "1225 RN · Martin" },
     ],
   },
   "1226-pn": {
@@ -171,9 +210,9 @@ export const COHORT_DETAIL = {
     censusDate: "Jan 8, 2026",
     intakeTerm: "Spring 2026",
     seeded: [
-      { name: "Errol Mbeki", status: "academic", note: "Unsuccessful · BIO 201" },
+      { name: "Errol Mbeki", status: "academic", note: "Unsuccessful · SPH 106" },
       { name: "Sunni Aldridge", status: "incomplete", note: "NUR 115 · due Oct 11" },
-      { name: "Marguerite Pell", membership: "reinstated", entrySemester: 2 },
+      { name: "Marguerite Pell", membership: "reinstated", entrySemester: 2, originalCohort: "0526 PN · Bibb" },
     ],
   },
   "0527-rn": {
@@ -184,12 +223,12 @@ export const COHORT_DETAIL = {
     seeded: [
       { name: "Marcus Teague", status: "withdrew", note: "Withdrew Sep 5" },
       { name: "Cole Bassett", status: "withdrawing", note: "Started Sep 4" },
-      { name: "Ashley Rowe", status: "incomplete", note: "NUR 204 · due Oct 2" },
-      { name: "Odalys Vergara", status: "nursing", note: "Unsuccessful · NUR 203" },
-      { name: "Beckett Lyle", status: "nursing", note: "Unsuccessful · NUR 204" },
-      { name: "Corinne Adebayo", membership: "reinstated", entrySemester: 2 },
-      { name: "Silas Whitcomb", membership: "reinstated", entrySemester: 2 },
-      { name: "Fenella Drake", membership: "reinstated", entrySemester: 3 },
+      { name: "Ashley Rowe", status: "incomplete", note: "NUR 211 · due Oct 2" },
+      { name: "Odalys Vergara", status: "nursing", note: "Unsuccessful · NUR 211" },
+      { name: "Beckett Lyle", status: "nursing", note: "Unsuccessful · NUR 211" },
+      { name: "Corinne Adebayo", membership: "reinstated", entrySemester: 2, originalCohort: "0526 RN · Martin" },
+      { name: "Silas Whitcomb", membership: "reinstated", entrySemester: 2, originalCohort: "1225 RN · Martin" },
+      { name: "Fenella Drake", membership: "reinstated", entrySemester: 3, originalCohort: "0526 RN · Martin" },
     ],
     planned: [
       {
@@ -232,7 +271,7 @@ export const COHORT_DETAIL = {
     intakeTerm: "Summer 2026",
     seeded: [
       { name: "Priya Nandan", status: "optedtemp", note: "Returning Fall 2027" },
-      { name: "Hollis Barnwell", status: "incomplete", note: "NUR 209 · due Oct 9" },
+      { name: "Hollis Barnwell", status: "incomplete", note: "NUR 211 · due Oct 9" },
       { name: "Garrick Oyelaran", status: "nursing", note: "Unsuccessful · NUR 211" },
     ],
   },
@@ -249,8 +288,8 @@ export const COHORT_DETAIL = {
     censusDate: "Jun 3, 2026",
     intakeTerm: "Summer 2026",
     seeded: [
-      { name: "Dana Whitfield", membership: "reinstated", entrySemester: 2 },
-      { name: "Wren Halloway", status: "incomplete", note: "NUR 114 · due Oct 16" },
+      { name: "Dana Whitfield", membership: "reinstated", entrySemester: 2, originalCohort: "1226 RN · Bibb" },
+      { name: "Wren Halloway", status: "incomplete", note: "NUR 113 · due Oct 16" },
     ],
     planned: [
       {
@@ -291,8 +330,8 @@ export const COHORT_DETAIL = {
     censusDate: "Aug 28, 2024",
     intakeTerm: "Fall 2024",
     seeded: [
-      { name: "Rosalie Ferncliffe", membership: "reinstated", entrySemester: 2 },
-      { name: "Emeka Balogun", membership: "reinstated", entrySemester: 2 },
+      { name: "Rosalie Ferncliffe", membership: "reinstated", entrySemester: 2, originalCohort: "0824 PN · Martin" },
+      { name: "Emeka Balogun", membership: "reinstated", entrySemester: 2, originalCohort: "0824 PN · Martin" },
     ],
   },
   "0525-rn-trad": {
@@ -301,8 +340,8 @@ export const COHORT_DETAIL = {
     censusDate: "Aug 30, 2023",
     intakeTerm: "Fall 2023",
     seeded: [
-      { name: "Lucinda Ashcombe", membership: "reinstated", entrySemester: 3 },
-      { name: "Rafferty Nwachukwu", membership: "reinstated", entrySemester: 4 },
+      { name: "Lucinda Ashcombe", membership: "reinstated", entrySemester: 3, originalCohort: "0524 RN · Martin" },
+      { name: "Rafferty Nwachukwu", membership: "reinstated", entrySemester: 4, originalCohort: "0524 RN · Martin" },
     ],
   },
   "0525-rn-mob": {
@@ -444,6 +483,130 @@ function studentId(cohort, globalIndex) {
   return `${year}${String(4000 + globalIndex * 7).padStart(4, "0")}`;
 }
 
+/* ============================================================================
+   TERM HISTORY — the client's Program Data workbook, per cohort (#10 Progress)
+
+   One entry per CLOSED semester. The term the cohort is sitting in right now
+   is NOT here: it has a Started but no Ended, because closing it is what #12
+   Advance does. That absence is the point — this table records what happened,
+   and the current term has not finished happening.
+
+   ── WHAT EACH ROW HAS TO RECONCILE WITH ─────────────────────────────────
+   These numbers are not free. Five constraints hold them in place, and
+   `checkTermHistory()` below asserts every one of them:
+
+     1  semester 1's `started` IS the census headcount — the denominator every
+        completion rate in the system is measured against
+     2  the chain: started(n) = ended(n-1) + joined(n)          [Client Q15]
+     3  the last closed `ended` + joiners = today's roster size
+     4  `joined` across all terms = the cohort's reinstated count, and the
+        semesters match the roster's own `entrySemester` values
+     5  started - ended = every exit, itemised. Nothing unexplained.
+
+   Get one wrong and a figure on this tab contradicts the header three feet
+   above it. That is the exact failure this project keeps catching, so it is
+   checked rather than trusted.
+
+   ── WHY `exits` AND NOT "DROPS" ─────────────────────────────────────────
+   A student who fails a nursing course REPEATS the semester. They are still in
+   the cohort, so they are still in `ended` — a repeat is not a loss. Only a
+   student who has actually gone reduces the figure, which is why this field
+   names exits and nothing else. Client Q6: "We really only used the Withdrew
+   option", so `withdrew` dominates and the rest are rare by design.
+
+   ── `held` IS NEW, AND IT IS CLIENT Q14 ─────────────────────────────────
+   Q14 came back B on 2026-09-08: a student carrying an unresolved Incomplete
+   is NOT counted in Ended until it is finished. They have not left — they
+   advance — they are simply not yet in the number. So:
+
+       started - ended  =  exits + held
+
+   Every CLOSED term here has `held: 0`, because those Incompletes resolved
+   long ago. What the resolution did to the closed figure is Client Q18, sent
+   2026-09-08 and still open — which is why no closed row shows one.
+
+   ── TWO COHORTS HAVE NO HISTORY AT ALL, AND THAT IS THE GO-LIVE CASE ────
+   0527 PN and 1227 RN are absent from this table on purpose. Client Q8: "start
+   fresh, nothing historical" — so a cohort already part-way through its
+   programme when Easy Cohort goes live has terms nobody recorded. On day one
+   EVERY cohort looks like this, so the tab has to render the gap honestly
+   rather than invent a row. Their `progression: null` on the cohort record is
+   the same fact seen from the header.
+   ========================================================================= */
+export const TERM_HISTORY = {
+  /* Graduating in December. Its semester 4 figure (31/33 = 94%) is the one the
+     header shows, which is how you can check this table from outside it. */
+  "1226-rn": [
+    { semester: 1, joined: 0, started: 34, exits: {}, held: 0, ended: 34 },
+    { semester: 2, joined: 0, started: 34, exits: { withdrew: 1 }, held: 0, ended: 33 },
+    { semester: 3, joined: 1, started: 34, exits: { withdrew: 2 }, held: 0, ended: 32 },
+    { semester: 4, joined: 1, started: 33, exits: { withdrew: 1, optedperm: 1 }, held: 0, ended: 31 },
+  ],
+
+  "1226-pn": [
+    { semester: 1, joined: 0, started: 20, exits: { withdrew: 1 }, held: 0, ended: 19 },
+    { semester: 2, joined: 1, started: 20, exits: { withdrew: 2 }, held: 0, ended: 18 },
+  ],
+
+  /* The heaviest term in the demo set: semester 3 loses five. That is the row
+     a director opens this tab to find, and it is why the exit breakdown sits
+     on the row itself rather than behind a click. */
+  "0527-rn": [
+    { semester: 1, joined: 0, started: 41, exits: { withdrew: 1 }, held: 0, ended: 40 },
+    { semester: 2, joined: 2, started: 42, exits: { withdrew: 2 }, held: 0, ended: 40 },
+    { semester: 3, joined: 1, started: 41, exits: { withdrew: 3, optedtemp: 1, optedperm: 1 }, held: 0, ended: 36 },
+  ],
+
+  "0527-tr": [
+    { semester: 1, joined: 0, started: 12, exits: { withdrew: 1 }, held: 0, ended: 11 },
+  ],
+
+  /* ── GRADUATED ──────────────────────────────────────────────────────── */
+
+  /* The client's own block, verbatim: "Original 12 started, 1 failed. 11 Grad,
+     completion rate 91.6%". Thirteen students walked; eleven of them started
+     here. The two who joined in semester 2 belong to their original cohort's
+     rate, not this one — Client Q16 = A, confirmed 2026-09-08. */
+  "0825-pn-pm": [
+    { semester: 1, joined: 0, started: 12, exits: { withdrew: 1 }, held: 0, ended: 11 },
+    { semester: 2, joined: 2, started: 13, exits: {}, held: 0, ended: 13 },
+    { semester: 3, joined: 0, started: 13, exits: {}, held: 0, ended: 13 },
+  ],
+
+  "0825-pn-am": [
+    { semester: 1, joined: 0, started: 16, exits: { withdrew: 1 }, held: 0, ended: 15 },
+    { semester: 2, joined: 0, started: 15, exits: { withdrew: 1 }, held: 0, ended: 14 },
+    { semester: 3, joined: 0, started: 14, exits: {}, held: 0, ended: 14 },
+  ],
+
+  /* "Original SPR 23 - start 54, Grad 36, completion rate 66.6%" — the client's
+     own worst cohort, and the reason the ACEN figure matters to them. Eighteen
+     students leave across five terms; two join. The table makes the shape of
+     that loss legible, which a single 67% cannot. */
+  "0525-rn-trad": [
+    { semester: 1, joined: 0, started: 54, exits: { withdrew: 5, optedperm: 1 }, held: 0, ended: 48 },
+    { semester: 2, joined: 0, started: 48, exits: { withdrew: 4, optedtemp: 1 }, held: 0, ended: 43 },
+    { semester: 3, joined: 1, started: 44, exits: { withdrew: 4 }, held: 0, ended: 40 },
+    { semester: 4, joined: 1, started: 41, exits: { withdrew: 2, optedperm: 1 }, held: 0, ended: 38 },
+    { semester: 5, joined: 0, started: 38, exits: {}, held: 0, ended: 38 },
+  ],
+
+  "0525-rn-mob": [
+    { semester: 1, joined: 0, started: 16, exits: { withdrew: 1 }, held: 0, ended: 15 },
+    { semester: 2, joined: 0, started: 15, exits: { withdrew: 1 }, held: 0, ended: 14 },
+    { semester: 3, joined: 0, started: 14, exits: {}, held: 0, ended: 14 },
+  ],
+};
+
+/* Cohorts deliberately absent from TERM_HISTORY, with the reason a reader
+   needs. Rendering "no data" without saying why reads as a bug; saying it came
+   in mid-programme at go-live reads as a fact. */
+export const NO_HISTORY_REASON = {
+  "0527-pn": "entered Easy Cohort part-way through semester 2",
+  "1227-rn": "entered Easy Cohort part-way through semester 2",
+};
+
+
 export function rosterFor(cohort) {
   const detail = COHORT_DETAIL[cohort.id];
   if (!detail) return [];
@@ -463,6 +626,10 @@ export function rosterFor(cohort) {
       name: seed ? seed.name : generatedName(globalIndex),
       membership: seed?.membership ?? "original",
       entrySemester: seed?.entrySemester ?? 1,
+      /* Only a reinstated student has one. An original member started here,
+         so their original cohort IS this cohort — storing it twice would be
+         two places for one fact to go wrong. */
+      originalCohort: seed?.originalCohort ?? null,
       status: seed?.status ?? "active",
       note: seed?.note ?? null,
     });

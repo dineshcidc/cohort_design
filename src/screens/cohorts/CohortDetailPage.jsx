@@ -215,7 +215,9 @@ export default function CohortDetailPage({ cohortId, tab }) {
               onDismissAdd={() => setLastAdd(null)}
             />
           )}
-          {active === "progress" && <ProgressTab />}
+          {active === "progress" && (
+            <ProgressTab cohort={view} detail={detail} roster={roster} />
+          )}
         </TabPanel>
       </section>
 

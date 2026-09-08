@@ -203,6 +203,44 @@
   --color-st-optedperm-text: #2F5F33;
 
   /* --------------------------------------------------------------------
+     PROGRESS STATES — #16's Timeline only
+
+     Added 2026-09-08 on Dinesh's direction, after he asked three times for
+     green-done and amber-in-progress on the timeline tree. His reason is
+     sound: every node was azure, so nothing separated "this happened" from
+     "this is where they are", and the client's own worksheets colour-code
+     heavily so done/green reads naturally to her.
+
+     ⚠️ IT IS RECORDED HERE THAT THESE TWO NEIGHBOUR TWO STATUS COLOURS.
+     The note above the status block says colour is never the only signal, and
+     that is what makes this survivable:
+
+       done   sits near `optedperm`  (opted out permanently, client green)
+       now    sits near `academic`   (unsuccessful academic, client orange)
+              and near `withdrew`    (client yellow)
+
+     Both are deliberately pushed away from their neighbours — done is
+     cleaner and more saturated than the grey-green of optedperm; now is
+     warmer and lighter than academic's ochre. And on this screen every node
+     carries an ICON and a WRITTEN TITLE next to it ("Advanced to semester 3"),
+     so neither can be read as a student status on its own.
+
+     ⚠️ DO NOT REUSE THESE OUTSIDE THE TIMELINE. In a dense table of chips —
+     #8's grid, a roster row — the labels are gone and the collision becomes
+     real. Status tokens there, always.
+     -------------------------------------------------------------------- */
+
+  /* Completed — a term passed, a programme finished */
+  --color-step-done-fill: #DCF4E4;
+  --color-step-done-edge: #1F8A4C;
+  --color-step-done-text: #14663A;
+
+  /* In progress — the term they are sitting in now */
+  --color-step-now-fill: #FFF0CE;
+  --color-step-now-edge: #B06E05;
+  --color-step-now-text: #7A4A00;
+
+  /* --------------------------------------------------------------------
      SYSTEM COLOURS — for the app's own voice, not a student's state
      Deliberately dark and saturated so they can never be mistaken for a
      pale status fill. These appear on buttons, banners and validation.

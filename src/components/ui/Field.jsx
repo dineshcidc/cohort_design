@@ -45,11 +45,26 @@ export function fieldClass({ filled, invalid = false, mono = false } = {}) {
     "transition-[color,background-color,border-color,box-shadow] duration-instant ease-out-soft",
     mono ? "font-mono" : "",
 
+    /* ⚠️ EMPTY AND FILLED SWAPPED THEIR FILLS, 2026-09-08 — Dinesh's call, and
+       it reverses the decision recorded on 2026-09-07 ("empty = sunken, filled
+       = raised"). Recorded rather than quietly changed, because the old rule
+       was deliberate and the new one is a different reading of the same idea:
+
+         WAS   empty is sunken (grey), filled rises to white
+         NOW   empty is plain white, filled takes a light fill
+
+       The distinction the original rule existed to make is intact either way —
+       an empty field and a filled one still differ in BOTH fill and border, so
+       colour is never doing the work alone. What changes is which state gets
+       the tint: a page of empty fields is now a page of white boxes rather
+       than a page of grey ones, and the fills appear as the form gets
+       answered. Contrast is unaffected: `surface-sunk` is slate-25, two points
+       off white, and the filled state uses `text-ink` at full strength. */
     invalid
       ? "border-danger-500 bg-surface text-ink hover:border-danger-600"
       : filled
-        ? "border-line-strong bg-surface font-medium text-ink hover:border-slate-400"
-        : "border-line bg-surface-sunk text-ink-muted hover:border-line-strong hover:bg-surface",
+        ? "border-line-strong bg-surface-sunk font-medium text-ink hover:border-slate-400"
+        : "border-line bg-surface text-ink-muted hover:border-line-strong hover:bg-surface-sunk",
 
     "focus:border-action focus:bg-surface focus:shadow-focus-ring focus:outline-none",
     "focus-visible:outline-none",

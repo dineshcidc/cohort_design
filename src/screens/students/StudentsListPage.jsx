@@ -164,7 +164,11 @@ function StudentsHeader({ counts }) {
       {/* #17 does not exist yet. The button is drawn because the page list
           calls for it and its absence would read as a missing feature; it is
           wired when #17 is built — as a PAGE, per decision S1. */}
-      <Button variant="create" className="mt-0.5 shrink-0">
+      <Button
+        variant="create"
+        className="mt-0.5 shrink-0"
+        onClick={() => (window.location.hash = "#/students/new")}
+      >
         Add student
       </Button>
     </header>

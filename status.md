@@ -52,61 +52,70 @@ One entry per working day. Newest day at the top.
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
-| **Phase 1 scope** | **59 screens** · **12 done** — #1–3 Auth, #6 App Shell, ✅ **#7 Dashboard (signed off)**, ✅ **#9–14 Cohorts**, ✅ **#15 Students List** · 9 deferred to Phase 2 |
-| **App state** | Design system + Auth (#1–3) + App Shell (#6) + **Dashboard (#7)** + **all of Cohorts (#9–14)** + **Students List (#15)** built and compiling. Hash routing carries five parameterised routes; **a real router is now owed** — #16 makes it the fourth hand-parsed path. Sections not yet designed are still empty by design. |
+| **Phase 1 scope** | **59 screens** · **16 done** — #1–3 Auth, #6 App Shell, ✅ **#7 Dashboard (signed off)**, ✅ **#9–14 Cohorts (COMPLETE)**, ✅ **#15–18 Students (COMPLETE)** · 9 deferred to Phase 2 |
+| **App state** | Design system + Auth + App Shell + **Dashboard** + **ALL of Cohorts (#9–14)** + **ALL of Students (#15–18)** built and compiling. ✅ **Routing solved** — `src/router.js`, a route table sorted by specificity; the old ordering rule is now enforced by code, and no dependency was added. Sections not yet designed are still empty by design. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | **#8 only, and now by ONE thing** — the **course list** (Q4, answered *"Will send"*, never received). Q1–Q3 settled what a grade cell holds. Also open: **#10 Progress-by-semester tab** waits on client Q14–Q16, sent 2026-09-07. |
+| **Blocked on** | 🎉 **NOTHING.** The course list arrived 2026-09-08 and was read — #8 Progression Tracker is **unblocked**. Six questions are with Betty but **not one of them blocks design work** — see [`OPEN-QUESTIONS.md`](docs/06-client-questions/OPEN-QUESTIONS.md). |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### 🔥 #16 Student Profile — Overview + Timeline tab.
+> ### 🔥 #8 PROGRESSION TRACKER — the heart of the app.
 >
-> **Idhu thaan page list *"the heart of the product"* nu solradhu.** Timeline
-> tab-la thaan *"never lose history"* kannuku theriyum — student-oda **muzhu
-> dated payanam**, original cohort · current cohort · graduating cohort moonum
-> **permanent-aa link** aagi.
+> **Ippo idhu thaan mudhal velai.** Innaikku varaikkum block-la irundhadhu —
+> course list illa. **2026-09-08-la vandhuduchu**, and padhichu cross-check
+> pannachu ([`COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md)).
 >
-> ⚠️ **#65 Audit Log defer aachu**, so indha Timeline thaan app-la history
-> theriyura **ottha idam**.
+> **Grid-oda alavu MAARIDUCHU** — page list *"40+ course column"* nu sonnadhu.
+> Nija number:
 >
-> **Moonu tab, aana rendu mattum ippo:**
+> | Programme | Column | Semester |
+> |---|---|---|
+> | **RN / ADN** | **14** | 5 |
+> | **PN** | 10 | 3 |
+> | **Mobility** | 11 | 2 + prereq |
 >
-> | Tab | Nilai |
+> **Motha college-la pathinanju course mattum.** 14 column oru table;
+> 40 column oru problem. Idhu thaan periya scope correction.
+>
+> **Ready-aa irukkura vishayam:**
+>
+> | | |
 > |---|---|
-> | **Overview** | ✅ Design pannalaam |
-> | **Timeline & Cohort History** 🔥 | ✅ Design pannalaam — **idhu thaan main** |
-> | **Course & Grade Progress** | ⛔ **Course list venum** (Q4) — #8-oda adhē blocker |
-> | ~~Post-graduation Outcomes~~ | ⏸️ #19–24-oda defer aachu |
+> | Course list + semester map | `src/screens/students/courses.js` |
+> | Nursing vs academic | **`NUR` prefix** — guess illa |
+> | Pass mark | Nursing **75%** · academic **70%** |
+> | Cell | Letter grade (Q1) · fail-na **row sivappu** (Q1) · mobility asterisk (Q2) |
+> | Repeat | Grade replace, aana **rendu attempt-um theriyanum** (Q3) |
 >
-> **Route:** `#/students/<id>` — #10 pola (`#/cohorts/<id>/<tab>`).
-> ⚠️ Idhu **naalaavadhu** hand-parsed route. App.jsx-la ezhudhi irukku:
-> *"a fourth hand-parsed path is the point at which this stops being cheaper
-> than a dependency."* So **real router pathi mudivu pannanum**.
+> ⚠️ **Innum theriyaadhadhu:** dosage calculation 85% gate **endha course-la**
+> irukku (Q4 client-kitta). Adhu course illa, **course-ukkuLLe** oru gate, so
+> grid-la column illa.
 >
-> **#15-la ippo dead-end irukku** — row click pannaa `#/students`-ku thirumbudhu.
-> #16 mudinjaa antha link correct aagum.
+> 💡 #16-oda **Course & Grade tab** already indha data-va use pannudhu —
+> **oru student-ku**. #8 adhே **niraya student-ku**. So vocabulary,
+> colour, pass-mark logic ellaam **already build aachu**.
 
 **Ippo enna nilai — oru glance**
 
 | | |
 |---|---|
 | ✅ **#7 Dashboard** | Signed off 2026-09-07 |
-| ✅ **#9–14 Cohorts** | Aaru screen-um build aachu |
-| ✅ **#15 Students List** | Build aachu — 251 student, anju lens |
-| ⏸️ **#10 Progress by semester** | Client **Q14–Q16** kaathirukku |
-| ⛔ **#8 Progression Tracker** | **Course list** mattum thevai (Q4) |
-| ⏭️ **Adutha** | **#16 Overview + Timeline** → #17 → #18 |
+| ✅ **#9–14 Cohorts** | **MUZHUSAA MUDINJUDUCHU** — #10 Progress tab 2026-09-08 |
+| ✅ **#15–18 Students** | **MUZHUSAA MUDINJUDUCHU** — 2026-09-08 |
+| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker** — unblock aachu |
+| 📤 **Client-kitta** | **Aaru kelvi** (2026-09-08 batch) — edhuvum block pannala |
 
-**Students module-oda adutha order** *(S1–S4 decide aachu)*
+**Ellaa module-um oru glance-la**
 
-| Step | Screen | Kurippu |
+| Module | Screens | Nilai |
 |---|---|---|
-| 1 | ~~🅓 Student identity chip~~ | ✅ Aachu |
-| 2 | ~~#15 Students List~~ | ✅ Aachu |
-| 3 | **#16 Overview + Timeline** 🔥 | **Ippo idhu** |
-| 4 | **#17 Add / Edit Student** | **PAGE** (S1) — #11 pola |
-| 5 | **#18 Drawer shell + 12 event** | Periyadhu. `Drawer` primitive already irukku |
-| 6 | **#16 Course & Grade Progress** | ⛔ Course list vandha pinnadi |
+| Auth | #1–3 | ✅ |
+| App Shell | #6 | ✅ |
+| Dashboard | #7 | ✅ Signed off |
+| **Cohorts** | #9–14 | ✅ **Complete** |
+| **Students** | #15–18 | ✅ **Complete** |
+| **Progression Tracker** | **#8** | 🔥 **Adutha** |
+| Reports · Setup · Admin | — | ⬜ |
 
 **To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
 
@@ -121,8 +130,141 @@ One entry per working day. Newest day at the top.
 | [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) | 📄 What goes inside each of the 70 screens |
 | [`docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed page list — 17 flows, ~115 screens and states, closed checklist in §22 |
 | [`docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
-| [`docs/06-client-questions/ENGLISH-QUESTIONS.md`](docs/06-client-questions/ENGLISH-QUESTIONS.md) | The 12 questions ready to send to Betty |
+| [`docs/06-client-questions/CLIENT-ANSWERS.md`](docs/06-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
+| [`docs/06-client-questions/OPEN-QUESTIONS.md`](docs/06-client-questions/OPEN-QUESTIONS.md) | 📤 **The six questions with Betty** — copy-paste block, ready to send |
+| [`docs/07-pages-explanation/Courses/COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
+| [`docs/07-pages-explanation/Students/STUDENTS.md`](docs/07-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
 | [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+
+---
+
+# 📅 2026-09-08 (Day 7)
+
+> **Periya naal.** Client-oda **badhil + course list** rendum vandhadhu, and
+> **rendu module muzhukka mudinjadhu** — Cohorts (#10 Progress tab) and
+> Students (#16, #17, #18). Adhoda **routing-um solve aachu.**
+> 🎉 **Ippo edhuvume block-la illa.**
+
+### ✅ Completed today
+
+**1. Client Q14–Q17 badhil vandhadhu + 🎨 THEME SIGN OFF.**
+
+| Q | Badhil | Namma build-ku |
+|---|---|---|
+| **Q14** — Incomplete `Ended`-la serumaa? | **B — illa** | 🔴 **#12-la DEFECT** |
+| **Q15** — Reinstated `Started`-la? | **A — serum**, aana completion rate-la **illa** | 🟢 #10 unblock |
+| **Q16** — Completion rate yaarukku? | **A — original cohort** | ✅ #13 already correct |
+| **Q17** — Mobility thaniyaa? | **A — thani, sem 4+5 share** | ✅ already correct |
+
+> 🎨 *"Your team has done amazing work… pristine, professional look."*
+> **Palette and prototype copy CLOSED.** Thirumba thirakka koodaadhu.
+
+**2. 🔴 #12 Advance-la DEFECT fix.** Q14 = B `ended` calculation-a
+contradict panradhu. Pazhaya code `disposition` and `counts`-a **ottha
+vishayam**-aa treat pannudhu. Ippo **moonu number**:
+
+```
+started   term aarambichappo ellaam
+stillIn   term mudiyumbodhu innum irukkuravanga (roster continuity)
+ended     adhula college COUNT panravanga  →  ended <= stillIn
+```
+
+Antha rendu-um ottha number-nu nenachadhu **rendaavadhu defect**-a
+maraithadhu: `Roster next term` `ended + joins` nu irundhadhu, so Incomplete
+student **adutha term roster-la irundhu vizhundhuruppaar** — aana avar class-la
+utkanthirukkaar. Nija impact: **0527 TR 91% → 82%** (onbadhu point).
+
+🔧 `termBoundary.js` **extract pannachu** — #12 and #10 rendum `closeTerm()`
+use pannudhu. Rendu copy irundhaa mudhal maatram-la verupadum, and antha number
+**ACEN-ku pogudhu**.
+
+**3. ✅ #10 PROGRESS-BY-SEMESTER TAB — Cohorts MUZHUSAA MUDINJUDUCHU.**
+Naalu decision: **column moonu mattum** (client-oda shape) · exit reason
+**row-oda keezhe** · 🔥 **chain line thevaippatta idathula MATTUM** (joiner
+illaati antha rendu number ottha number, so line podradhu noise) · **bar illa**
+(ellaam 88–100%, zero-la irundhu bar podaa ellaam onnu pola).
+**TERM_HISTORY anju constraint-la check pannachu — pathu cohort-um pass.**
+
+**4. 🧭 ROUTER SOLVE AACHU — react-router illa, route TABLE.**
+`App.jsx`-oda note *"a fourth hand-parsed path is the point at which this
+stops being cheaper than a dependency"* nu sonnadhu — **antha note thappaana
+fix-a sonnadhu.** Problem *matching* illa, **ORDER**. `src/router.js` (114 line)
+route-a **specificity-la sort** pannudhu, so `/cohorts/new` `/cohorts/:id`-a
+vida mudhalla varum — **table-la eppadi ezhudhinaalum**. 17 test case pass,
+**dependency zero**.
+
+**5. 📚 COURSE LIST vandhadhu, padhichu CROSS-CHECK pannachu.**
+[`COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md).
+**#8 unblock aachu.** Naalu vishayam **namma thappu**-nu therinjadhu:
+
+| | |
+|---|---|
+| 🔴 **`C` oru number illa — MOONU** | Nursing **75%** · academic **70%** · dosage **85%** (course-ukkuLLe oru gate) |
+| 🔴 **Withdrawal cumulative rule** | *"two separate semesters"* — namma model-la **ille** |
+| 🔴 **Reinstatement moonu limit** | 1 varusham · disciplinary · **mudhal semester fail = pudhu student** |
+| 🔴 **PN = ADN sem 1–3, course-ku-course** | Idhu thaan *"Embedded"*. 45 credit = 14+18+13 |
+| 🟠 **Grid 40+ illa — 14** | Motha college-la **pathinanju course** |
+
+**6. 📤 Questions file rendaa pirinjadhu + AARU kelvi batch aachu.**
+`ENGLISH-QUESTIONS.md` (609 line) → **`CLIENT-ANSWERS.md`** (badhil, source of
+truth) + **`OPEN-QUESTIONS.md`** (kaathirukkuradhu mattum). **Oru kelvi oru
+file-la mattum** — badhil vandhaa **MOVE** aagum, copy illa. Aaru kelvi
+**oru message-la**, A/B format.
+
+**7. ✅ STUDENTS MODULE MUZHUSAA MUDINJUDUCHU — #16, #17, #18.**
+
+| # | Screen | Mukkiyamaana decision |
+|---|---|---|
+| **16** | Student Profile · 3 tab | **Journey stepper** (field list illa) · Timeline **chapter-aa, feed illa** — cohort thaan spine · Grades **accordion**, attention-la thirakkum |
+| **17** | Add / Edit Student | **PAGE** · duplicate id **live check** · programme cohort-la irundhu **derive** · name **rendu field** (surname sort) |
+| **18** | Status Change | 🔥 **DRAWER illa, PAGE** — 4/8 master-detail · **12-la ethana panna mudiyumo adhu mattum**, migudhi-ku **kaaranam** · confirm dialog-la **before → after** · **correct tab-ku land** aagum |
+
+### 🪤 Kandupidicha DEFECT — ellaam silent-aa ship aagirukkum
+
+| Enna thappu | Eppadi kandupidichadhu |
+|---|---|
+| 🔴 **#12 `Ended`-la Incomplete serndhadhu** | Q14 = B |
+| 🔴 **`Ended` and roster continuity ottha number-aa** | Mudhal defect fix panna podhu |
+| 🔴 **ELU course reference thappu** — `NUR 203` `NUR 204` `NUR 210` **illaadha course** | #16 grade tab **note-a curriculum pakkathula** vacha mudhal screen. **Pathula ezhu thappu**, script-la check pannadhula |
+| 🔴 **`COHORTS_IN_FLIGHT`-la `status` field illa** | #17-la cohort select pannaa student **"No cohort" lens-la** vizhundhirupaar — **cohort irundhum**. Real lens function-la test pannadhula |
+| 🔴 **Timeline order thappu** | Fresh event **mudhalla** potten → *Sep 8* *Jun 3*-ku **mela**. Dinesh screenshot anuppinaar. **Date order-la illaadha timeline oru timeline illa** |
+| 🔴 **Ring colour mismatch** | Sivappu circle-ku **neela ring**. Ippo ovvoru status-um **thanoda edge colour** |
+| 🟠 **`PRIOR_ATTEMPTS`-la setha id** | Test aana maadhiri theriyum, aana test aagave illa |
+| 🟠 **"Semester 6"** | Final semester cohort-la `nextSemester` clamp illa |
+| 🟠 **Comment render-la வந்துடுச்சு** | JSX comment already close aayirundhadhu, so antha text **page-la** theriyuchu |
+
+### 🔑 Decisions made
+
+| # | Decision |
+|---|---|
+| **S2** | **Router: table, dependency illa.** Idhu design prototype — production-la endha router-nu **dev team** mudivu pannanum |
+| **S4+** | #18 **oru entry point, rendu step** (page-la 4/8 split). Dropdown illa, so event **thappaa maara mudiyaadhu** |
+| 🆕 | **#18 DRAWER illa, PAGE** — 12 event choose panradhu, aidhu yen mudiyaadhu-nu padikkiradhu, form, impact preview — **idhu "oru chinna vishayam" illa** |
+| 🆕 | **Field empty/filled fill maarichu** — empty vellai, filled light. 09-07-oda decision-a **reverse** pannudhu, aana border-um maarudhu-nu antha rule uyiroda irukku |
+| 🆕 | 🎨 **Timeline-la green (done) + amber (now)** — Dinesh-oda call. ⚠️ Rendum status palette-la already irukku, so `--color-step-*` nu **thani token**, and **Timeline-ku veliye use pannakoodaadhu** |
+| 🆕 | **Action button ellaam valadhu pakkam**, primary **kadaisi** — #11 #12 #13 #17 + Dialog |
+| 🆕 | **"All" lens neekkiyaachu** #15-la — subtraction rule already gap-a saathiyam illaadha maadhiri pannirundhadhu, so adhu lens illa, **escape hatch** |
+| 🆕 | **UI-la namma rationale koodaadhu** — moonu idathula neekkiyaachu (Q18 note · dosage tracking line · impact card note). **UI state-a sollum, docs why-a sollum** |
+
+### ⏸️ Pending / blocked
+
+| # | Enna | Yaar | Block pannudhaa? |
+|---|---|---|---|
+| 1 | **Aaru kelvi** (Q1 Incomplete chain · Q2 NCLEX · Q3 landing · Q4 dosage · Q5 two-withdrawals · Q6 reinstatement) | **Client** | ❌ **Illa — onnum illa** |
+| 2 | **`original_cohort_id`** schema-la | **PM** | 🔴 Q16-ku kandippaa venum |
+| 3 | **`student_events` table** (12 event) | **PM** | ⚠️ #18-ku |
+| 4 | **`first_name` / `last_name`** thani column | **PM** | ⚠️ #17 surname sort |
+| 5 | **`census_date`** schema-la illa | **PM** | Day 3-la irundhu pending |
+| 6 | 🟠 **`terms.js` Mobility = 3** hard-code | **Namma** | Q12: 2 **illa** 3. `SemesterTrack` comment-e *"2 OR 3"* nu solludhu |
+| 7 | 🟠 **`TODAY` rendu idathula** hard-code | **Namma** | `timeline.js` + `AddStudentsDrawer.jsx` |
+
+### 💡 Innaikku moonu thadava thelivaana paadam
+
+> **Rendu vishayathai mudhal thadavaiyaa onnaa kaamikkura screen thaan
+> defect-a kandupidikkum.**
+> #15 duplicate student · #10 Progress census mismatch · **#16 grade tab ELU
+> course name**. Ovvoru thadavaiyum **script-la** check pannen, kannaala illa —
+> yenna sari-yaa irundhadhum adhே maadhiri thaan theriyudhu.
 
 ---
 
@@ -134,6 +276,8 @@ One entry per working day. Newest day at the top.
 ### ✅ Completed today
 
 **1. Client Q1–Q12 badhil vandhadhu — `ENGLISH-QUESTIONS.md` clean pannachu.**
+*(⚠️ Antha file 2026-09-08-la `CLIENT-ANSWERS.md` + `OPEN-QUESTIONS.md` nu rendaa
+pirinchiduchu. Keezhe irukkuradhu andha naaLoda record.)*
 File-la duplicate irundhadhu: namma 12 question, apparam client-oda
 documentation-la adhē question thirumba. Ippo structure —
 **Answered (Q1–Q12) → Pending (P1–P3) → Ready to send (Q14–Q17) → Summary.**
@@ -560,7 +704,7 @@ half-work.
 **Housekeeping**
 - Removed `docs/01-research/` — Tanglish study notes, fully superseded by understanding v2, and partly wrong
 - Removed `docs/05-status/` — **one status file now**, this one
-- Created the **12 client questions** in English (`docs/06-client-questions/ENGLISH-QUESTIONS.md`)
+- Created the **12 client questions** in English (`docs/06-client-questions/ENGLISH-QUESTIONS.md` — split into `CLIENT-ANSWERS.md` + `OPEN-QUESTIONS.md` on 2026-09-08)
 - Corrected two arithmetic errors: the page list's column totals, and the screen count (68 → **69 numbered + Global Search = 70**)
 
 ### ✅ Also completed today — later sessions

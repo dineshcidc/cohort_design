@@ -8,6 +8,7 @@ import { ChevronDownIcon } from "../../components/icons";
 import { STATUS_TOKENS } from "../dashboard/demoData";
 import { cohortById, COHORT_DETAIL, rosterFor } from "./demoData";
 import { addTerms, parseTerm, termLabel, termOptions } from "./terms";
+import { ruleFor, splitAtBoundary, closeTerm } from "./termBoundary";
 
 /* ============================================================================
    ADVANCE COHORT TO NEXT SEMESTER — screen #12
@@ -100,24 +101,6 @@ import { addTerms, parseTerm, termLabel, termOptions } from "./terms";
    number on this screen that ends up in a regulatory submission, and this is
    the last moment a person can check it.
    ========================================================================= */
-
-/* One place decides what a status means at a term boundary, so the groups, the
-   counts and the impact preview cannot disagree about a student. */
-const RULES = {
-  active: { group: "advancing", disposition: "advance" },
-  incomplete: { group: "decide", disposition: "advance" },
-  nursing: { group: "decide", disposition: "repeat" },
-  academic: { group: "decide", disposition: "advance" },
-  withdrawing: {
-    group: "blocked",
-    reason: "Withdrawal in process — finish or cancel it first",
-  },
-  withdrew: { group: "gone", reason: "Withdrew" },
-  optedtemp: { group: "gone", reason: "Opted out — temporarily" },
-  optedperm: { group: "gone", reason: "Opted out — permanently" },
-};
-
-const ruleFor = (status) => RULES[status] ?? RULES.active;
 
 const TERM_OPTIONS = termOptions().map((t) => ({
   value: termLabel(t),
@@ -228,7 +211,7 @@ function Group({ title, count, tone, children, collapsible = false, note }) {
             </span>
           </p>
           {note && (
-            <p className="mt-1 max-w-[74ch] text-sm text-ink-muted">{note}</p>
+            <p className="mt-1 text-sm text-ink-muted">{note}</p>
           )}
         </div>
 
@@ -262,7 +245,16 @@ export default function AdvanceCohortPage({ cohortId }) {
     [cohort, detail],
   );
 
-  const nextSemester = (cohort?.semester ?? 0) + 1;
+  /* Clamped at the programme's own length. A cohort in its FINAL semester
+     graduates rather than advancing, and `CohortDetailHeader` hides the
+     Advance action for exactly that reason — but the route is still typeable,
+     and unclamped this page offered "Advance to Semester 6" of a five-semester
+     programme. A semester that does not exist is not a state to render. */
+  const nextSemester = Math.min(
+    (cohort?.semester ?? 0) + 1,
+    cohort?.of ?? Infinity,
+  );
+  const atFinalSemester = (cohort?.semester ?? 0) >= (cohort?.of ?? Infinity);
 
   /* The term this takes effect in, derived from the cohort's own intake plus
      its current position — right without being typed, and editable because a
@@ -285,49 +277,56 @@ export default function AdvanceCohortPage({ cohortId }) {
   );
   const [saving, setSaving] = useState(false);
 
-  const groups = useMemo(() => {
-    const out = { decide: [], blocked: [], gone: [], advancing: [] };
-    for (const s of roster) {
-      const rule = ruleFor(s.status);
-      if (rule.group === "gone" || rule.group === "blocked") {
-        out[rule.group].push({ ...s, reason: rule.reason });
-      } else if (rule.group === "decide") {
-        out.decide.push(s);
-      } else {
-        out.advancing.push(s);
-      }
-    }
-    return out;
-  }, [roster]);
+  const groups = useMemo(() => splitAtBoundary(roster), [roster]);
 
   const dispositionOf = (s) => overrides[s.id] ?? ruleFor(s.status).disposition;
 
-  const counts = useMemo(() => {
-    let advance = 0;
-    let repeat = 0;
-    for (const s of [...groups.advancing, ...groups.decide]) {
-      if (dispositionOf(s) === "advance") advance += 1;
-      else repeat += 1;
-    }
-    return {
-      advance,
-      repeat,
-      notAdvancing: groups.blocked.length + groups.gone.length,
-      joins: Object.values(joining).filter(Boolean).length,
-    };
-  }, [groups, overrides, joining]);
+  /* The same function #10's Progress tab calls to project this term, given
+     this screen's per-student overrides. Two screens, one definition of what a
+     term boundary does — see termBoundary.js. */
+  const term = useMemo(
+    () => closeTerm(roster, dispositionOf),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [roster, overrides],
+  );
+  const counts = {
+    advance: term.advance,
+    repeat: term.repeat,
+    held: term.held,
+    notAdvancing: term.notAdvancing,
+    joins: Object.values(joining).filter(Boolean).length,
+  };
 
   if (!cohort || !detail) return <NotFound cohortId={cohortId} />;
 
   const back = `#/cohorts/${cohort.id}`;
 
   /* THE FIGURES THIS COMMIT WRITES INTO HISTORY.
-       started  everyone in the cohort when the term began
-       ended    everyone still in it at term end — advancing plus repeating.
-                The exited and mid-withdrawal students are the difference. */
-  const started = roster.length;
-  const ended = counts.advance + counts.repeat;
-  const progression = started > 0 ? Math.round((ended / started) * 100) : null;
+
+     Three numbers that used to be one, separated on 2026-09-08 after client
+     Q14 came back B. Collapsing them was the defect: "still in the cohort" and
+     "counted in Ended" are not the same population.
+
+       started   everyone in the cohort when the term began
+       stillIn   everyone still in it at term end — advancing plus repeating.
+                 The exited and mid-withdrawal students are the difference.
+                 This is ROSTER CONTINUITY: it decides who is here next term.
+       ended     of those, the ones the college will COUNT this term. An
+                 unresolved Incomplete is excluded until it is finished (Q14),
+                 so ended <= stillIn, and the gap is `counts.held`.
+
+     "Ended" is therefore PROVISIONAL whenever anything is held. It is the
+     figure that reaches ACEN, so the screen states the number being written
+     now AND the ceiling it rises to if every outstanding `I` resolves —
+     rather than a single number that quietly moves later.
+
+     ⏳ What happens WHEN one resolves is client Q18, sent 2026-09-08: either
+     this closed term's Ended is restated, or the student lands in the next
+     term's Started. Nothing here depends on the answer — this screen records
+     the term as it stands at the boundary either way — but #10's chaining row
+     does, which is why that row is still gated. See COHORTS.md §13.2. */
+  const { started, stillIn, ended, progression, progressionIfResolved } = term;
+  const heldCount = term.held.length;
 
   function commit() {
     setSaving(true);
@@ -350,6 +349,13 @@ export default function AdvanceCohortPage({ cohortId }) {
             started,
             ended,
             progression,
+            /* Written alongside the figure, not instead of it. A reader six
+               months from now has to be able to tell a settled 83% from a
+               provisional one, and the count of held Incompletes is the only
+               thing that distinguishes them. */
+            heldIncomplete: heldCount,
+            endedIfResolved: stillIn,
+            progressionIfResolved,
           }),
         );
       } catch {
@@ -385,6 +391,16 @@ export default function AdvanceCohortPage({ cohortId }) {
         <div className="mt-1.5">
           <CohortIdentity cohort={cohort} inline />
         </div>
+
+        {/* Only reachable by typing the URL — the header hides this action on a
+            final-semester cohort. Said plainly rather than silently rendering a
+            page whose every figure would be meaningless. */}
+        {atFinalSemester && (
+          <p className="mt-3 inline-flex items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
+            This cohort is already in its last semester. Finishing it is done on
+            Graduate, not here.
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-shell xl:grid-cols-[minmax(0,1fr)_360px]">
@@ -420,7 +436,7 @@ export default function AdvanceCohortPage({ cohortId }) {
               title="Needs a decision"
               count={groups.decide.length}
               tone="attention"
-              note="Defaults follow the college's own rules — a failed nursing course repeats the semester, a failed academic one does not, because academic courses are taken out of order. Change any of them."
+              note="Defaults follow the college's own rules — a failed nursing course repeats the semester, a failed academic one does not. An unresolved Incomplete still moves on, but stays out of Ended until it is finished. Change any of them."
             >
               <ul className="divide-y divide-line-soft">
                 {groups.decide.map((s) => (
@@ -441,7 +457,7 @@ export default function AdvanceCohortPage({ cohortId }) {
             <Group
               title="Not advancing"
               count={groups.blocked.length + groups.gone.length}
-              note="Already decided elsewhere, so there is nothing to choose here. A student part-way through a withdrawal has to have it finished or cancelled first."
+              note="Already decided elsewhere, so there is nothing to choose here. A withdrawal in process has to be finished or cancelled first."
             >
               <ul className="divide-y divide-line-soft">
                 {[...groups.blocked, ...groups.gone].map((s) => (
@@ -460,7 +476,7 @@ export default function AdvanceCohortPage({ cohortId }) {
             <Group
               title="Joining as reinstatement"
               count={(detail.planned ?? []).length}
-              note="Excluded from this cohort's completion rate — they count toward the cohort they originally started in. Opt each one in, because eligibility is decided by the Director of Nursing Programs and the Associate Dean."
+              note="Excluded from this cohort's completion rate — they count toward the cohort they originally started in. Opt each one in: eligibility is the Director's and the Associate Dean's decision."
             >
               <ul className="divide-y divide-line-soft">
                 {detail.planned.map((p) => (
@@ -583,7 +599,20 @@ export default function AdvanceCohortPage({ cohortId }) {
               </dl>
 
               <div className="border-t border-line bg-surface-sunk px-5 py-3.5">
-                <div className="flex flex-wrap items-center gap-2">
+                {/* RIGHT-ALIGNED, AND THE PRIMARY IS LAST. Both halves matter:
+                    dragging the pair right without reordering leaves CANCEL in
+                    the rightmost slot, which is the position a reader treats as
+                    the end of the sentence — the thing you do. Aligned right,
+                    the order has to invert or the emphasis lands on the way
+                    out. */}
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <Button
+                    variant="create"
+                    icon={null}
+                    onClick={() => (window.location.hash = back)}
+                  >
+                    Cancel
+                  </Button>
                   <Button
                     variant="action"
                     icon={null}
@@ -593,13 +622,6 @@ export default function AdvanceCohortPage({ cohortId }) {
                     onClick={commit}
                   >
                     Advance {ended} students
-                  </Button>
-                  <Button
-                    variant="create"
-                    icon={null}
-                    onClick={() => (window.location.hash = back)}
-                  >
-                    Cancel
                   </Button>
                 </div>
 
@@ -639,7 +661,7 @@ export default function AdvanceCohortPage({ cohortId }) {
                     <span className="text-ink-muted">{roster.length}</span>
                     <span className="mx-1.5 text-ink-faint">&rarr;</span>
                     <span className="font-medium text-ink">
-                      {ended + counts.joins}
+                      {stillIn + counts.joins}
                     </span>
                   </dd>
                 </div>
@@ -653,7 +675,36 @@ export default function AdvanceCohortPage({ cohortId }) {
                     ended <span className="font-medium">{ended}</span> ·{" "}
                     <span className="text-h3 font-medium">{progression}%</span>
                   </dd>
-                  <dd className="mt-1 text-data text-ink-muted">
+
+                  {/* THE PROVISIONAL CASE. Shown only when something is
+                      actually held, because a permanent "this might change"
+                      caption is one nobody reads. The ceiling is spelled out
+                      as its own arithmetic rather than a range like "83–92%":
+                      a range hides which end is the figure being written
+                      today, and that is the one going into the submission. */}
+                  {heldCount > 0 && (
+                    <dd className="mt-2 rounded-md border border-warn-500/25 bg-warn-50 px-3 py-2">
+                      <p className="text-label text-warn-600">
+                        Provisional — {heldCount} not counted yet
+                      </p>
+                      <p className="mt-1 text-data text-ink-2">
+                        {heldCount === 1
+                          ? "One student carries an unresolved Incomplete, so they are"
+                          : `${heldCount} students carry an unresolved Incomplete, so they are`}{" "}
+                        left out of Ended until it is finished. They still move
+                        to Semester {nextSemester}.
+                      </p>
+                      <p className="mt-1.5 font-mono text-data text-ink-2">
+                        all resolve &rarr; ended{" "}
+                        <span className="font-medium">{stillIn}</span> ·{" "}
+                        <span className="font-medium">
+                          {progressionIfResolved}%
+                        </span>
+                      </p>
+                    </dd>
+                  )}
+
+                  <dd className="mt-1.5 text-data text-ink-muted">
                     Recorded permanently. This is the term progression rate —
                     not the programme completion rate, which is measured
                     against the census intake of{" "}

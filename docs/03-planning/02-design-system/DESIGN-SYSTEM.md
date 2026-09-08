@@ -383,4 +383,4 @@ all invisible to the eye and obvious to arithmetic.
 | [`src/index.css`](../../../src/index.css) | The implementation — every token, base rule, focus behaviour and print rule |
 | [`../01-page-list/COMPLETE-PAGE-LIST.md`](../01-page-list/COMPLETE-PAGE-LIST.md) | Every screen, and the design order this is stage 0 of |
 | [`../../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](../../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | Section 15 — the UI/UX principles this system implements |
-| [`../../06-client-questions/ENGLISH-QUESTIONS.md`](../../06-client-questions/ENGLISH-QUESTIONS.md) | Q4 (course list) re-measures the grid; the real `COLOR CODES` file refines the status hues |
+| [`../../06-client-questions/CLIENT-ANSWERS.md`](../../06-client-questions/CLIENT-ANSWERS.md) | Q4 (course list) re-measures the grid; the real `COLOR CODES` file refines the status hues |

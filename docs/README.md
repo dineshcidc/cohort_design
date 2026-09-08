@@ -62,7 +62,7 @@ The client's real material. One folder per topic, each holding what they shared 
 | **Real course catalogue** | Course names, credits, theory/lab contact hours |
 | 🎨 **Brand details — primary colour, font, logo** | Three token values. Does **not** block the design system — answered — the client asked us to propose the branding |
 
-All of the above are covered by the 12 questions in [`06-client-questions/ENGLISH-QUESTIONS.md`](06-client-questions/ENGLISH-QUESTIONS.md).
+All of the above are covered by the questions in [`06-client-questions/CLIENT-ANSWERS.md`](06-client-questions/CLIENT-ANSWERS.md).
 
 ## Status
 
@@ -74,7 +74,7 @@ Working status is **not** in this folder. It lives in a single file at the proje
 
 | File | Contents |
 |---|---|
-| [`ENGLISH-QUESTIONS.md`](06-client-questions/ENGLISH-QUESTIONS.md) | **13 plain questions**, one after another, ready to send to the client as-is. |
+| [`CLIENT-ANSWERS.md`](06-client-questions/CLIENT-ANSWERS.md) · [`OPEN-QUESTIONS.md`](06-client-questions/OPEN-QUESTIONS.md) | **Answers** (16, verbatim) and **what is still open** (4). Split 2026-09-08 — a question lives in exactly one of them. Was: **13 plain questions**, one after another, ready to send to the client as-is. |
 
 **Q13 was added on 2026-09-04** — the NCLEX licensure counts their *Program Data Excel* leaves blank under every graduating cohort. It had been an open internal decision; Dinesh's call was that it is the client's data question, not ours to guess. The Dashboard's queue row for it is built and gated behind `PENDING_Q13_LICENSURE` until they answer.
 

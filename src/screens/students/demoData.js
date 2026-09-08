@@ -53,6 +53,7 @@ function studentsFromRosters() {
     name: s.name,
     membership: s.membership,
     entrySemester: s.entrySemester,
+    originalCohort: s.originalCohort,
     note: s.note,
     cohort: s.cohort,
     program: s.cohort.program,
@@ -123,15 +124,27 @@ export const EXCEPTION_STATUSES = [
   "withdrawing",
 ];
 
-/* ⚠️ FIVE LENSES, AND TOGETHER THEY MUST COVER EVERYONE.
+/* ⚠️ FOUR LENSES, AND TOGETHER THEY MUST COVER EVERYONE.
    The first set had an explicit "Left" listing three exit statuses, and two
    students fell through every lens except All: Georgia Pemberton and Perpetua
    Nightingale left cohorts outside the demo set carrying course-failure
    statuses, so they matched neither "active" nor any named exit.
 
    A student reachable only by switching to All is a student the staff will
-   never find. So the last lens is defined by SUBTRACTION — not active, not
+   never find. So `nocohort` is defined by SUBTRACTION — not active, not
    graduated — which cannot leave a gap however many statuses exist later.
+
+   ── AND THAT IS WHY "ALL" COULD BE REMOVED, 2026-09-08 ────────────────
+   A fifth lens, "All", used to sit at the end showing every one of the 251.
+   It was the safety net for a gap that the subtraction rule had already made
+   impossible: active + graduated + nocohort is everyone, with no student in
+   none of them.
+
+   So it was not a lens, it was an escape hatch — and an escape hatch that
+   opens onto 251 rows is not an answer to any question a person arrives with.
+   Every other lens says who it holds; "All" said only "give up filtering".
+   Removing it also removes the one segment whose count could disagree with the
+   sum of the others without anybody noticing.
 
    `No cohort` therefore holds two groups that are genuinely different: the
    eight admitted and awaiting placement, and the six who have gone. They are
@@ -142,7 +155,6 @@ export const STUDENT_LENSES = [
   { key: "exception", label: "In exception" },
   { key: "graduated", label: "Graduated" },
   { key: "nocohort", label: "No cohort" },
-  { key: "all", label: "All" },
 ];
 
 export function matchesLens(student, lens) {

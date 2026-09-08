@@ -76,7 +76,11 @@ export default function Tabs({ tabs, active, onChange, idPrefix }) {
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.key)}
             className={[
-              "inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 pb-3 pt-3.5",
+              /* Raised from pb-3 pt-3.5 on 2026-09-08. The strip read as a
+                 label row rather than a control row — a tab is a target, and
+                 at 12px of padding it was the shortest one on the page.
+                 Shared with #10 on purpose: one tab height in the app. */
+              "inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 pb-4 pt-4.5",
               /* The 2px rule is a bottom border on the button itself, so it is
                  exactly as wide as the label plus its padding. A pseudo-element
                  stretched across the tab would light the gaps too. */

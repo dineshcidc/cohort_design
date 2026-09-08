@@ -736,4 +736,4 @@ table இல்லை)*, notification bell *(page list-ன் சொந்த �
 | [`01-page-list/COMPLETE-PAGE-LIST.md`](01-page-list/COMPLETE-PAGE-LIST.md) | 17 flows, விரிவான விளக்கம் |
 | [`../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ முழு project புரிதல் (v2) |
 | [`../04-client-docs/`](../04-client-docs/) | Client-ன் உண்மையான files + ஒவ்வொன்றின் புரிதல் |
-| [`../06-client-questions/ENGLISH-QUESTIONS.md`](../06-client-questions/ENGLISH-QUESTIONS.md) | 12 கேள்விகள் |
+| [`../06-client-questions/CLIENT-ANSWERS.md`](../06-client-questions/CLIENT-ANSWERS.md) | 12 கேள்விகள் |

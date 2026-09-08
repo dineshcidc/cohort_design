@@ -124,10 +124,11 @@ export default function StudentsTable({ students }) {
                     name. Same pattern as #9 and #10's roster. The ring goes on
                     the `after` layer so it spans the row rather than the name.
 
-                    #16 does not exist yet, so this points at the list itself
-                    rather than a dead route. Wired when #16 is built. */}
+                    ✅ Wired to #16 on 2026-09-08. Until then this pointed at
+                    the list itself, so clicking a student reloaded the list —
+                    a dead end the whole screen existed to open. */}
                 <a
-                  href="#/students"
+                  href={`#/students/${student.id}`}
                   className={[
                     "block",
                     "after:absolute after:inset-0 after:content-['']",

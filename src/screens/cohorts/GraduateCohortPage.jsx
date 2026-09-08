@@ -194,7 +194,7 @@ function Group({ title, count, tone, note, children, collapsible = false }) {
             </span>
           </p>
           {note && (
-            <p className="mt-1 max-w-[74ch] text-sm text-ink-muted">{note}</p>
+            <p className="mt-1 text-sm text-ink-muted">{note}</p>
           )}
         </div>
         {collapsible && (
@@ -357,10 +357,9 @@ export default function GraduateCohortPage({ cohortId }) {
                 className={fieldClass({ filled: !!date })}
               />
             </div>
-            <p className="mt-1.5 max-w-[70ch] text-data text-ink-muted">
-              Applies to everyone below. A student who finished their
-              requirements on a different day can be given their own date in
-              their row.
+            <p className="mt-1.5 text-data text-ink-muted">
+              Applies to everyone below. A student who finished on a different
+              day can be given their own date in their row.
             </p>
           </section>
 
@@ -372,7 +371,7 @@ export default function GraduateCohortPage({ cohortId }) {
               title="Finishing beyond the advertised length"
               count={groups.late.length}
               tone="attention"
-              note="Reinstated joiners started with an earlier cohort, so completing now takes them past their programme's advertised length. ACEN needs this distinction and it cannot be worked out afterwards — check each one."
+              note="Reinstated joiners started with an earlier cohort, so finishing now puts them past their programme's advertised length. Check each one."
             >
               <ul className="divide-y divide-line-soft">
                 {groups.late.map((s) => (
@@ -395,7 +394,7 @@ export default function GraduateCohortPage({ cohortId }) {
               title="Cannot complete"
               count={groups.blocked.length}
               tone="attention"
-              note="A requirement is unmet, so these students do not graduate with the cohort. An Incomplete resolved since the roster was last touched can be included here deliberately."
+              note="A requirement is unmet, so these students do not graduate with the cohort. An Incomplete resolved since can be opted back in."
             >
               <ul className="divide-y divide-line-soft">
                 {groups.blocked.map((s) => {
@@ -479,7 +478,7 @@ export default function GraduateCohortPage({ cohortId }) {
             title="Finishing on time"
             count={groups.onTime.length}
             collapsible
-            note="Original intake, completing in the cohort's expected graduation term. Expand to override a date or a timing flag."
+            note="Original intake, finishing in the cohort's expected term. Expand to override a date or a flag."
           >
             <ul className="divide-y divide-line-soft">
               {groups.onTime.map((s) => (
@@ -581,7 +580,20 @@ export default function GraduateCohortPage({ cohortId }) {
               </dl>
 
               <div className="border-t border-line bg-surface-sunk px-5 py-3.5">
-                <div className="flex flex-wrap items-center gap-2">
+                {/* RIGHT-ALIGNED, AND THE PRIMARY IS LAST. Both halves matter:
+                    dragging the pair right without reordering leaves CANCEL in
+                    the rightmost slot, which is the position a reader treats as
+                    the end of the sentence — the thing you do. Aligned right,
+                    the order has to invert or the emphasis lands on the way
+                    out. */}
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <Button
+                    variant="create"
+                    icon={null}
+                    onClick={() => (window.location.hash = back)}
+                  >
+                    Cancel
+                  </Button>
                   <Button
                     variant="action"
                     icon={null}
@@ -591,13 +603,6 @@ export default function GraduateCohortPage({ cohortId }) {
                     onClick={commit}
                   >
                     Graduate {counts.total} students
-                  </Button>
-                  <Button
-                    variant="create"
-                    icon={null}
-                    onClick={() => (window.location.hash = back)}
-                  >
-                    Cancel
                   </Button>
                 </div>
 
@@ -617,12 +622,17 @@ export default function GraduateCohortPage({ cohortId }) {
             {/* The one thing that cannot be fixed later, said once, next to the
                 button that commits it. Not a banner at the top of the page —
                 #14's census box proved those get dismissed as furniture. */}
-            <Alert tone="warn" title="On time versus late is captured only here">
-              Graduates &amp; Outcomes was deferred to Phase 2, so this screen is
-              the only place the distinction is recorded — and it cannot be
-              worked out afterwards without knowing each programme&rsquo;s
-              advertised length at the time the student started. ACEN requires
-              it.
+            {/* The warning is real and stays. Its ORIGINAL wording opened with
+                "Graduates & Outcomes was deferred to Phase 2", which is our
+                roadmap, not the reader's problem — a director has no idea what
+                Phase 2 is, and naming it explains our plan rather than their
+                risk. What they need is the consequence: this is the only
+                moment the distinction can be captured. Same rule as the
+                licensure card — the UI states the state, not the tracking. */}
+            <Alert tone="warn" title="On time versus late is recorded only here">
+              Once this cohort is graduated the distinction cannot be worked out
+              again, because it depends on each programme&rsquo;s advertised
+              length when the student started. ACEN asks for it.
             </Alert>
           </div>
         </div>

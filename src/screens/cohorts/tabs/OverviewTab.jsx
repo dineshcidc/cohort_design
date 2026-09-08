@@ -194,6 +194,26 @@ export default function OverviewTab({
                       {transition.progression}%
                     </span>
                     .{" "}
+                    {/* The Advance screen warned that this figure was
+                        provisional; the confirmation has to carry the same
+                        caveat, or the warning dies at the moment the number
+                        becomes real and a reader is left with a settled-looking
+                        rate. Client Q14 = B — an unresolved Incomplete is not
+                        counted until it is finished. */}
+                    {transition.heldIncomplete > 0 && (
+                      <>
+                        {transition.heldIncomplete === 1
+                          ? "One student was"
+                          : `${transition.heldIncomplete} students were`}{" "}
+                        left out of that figure for an unresolved Incomplete, so
+                        it rises to{" "}
+                        <span className="font-mono">
+                          {transition.endedIfResolved}/{transition.started} ={" "}
+                          {transition.progressionIfResolved}%
+                        </span>{" "}
+                        if they all resolve.{" "}
+                      </>
+                    )}
                   </>
                 )}
                 <em className="not-italic text-ink-muted">
@@ -240,7 +260,7 @@ export default function OverviewTab({
               </span>
             </p>
 
-            <p className="mt-3 max-w-[60ch] text-sm text-ink-muted">
+            <p className="mt-3 text-sm text-ink-muted">
               Graduates from the original intake, divided by the census-date
               headcount.
             </p>

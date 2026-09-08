@@ -10,34 +10,125 @@ import CohortFormPage from "./screens/cohorts/CohortFormPage";
 import AdvanceCohortPage from "./screens/cohorts/AdvanceCohortPage";
 import GraduateCohortPage from "./screens/cohorts/GraduateCohortPage";
 import StudentsListPage from "./screens/students/StudentsListPage";
+import StudentProfilePage from "./screens/students/StudentProfilePage";
+import StudentFormPage from "./screens/students/StudentFormPage";
+import StatusChangePage from "./screens/students/StatusChangePage";
+import { matchRoute } from "./router";
 import { NAV, activeNavId, navItem } from "./config/navigation";
 
 /* ============================================================================
-   ROUTING — deliberately minimal, and still temporary.
+   ROUTING — a table, matched by specificity
 
    Hash routing, no dependency. Hash rather than the history API because this
-   is served by `vite preview` and opened from the filesystem often enough
-   that a path-based route would 404 on refresh.
+   is served by `vite preview` and opened from the filesystem often enough that
+   a path-based route would 404 on refresh.
 
-   ⚠️ IT IS NOW ON BORROWED TIME. The note here used to read "it earns its keep
-   for exactly as long as the shell has no deep-linked detail screens" — and
-   #10 is the first one, added 2026-09-07. It got ONE hand-parsed parameterised
-   route rather than a router, because swapping the router out in the middle of
-   designing a module is a change with no design content. #16 Student Profile
-   will want the same shape; a second hand-parsed path is the point at which
-   this stops being cheaper than a dependency.
+   ── WHAT CHANGED, 2026-09-08 ────────────────────────────────────────────
+   This used to be a chain of `if` blocks with a regex in each, and a comment
+   in capitals warning that their ORDER was load-bearing: `/cohorts/new` had to
+   be tested before `/cohorts/:id`, or the app would read "new" as a cohort id
+   and show "that cohort could not be found" — a routing bug wearing a data
+   bug's clothes.
 
-     #/                              Login
-     #/forgot-password               Forgot Password
-     #/reset-password?token=demo     Reset Password  (valid link)
-     #/dashboard  #/tracker  …       the eight app sections, in the shell
-     #/cohorts/new                   #11 Create cohort
-     #/cohorts/<id>/edit             #11 Edit cohort
-     #/cohorts/<id>/advance          #12 Advance to next semester
-     #/cohorts/<id>/graduate         #13 Graduate cohort
-     #/cohorts/<id>[/<tab>]          #10 Cohort Detail
-     #/students                      #15 Students List
+   #16 Student Profile would have been the sixth such block. The old note said
+   that was "the point at which this stops being cheaper than a dependency",
+   but the cost was never the matching, it was the ordering — so the fix is a
+   route TABLE sorted by specificity (see `router.js`), not react-router. The
+   ordering rule is now enforced by code instead of remembered by a reader, and
+   this file gained no dependency to make that true.
+
+   Two other things fell out of it. Every route names its own shell section, so
+   `<AppShell activeId="cohorts">` is written once rather than five times. And
+   the eight nav sections stopped being a special case: they are rows in the
+   same table as everything else.
    ========================================================================= */
+
+/* ── THE SHELL-LESS SCREENS ───────────────────────────────────────────────
+   Auth has no rail and no header, so these three sit outside the table: they
+   are not "a page inside the app" but the thing you pass through to reach it.
+   `/` is deliberately absent — an unrecognised hash falls through to Login,
+   which is what an unauthenticated app should do with an address it does not
+   know. */
+const AUTH_ROUTES = {
+  "/forgot-password": () => <ForgotPasswordPage />,
+  /* Keyed on the token so arriving with a different link resets the form
+     rather than keeping half-typed input from the previous one. */
+  "/reset-password": (query) => (
+    <ResetPasswordPage
+      key={query.get("token") ?? "none"}
+      token={query.get("token")}
+    />
+  ),
+};
+
+/* ── EVERY SCREEN INSIDE THE SHELL ────────────────────────────────────────
+   `shell` is the nav section to light up. `render` receives the matched path
+   parameters.
+
+   Order here is for READING, not for matching — `router.js` sorts by literal
+   segment count before it tries anything, so `/cohorts/new` beats
+   `/cohorts/:id` however this list is arranged. Group by module and leave it
+   grouped. */
+const ROUTES = [
+  { path: "/dashboard", shell: "dashboard", render: () => <DashboardPage /> },
+
+  /* ── Cohorts #9–#14 ─────────────────────────────────────────────────── */
+  { path: "/cohorts", shell: "cohorts", render: () => <CohortsListPage /> },
+  { path: "/cohorts/new", shell: "cohorts", render: () => <CohortFormPage /> },
+  {
+    path: "/cohorts/:id/edit",
+    shell: "cohorts",
+    render: (p) => <CohortFormPage cohortId={p.id} />,
+  },
+  {
+    path: "/cohorts/:id/advance",
+    shell: "cohorts",
+    render: (p) => <AdvanceCohortPage cohortId={p.id} />,
+  },
+  {
+    path: "/cohorts/:id/graduate",
+    shell: "cohorts",
+    render: (p) => <GraduateCohortPage cohortId={p.id} />,
+  },
+  {
+    path: "/cohorts/:id/:tab?",
+    shell: "cohorts",
+    render: (p) => <CohortDetailPage cohortId={p.id} tab={p.tab} />,
+  },
+
+  /* ── Students #15–#18 ───────────────────────────────────────────────── */
+  { path: "/students", shell: "students", render: () => <StudentsListPage /> },
+  { path: "/students/new", shell: "students", render: () => <StudentFormPage /> },
+  {
+    path: "/students/:id/edit",
+    shell: "students",
+    render: (p) => <StudentFormPage studentId={p.id} />,
+  },
+  {
+    path: "/students/:id/record",
+    shell: "students",
+    render: (p) => <StatusChangePage studentId={p.id} />,
+  },
+  {
+    path: "/students/:id/:tab?",
+    shell: "students",
+    render: (p) => <StudentProfilePage studentId={p.id} tab={p.tab} />,
+  },
+];
+
+/* The nav sections that have no screen yet. They render the rail and header
+   with NO content sheet, because a placeholder card is a card nobody designed
+   and everybody reviews — `AppShell` omits <main> entirely when children is
+   falsy. Kept as a set so an undesigned section still lights its nav item
+   instead of falling through to Login. */
+const EMPTY_SECTIONS = new Set(
+  NAV.flatMap((item) => [
+    item.href.replace(/^#/, ""),
+    ...(item.children ?? []).map((c) => c.href.replace(/^#/, "")),
+  ])
+    .concat(["/admin/profile"])
+    .filter((p) => !ROUTES.some((r) => r.path === p)),
+);
 
 function useHashRoute() {
   const read = () => window.location.hash.replace(/^#/, "") || "/";
@@ -53,110 +144,37 @@ function useHashRoute() {
   return { path, query: new URLSearchParams(search) };
 }
 
-/* Every app path, parents and children alike, so an unknown hash still falls
-   through to Login rather than rendering an empty shell. */
-const APP_PATHS = new Set(
-  NAV.flatMap((item) => [
-    item.href.replace(/^#/, ""),
-    ...(item.children ?? []).map((c) => c.href.replace(/^#/, "")),
-  ]).concat(["/admin/profile"]),
-);
+/* One place decides which nav item is lit and which child is marked, so a
+   detail screen three levels deep still highlights its section. */
+function Shell({ activeId, path, children }) {
+  const parent = navItem(activeId);
+  const child = parent?.children?.find(
+    (c) => c.href.replace(/^#/, "") === path,
+  );
+  return (
+    <AppShell activeId={activeId} activeChildId={child?.id}>
+      {children}
+    </AppShell>
+  );
+}
 
 export default function App() {
   const { path, query } = useHashRoute();
 
-  if (path === "/forgot-password") return <ForgotPasswordPage />;
+  const auth = AUTH_ROUTES[path];
+  if (auth) return auth(query);
 
-  if (path === "/reset-password") {
-    /* key on the token so arriving with a different link resets the form
-       rather than keeping half-typed input from the previous one. */
+  const found = matchRoute(path, ROUTES);
+  if (found) {
     return (
-      <ResetPasswordPage
-        key={query.get("token") ?? "none"}
-        token={query.get("token")}
-      />
+      <Shell activeId={found.route.shell} path={path}>
+        {found.route.render(found.params)}
+      </Shell>
     );
   }
 
-  /* THE FIRST DEEP-LINKED RECORDS IN THE APP.
-     `APP_PATHS` is a set of exact strings, so `/cohorts/0527-rn/roster` is not
-     in it and would have fallen through to Login — the hash router was built
-     when every route was a fixed section. #10 is the deep-linked detail screen
-     the comment above predicted, so rather than replacing the router mid-module
-     it gained parameterised routes.
-
-     ⚠️ ORDER MATTERS HERE. `/cohorts/new`, `/cohorts/<id>/edit`,
-     `/cohorts/<id>/advance` and `/cohorts/<id>/graduate` are all matched
-     BEFORE the detail route, because the detail pattern would otherwise
-     swallow every one of them — reading "new" as a cohort id, and "edit",
-     "advance" and "graduate" as tab names. Literal segments first, wildcards
-     after, which is the one rule a hand-rolled router has to keep for itself.
-
-     The real router is still owed. #16 Student Profile wants this same shape,
-     and a fourth hand-parsed path is the point at which this stops being
-     cheaper than a dependency. */
-  if (path === "/cohorts/new") {
-    return (
-      <AppShell activeId="cohorts">
-        <CohortFormPage />
-      </AppShell>
-    );
-  }
-
-  const editMatch = path.match(/^\/cohorts\/([^/]+)\/edit$/);
-  if (editMatch) {
-    return (
-      <AppShell activeId="cohorts">
-        <CohortFormPage cohortId={editMatch[1]} />
-      </AppShell>
-    );
-  }
-
-  const advanceMatch = path.match(/^\/cohorts\/([^/]+)\/advance$/);
-  if (advanceMatch) {
-    return (
-      <AppShell activeId="cohorts">
-        <AdvanceCohortPage cohortId={advanceMatch[1]} />
-      </AppShell>
-    );
-  }
-
-  const graduateMatch = path.match(/^\/cohorts\/([^/]+)\/graduate$/);
-  if (graduateMatch) {
-    return (
-      <AppShell activeId="cohorts">
-        <GraduateCohortPage cohortId={graduateMatch[1]} />
-      </AppShell>
-    );
-  }
-
-  const cohortMatch = path.match(/^\/cohorts\/([^/]+)(?:\/([^/]+))?$/);
-  if (cohortMatch) {
-    return (
-      <AppShell activeId="cohorts">
-        <CohortDetailPage cohortId={cohortMatch[1]} tab={cohortMatch[2]} />
-      </AppShell>
-    );
-  }
-
-  if (APP_PATHS.has(path)) {
-    const activeId = activeNavId(path);
-    const parent = navItem(activeId);
-    const child = parent?.children?.find(
-      (c) => c.href.replace(/^#/, "") === path,
-    );
-
-    /* Sections are wired in as they are designed, in roadmap order. Anything
-       not listed here still renders the rail and header with NO content
-       sheet — a placeholder card is a card nobody designed and everybody
-       reviews. AppShell omits <main> entirely when children is falsy. */
-    return (
-      <AppShell activeId={activeId} activeChildId={child?.id}>
-        {path === "/dashboard" ? <DashboardPage /> : null}
-        {path === "/cohorts" ? <CohortsListPage /> : null}
-        {path === "/students" ? <StudentsListPage /> : null}
-      </AppShell>
-    );
+  if (EMPTY_SECTIONS.has(path)) {
+    return <Shell activeId={activeNavId(path)} path={path} />;
   }
 
   return <LoginPage />;

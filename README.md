@@ -21,7 +21,7 @@ Everything else lives in [`docs/`](docs/) — start with [`docs/README.md`](docs
 | [`docs/02-understanding/`](docs/02-understanding/) | Consolidated project understanding |
 | [`docs/03-planning/`](docs/03-planning/) | The A–Z UI/UX plan — **agreed** |
 | [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material — 4 topics, each with our understanding of it |
-| [`docs/06-client-questions/`](docs/06-client-questions/ENGLISH-QUESTIONS.md) | The 13 questions for the client |
+| [`docs/06-client-questions/`](docs/06-client-questions/CLIENT-ANSWERS.md) | **Client answers** (16, verbatim) · [**still open**](docs/06-client-questions/OPEN-QUESTIONS.md) (4) |
 | [`docs/07-pages-explanation/`](docs/07-pages-explanation/) | 📖 **One reference file per designed screen** — every section, why it's there, where its data comes from, and the PM/schema dependencies behind it |
 
 ## App
