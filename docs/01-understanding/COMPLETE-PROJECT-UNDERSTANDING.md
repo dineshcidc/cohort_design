@@ -17,10 +17,10 @@
 
 | Topic | Deep-dive document |
 |---|---|
-| 1. Semesterly Progression Tracking Excel | [Topic 1 →](../04-client-docs/Semesterly%20Progression%20Tracking%20Excel/UNDERSTANDING.md) |
-| 2. Program Data Example Excel | [Topic 2 →](../04-client-docs/Program%20Data%20Example%20Excel/UNDERSTANDING.md) |
-| 3. ACEN Annual Report Information | [Topic 3 →](../04-client-docs/ACEN%20Annual%20Report%20Information/UNDERSTANDING.md) |
-| 4. Alabama Board of Nursing Annual Report | [Topic 4 →](../04-client-docs/Alabama%20Board%20of%20Nursing/UNDERSTANDING.md) |
+| 1. Semesterly Progression Tracking Excel | [Topic 1 →](../03-client-docs/Semesterly%20Progression%20Tracking%20Excel/UNDERSTANDING.md) |
+| 2. Program Data Example Excel | [Topic 2 →](../03-client-docs/Program%20Data%20Example%20Excel/UNDERSTANDING.md) |
+| 3. ACEN Annual Report Information | [Topic 3 →](../03-client-docs/ACEN%20Annual%20Report%20Information/UNDERSTANDING.md) |
+| 4. Alabama Board of Nursing Annual Report | [Topic 4 →](../03-client-docs/Alabama%20Board%20of%20Nursing/UNDERSTANDING.md) |
 
 ---
 

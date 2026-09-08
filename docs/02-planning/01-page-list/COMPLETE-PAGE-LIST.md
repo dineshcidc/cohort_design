@@ -2,7 +2,7 @@
 
 > **Step 2 of our process.** Every screen in the web app, start to end, organised by flow.
 > **Date:** 2026-09-02
-> **Based on:** [`COMPLETE-PROJECT-UNDERSTANDING.md` v2](../../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) and the four client-material deep-dives in [`04-client-docs/`](../../04-client-docs/)
+> **Based on:** [`COMPLETE-PROJECT-UNDERSTANDING.md` v2](../../01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) and the four client-material deep-dives in [`03-client-docs/`](../../03-client-docs/)
 > **Status:** ✅ **AGREED — checklist closed 2026-09-03.** Design has started. Section 22 records the answer to every review point.
 
 **Scope discipline:** this list contains **only** screens our analysis established a need for. Nothing speculative, nothing borrowed from other products. Section 20 records what was deliberately left out and why.
@@ -419,7 +419,7 @@ Eight top-level items. Grouped so the daily workflow sits at the top and configu
 | ID | Screen | Type | Purpose | Conf. |
 |---|---|---|---|---|
 | **IM1** | **First-run setup checklist** | Page | The guided path a brand-new installation walks: institution profile → programs & semesters → course catalogue → sites → academic terms → users → import. Each step shows done/not-done and links to the real screen — it is a wrapper around Flows 3–5, not a duplicate of them. Four staff, no IT department: the empty state must lead somewhere. | 🟡 |
-| **IM2** | **Import wizard — upload & scope** | Page | Choose what is being imported (students, cohort rosters, historical grades) and upload the workbook. Their source files are the very spreadsheets in `04-client-docs/` — we already know the shape. | 🟡 |
+| **IM2** | **Import wizard — upload & scope** | Page | Choose what is being imported (students, cohort rosters, historical grades) and upload the workbook. Their source files are the very spreadsheets in `03-client-docs/` — we already know the shape. | 🟡 |
 | **IM3** | **Column mapping** | State | Map spreadsheet columns to system fields. Their sheets already carry ID, last name, first name, course columns and Notes — so most of this can be pre-matched and merely confirmed. | 🟡 |
 | **IM4** | **Validation & conflict resolution** | State | 🔥 Where the real work happens. Unknown course codes, students appearing in two cohorts, colour-coded exception rows with no structured reason, and the reinstated students whose two rows *must* be recognised as one person. **The severed-history problem has to be resolved at the moment of import, not after** — once two rows land as two students, the damage we exist to prevent has been re-created inside our own system. | 🟡 |
 | **IM5** | **Preview & commit** | State | Exactly what will be created — students, cohorts, enrolments, events — before anything is written. | 🟡 |

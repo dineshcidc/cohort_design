@@ -32,9 +32,9 @@ interpreted, so this file stays quotable as evidence.
 
 | Where | What it covers |
 |---|---|
-| [`../07-pages-explanation/Cohorts/COHORTS.md`](../07-pages-explanation/Cohorts/COHORTS.md) §12–§14 | Cohorts module (#9–14) |
+| [`../05-pages-explanation/Cohorts/COHORTS.md`](../05-pages-explanation/Cohorts/COHORTS.md) §12–§14 | Cohorts module (#9–14) |
 | [`../../DESIGN-ROADMAP.md`](../../DESIGN-ROADMAP.md) | Scope across all 59 Phase 1 screens |
-| [`../07-pages-explanation/Dashboard/DASHBOARD.md`](../07-pages-explanation/Dashboard/DASHBOARD.md) §11 | PM / schema dependencies |
+| [`../05-pages-explanation/Dashboard/DASHBOARD.md`](../05-pages-explanation/Dashboard/DASHBOARD.md) §11 | PM / schema dependencies |
 
 ---
 
@@ -131,7 +131,7 @@ are academic. Your course catalogue would cover this.
 > **Will send**
 
 > ✅ **The material arrived 2026-09-08** —
-> [`../04-client-docs/Client-Courses/nursing-program-information.md`](../04-client-docs/Client-Courses/nursing-program-information.md).
+> [`../03-client-docs/Client-Courses/nursing-program-information.md`](../03-client-docs/Client-Courses/nursing-program-information.md).
 >
 > 📌 The question is answered and the answer is here: she said she would send
 > it, and she did. What is left is not a question but a **task** — nobody has

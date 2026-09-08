@@ -1,4 +1,4 @@
-# 03 — Planning
+# 02 — Planning
 
 **Nothing here yet — by design.**
 

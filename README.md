@@ -10,7 +10,7 @@ Nursing student cohort management web app — an admin-only replacement for a nu
 
 **[`status.md`](status.md)** — where we stopped, what's next, decisions made, what's blocked. Updated once at the close of each working day.
 
-**[`docs/03-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/03-planning/PHASE-1-UNDERSTANDING-TA.md)** — 🇮🇳 **Phase 1 முழு புரிதல் (தமிழ்).** What Phase 1 is, why we are building it, all nine flows and how they connect, and the exact design order. Read this if the flow ever feels unclear.
+**[`docs/02-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/02-planning/PHASE-1-UNDERSTANDING-TA.md)** — 🇮🇳 **Phase 1 முழு புரிதல் (தமிழ்).** What Phase 1 is, why we are building it, all nine flows and how they connect, and the exact design order. Read this if the flow ever feels unclear.
 
 ## Documentation
 
@@ -18,11 +18,11 @@ Everything else lives in [`docs/`](docs/) — start with [`docs/README.md`](docs
 
 | | |
 |---|---|
-| [`docs/02-understanding/`](docs/02-understanding/) | Consolidated project understanding |
-| [`docs/03-planning/`](docs/03-planning/) | The A–Z UI/UX plan — **agreed** |
-| [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material — 4 topics, each with our understanding of it |
-| [`docs/06-client-questions/`](docs/06-client-questions/CLIENT-ANSWERS.md) | **Client answers** (16, verbatim) · [**still open**](docs/06-client-questions/OPEN-QUESTIONS.md) (4) |
-| [`docs/07-pages-explanation/`](docs/07-pages-explanation/) | 📖 **One reference file per designed screen** — every section, why it's there, where its data comes from, and the PM/schema dependencies behind it |
+| [`docs/01-understanding/`](docs/01-understanding/) | Consolidated project understanding |
+| [`docs/02-planning/`](docs/02-planning/) | The A–Z UI/UX plan — **agreed** |
+| [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material — 4 topics, each with our understanding of it |
+| [`docs/04-client-questions/`](docs/04-client-questions/CLIENT-ANSWERS.md) | **Client answers** (16, verbatim) · [**still open**](docs/04-client-questions/OPEN-QUESTIONS.md) (4) |
+| [`docs/05-pages-explanation/`](docs/05-pages-explanation/) | 📖 **One reference file per designed screen** — every section, why it's there, where its data comes from, and the PM/schema dependencies behind it |
 
 ## App
 
@@ -34,4 +34,4 @@ npm run dev      # http://localhost:5173
 npm run build
 ```
 
-**Note:** `src/index.css` **is** the design system — the single source of truth for every colour, size and token. Nothing in a component may invent a value that is not in it. Spec and rationale: [`DESIGN-SYSTEM.md`](docs/03-planning/02-design-system/DESIGN-SYSTEM.md).
+**Note:** `src/index.css` **is** the design system — the single source of truth for every colour, size and token. Nothing in a component may invent a value that is not in it. Spec and rationale: [`DESIGN-SYSTEM.md`](docs/02-planning/02-design-system/DESIGN-SYSTEM.md).

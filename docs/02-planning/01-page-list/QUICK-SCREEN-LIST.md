@@ -611,7 +611,7 @@ In portal order:
 ### 67. Import Wizard — Upload & Scope
 - What is being imported: students, cohort rosters, historical grades
 - Upload the workbook
-- Source files are the very spreadsheets in `04-client-docs/` — we already know their shape
+- Source files are the very spreadsheets in `03-client-docs/` — we already know their shape
 
 ### 68. Column Mapping *(wizard step)*
 - Map spreadsheet columns to system fields

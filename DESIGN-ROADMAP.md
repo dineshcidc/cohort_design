@@ -3,7 +3,7 @@
 > **The map for the whole design phase.** Every screen, in the order we design them, from the first to the last.
 > Open this file, find the next ⬜, design it, mark it ✅, move on.
 
-**Started:** 2026-09-03 · **Order source:** [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) — Part 2
+**Started:** 2026-09-03 · **Order source:** [`docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md) — Part 2
 
 ---
 
@@ -11,7 +11,7 @@
 
 | | |
 |---|---|
-| **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
+| **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
 | **Phase 1 scope** | **59 screens** — 9 deferred to Phase 2, see below |
 | **Screens designed** | **4 / 59** — 🔐 Authentication + 🧱 App Shell |
 | **Currently on** | ✅ **COHORTS MODULE #9–14 BUILT (2026-09-07).** All six screens; ✅ **COHORTS COMPLETE (#9–14)** and ✅ **STUDENTS COMPLETE (#15–18)**, both 2026-09-08. 🎉 **Nothing is blocked** — the course list arrived and was cross-checked, so ⛔ **#8 Progression Tracker is unblocked and is next**. Its grid is **14 columns, not the 40+** the page list assumed, and the nursing/academic split is simply the `NUR` prefix. Six questions sit with Betty and none of them blocks design. Routing was solved with a specificity-sorted route table (`src/router.js`) rather than a dependency. ✅ **Q14–Q17 answered 2026-09-08** — that tab is now unblocked, but a new **Q18** (how a resolved Incomplete re-enters the chain) must be settled first, and **Q14 = B exposed a live defect in #12 Advance**: an unresolved Incomplete is currently counted inside `Ended`. 🎨 **Theme signed off by the client 2026-09-08** — palette closed. ✅ **#7 Dashboard SIGNED OFF 2026-09-07** after five data defects found during the Cohorts build were reconciled. ⏭️ Next: **#15 Students List → #16 Student Profile**. ⛔ **#8 Progression Tracker** still blocked on the course list (Q4).<br><br>*Superseded note, kept for the record:* 🟡 **#7 Dashboard — built 2026-09-04 over four review rounds, awaiting Dinesh's sign-off.** ✅ Keyboard pass **done** — four corrections applied (focus ring on the stretched row link · queue made a real list · corrected the hidden-scrollbar rationale · US date format). ⬜ Still open: the **visual** 1280/1024 review in a browser *(the layout arithmetic checks out; only the look has not been seen)* and Dinesh's sign-off. |
@@ -47,7 +47,7 @@ Screens        █░░░░░░░░░░░░░░░░░░░  4/5
 > **Read this before the screen rows below confuse you.** Every entry in this
 > file that mentions *teal*, *sand* or a warm ground is a **faithful record of
 > the decision as it was made**, and is left standing on purpose. The roadmap
-> is a history, not a spec — `docs/03-planning/02-design-system/DESIGN-SYSTEM.md`
+> is a history, not a spec — `docs/02-planning/02-design-system/DESIGN-SYSTEM.md`
 > and `src/index.css` are the current truth.
 
 The client asked for an **Azure Blue** theme in place of deep teal. **No
@@ -387,7 +387,7 @@ None of these are blocked from being designed — the shapes are settled and onl
 | #62 | Q12, Q13 — advertised programme length and census-date rule |
 | #3 | 🆕 **Password policy.** Nothing in any client file states one. Currently **6 characters minimum** — Dinesh's call so a reviewer is not fighting the form. Flagged rather than argued: 6 is inside brute-force range, and the earlier proposal was 12, length-first per NIST SP 800-63B with no composition rules. The college may already have an IT policy we must inherit; when it lands only `MIN_LENGTH` and `REQUIREMENTS` in `ResetPasswordPage.jsx` change. |
 
-Answers: [`docs/06-client-questions/CLIENT-ANSWERS.md`](docs/06-client-questions/CLIENT-ANSWERS.md) · Still open: [`OPEN-QUESTIONS.md`](docs/06-client-questions/OPEN-QUESTIONS.md)
+Answers: [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) · Still open: [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md)
 
 ---
 
@@ -395,7 +395,7 @@ Answers: [`docs/06-client-questions/CLIENT-ANSWERS.md`](docs/06-client-questions
 
 | Document | What it holds |
 |---|---|
-| [`docs/03-planning/02-design-system/DESIGN-SYSTEM.md`](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) | Stage 0 — the tokens every screen is built from |
-| [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) | What goes inside each screen |
-| [`docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed version — purposes, confidence ratings, cross-cutting states |
+| [`docs/02-planning/02-design-system/DESIGN-SYSTEM.md`](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) | Stage 0 — the tokens every screen is built from |
+| [`docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md) | What goes inside each screen |
+| [`docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed version — purposes, confidence ratings, cross-cutting states |
 | [`status.md`](status.md) | Where we stopped, updated once at the close of each day |

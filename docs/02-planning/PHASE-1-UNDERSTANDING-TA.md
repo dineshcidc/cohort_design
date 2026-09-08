@@ -734,6 +734,6 @@ table இல்லை)*, notification bell *(page list-ன் சொந்த �
 | [`02-design-system/DESIGN-SYSTEM.md`](02-design-system/DESIGN-SYSTEM.md) | 🎨 எல்லா நிறம், அளவு, token |
 | [`01-page-list/QUICK-SCREEN-LIST.md`](01-page-list/QUICK-SCREEN-LIST.md) | ஒவ்வொரு திரையின் உள்ளே என்ன |
 | [`01-page-list/COMPLETE-PAGE-LIST.md`](01-page-list/COMPLETE-PAGE-LIST.md) | 17 flows, விரிவான விளக்கம் |
-| [`../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](../02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ முழு project புரிதல் (v2) |
-| [`../04-client-docs/`](../04-client-docs/) | Client-ன் உண்மையான files + ஒவ்வொன்றின் புரிதல் |
-| [`../06-client-questions/CLIENT-ANSWERS.md`](../06-client-questions/CLIENT-ANSWERS.md) | 12 கேள்விகள் |
+| [`../01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](../01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ முழு project புரிதல் (v2) |
+| [`../03-client-docs/`](../03-client-docs/) | Client-ன் உண்மையான files + ஒவ்வொன்றின் புரிதல் |
+| [`../04-client-questions/CLIENT-ANSWERS.md`](../04-client-questions/CLIENT-ANSWERS.md) | 12 கேள்விகள் |

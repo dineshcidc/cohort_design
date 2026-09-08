@@ -141,7 +141,7 @@ designed without anything needing to be rebuilt.
 ## ✅ Course list — read 2026-09-08
 
 The Q4 deliverable arrived and **has been read and cross-checked**. Findings are
-in [`../07-pages-explanation/Courses/COURSES.md`](../07-pages-explanation/Courses/COURSES.md).
+in [`../05-pages-explanation/Courses/COURSES.md`](../05-pages-explanation/Courses/COURSES.md).
 
 ⛔ **#8 Progression Tracker is no longer blocked.** The grid is 14 columns, not
 the 40+ the page list assumed, and the nursing/academic split is simply the

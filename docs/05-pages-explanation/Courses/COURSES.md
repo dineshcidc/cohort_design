@@ -1,6 +1,6 @@
 # 📚 The Course List — read, cross-checked, and what it changes
 
-> **Source:** [`../../04-client-docs/Client-Courses/nursing-program-information.md`](../../04-client-docs/Client-Courses/nursing-program-information.md)
+> **Source:** [`../../03-client-docs/Client-Courses/nursing-program-information.md`](../../03-client-docs/Client-Courses/nursing-program-information.md)
 > Received **2026-09-08**. This is the Q4 deliverable — the last thing blocking
 > ⛔ **#8 Progression Tracker**.
 >
@@ -217,7 +217,7 @@ but keep both attempts visible*). Same catalogue, one student instead of many.
 # 6 · NEW QUESTIONS THIS RAISED
 
 > ✅ **All three are now written up as questions 4, 5 and 6 in**
-> [`../../06-client-questions/OPEN-QUESTIONS.md`](../../06-client-questions/OPEN-QUESTIONS.md),
+> [`../../04-client-questions/OPEN-QUESTIONS.md`](../../04-client-questions/OPEN-QUESTIONS.md),
 > batched into one message with the three that were already waiting. Six
 > questions, six single letters, one interruption.
 >

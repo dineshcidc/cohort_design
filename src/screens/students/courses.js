@@ -1,9 +1,9 @@
 /* ============================================================================
    THE CURRICULUM — the client's own, transcribed from their course document
 
-   Source: docs/04-client-docs/Client-Courses/nursing-program-information.md,
+   Source: docs/03-client-docs/Client-Courses/nursing-program-information.md,
    received 2026-09-08. Read and cross-checked in
-   docs/07-pages-explanation/Courses/COURSES.md before a line of this was
+   docs/05-pages-explanation/Courses/COURSES.md before a line of this was
    written, which is what caught the four things we had wrong.
 
    ── FIFTEEN COURSES IN THE WHOLE COLLEGE ────────────────────────────────

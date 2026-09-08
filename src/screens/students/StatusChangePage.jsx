@@ -369,7 +369,7 @@ function Impact({ event, student, values }) {
 
           Same rule that removed the Q18 note from #10 and the "deferred to
           Phase 2" clause from #13: the UI states the state, and
-          docs/06-client-questions tracks why. The strings stay in events.js
+          docs/04-client-questions tracks why. The strings stay in events.js
           because that is where a developer asks "why does this figure move?"
           — see the note at the top of this file. */}
     </section>

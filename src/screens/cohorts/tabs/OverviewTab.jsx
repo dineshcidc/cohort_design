@@ -391,7 +391,7 @@ export default function OverviewTab({
                   that it confuses: our question log is a project artefact, and
                   a client reading "Q13" on the screen has no idea what it
                   refers to. The tracking lives in
-                  docs/06-client-questions; the UI states the STATE. */}
+                  docs/04-client-questions; the UI states the STATE. */}
               <p className="mt-3 inline-flex items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
                 Not switched on yet — awaiting confirmation
               </p>

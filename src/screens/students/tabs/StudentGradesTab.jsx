@@ -573,7 +573,7 @@ export default function StudentGradesTab({ student, recorded }) {
           The sentence that followed it ("which courses carry one… is with the
           college") was ours, not the reader's: nobody using this app can act
           on it. Same rule as the Q18 note on #10 and the licensure card on
-          #7 — the UI states the fact, docs/06-client-questions tracks the ask. */}
+          #7 — the UI states the fact, docs/04-client-questions tracks the ask. */}
       <p className="px-1 text-data text-ink-muted">
         Some courses also require 85% in a dosage calculation component to pass,
         so a passing grade alone does not always mean a pass.

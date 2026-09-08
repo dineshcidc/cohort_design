@@ -25,7 +25,7 @@
    Every colour, size and rule the application uses is declared here.
    Nothing in a component may invent a value that isn't in this file.
 
-   Spec and rationale: docs/03-planning/02-design-system/DESIGN-SYSTEM.md
+   Spec and rationale: docs/02-planning/02-design-system/DESIGN-SYSTEM.md
 
    Two things about this system are unusual, and both come from the client:
 

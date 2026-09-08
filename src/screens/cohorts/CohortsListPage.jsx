@@ -12,7 +12,7 @@ import { ALL_COHORTS, FILTERS, STATUS_LENSES } from "./demoData";
 
    The first screen of the Cohorts module, and the one every list after it
    copies. Full reasoning for the module lives in
-   docs/07-pages-explanation/Cohorts/COHORTS.md; what matters here:
+   docs/05-pages-explanation/Cohorts/COHORTS.md; what matters here:
 
    ── WHAT THIS SCREEN IS FOR ─────────────────────────────────────────────
    "Where is every group, right now?" — and the way in to all six lifecycle

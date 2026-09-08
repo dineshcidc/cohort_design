@@ -472,7 +472,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
 
               This follows the rule already set on OverviewTab's licensure
               card: the UI states the STATE in one short line, and the tracking
-              lives in docs/06-client-questions. Here there is not even a state
+              lives in docs/04-client-questions. Here there is not even a state
               to announce — nothing on this tab is gated by Q18, because every
               closed figure above it is settled. */}
         </section>

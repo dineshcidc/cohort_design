@@ -1,8 +1,8 @@
-# 📖 07 — Pages Explanation
+# 📖 05 — Pages Explanation
 
 **Oru screen design mudinjadhukku appuram, adhoda full explanation inga varum.**
 
-Idhu design *plan* illa — adhu [`03-planning/`](../03-planning/)-la irukku. Idhu **design pannitta pinnadi ezhudhura reference**: enna build pannom, yen, antha data enga irundhu varudhu, and PM/developer-ku enna dependency irukku.
+Idhu design *plan* illa — adhu [`02-planning/`](../02-planning/)-la irukku. Idhu **design pannitta pinnadi ezhudhura reference**: enna build pannom, yen, antha data enga irundhu varudhu, and PM/developer-ku enna dependency irukku.
 
 ## Yen indha folder venum
 

@@ -55,7 +55,7 @@ One entry per working day. Newest day at the top.
 | **Phase 1 scope** | **59 screens** · **16 done** — #1–3 Auth, #6 App Shell, ✅ **#7 Dashboard (signed off)**, ✅ **#9–14 Cohorts (COMPLETE)**, ✅ **#15–18 Students (COMPLETE)** · 9 deferred to Phase 2 |
 | **App state** | Design system + Auth + App Shell + **Dashboard** + **ALL of Cohorts (#9–14)** + **ALL of Students (#15–18)** built and compiling. ✅ **Routing solved** — `src/router.js`, a route table sorted by specificity; the old ordering rule is now enforced by code, and no dependency was added. Sections not yet designed are still empty by design. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | 🎉 **NOTHING.** The course list arrived 2026-09-08 and was read — #8 Progression Tracker is **unblocked**. Six questions are with Betty but **not one of them blocks design work** — see [`OPEN-QUESTIONS.md`](docs/06-client-questions/OPEN-QUESTIONS.md). |
+| **Blocked on** | 🎉 **NOTHING.** The course list arrived 2026-09-08 and was read — #8 Progression Tracker is **unblocked**. Six questions are with Betty but **not one of them blocks design work** — see [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md). |
 
 ## 👉 NEXT ACTION — start here after a restart
 
@@ -63,7 +63,7 @@ One entry per working day. Newest day at the top.
 >
 > **Ippo idhu thaan mudhal velai.** Innaikku varaikkum block-la irundhadhu —
 > course list illa. **2026-09-08-la vandhuduchu**, and padhichu cross-check
-> pannachu ([`COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md)).
+> pannachu ([`COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md)).
 >
 > **Grid-oda alavu MAARIDUCHU** — page list *"40+ course column"* nu sonnadhu.
 > Nija number:
@@ -124,17 +124,17 @@ One entry per working day. Newest day at the top.
 | Document | What it is |
 |---|---|
 | [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ **The design progress map.** 59 Phase 1 screens in order. Where we are, what's next. |
-| [`docs/03-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/03-planning/PHASE-1-UNDERSTANDING-TA.md) | 🇮🇳 **Phase 1 முழு புரிதல் (தமிழ்)** — purpose, deliverable, all nine flows, how they connect, design order. Written 2026-09-03 for design-phase clarity. |
-| [`docs/03-planning/02-design-system/DESIGN-SYSTEM.md`](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) | 🎨 Stage 0 — the tokens every screen is built from |
+| [`docs/02-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/02-planning/PHASE-1-UNDERSTANDING-TA.md) | 🇮🇳 **Phase 1 முழு புரிதல் (தமிழ்)** — purpose, deliverable, all nine flows, how they connect, design order. Written 2026-09-03 for design-phase clarity. |
+| [`docs/02-planning/02-design-system/DESIGN-SYSTEM.md`](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) | 🎨 Stage 0 — the tokens every screen is built from |
 | [`src/index.css`](src/index.css) | The design system implementation — the single source of truth |
-| [`docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/03-planning/01-page-list/QUICK-SCREEN-LIST.md) | 📄 What goes inside each of the 70 screens |
-| [`docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/03-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed page list — 17 flows, ~115 screens and states, closed checklist in §22 |
-| [`docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/02-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
-| [`docs/06-client-questions/CLIENT-ANSWERS.md`](docs/06-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
-| [`docs/06-client-questions/OPEN-QUESTIONS.md`](docs/06-client-questions/OPEN-QUESTIONS.md) | 📤 **The six questions with Betty** — copy-paste block, ready to send |
-| [`docs/07-pages-explanation/Courses/COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
-| [`docs/07-pages-explanation/Students/STUDENTS.md`](docs/07-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
-| [`docs/04-client-docs/`](docs/04-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+| [`docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md) | 📄 What goes inside each of the 70 screens |
+| [`docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed page list — 17 flows, ~115 screens and states, closed checklist in §22 |
+| [`docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
+| [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
+| [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **The six questions with Betty** — copy-paste block, ready to send |
+| [`docs/05-pages-explanation/Courses/COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
+| [`docs/05-pages-explanation/Students/STUDENTS.md`](docs/05-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
+| [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material + our understanding of each of the 4 topics |
 
 ---
 
@@ -194,7 +194,7 @@ vida mudhalla varum — **table-la eppadi ezhudhinaalum**. 17 test case pass,
 **dependency zero**.
 
 **5. 📚 COURSE LIST vandhadhu, padhichu CROSS-CHECK pannachu.**
-[`COURSES.md`](docs/07-pages-explanation/Courses/COURSES.md).
+[`COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md).
 **#8 unblock aachu.** Naalu vishayam **namma thappu**-nu therinjadhu:
 
 | | |
@@ -258,6 +258,38 @@ file-la mattum** — badhil vandhaa **MOVE** aagum, copy illa. Aaru kelvi
 | 6 | 🟠 **`terms.js` Mobility = 3** hard-code | **Namma** | Q12: 2 **illa** 3. `SemesterTrack` comment-e *"2 OR 3"* nu solludhu |
 | 7 | 🟠 **`TODAY` rendu idathula** hard-code | **Namma** | `timeline.js` + `AddStudentsDrawer.jsx` |
 
+### 🔢 Housekeeping — `docs/` renumber
+
+Folder-gal `02 · 03 · 04 · 06 · 07` nu irundhadhu — **rendu holes**, create pannitu
+drop panna folder-gal vittu poradhu. Ippo **`01`–`05`**, edhuvum missing illa:
+
+| Pazhaya | Pudhusu |
+|---|---|
+| `02-understanding` | **`01-understanding`** |
+| `03-planning` | **`02-planning`** |
+| `04-client-docs` | **`03-client-docs`** |
+| `06-client-questions` | **`04-client-questions`** |
+| `07-pages-explanation` | **`05-pages-explanation`** |
+
+**Ascending order-la thaan rename pannanum** — `02→01` mudhalla, appo thaan
+`03→02` safe. Descending pochchu-naa mudhal step-e collide aagum.
+
+⚠️ **OneDrive folder rename-a block panniduchu.** `git mv`, POSIX `mv`, PowerShell
+`Rename-Item` — moonumee *Permission denied*, **directory-la**. Aana ullala irukkura
+**file** rename aachu, `docs/`-la **pudhu folder** create aachu. Adhaarthu: yaaro
+directory handle-a pidichirukkaanga (sync client). So folder-a rename panradhukku
+pathila **contents-a `git mv` panni**, kaali aana folder-a remove pannen — git
+**39 rename**-aa correct-aa kandukkichu, oru delete-um illa.
+
+Apparam **ella reference-um** rewrite aachu — `.md` · `.jsx` · `.js` · `.css`,
+**21 file**. Verify: **0 stale name**, **119/119 markdown link resolve**,
+src-la cite panna **8/8 docs path** irukku, `vite build` clean.
+
+> Mudhal stale-check **false-positive kuduthadhu** — en regex `0[23467]-…`
+> **pudhu** peraiyum match panniduchu (`03-client-docs`). Literal pazhaya per-a
+> mattum thedina appo thaan unmai theriyudhu. **Day 7-la naalaavadhu thadava**
+> idhே paadam: *substring illa, sari-yaana vishayathai check pannu.*
+
 ### 💡 Innaikku moonu thadava thelivaana paadam
 
 > **Rendu vishayathai mudhal thadavaiyaa onnaa kaamikkura screen thaan
@@ -285,7 +317,7 @@ Client answers **verbatim** quote pannachu, so file evidence-aa quotable-aa
 irukku. ⚠️ **Q13-ku badhil illa** — 13-la adhu mattum.
 
 **2. Cohorts flow contract ezhudhi, apparam AARU SCREEN-UM BUILD PANNACHU.**
-`docs/07-pages-explanation/Cohorts/COHORTS.md` — Tanglish, **design-ku
+`docs/05-pages-explanation/Cohorts/COHORTS.md` — Tanglish, **design-ku
 munnadi** ezhudhinadhu (idhu antha folder-oda rule-ku vittiyaasam, and yen nu
 folder README-la ezhudhirukken). D1–D4 decide aachu. Apparam build:
 
@@ -695,7 +727,7 @@ half-work.
 - **Primary: Deep Teal `#0F6C68`** on a **warm sand ground `#F7F5F0`**
 - **DM Sans** for the interface · **DM Mono** for grades, IDs, cohort codes
 - [`src/index.css`](src/index.css) — full token set, compiling clean, all tokens verified emitting
-- [`DESIGN-SYSTEM.md`](docs/03-planning/02-design-system/DESIGN-SYSTEM.md) — the spec and every decision
+- [`DESIGN-SYSTEM.md`](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) — the spec and every decision
 - The eight status colours redrawn with **three tokens each** — fill, edge, text
 - Published: [palette rationale](https://claude.ai/code/artifact/4d34e0f4-bd73-4ddd-b331-3701f6204738) · [full design system](https://claude.ai/code/artifact/92869e4e-761e-4724-81a5-36b3420698db)
 
@@ -704,7 +736,7 @@ half-work.
 **Housekeeping**
 - Removed `docs/01-research/` — Tanglish study notes, fully superseded by understanding v2, and partly wrong
 - Removed `docs/05-status/` — **one status file now**, this one
-- Created the **12 client questions** in English (`docs/06-client-questions/ENGLISH-QUESTIONS.md` — split into `CLIENT-ANSWERS.md` + `OPEN-QUESTIONS.md` on 2026-09-08)
+- Created the **12 client questions** in English (`docs/04-client-questions/ENGLISH-QUESTIONS.md` — split into `CLIENT-ANSWERS.md` + `OPEN-QUESTIONS.md` on 2026-09-08)
 - Corrected two arithmetic errors: the page list's column totals, and the screen count (68 → **69 numbered + Global Search = 70**)
 
 ### ✅ Also completed today — later sessions
@@ -787,7 +819,7 @@ against the source understandings rather than from memory:
   not evidence it is out of scope.
 
 **🇮🇳 Wrote the Phase 1 understanding in Tamil** —
-[`docs/03-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/03-planning/PHASE-1-UNDERSTANDING-TA.md),
+[`docs/02-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/02-planning/PHASE-1-UNDERSTANDING-TA.md),
 739 lines, 13 sections. Purpose, deliverable, the client's real yearly cycle,
 all nine flows with their screens, how the flows connect, the design order,
 and the three requirements that survived the scope cut. Linked from
@@ -924,7 +956,7 @@ COLOR CODES file.
 - `COMPLETE-PAGE-LIST.md` — 16 flows, ~117 screens and states, each with purpose and confidence rating, plus deliberate exclusions and a recommended design order.
 - `QUICK-SCREEN-LIST.md` — the simple flat view: sidebar diagram with ordering rationale, then all 65 screens with what goes inside each.
 
-**Housekeeping** — renamed `client-docs` → `04-client-docs` and fixed every reference.
+**Housekeeping** — renamed `client-docs` → `03-client-docs` and fixed every reference.
 
 ### 🔄 In progress
 
@@ -981,7 +1013,7 @@ Of ABN's 17 report modules, only about four are student-progression data. The re
 - Built and confirmed a shared understanding of the project.
 - Established Dinesh's role as designer, and React + Tailwind as the delivery format.
 
-Day 1's separate detail file was folded into this one on 2026-09-03. Nothing of substance was lost — most of it had already been reversed by the Day 2 course correction, and the rest is captured above and in `docs/02-understanding/`.
+Day 1's separate detail file was folded into this one on 2026-09-03. Nothing of substance was lost — most of it had already been reversed by the Day 2 course correction, and the rest is captured above and in `docs/01-understanding/`.
 
 ---
 
