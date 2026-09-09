@@ -55,61 +55,56 @@ One entry per working day. Newest day at the top.
 | **Phase 1 scope** | **59 screens** · **16 done** — #1–3 Auth, #6 App Shell, ✅ **#7 Dashboard (signed off)**, ✅ **#9–14 Cohorts (COMPLETE)**, ✅ **#15–18 Students (COMPLETE)** · 9 deferred to Phase 2 |
 | **App state** | Design system + Auth + App Shell + **Dashboard** + **ALL of Cohorts (#9–14)** + **ALL of Students (#15–18)** built and compiling. ✅ **Routing solved** — `src/router.js`, a route table sorted by specificity; the old ordering rule is now enforced by code, and no dependency was added. Sections not yet designed are still empty by design. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | 🎉 **NOTHING.** The course list arrived 2026-09-08 and was read — #8 Progression Tracker is **unblocked**. Six questions are with Betty but **not one of them blocks design work** — see [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md). |
+| **Blocked on** | 🎉 **NOTHING, and now literally nothing.** The course list arrived 2026-09-08. The **last six client questions were answered 2026-09-09** and all six are built or confirmed. One new question exists (Q22, the ACEN threshold) and it blocks nothing — see [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md). |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### 🔥 #8 PROGRESSION TRACKER — the heart of the app.
+> ### 🔥 #8 PROGRESSION TRACKER — **DESIGN AARAMBIKKALAAM.**
 >
-> ### ⚠️ MUDHALLA **PеCHCHU**, DESIGN ILLA.
+> **Pechu mudinjadhu (2026-09-09).** Naanku kelvi-yum settle aachu, and
+> moonu-ku badhil **page list-la already irundhadhu** — namma pudhusaa
+> mudivu panna vேndiyadhu **onnu mattum** thaan irundhadhu.
 >
-> **Dinesh-oda kelvi (2026-09-08 day close):** *"tomorrow we start on discuss
-> on for progression tracker menu first."* So Day 8 **discussion-la**
-> aarambikkum — Claude **design panna aarambikka koodaadhu** Dinesh
-> *"design start pannu"* nu solra varaikkum.
+> | # | Kelvi | Mudivu | Enga irundhu |
+> |---|---|---|---|
+> | 1 | Oru cohort-aa, niraya cohort-aa? | **ORU cohort** oru neram | TR1 locked — *"One cohort at a time"* |
+> | 2 | Semester ellaam-aa, onnu mattum-aa? | **ELLAAM**, current-a emphasise | Locked constraint — *"Show the program's full width"* |
+> | 3 | Inline edit-aa, bulk-aa? | **RENDUM** — inline default, bulk toggle, ottha grid | TR3 + TR4. TR4 = *"the single most important interaction in the product"* |
+> | 4 | Print-la enna varum? | **Muzhu grid**, landscape, legend + header, chrome illa | 🆕 **Namma mudivu** — page list-la illa |
 >
-> **Pеsa vேndiya vishayam — naanku:**
+> **Grid-oda alavu:** RN/ADN **14 column** · PN 10 · Mobility 11. Identity
+> **moonu column freeze** (ID, last name, first name), course column
+> horizontal scroll, semester banner mela.
 >
-> | # | Kelvi | Yen mukkiyam |
+> ### ✅ Client badhil #8-a **rendu idathula** shape pannudhu
+>
+> | Q | Badhil | #8-ku |
 > |---|---|---|
-> | 1 | **Oru neram oru cohort-aa, illa niraya cohort-aa?** | Idhu grid-oda alave maathum |
-> | 2 | **Semester group** — ellaam onnaa, illa oru semester mattum? | 14 column vs 4 column |
-> | 3 | **Cell edit** — inline keyboard-aa, bulk mode-aa, rendum-aa? | Page list **rendum** kேkkudhu |
-> | 4 | **Print view** — enna print aagum? | Client **print pannuvaanga**, stated requirement |
+> | **Q19** dosage | **B** — thani figure illa | 🟢 Cell-la **letter grade mattum**. Marker slot **thevai illa** — reserve pannirundhadhu ippo neekkalaam |
+> | **Q20** rendu withdrawal | **A** — warn pannu | 🟠 Row-la **non-progression flag**. Rule build aachu (`nonProgressionWatch`), #8-ku **reserve** pannirukku |
 >
-> **Innaikku varaikkum block-la irundhadhu** — course list illa.
-> **2026-09-08-la vandhuduchu**, and padhichu cross-check pannachu
-> ([`COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md)).
+> ### 🎯 Design order
 >
-> **Grid-oda alavu MAARIDUCHU** — page list *"40+ course column"* nu sonnadhu.
-> Nija number:
+> ```
+> TR1  grid + TR2 cohort selector      ← mudhalla
+> TR3  inline cell editor
+> TR4  bulk entry mode                 ← mukkiyamaana onnu
+> TR5  row status change  ·  TR6 legend  ·  TR8 unsaved
+> print view
+> ```
 >
-> | Programme | Column | Semester |
-> |---|---|---|
-> | **RN / ADN** | **14** | 5 |
-> | **PN** | 10 | 3 |
-> | **Mobility** | 11 | 2 + prereq |
->
-> **Motha college-la pathinanju course mattum.** 14 column oru table;
-> 40 column oru problem. Idhu thaan periya scope correction.
->
-> **Ready-aa irukkura vishayam:**
+> **Locked constraints — maatha koodaadhu:**
 >
 > | | |
 > |---|---|
-> | Course list + semester map | `src/screens/students/courses.js` |
-> | Nursing vs academic | **`NUR` prefix** — guess illa |
-> | Pass mark | Nursing **75%** · academic **70%** |
-> | Cell | Letter grade (Q1) · fail-na **row sivappu** (Q1) · mobility asterisk (Q2) |
-> | Repeat | Grade replace, aana **rendu attempt-um theriyanum** (Q3) |
+> | **Sequence enforce panna koodaadhu** | Endha cell-um eppovum edit panna mudiyanum. "Future" column grey pannakoodaadhu — academic course **order-la illama** edukkuraanga |
+> | **Exception-ku mattum colour** | Active student **vellai-yaave** irukkanum. Idhu client-oda sondha instinct, and adhu sari |
+> | **Colour + label, colour mattum illa** | Indha sheet **print aagum, email aagum** |
+> | **Programme-oda muzhu width** | Current semester-a **emphasise** pannu, migudhi-ya **maraikkaadhe** |
 >
-> ⚠️ **Innum theriyaadhadhu:** dosage calculation 85% gate **endha course-la**
-> irukku (Q4 client-kitta). Adhu course illa, **course-ukkuLLe** oru gate, so
-> grid-la column illa.
->
-> 💡 #16-oda **Course & Grade tab** already indha data-va use pannudhu —
-> **oru student-ku**. #8 adhே **niraya student-ku**. So vocabulary,
-> colour, pass-mark logic ellaam **already build aachu**.
+> 💡 #16-oda Course & Grade tab **oru student-ku** indha data-va already use
+> pannudhu. #8 adhே **niraya student-ku**. Vocabulary, colour, pass-mark
+> logic, `W` cell — ellaam **already build aachu**.
 
 **Ippo enna nilai — oru glance**
 
@@ -118,8 +113,8 @@ One entry per working day. Newest day at the top.
 | ✅ **#7 Dashboard** | Signed off 2026-09-07 |
 | ✅ **#9–14 Cohorts** | **MUZHUSAA MUDINJUDUCHU** — #10 Progress tab 2026-09-08 |
 | ✅ **#15–18 Students** | **MUZHUSAA MUDINJUDUCHU** — 2026-09-08 |
-| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker** — ⚠️ **mudhalla PеCHCHU**, design illa |
-| 📤 **Client-kitta** | **Aaru kelvi** (2026-09-08 batch) — edhuvum block pannala |
+| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker — DESIGN.** Pechu 2026-09-09-la mudinjadhu |
+| 📤 **Client-kitta** | ✅ **Aaru kelvi-yum badhil vandhuduchu 2026-09-09.** Meedhi **oru kelvi** — Q22, ACEN threshold. Block pannaadhu |
 | 🎓 **Explain file** | Cohorts 3 + Students 3 — [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) |
 | ❓ **Oru mudivu pending** | `No cohort` tab-oda **peru** — 14-la rendu per-ku cohort irukku. Label mattum maathanum |
 
@@ -132,7 +127,7 @@ One entry per working day. Newest day at the top.
 | Dashboard | #7 | ✅ Signed off |
 | **Cohorts** | #9–14 | ✅ **Complete** |
 | **Students** | #15–18 | ✅ **Complete** |
-| **Progression Tracker** | **#8** | 🔥 **Adutha — discussion mudhalla** |
+| **Progression Tracker** | **#8** | 🔥 **Adutha — design aarambikkalaam** |
 | Reports · Setup · Admin | — | ⬜ |
 
 **To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
@@ -149,11 +144,304 @@ One entry per working day. Newest day at the top.
 | [`docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed page list — 17 flows, ~115 screens and states, closed checklist in §22 |
 | [`docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
 | [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
-| [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **The six questions with Betty** — copy-paste block, ready to send |
+| [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **One question** — Q22, the ACEN threshold. The six-question batch is closed |
+| [`src/screens/cohorts/licensure.js`](src/screens/cohorts/licensure.js) | 🆕 **NCLEX figures + the first-time rate.** Q13's answer, and why the rate divides by `confirmed` |
+| [`src/screens/cohorts/termBoundary.js`](src/screens/cohorts/termBoundary.js) | 🔑 **The term-close arithmetic**, and `restateTerm()` — Q18. One place decides what a status means at a boundary |
 | [`docs/05-pages-explanation/Courses/COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
 | [`docs/05-pages-explanation/Students/STUDENTS.md`](docs/05-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
 | [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) | 🎓 **The teaching version — for answering the dev team.** Cohorts (3 files) + Students (#15 list · #16 view · #18 record change). Same screens as `05`, written for Dinesh instead of a PM |
 | [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+
+---
+
+# 📅 2026-09-09 (Day 8)
+
+> **Kelvi-gal ellaam mudinjadhu naal.** Aaru kelvi-yum badhil vandhuduchu, and
+> **moonu-ku code venum-nu irundhadhu** — Q18, Q13, Q20. Mudichaachu.
+> 🔴 **Rendu defect** kandupidichadhu, rendum **badhil-a implement panra podhu**.
+> #8-oda naanku design kelvi-yum settle aachu. 🎉 **Ippo edhuvume pending illa.**
+
+### ✅ Completed today
+
+**1. 🗣️ #8-ku PECHU — naanku kelvi, naanku mudivu.**
+Dinesh sonnaar: *"question ku answer lam theriyathu — neye right answer chose
+paniko."* Moonu-ku badhil **page list-la already irundhadhu**; naanga pudhusaa
+mudivu panna vேndiyadhu **onnu mattum**.
+
+| # | Kelvi | Mudivu | Yaar mudivu |
+|---|---|---|---|
+| 1 | Cohort ethana? | **ORU cohort** | TR1 locked |
+| 2 | Semester ethana? | **ELLAAM**, current emphasise | Locked constraint |
+| 3 | Edit eppadi? | **RENDUM** — inline + bulk | TR3 + TR4 |
+| 4 | Print enna? | **Muzhu grid**, landscape, legend + header | 🆕 **Namma** |
+
+**Grid 14 column** (RN/ADN) · identity 3 column freeze · semester banner mela.
+
+---
+
+**2. 📥 CLIENT BADHIL — aaru kelvi, aaru badhil.**
+
+| Q | Badhil | Alavu |
+|---|---|---|
+| **Q18** Resolved Incomplete enga? | **A** — closed term **restate** | 🔴 Periyadhu |
+| **Q13** NCLEX venumaa? | **A** — venum | 🔴 Periyadhu, and **kelvi-ya vida jaasthi** |
+| **Q9b** Landing screen? | **A** — Dashboard | 🟢 Oru feature **cancel** aachu |
+| **Q19** Dosage thaniyaa? | **B** — vேndaam | 🟢 Cheap, aana **oru line-a thappu-nu** aakkiduchu |
+| **Q20** Rendu withdrawal watch? | **A** — warn | 🟠 **Pudhu concept** |
+| **Q21** Reinstatement block-aa? | **B** — warn | ✅ Already appadi thaan |
+
+---
+
+**3. 🔴 Q18 = A — `ended` ippo IMMUTABLE ILLA.**
+
+Idhu thaan naalla periya maatram. Oru number — director-ku already
+kaattinadhu, and varusha kadaisi-la **ACEN-ku pogudhu** — **legitimate-aa
+maaralaam**.
+
+`termBoundary.js`-la **`restateTerm()`** serthaachu. Moonu vishayam:
+
+| # | Enna |
+|---|---|
+| 1 | `held > 0` irukkura closed term **mudiyala** — adhu oru record, aana **correction bakki** irukku. #10 adha **row-la solla-num** |
+| 2 | Restatement-ku **provenance** venum — enna irundhadhu, enna aachu, eppo. **Sadhtham illama maarura number**, thappaana number-a vida mosam |
+| 3 | **Cascade aagaadhu.** Fall-oda Ended restate pannaa Spring-oda Started **nagaraadhu** — antha student Spring class-la evanavaachum irundhaar |
+
+**#10-la rendu pudhu row state:**
+
+```
+HOLDING    1 unresolved Incomplete — Ended is restated to 18 (90%) when it finishes
+RESTATED   18 (90%)  →  19 (95%)      pazhaya number strike-la, pudhusu pakkathula
+```
+
+Restated cell-oda idiom **#16-oda repeat grade** (Q3) idiom-e — *"oru number
+replace aachu"*-ku **oru rule**, rendu idathula.
+
+**Chain arithmetic maaridichu:**
+
+```
+next started  =  ended  +  held  +  joined
+```
+
+Held student **advance aagraar** (Q14). So connector — mudhalla reinstated
+joiner-ku mattum vandhadhu — **ippo held-ukkum varum**. Rendum ottha kelvi:
+*"indha extra student enga irundhu vandhaanga?"*
+
+**Demo data-la rendu state-um irukku** — 1226 PN sem 1 restated, sem 2 holding.
+Antha cohort-oda header `progression` **90 → 85** aachu, and adhu **sari**:
+director innaikku paakkuradhu 85, and Sunni Aldridge NUR 113 mudichaa **90**
+aagum.
+
+---
+
+**4. 🔴 DEFECT #1 — Q18-a implement panra podhu kandupidichadhu.**
+
+#18-oda *Resolve Incomplete* padikkiravanga-kitta sonnadhu: **fail**-aa resolve
+aanaa student *"Still not counted"*-la irupaar.
+
+**Adhu thappu.** `held` nu soldradhu `counts: false` rule irukkuravanga mattum,
+and adhu `incomplete`-ku mattum irukku:
+
+```
+carrying I     started 5  stillIn 4  held 1  ended 3   60%
+resolved pass  started 5  stillIn 4  held 0  ended 4   80%
+resolved FAIL  started 5  stillIn 4  held 0  ended 4   80%   ← ottha number
+```
+
+**Rendu outcome-um ottha alavu restate pannudhu.** Vithyaasam — advance-aa,
+repeat-aa. Adhu thaan `termBoundary.js` **yedhukkaaga extract pannomo antha
+conflation**, vera oru veshathula thirumba vandhirundhadhu.
+
+#18-la ippo **naalu row**, moonu illa — kadaisi row thaan outcome-ku-outcome
+maarudhu.
+
+---
+
+**5. 🔴 DEFECT #2 — closed-term Incomplete oru PASS-aa render aayirundhadhu.**
+
+Q18-ku demo data podra podhu theriyudhu: `gradeRecord`-la exception course
+`semester === reached` nu match panna, so **mudinja term-la irukkura `I`**
+antha condition-a miss panni **`passed` fallback-ku** poyirukkum —
+**student-ku kudukkaadha grade** screen-la.
+
+Idhu Q18-oda **ordinary case**: ~30 naal deadline August close-la irundhu
+edukkuraanga-na **September**-la varum, appo term close aayirukkum. So
+`semester <= reached` nu aakkiyaachu.
+
+`coursesThisSemester`-um sari pannanum — `current` **mudhalla** thedanum,
+illaati semester 3-la irukkura student-ku #18 **semester 2-oda course**
+kaatirukkum.
+
+---
+
+**6. 🎯 Q13 = A — badhil KELVI-YA VIDA JAASTHI.**
+
+Kelvi **rendu figure** ketchu (tested, passed). Avanga sonnadhu:
+
+> *"...each January the Board provides an annual report... this report also
+> indicates whether each student passed the NCLEX **on the first attempt**."*
+> *"...to track **first-time** pass rates against the expected level of
+> achievement for our annual accreditation report to ACEN."*
+
+| Kelvi enna nenachadhu | Avanga enna sonnaanga |
+|---|---|
+| "tested and **passed**" | **mudhal attempt-la** pass — Board adha mattum thaan sollum, ACEN adha mattum thaan kekkum |
+| oru thadava enter pannuradhu | **monthly** report yaar test panninaanga · **January** report yaar pass aanaanga |
+| cohort thaan denominator | January report **calendar year**-a cover pannum, so oru cohort **rendu report**-la varum |
+
+**Kelvi-ya build pannirundhaa** *overall* pass rate vandhirukkum — regulatory
+number maadhiri theriyum, **aana illa**. Fail aayitu retake-la pass aanavar
+student-ku oru pass, **ACEN-ku oru FAIL**.
+
+**Moonu figure, rendu illa:**
+
+```
+sat          exam eluthiyavanga           monthly ABN report
+confirmed    adhula annual report         January report
+             cover panna-vanga
+passedFirst  adhula mudhal attempt pass   January report
+
+first-time pass rate  =  passedFirst / confirmed
+```
+
+⚠️ **`confirmed`-aal vagukkanum, `sat`-aal illa.** March-la exam eluthinavar
+adutha January varaikkum endha annual report-lum varamaattaar; avara
+denominator-la potta **rate ovvoru January-um thaavum**, student-ku sambandham
+illaadha kaaranathukku.
+
+`src/screens/cohorts/licensure.js` 🆕 — thani module, yenna `cohorts/demoData`
+already `dashboard/demoData`-la irundhu import pannudhu, so rendu-la edhula
+vachaalum innondru **thirumba import** pannanum. `termBoundary.js`-a yen
+pirichomo **adhே kaaranam**.
+
+`PENDING_Q13_LICENSURE` **flag poidichu** — badhil vandha pinnadi oru gate
+vechirundhaa adhu adutha reader-oda neram-a mattum thaan vinaadikkum.
+Dashboard row ippo **derive** aagudhu, hard-code illa.
+
+---
+
+**7. 🟠 Q20 = A — "COURSE withdrawal" nu oru concept namma-kitta ILLA.**
+
+Handbook: *"Withdrawing from a course in two separate semesters results in
+non-progression."*
+
+`events.js`-la irukkura **panniru event-um** student **programme-a vittu
+poradha** pathi — *Start withdrawal* → *Complete withdrawal*, client-oda
+pale-peach → yellow jodi. **Oru course-a mattum** vittutu programme-la
+irukkuradhu **vera vishayam**, and Q20 varaikkum adhukku indha system-la
+**idam-e illa**.
+
+Adhu **grid-la oru cell value** — `W`, letter grade and `I` pakkathula (TR3
+already antha rendaiyum accept pannudhu). Client innaikku adhே idathula thaan
+pathivu pannuraanga.
+
+### ⚠️ Rule-a build panradhula oru **pору**
+
+*"Two separate semesters"* — antha vaarthai **velை** seiyudhu. Withdrawal-a
+**ennitu** rendu-la warn panradhu **THAPPU**: ottha semester-la rendu
+irundhaa trigger **aagakoodaadhu**.
+
+**Demo data-la antha case vேnumnu vechirukken** — Imogen Castellanos, rendu
+withdrawal, **oru semester**, **warning illa**. Adha edithuttaa, row-a ennura
+rule **sari maadhiri theriyum**, aana thappaa irukkum.
+
+| Enga theriyum | Enna |
+|---|---|
+| **#7 Dashboard** | Queue row — **"as soon as" nu sonnadhaal**. Queue thaan indha product-oda **oru internal alerting channel** |
+| **#16 grades tab** | Banner — rendu withdrawal-um, avanga term-um. **Rule satisfy aagradha reader paakkalaam**, namma vaarthai-ya nambaama |
+| **#16 cell** | `W`, client-oda **Withdrew colour**-la. Fail red **illa** — course vidradhu fail panradhu illa |
+| 🔥 **#8** | **Row flag — RESERVE pannirukku.** `W` type panra idam thaan grid, so warning **antha nimisham** anga varanum |
+
+**Warn, block illa** — Q7, Q21, ippo Q20. **Moonaavadhu thadava** antha rule
+nikkudhu.
+
+---
+
+**8. 🟢 Q19 = B — cheap badhil, aana oru line-a thappu-nu aakkiduchu.**
+
+#16-oda grades tab-la irundhadhu: *"a passing grade alone does not always mean
+a pass."* — rendum thaniyaa pathivu aagum nu nenacha varaikkum **unmai**,
+**B-la thappu**. B-la **grade-e outcome** — dosage rule apply aana pinnadi
+thaan letter varudhu. So indha tab pass-a kaatti student fail aana case
+**kidaiyaadhu**.
+
+Sari pannaachu: rule irukku, **and grade adha already sethukkittu irukku**.
+
+**#8-ku:** cell-la **letter grade mattum**. Q19 = A-kku reserve panniruntha
+marker slot **thevai illa**.
+
+---
+
+**9. 🟢 Q9b = A — oru feature CANCEL aachu.**
+
+Closed review checklist-la **role-based landing** oppukittirundhom —
+secretary Tracker-ku, Director/Dean Dashboard-ku. Q9a already *"same level"*
+access nu sonnadhula antha split-ku **aadhaaram-e illa**, and Q9b adha
+mudichudhu.
+
+**Code maatram: onnum illa** — `LoginPage.jsx` already ellaraiyum
+`#/dashboard`-ku anuppudhu. Maarina onnu: checklist item **close aachu**,
+kaathirukkala.
+
+---
+
+**10. 📚 Docs — badhil `CLIENT-ANSWERS.md`-ku MOVE aachu.**
+
+`OPEN-QUESTIONS.md`-la irundha aaru-um **poyiduchu**, copy illa — *oru kelvi
+oru file-la mattum* nu rule. Meedhi **oru kelvi**: **Q22**.
+
+### 🟠 Q22 — pudhu kelvi, badhil-la irundhu vandhadhu
+
+*"Against the expected level of achievement"* nu sonnaanga, aana antha
+**number enna-nu sollala**. So rate **colour illama** print aagudhu — #10-oda
+progression-ku irukkura adhே rule. Namma thேrndhedutha threshold-ku edhiraa
+86%-a sivappaa illa pachaiyaa poduradhu **oru accreditation theerpai namma
+kandupidikkuradhu** aagum.
+
+**Thaniyaa anuppa vேndaam.** Oru kelvi, and avanga ippo thaan aaru-ku badhil
+sonnaanga. #8-oda pechula enna varudho adhoda **sேthu** anuppanum — kadaisi
+moonu kelvi avanga course document-a padichadhula vandha maadhiri.
+
+### 🔑 Decisions made
+
+| # | Decision |
+|---|---|
+| 🆕 | **`ended` immutable illa** (Q18 = A). #10 **holding** and **restated**-a vera vera-aa varaiyum, and restatement **provenance** kondu varum |
+| 🆕 | **Restated number-oda idiom = #16-oda repeat grade idiom** — pazhaya number strike-la, pudhusu pakkathula. *"Oru number replace aachu"*-ku **oru rule**, rendu idathula |
+| 🆕 | **Chain-la `held` serum** — `next started = ended + held + joined`. Connector ippo **rendu kaaranathukku** varum |
+| 🆕 | **Restatement cascade aagaadhu** — oru term-oda `ended`-a mattum thoduthu, appuram niruthum |
+| 🆕 | **NCLEX rate `confirmed`-aal vagukkum, `sat`-aal illa** — illaati rate ovvoru January-um student-ku sambandham illaama thaavum |
+| 🆕 | 🎨 **Rate-la colour illa** — threshold theriyaadha varaikkum. #10-oda progression rule-е |
+| 🆕 | **Course withdrawal = grid-la `W` cell**, event illa. Panniru event programme-a vittu poradha pathi; oru course vidradhu **vera vishayam** |
+| 🆕 | **Non-progression: SEMESTER ennanum, withdrawal illa.** Imogen demo data-la irukkiradhே idha check panradhukku |
+| 🆕 | **Gate-a neekku, `false` panni vidaadhe** — `PENDING_Q13_LICENSURE`. Yaarum saatha mudiyaadha gate adutha reader-oda neram-a mattum vinaadikkum |
+| 🆕 | **Dashboard row-a derive pannu** — headline-la *"4 graduated cohorts"* nu hard-code irundhadhu; onnu nirambina udane **antha vaakkiyam poi** aayirukkum, and edhuvum adha pidikkaadhu |
+| 🆕 | **Guess sari-yaana podhum pathivu pannu** — Q21, Q18. *"Namma guess panni adhirshtam"* and *"client confirm pannaanga"* **rendu vera nilai**; onnu mattum thaan adutha reader-a yosikka vidaama nikkum |
+
+### ⏸️ Pending / blocked
+
+| # | Enna | Yaar | Block pannudhaa? |
+|---|---|---|---|
+| 1 | **Q22** — ACEN expected level | **Client** | ❌ Illa. Adutha batch-la anuppa-num |
+| 2 | **`original_cohort_id`** schema-la | **PM** | 🔴 Q16-ku kandippaa venum |
+| 3 | **`student_events` table** (12 event) | **PM** | ⚠️ #18-ku |
+| 4 | **`first_name` / `last_name`** thani column | **PM** | ⚠️ #17 surname sort |
+| 5 | **`census_date`** schema-la illa | **PM** | Day 3-la irundhu pending |
+| 6 | 🆕 **`course_withdrawals`** — course + semester + term | **PM** | ⚠️ **Q20-ku**. Ippo `courses.js`-la hand-written |
+| 7 | 🆕 **`nclex_results`** — sat / confirmed / passed-first, per cohort | **PM** | ⚠️ **Q13-ku**. Ippo `licensure.js`-la |
+| 8 | 🟠 **`terms.js` Mobility = 3** hard-code | **Namma** | Q12: 2 **illa** 3 |
+| 9 | 🟠 **`TODAY` rendu idathula** hard-code | **Namma** | `timeline.js` + `AddStudentsDrawer.jsx` |
+| 10 | ❓ **`No cohort` tab-oda peru** | **Namma** | Label mattum |
+
+### 🧪 Check pannadhu
+
+| Enna | Result |
+|---|---|
+| TERM_HISTORY — **aaru constraint**, pathu cohort | ✅ Pass. `started − ended = exits + held` · chain-la `held` serthu · restated provenance · header progression · `restateTerm()` reproduce |
+| **Q18 defect proof** — `closeTerm` moonu status-la | ✅ Pass/fail rendum `ended` 3 → 4 |
+| Licensure — `sat ≥ confirmed ≥ passedFirst`, cohort exist, label exist | ✅ Pass, naalu cohort |
+| Q20 — naalu student, **fire aaganum-aa aagakoodaadhaa** | ✅ Pass. Imogen fire **aagala**, adhu thaan sari |
+| `vite build` | ✅ Clean |
+
 
 ---
 

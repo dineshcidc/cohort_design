@@ -79,7 +79,7 @@ Working status is **not** in this folder. It lives in a single file at the proje
 |---|---|
 | [`CLIENT-ANSWERS.md`](04-client-questions/CLIENT-ANSWERS.md) · [`OPEN-QUESTIONS.md`](04-client-questions/OPEN-QUESTIONS.md) | **Answers** (16, verbatim) and **what is still open** (4). Split 2026-09-08 — a question lives in exactly one of them. Was: **13 plain questions**, one after another, ready to send to the client as-is. |
 
-**Q13 was added on 2026-09-04** — the NCLEX licensure counts their *Program Data Excel* leaves blank under every graduating cohort. It had been an open internal decision; Dinesh's call was that it is the client's data question, not ours to guess. The Dashboard's queue row for it is built and gated behind `PENDING_Q13_LICENSURE` until they answer.
+**Q13 was added on 2026-09-04** — the NCLEX licensure counts their *Program Data Excel* leaves blank under every graduating cohort. It had been an open internal decision; Dinesh's call was that it is the client's data question, not ours to guess. ✅ **Answered A on 2026-09-09**, and the answer was richer than the question: the figure ACEN wants is the **first-time** pass rate, and it arrives on two clocks — a monthly Board report saying who sat, and a January annual report saying who passed first time. So three figures, not two, and the gate is gone. See [`04-client-questions/CLIENT-ANSWERS.md`](04-client-questions/CLIENT-ANSWERS.md) and `src/screens/cohorts/licensure.js`.
 
 ## 05 — Pages Explanation
 

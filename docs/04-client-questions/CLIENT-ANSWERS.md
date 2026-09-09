@@ -5,11 +5,18 @@
 
 | | |
 |---|---|
-| **Answered** | **16 of 17** — Q1–Q12, Q14–Q17 |
+| **Answered** | **22 of 22** — Q1–Q21, plus the theme |
 | **Answered by** | Betty (client) |
-| **Received** | 2026-09-07 — Q1–Q12 · 2026-09-08 — Q14–Q17 + theme sign-off |
+| **Received** | 2026-09-07 — Q1–Q12 · 2026-09-08 — Q14–Q17 + theme sign-off · **2026-09-09 — Q9b, Q13, Q18–Q21** |
 | **🎨 Theme** | ✅ **Signed off 2026-09-08.** Palette closed. |
-| **Still open** | 4 items — see [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
+| **Still open** | **1** — the ACEN threshold, which came out of Q13's answer. See [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
+
+> ### 🎉 2026-09-09 — every question we had asked is now answered.
+> Six came back in one batch, and **three of them were richer than the question**:
+> Q13 named the reporting cadence and the fact that ACEN wants the **first-time**
+> rate; Q9b closed a checklist item by cancelling a feature; Q18 confirmed the
+> guess this file recorded on 2026-09-08 as *provisional*. One new question was
+> produced by answering them, and it blocks nothing.
 
 **Client answers are quoted verbatim.** Nothing here is paraphrased, tidied or
 interpreted, so this file stays quotable as evidence.
@@ -58,6 +65,12 @@ interpreted, so this file stays quotable as evidence.
 | **Q15** | Reinstated in *Started* | **A — yes**, but **not** in the completion rate |
 | **Q16** | Whose completion rate | **A — the ORIGINAL cohort** |
 | **Q17** | Mobility vs Traditional | **A — two separate groups**, sharing Sem 4 + 5 |
+| **Q9b** 🆕 | Landing screen | **A — the Dashboard**, for everyone. Role-based landing **cancelled** |
+| **Q13** 🆕 | NCLEX figures | **A — yes.** Monthly + January ABN reports · the rate is **first-time** |
+| **Q18** 🆕 | Where a resolved Incomplete lands | **A — back into the CLOSED term.** Ended is restated |
+| **Q19** 🆕 | Dosage calculation | **B — no separate figure.** The course grade already carries it |
+| **Q20** 🆕 | Two course withdrawals | **A — warn**, as soon as the second lands in a different semester |
+| **Q21** 🆕 | Reinstatement bars | **B — warn, do not block.** The Director decides exceptions |
 | 🎨 | Theme and prototype copy | **Approved.** Do not reopen |
 
 ---
@@ -391,6 +404,260 @@ required.
 
 ---
 
+# 🆕 THE 2026-09-09 BATCH — six questions, one message
+
+> Three were carried over and three came out of reading her nursing programme
+> document. Sent as one batch on 2026-09-08 in A/B form; answered the next day.
+> **Read Q13 in full** — the letter A is the least of what she said.
+
+---
+
+## Q9b — Which screen should staff see first?
+
+**Question:**
+**A)** The Dashboard — what needs attention today, across all cohorts ·
+**B)** The Cohorts list — straight to the cohorts they work in
+
+**Client answer:**
+
+> **A**
+
+**→ A. The Dashboard, for everyone.**
+
+⚠️ **This CANCELS a feature rather than requesting one.** The closed review
+checklist had agreed a *role-based* landing — secretaries onto the Tracker,
+Director and Dean onto the Dashboard. With Q9a already confirming all four
+staff have the **same level of access**, there was never a basis for the split,
+and Q9b removes the last reason to build it.
+
+| | |
+|---|---|
+| **Code** | `src/config/session.js` — the role-based landing note is now marked cancelled |
+| **Change needed** | **None.** `LoginPage.jsx` already sends everyone to `#/dashboard` |
+
+---
+
+## Q13 — Would you like Easy Cohort to hold your NCLEX results?
+
+**Question:**
+Her Program Data workbook leaves three lines blank for every graduating cohort:
+number tested, number passed, pass rate.
+**A)** Yes — two numbers per cohort, we calculate the rate ·
+**B)** No — tracked elsewhere
+*If A: do those numbers come from the Board, or do you ask the graduates?*
+
+**Client answer:**
+
+> **A.** *We receive a monthly report from the Alabama Board of Nursing listing
+> the students who tested during that month. In addition, each January the
+> Board provides an annual report identifying all students who tested during
+> the previous calendar year; this report also indicates whether each student
+> passed the NCLEX on the first attempt.*
+>
+> *These reports are reviewed by the program director to track first-time pass
+> rates against the expected level of achievement for our annual accreditation
+> report to ACEN.*
+
+**→ A — and the answer redesigned the feature.** The question offered two
+figures. Her answer describes three, on two different clocks.
+
+### 🔴 What the question got wrong
+
+| The question assumed | She actually described |
+|---|---|
+| "tested and **passed**" | **passed ON THE FIRST ATTEMPT** — the only figure the Board reports and the only one ACEN wants |
+| figures entered once | **monthly** report says who sat · **January** report says who passed first time |
+| the cohort is the denominator | the January report covers a **calendar year**, so one cohort can span two reports |
+
+**Building the question instead of the answer** would have produced an
+*overall* pass rate — a number that looks like the regulatory one and is not,
+because a graduate who fails and passes on a retake is a pass to the student
+and a **fail** to ACEN.
+
+### ✅ What was built
+
+```
+sat          have taken the exam             monthly ABN report
+confirmed    of those, the ones an annual    January report
+             report has reported on
+passedFirst  of those, passed first time     January report
+
+first-time pass rate  =  passedFirst / confirmed
+```
+
+⚠️ **The rate divides by `confirmed`, not by `sat`.** A graduate who sits in
+March is in no annual report until the following January; including them would
+put a known-unknown in the denominator and the rate would lurch every January
+for reasons unrelated to the students.
+
+| | |
+|---|---|
+| **Code** | `src/screens/cohorts/licensure.js` 🆕 · the card on `OverviewTab.jsx` · a derived Dashboard queue row |
+| **Gate removed** | `PENDING_Q13_LICENSURE` is gone — a gate nobody can close only costs the next reader time |
+
+### 🟠 And it produced the one question still open
+
+*"Against the expected level of achievement"* means there **is** a benchmark
+and she did not say what it is. So the rate is printed plain — no colour, no
+verdict — because inventing a threshold would be inventing an accreditation
+judgement. See [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md).
+
+---
+
+## Q18 — Where does a resolved Incomplete get counted?
+
+**Question:**
+A student finishes an Incomplete in October; the Fall term closed in August and
+they are already in the Spring class.
+**A)** Update Fall's "Ended" — Fall's progression % changes after the fact ·
+**B)** Leave Fall as it is, count them in Spring's "Started"
+
+**Client answer:**
+
+> **A**
+
+**→ A. The closed term is RESTATED.**
+
+✅ **This confirms the guess this file recorded on 2026-09-08** as *provisional*
+— see *"Derived open question"* below, which chose (a) restatement "because it
+keeps one single definition of Ended". It was the right call, and it is now
+hers rather than ours.
+
+### What it means: `ended` is not immutable
+
+A figure this system has already shown a director — and, at year end, ACEN —
+can legitimately move. Three consequences, all of them design requirements:
+
+| # | Consequence |
+|---|---|
+| 1 | A closed term with `held > 0` is **not finished**. It is a record with a known outstanding correction, and #10 says so on the row |
+| 2 | A restatement carries **provenance** — what it was, what it became, when. A number that changes silently is worse than one that was wrong |
+| 3 | It **does not cascade**. Restating Fall's Ended does not move Spring's Started — the student was in that classroom either way |
+
+### 🔴 And answering it exposed a defect in the event it answered
+
+#18's *Resolve Incomplete* told the reader that a **failing** resolution left
+the student *"Still not counted"* in Ended. **It does not.** `held` is the set
+whose rule carries `counts: false`, and only `incomplete` carries it — a
+student who resolves as `nursing` or `academic` is counted like anyone else,
+because they are still in the cohort and *a repeat is not an exit*.
+
+```
+carrying I     started 5  stillIn 4  held 1  ended 3   60%
+resolved pass  started 5  stillIn 4  held 0  ended 4   80%
+resolved FAIL  started 5  stillIn 4  held 0  ended 4   80%   ← same
+```
+
+**Both outcomes restate the term by the same amount.** What differs is whether
+they advance or retake — which is the exact conflation `termBoundary.js` was
+extracted to end, wearing a different hat.
+
+| | |
+|---|---|
+| **Code** | `termBoundary.js` `restateTerm()` 🆕 · #10 holding + restated rows · #12's ceiling · #18's corrected transition |
+| **Also** | An Incomplete can now outlive its term in `gradeRecord` — it used to render a closed-term `I` as a **pass** |
+
+---
+
+## Q19 — Dosage calculation: show it on its own?
+
+**Question:**
+A course with a dosage calculation component needs 85% in that component to
+pass the whole course, so a student can hold a passing course grade and still
+fail on dosage.
+**A)** Yes — record the dosage result next to the grade ·
+**B)** No — the course grade on its own is enough
+
+**Client answer:**
+
+> **B**
+
+**→ B. Two pass marks, not three. The grade arrives with the rule applied.**
+
+🟢 **This is the cheap answer, and it simplifies #8.** A grid cell holds a
+letter grade and nothing beside it — the marker slot that was being reserved in
+case the answer was "A" is not needed. It also means we never need the
+follow-up: *which* courses carry the component.
+
+### 🔴 It made a line on #16 wrong
+
+The grades tab read *"a passing grade alone does not always mean a pass"* —
+true while we assumed the two were recorded separately, **false under B**.
+Under B the grade **is** the outcome, so there is no case where the tab shows a
+pass over a dosage failure. Corrected to say the useful half: the rule exists,
+and the grade already accounts for it.
+
+---
+
+## Q20 — Two withdrawals: should the system watch for it?
+
+**Question:**
+Her handbook: *"Withdrawing from a course in two separate semesters results in
+non-progression."* Neither withdrawal alone does it, so it is easy to miss.
+**A)** Yes — warn as soon as a student reaches a second course withdrawal in a
+different semester · **B)** No — we track it ourselves
+
+**Client answer:**
+
+> **A**
+
+**→ A. Warn, as soon as it happens.**
+
+### ⚠️ This is a COURSE withdrawal, and we had no such thing
+
+The twelve events in `events.js` model a student **leaving the programme** —
+*Start withdrawal* then *Complete withdrawal*, the client's pale-peach → yellow
+pair. Dropping **one course** while staying in the programme is a different
+act, and until Q20 it had nowhere in this system to live.
+
+It belongs in the grid as a cell value — a `W` alongside the letter grades and
+the `I` that TR3 already accepts, which is where the client records it today.
+
+### ⚠️ And the obvious build of the rule is wrong
+
+*"Two separate semesters"* is doing real work. Counting withdrawals and warning
+at two is **wrong** — two in the **same** semester do not trigger it. The demo
+data carries that case on purpose (Imogen Castellanos, two withdrawals, one
+semester, **no warning**), so a rule that counts rows instead of semesters
+fails visibly rather than quietly.
+
+| | |
+|---|---|
+| **Code** | `courses.js` — `COURSE_WITHDRAWALS`, `nonProgressionWatch()`, a `withdrawn` cell state 🆕 |
+| **Surfaces** | #7 Dashboard queue row *(this is what "as soon as" means)* · #16 grades-tab banner naming both withdrawals |
+| **Reserved** | 🔥 **#8 row flag** — the grid is where a `W` is typed, so it is where the warning must appear at the moment it becomes true |
+
+**Warn, do not bar.** The handbook says non-progression *results*; Q7 and Q21
+both put the decision with the Director and the Associate Dean.
+
+---
+
+## Q21 — Reinstatement: stop us, or only warn?
+
+**Question:**
+The handbook lists three cases where a student cannot be reinstated — more than
+a year since non-progression, dismissal for disciplinary or unsafe care, and
+students unsuccessful in the first semester.
+**A)** Stop us · **B)** Warn us, but let us continue
+
+**Client answer:**
+
+> **B**
+
+**→ B. Warn. The Director decides exceptions.**
+
+✅ **Already built this way**, and the holding position turns out to have been
+right: *"a warning that turns out to be a bar costs a conversation, a bar that
+turns out to be a warning costs a student their place."* It is Q7 seen from the
+other side, since Q7 already put the decision with the Director of Nursing
+Programs and the Associate Dean.
+
+**Change needed: none.** Recorded rather than left silent, because *"we guessed
+and were lucky"* and *"the client confirmed it"* are different states, and only
+one lets a future reader stop wondering.
+
+---
+
 ## 🎨 Theme confirmation — APPROVED
 
 **Client, 2026-09-08, unprompted:**
@@ -404,7 +671,7 @@ The teal → azure change of 2026-09-04 is closed. **Do not reopen the palette.*
 
 ---
 
-## ⚡ Impact — what these four answers change
+## ⚡ Impact — what the 2026-09-08 answers changed
 
 | # | Answer | Verdict | Action |
 |---|---|---|---|
@@ -433,7 +700,7 @@ said 11 — that was a raw grep that also counted the unassigned and exited
 pools). Three advanceable terms move: 0527 TR **91% → 82%**, 0527 RN 94% → 92%,
 1227 RN 100% → 98%. A single student swings a small cohort by nine points.
 
-### 🟠 Derived open question — the chaining now has a gap
+### ✅ Derived open question — RESOLVED by Q18 on 2026-09-09
 
 Q15 settles `next Started = this Ended + reinstated`. But if Q14 removes the
 Incomplete student from `Ended` while they physically advance, they fall out of
@@ -446,7 +713,17 @@ Their workbook does not show which, because they resolve it by hand.
 **This is a new question for Betty — do not assume.** Provisionally we use (a),
 restatement, because it keeps one single definition of Ended.
 
-### 🟠 Q16 — credit-back is undesigned
+> ### ✅ She answered (a). Q18 = A, 2026-09-09.
+> The provisional call was right, and the reason given for it is the reason she
+> gave: one definition of Ended, and the closed term moves. It is built —
+> `termBoundary.js` `restateTerm()`, and #10 now draws a term that is still
+> owed a correction differently from one that has had it. **Not a gap any
+> more.** See [Q18](#q18--where-does-a-resolved-incomplete-get-counted) above.
+
+### 🟠 Q16 — credit-back is still undesigned
+
+*(Unchanged by the 2026-09-09 batch. Carried forward.)*
+
 
 Betty's *"we are doing a poor job with tracking reinstated students"* plus
 Q15's *"no one really goes back to see where they started"* mean the platform is

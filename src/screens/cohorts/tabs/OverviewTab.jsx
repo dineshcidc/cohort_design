@@ -1,6 +1,7 @@
 import Alert from "../../../components/ui/Alert";
-import { STATUS_TOKENS, PENDING_Q13_LICENSURE } from "../../dashboard/demoData";
+import { STATUS_TOKENS } from "../../dashboard/demoData";
 import { formatDate } from "../terms";
+import { licensureFor } from "../licensure";
 
 /* ============================================================================
    OVERVIEW TAB — what the header's four figures are made of
@@ -117,6 +118,11 @@ export default function OverviewTab({
   const graduated = cohort.status === "graduated";
   const breakdown = Object.entries(detail.exceptionBreakdown);
   const active = graduated ? cohort.graduates : cohort.students;
+  /* EVERYONE WHO WALKED, not `cohort.graduates`. That field excludes
+     reinstated joiners because it is the completion rate's numerator (Q16),
+     and a joiner who graduates sits NCLEX like anyone else — using it here
+     would shrink the denominator of a figure that goes to ACEN. */
+  const licensure = licensureFor(cohort.id, cohort.graduates + detail.reinstated);
 
   return (
     <>
@@ -364,39 +370,103 @@ export default function OverviewTab({
           </dl>
         </Card>
 
-        {/* NCLEX — GATED, and only ever on a graduated cohort.
+        {/* NCLEX LICENSURE — Client Q13 = A, answered 2026-09-09, and only ever
+            on a graduated cohort. It was a gated placeholder until then.
 
-            The client's Program Data workbook has three lines for every
-            graduating cohort — tested, passed, pass rate — and they are BLANK.
-            That workbook's own conclusion was that licensure tracking belongs
-            inside this product's scope, so the blank cells are the reason to
-            build it rather than evidence it is out of scope.
+            The card draws THREE figures because her answer described three,
+            and the middle one is the one a two-figure card would have lost:
 
-            Client Q13 asked whether they want it. It went out 2026-09-04 and
-            is the ONE question of the thirteen still unanswered — the answer
-            block covers Q1–Q12. So the place for it is designed and the flag
-            holds it shut: set `PENDING_Q13_LICENSURE` to false and this card
-            leaves without touching anything else on the screen. Same pattern
-            the Dashboard's queue row already uses. */}
-        {graduated && PENDING_Q13_LICENSURE && (
+              Sat           who has taken it              monthly ABN report
+              Confirmed     who an annual report covers   January report
+              Passed first  the ACEN numerator            January report
+
+            ⚠️ THE RATE DIVIDES BY CONFIRMED, NOT BY SAT. A graduate who sat in
+            March is not in any annual report until the following January, so
+            including them would put a known-unknown in the denominator and the
+            rate would lurch every January for reasons unrelated to the
+            students. See licensure.js for the whole derivation.
+
+            NO COLOUR ON THE RATE, deliberately. She tracks it "against the
+            expected level of achievement" for ACEN and did not say what that
+            level is, so there is no threshold to judge against — and inventing
+            one would be inventing an accreditation verdict. Same rule #10
+            applies to progression, and for the same reason. */}
+        {graduated && (
           <Card title="NCLEX licensure">
-            <div className="px-5 py-4">
-              <p className="text-sm text-ink-muted">
-                Two figures per graduated cohort — how many graduates have
-                tested, and how many passed — with the pass rate calculated
-                for you.
-              </p>
-              {/* NO INTERNAL QUESTION NUMBER IN THE UI. It used to read
-                  "Awaiting client confirmation - Q13", and Dinesh was right
-                  that it confuses: our question log is a project artefact, and
-                  a client reading "Q13" on the screen has no idea what it
-                  refers to. The tracking lives in
-                  docs/04-client-questions; the UI states the STATE. */}
-              <p className="mt-3 inline-flex items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
-                Not switched on yet — awaiting confirmation
-              </p>
-            </div>
+            {licensure.entered ? (
+              <>
+                {/* The rate leads, because it is the figure that reaches ACEN
+                    and the only reason anyone opens this card. The fraction
+                    underneath is what makes it checkable — a bare 86% invites
+                    the question this line answers. */}
+                <div className="border-b border-line-soft px-5 py-4">
+                  <p className="font-mono text-display font-bold text-ink">
+                    {licensure.rate}
+                    <span className="text-h2 font-normal text-ink-muted">%</span>
+                  </p>
+                  <p className="mt-0.5 text-sm text-ink-2">
+                    First-time pass rate &mdash;{" "}
+                    <span className="font-mono">
+                      {licensure.passedFirst} of {licensure.confirmed}
+                    </span>{" "}
+                    confirmed
+                  </p>
+                  <p className="mt-2 text-data text-ink-muted">
+                    From the Board&rsquo;s {licensure.report} annual report,
+                    which is the one that says whether each student passed on
+                    the first attempt.
+                  </p>
+                </div>
+
+                <dl className="divide-y divide-line-soft">
+                  <Pair
+                    label="Graduates"
+                    value={licensure.walked}
+                    note="everyone who finished, joiners included"
+                  />
+                  <Pair
+                    label="Have sat NCLEX"
+                    value={licensure.sat}
+                    note={
+                      licensure.notSat > 0
+                        ? `${licensure.notSat} ${licensure.notSat === 1 ? "graduate has" : "graduates have"} not sat it yet`
+                        : "all of them"
+                    }
+                  />
+                  {/* THE WAIT, and it only appears when there is one. These
+                      students have a result; the Board simply has not reported
+                      it yet, and that is a different thing from not having sat
+                      — a director reading "2 not counted" needs to know which
+                      of the two it is before deciding whether to chase anyone. */}
+                  {licensure.awaiting > 0 && (
+                    <Pair
+                      label="Awaiting confirmation"
+                      value={licensure.awaiting}
+                      note={`sat this calendar year — the next January report covers ${licensure.awaiting === 1 ? "them" : "them"}`}
+                    />
+                  )}
+                </dl>
+              </>
+            ) : (
+              /* NOT AN ERROR STATE. Client Q8 is "start fresh, nothing
+                 historical", so on day one every graduated cohort reads like
+                 this and will until the first monthly report is entered. The
+                 line therefore says what is needed and where it comes from,
+                 not that something is wrong. */
+              <div className="px-5 py-4">
+                <p className="text-sm text-ink-muted">
+                  No licensure figures recorded for this cohort yet. They come
+                  from the Alabama Board of Nursing &mdash; a monthly report of
+                  who tested, and each January an annual report giving the
+                  first-attempt result for the previous calendar year.
+                </p>
+                <p className="mt-3 inline-flex items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
+                  Nothing entered
+                </p>
+              </div>
+            )}
           </Card>
+        )}
         )}
       </div>
       </div>

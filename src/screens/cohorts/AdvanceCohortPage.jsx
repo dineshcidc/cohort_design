@@ -320,11 +320,16 @@ export default function AdvanceCohortPage({ cohortId }) {
      now AND the ceiling it rises to if every outstanding `I` resolves —
      rather than a single number that quietly moves later.
 
-     ⏳ What happens WHEN one resolves is client Q18, sent 2026-09-08: either
-     this closed term's Ended is restated, or the student lands in the next
-     term's Started. Nothing here depends on the answer — this screen records
-     the term as it stands at the boundary either way — but #10's chaining row
-     does, which is why that row is still gated. See COHORTS.md §13.2. */
+     ✅ WHAT HAPPENS WHEN ONE RESOLVES IS SETTLED. Client Q18 came back A on
+     2026-09-09: the student goes BACK into this term's Ended, not forward into
+     the next term's Started. So the ceiling this screen prints is not a
+     hypothetical — it is the figure this same term will be restated to.
+
+     Nothing on THIS screen changes, which was the reason it could be built
+     before the answer: it records the term as it stands at the boundary either
+     way. What the answer changed is #10, which now has to draw a closed row
+     that is still owed a correction, and one that has had it. See
+     COHORTS.md §13.2 and termBoundary.js `restateTerm`. */
   const { started, stillIn, ended, progression, progressionIfResolved } = term;
   const heldCount = term.held.length;
 
@@ -692,7 +697,8 @@ export default function AdvanceCohortPage({ cohortId }) {
                           ? "One student carries an unresolved Incomplete, so they are"
                           : `${heldCount} students carry an unresolved Incomplete, so they are`}{" "}
                         left out of Ended until it is finished. They still move
-                        to Semester {nextSemester}.
+                        to Semester {nextSemester}, and this term is restated
+                        when the work is done &mdash; whichever way it goes.
                       </p>
                       <p className="mt-1.5 font-mono text-data text-ink-2">
                         all resolve &rarr; ended{" "}

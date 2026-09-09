@@ -42,6 +42,34 @@ import { parseTerm, addTerms, termLabel } from "../terms";
    it is about. The colour is doing the same job here that it does on a roster
    row, which is why it is the client's and not one we picked.
 
+   ── THREE: A CLOSED ROW IS NOT ALWAYS A FINISHED ONE ────────────────────
+   Client Q18 = A, answered 2026-09-09: when an Incomplete finishes after its
+   term has closed, the student goes BACK into that term's Ended. So a figure
+   on this table can change months after it was written, and two states exist
+   that a plain number cannot tell apart:
+
+     HOLDING    the term closed owing a correction. Its Ended is short by the
+                number of students still carrying an `I`, and that shortfall
+                is known — we can name the figure it will reach.
+     RESTATED   the correction has been made. The number moved.
+
+   Both are drawn, and neither is allowed to be silent. A holding row states
+   what it will become; a restated row keeps the figure it came from, struck
+   through, in the same idiom #16's grades tab uses for a replaced grade — the
+   old value stays legible beside the new one, because a number that changes
+   with no trace is worse than one that was wrong.
+
+   ⚠️ AND THE CHAIN HAD TO LEARN IT. A held student advances (Q14) — they are
+   in the next term's roster, they are just not in this term's Ended. So
+
+       next started  =  ended  +  held  +  joined
+
+   and the connector, which used to appear only when reinstated joiners made
+   the two figures differ, now also appears when a held Incomplete does. Both
+   are the same question — "where did the extra students come from?" — and
+   leaving the second one undrawn is what would make 17 followed by 18 look
+   like a typo.
+
    ── THE RUNNING TERM HAS NO ENDED, AND THAT IS NOT A GAP ────────────────
    A cohort sitting in semester 4 has no semester 4 figure, because closing the
    term is what creates one and that happens on #12 Advance (or #13 Graduate,
@@ -105,8 +133,16 @@ function StatusDot({ statusKey }) {
 
 /* The exits under a term. Ordered by count so the dominant reason reads first
    — Client Q6 says that is almost always "Withdrew", and a fixed status order
-   would bury it behind a rarity. */
-function ExitLine({ exits, held }) {
+   would bury it behind a rarity.
+
+   ⚠️ A HELD INCOMPLETE USED TO BE APPENDED HERE and it does not belong. Every
+   other item on this line is a student who has GONE, and the sentence the line
+   makes is "this is where the gap went". A held student has not gone anywhere
+   — they are in the next term's classroom, and under Q18 = A they are coming
+   back into this very figure. Sitting them among the withdrawals said the
+   opposite of what is true. They get their own line below, which can also do
+   the thing this one cannot: name the number the term will reach. */
+function ExitLine({ exits }) {
   const items = Object.entries(exits)
     .sort((a, b) => b[1] - a[1])
     .map(([key, n]) => ({
@@ -114,12 +150,6 @@ function ExitLine({ exits, held }) {
       text: `${n} ${EXIT_PHRASE[key] ?? (STATUS_TOKENS[key]?.label ?? key).toLowerCase()}`,
     }));
 
-  if (held > 0) {
-    items.push({
-      key: "incomplete",
-      text: `${held} held for an unresolved Incomplete`,
-    });
-  }
   if (items.length === 0) return null;
 
   return (
@@ -133,6 +163,73 @@ function ExitLine({ exits, held }) {
           {item.text}
         </span>
       ))}
+    </span>
+  );
+}
+
+/* ── THE TWO Q18 STATES, ON THE ROW ──────────────────────────────────────
+   A closed term can be OWED a correction or can have RECEIVED one, and a bare
+   number shows neither. These two say which, in the client's own Incomplete
+   colour, on the line under the term where the exits already sit. */
+
+/* HOLDING. The term is short by `held` students and we know exactly what it
+   will read when they finish, so the row says the figure rather than hinting
+   that one exists. "will be restated to 18 (90%)" is checkable against the
+   cell three columns to the right; "may change" is not. */
+function HoldingLine({ term }) {
+  const to = term.ended + term.held;
+  const toPct = Math.round((to / term.started) * 100);
+
+  return (
+    <span
+      data-status="incomplete"
+      className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 rounded-sm border-l-2 border-st-incomplete-edge bg-st-incomplete-fill py-1.5 pl-2.5 pr-3 text-data text-st-incomplete-text"
+    >
+      <span className="font-mono font-medium">{term.held}</span>
+      <span>
+        {term.held === 1 ? "unresolved Incomplete" : "unresolved Incompletes"}{" "}
+        &mdash; not counted here yet. Ended is restated to{" "}
+      </span>
+      <span className="font-mono font-medium">
+        {to} ({toPct}%)
+      </span>
+      <span>
+        {term.held === 1 ? "when it finishes." : "when they all finish."}
+      </span>
+    </span>
+  );
+}
+
+/* RESTATED. Past tense, and deliberately quieter than the holding line: this
+   one is settled, and the only reason it is on screen at all is provenance.
+   The figure it came from is carried in the Ended and Progression cells
+   themselves, struck through, so this line carries the date and the cause
+   rather than repeating the arithmetic. */
+function RestatedLine({ restated }) {
+  return (
+    <span className="mt-2 flex flex-wrap items-baseline gap-x-1.5 text-data text-ink-muted">
+      <StatusDot statusKey="incomplete" />
+      <span>
+        Restated {restated.on} &mdash;{" "}
+        <span className="font-mono font-medium text-ink-2">{restated.n}</span>{" "}
+        {restated.n === 1 ? "Incomplete" : "Incompletes"} resolved and{" "}
+        {restated.n === 1 ? "was" : "were"} counted back into this term.
+      </span>
+    </span>
+  );
+}
+
+/* A figure that has been corrected: what it was, struck, then what it is. The
+   same idiom #16's grades tab uses for a repeated course (Client Q3, "keep
+   both attempts visible") — one rule for "this number was replaced", used in
+   both places a number can be. */
+function Restated({ from, children }) {
+  return (
+    <span className="flex items-baseline justify-end gap-2">
+      <span className="font-mono text-data text-ink-faint line-through">
+        {from}
+      </span>
+      {children}
     </span>
   );
 }
@@ -225,7 +322,8 @@ export default function ProgressTab({ cohort, detail, roster }) {
         <p className="mt-1 text-sm text-ink-muted">
           One row for every term this cohort has closed &mdash; Started, Ended
           and the progression rate, in the shape of the Program Data workbook,
-          with the reason for each drop written under the term.
+          with the reason for each drop written under the term. A term still
+          waiting on an Incomplete says so, and says the figure it will reach.
         </p>
       </div>
 
@@ -442,13 +540,13 @@ export default function ProgressTab({ cohort, detail, roster }) {
                       {finalSemester
                         ? "graduate with the cohort"
                         : `move to semester ${cohort.semester + 1}`}
-                      , and the rate rises to{" "}
+                      , and this term is restated to{" "}
                       <span className="font-mono font-medium">
                         {running.progressionIfResolved}%
                       </span>{" "}
                       {running.held.length === 1
-                        ? "if it resolves."
-                        : "if they all resolve."}
+                        ? "when it resolves."
+                        : "as they resolve."}
                     </BulletItem>
                   )}
                 </ul>
@@ -460,21 +558,20 @@ export default function ProgressTab({ cohort, detail, roster }) {
 
               It said that where a resolved Incomplete lands afterwards — back
               into this term's Ended, or forward into the next term's Started —
-              is still with the college. True, and it belongs in COHORTS.md
-              §14.5, not on a director's screen.
+              was still with the college. It was pulled on 2026-09-08 as our
+              open question rather than the reader's, and the answer arrived on
+              2026-09-09: A, back into the term that has closed.
 
-              Two reasons it came out. It is OUR open question, not the
-              reader's: nobody using this app can act on it, and it describes a
-              situation that has not happened yet. And the uncertainty a reader
-              DOES need is already stated twice above, in their own terms — "a
-              projection, not a record" and "every figure here can still
-              change". The paragraph added length, not information.
+              NOTHING GOES BACK HERE. The answer did not turn our question into
+              the reader's; it turned it into behaviour, and behaviour belongs
+              on the rows. A holding term now names the figure it will reach and
+              a restated one keeps the figure it came from — both above, both
+              checkable against the cells beside them.
 
-              This follows the rule already set on OverviewTab's licensure
-              card: the UI states the STATE in one short line, and the tracking
-              lives in docs/04-client-questions. Here there is not even a state
-              to announce — nothing on this tab is gated by Q18, because every
-              closed figure above it is settled. */}
+              The rule that removed the paragraph is the one that keeps it out:
+              the UI states the STATE, and docs/04-client-questions carries the
+              why. Same rule as the licensure card on #11 and the "deferred to
+              Phase 2" clause on #13. */}
         </section>
       )}
     </div>
@@ -484,6 +581,18 @@ export default function ProgressTab({ cohort, detail, roster }) {
 /* A closed term, plus the connector that carries it into the next one. */
 function TermRows({ term, label, first, joinsNext }) {
   const exitCount = Object.values(term.exits).reduce((a, b) => a + b, 0);
+  const held = term.held ?? 0;
+  const restated = term.restated ?? null;
+  const pct = Math.round((term.ended / term.started) * 100);
+
+  /* THE CHAIN'S CAUSE PICKS ITS COLOUR, and there are now two causes where
+     there used to be one. Reinstated joiners keep the colour the Day 7
+     decision gave them. A held Incomplete gets the Incomplete colour, because
+     that is what it is. When BOTH are in play neither can own the chip, so it
+     falls back to the neutral surface and each addend carries its own dot —
+     mixing two status fills into one strip is the noise that decision was
+     avoiding in the first place. */
+  const cause = joinsNext > 0 ? (held > 0 ? "both" : "reinstated") : held > 0 ? "incomplete" : null;
 
   return (
     <>
@@ -506,46 +615,98 @@ function TermRows({ term, label, first, joinsNext }) {
             </span>
           )}
 
-          <ExitLine exits={term.exits} held={term.held} />
+          <ExitLine exits={term.exits} />
+
+          {/* Q18's two states. A term can only be in one of them: it is either
+              still owed a correction or it has had one, and `held` falls to
+              zero as `restated` appears. */}
+          {held > 0 && <HoldingLine term={term} />}
+          {restated && <RestatedLine restated={restated} />}
         </th>
 
         <td className="px-5 py-4 text-right align-top">
           <span className="font-mono text-body text-ink">{term.started}</span>
         </td>
+
         <td className="px-5 py-4 text-right align-top">
-          <span className="font-mono text-body text-ink">{term.ended}</span>
+          {restated ? (
+            <Restated from={restated.from}>
+              <span className="font-mono text-body text-ink">{term.ended}</span>
+            </Restated>
+          ) : (
+            <span className="font-mono text-body text-ink">{term.ended}</span>
+          )}
           {exitCount > 0 && (
             <span className="mt-0.5 block font-mono text-data text-ink-faint">
               &minus;{exitCount}
             </span>
           )}
         </td>
+
         <td className="px-5 py-4 text-right align-top">
-          <span className="font-mono text-h2 font-medium text-ink">
-            {Math.round((term.ended / term.started) * 100)}
-            <span className="text-body font-normal text-ink-muted">%</span>
-          </span>
+          {restated ? (
+            <Restated from={`${restated.fromPct}%`}>
+              <span className="font-mono text-h2 font-medium text-ink">
+                {pct}
+                <span className="text-body font-normal text-ink-muted">%</span>
+              </span>
+            </Restated>
+          ) : (
+            <span className="font-mono text-h2 font-medium text-ink">
+              {pct}
+              <span className="text-body font-normal text-ink-muted">%</span>
+            </span>
+          )}
         </td>
       </tr>
 
-      {/* THE CHAIN, shown only where it is needed. With no joiners this term's
-          Ended and the next term's Started are the same number in adjacent
-          rows; a line asserting that would be noise on most rows and would
-          bury the few that need it. Drawn in the REINSTATED colour, because
-          that is exactly what it is about. */}
-      {joinsNext > 0 && (
+      {/* THE CHAIN, shown only where it is needed. With no joiners and nothing
+          held, this term's Ended and the next term's Started are the same
+          number in adjacent rows; a line asserting that would be noise on most
+          rows and would bury the few that need it.
+
+          It appears for either reason a reader would otherwise stop and ask
+          where the extra students came from — reinstated joiners, or students
+          held out of Ended by an Incomplete who are nonetheless in the next
+          term's classroom (Q14 advances them, Q18 brings them back). */}
+      {cause && (
         <tr>
           <td colSpan={4} className="px-5 pb-3 pt-0">
             <span
-              data-status="reinstated"
-              className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-sm border-l-2 border-st-reinstated-edge bg-st-reinstated-fill py-1.5 pl-2.5 pr-3 font-mono text-data text-st-reinstated-text"
+              data-status={cause === "both" ? undefined : cause}
+              className={[
+                "inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-sm border-l-2 py-1.5 pl-2.5 pr-3 font-mono text-data",
+                cause === "reinstated" &&
+                  "border-st-reinstated-edge bg-st-reinstated-fill text-st-reinstated-text",
+                cause === "incomplete" &&
+                  "border-st-incomplete-edge bg-st-incomplete-fill text-st-incomplete-text",
+                cause === "both" && "border-line bg-surface-sunk text-ink-2",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               <span>{term.ended} ended</span>
-              <span className="opacity-60">+</span>
-              <span>{joinsNext} reinstated</span>
+              {held > 0 && (
+                <>
+                  <span className="opacity-60">+</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    {cause === "both" && <StatusDot statusKey="incomplete" />}
+                    {held} held
+                  </span>
+                </>
+              )}
+              {joinsNext > 0 && (
+                <>
+                  <span className="opacity-60">+</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    {cause === "both" && <StatusDot statusKey="reinstated" />}
+                    {joinsNext} reinstated
+                  </span>
+                </>
+              )}
               <span className="opacity-60">=</span>
               <span className="font-medium">
-                {term.ended + joinsNext} started
+                {term.ended + held + joinsNext} started
               </span>
             </span>
           </td>

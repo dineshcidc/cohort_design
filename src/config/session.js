@@ -5,11 +5,21 @@
    be designed against a real shape rather than a hardcoded string. Roles are
    the four real ones from the project understanding.
 
-   ⏳ The permission model is client question Q9 and is still open, which is
-   why `role` is display-only here — nothing in the shell branches on it yet.
-   The one place it will matter first is the LANDING page: the closed review
-   checklist agreed a role-based landing, where secretaries arrive on the
-   Tracker and the Director/Dean arrive on the Dashboard.
+   ✅ `role` IS DISPLAY-ONLY, AND NOW PERMANENTLY SO. Q9a: all four staff have
+   the SAME level of access, so there is nothing for the shell to branch on.
+
+   ⚠️ AND THE ROLE-BASED LANDING IS CANCELLED. The closed review checklist had
+   agreed one — secretaries onto the Tracker, Director and Dean onto the
+   Dashboard. Q9b was the half of Q9 she left blank, and it came back on
+   2026-09-09: A, the Dashboard, for everyone.
+
+   That is a deletion rather than a decision to implement, which is the better
+   kind. One landing means one screen to design, no rule about who sees what,
+   and no way for a shared login to arrive somewhere unexpected — and with
+   equal access across all four staff there was never a basis for the split
+   anyway. #7 already lands everyone on the Dashboard, so nothing changes in
+   the code; what changes is that the checklist item is closed rather than
+   waiting.
    ========================================================================= */
 
 export const currentUser = {

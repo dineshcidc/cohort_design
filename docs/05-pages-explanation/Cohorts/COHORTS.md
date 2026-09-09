@@ -15,13 +15,23 @@
 >    section-la `✅ Designed` nu potu, real component / data details
 >    nirappanum — appo idhu Dashboard-oda file pola full reference aagidum.
 >
-> **Date:** 2026-09-07 (Day 6) · doc sync 2026-09-07
+> **Date:** 2026-09-07 (Day 6) · doc sync **2026-09-09**
 > **Status:** ✅ **AARU SCREEN-UM BUILD AACHU.** Flow FINAL, **D1–D4 decide
 > aachu** (§11), client **Q1–Q12 badhil vandhaachu** (§12).
-> ✅ **2026-09-08: Q14–Q17 badhil vandhaachu** (§13). **#10 Progress tab ippo
-> unblock** — aana **Q18** (Incomplete resolve aana pinnadi chaining) settle
-> aaganum. 🔴 **#12-la oru defect** — Q14 = B namma `ended` calculation-a
-> contradict pannudhu. ⚠️ **Q13 (NCLEX) badhil varala** — flag-ku pinnadi gated.
+> ✅ **2026-09-08: Q14–Q17 badhil vandhaachu** (§13). 🔴 **#12-la oru defect**
+> — Q14 = B namma `ended` calculation-a contradict pannudhu, fix aachu.
+>
+> ### 🎉 2026-09-09 — **Q18-um Q13-um badhil vandhuduchu. Cohorts-la edhuvum pending illa.**
+>
+> | Q | Badhil | Enna aachu |
+> |---|---|---|
+> | **Q18** | **A** — closed term **RESTATE** aagum | `termBoundary.js` `restateTerm()` 🆕 · #10-la **holding** row-um **restated** row-um vera vera theriyum · 🔴 idhu **#18-la oru defect-a** kandupidichadhu |
+> | **Q13** | **A** — NCLEX venum | `licensure.js` 🆕 · #11-la real card · `PENDING_Q13_LICENSURE` **flag poidichu** |
+> | **Q21** | **B** — warn, block illa | Already appadi thaan build aayirundhadhu. Confirm mattum |
+>
+> ⚠️ **Q13-oda badhil naama ketkiradhavida jaasthi.** Rate **first-time** pass
+> rate — Board-oda **January** report thaan adha sollum, **monthly** report yaar
+> test panninaanga-nu mattum sollum. So **moonu figure**, rendu illa. §15 paakka.
 
 ---
 
@@ -297,7 +307,7 @@ student-a click panni #16-ku poradhu
 ### Design decisions
 
 - **Overview-la RENDU rate-um thani-thaniyaa kaamikkanum**, label thelivaa — §5.
-- **Q13 NCLEX** capture aagura idam **idhu** (cohort graduate aana pinnadi). `PENDING_Q13_LICENSURE` flag-ku pinnadi gate pannanum — Dashboard-la pannina adhē pattern.
+- **Q13 NCLEX** capture aagura idam **idhu** (cohort graduate aana pinnadi). ✅ **Build aachu 2026-09-09** — `licensure.js`, and gate **poidichu**. Moonu figure: `sat` · `confirmed` · `passedFirst`. Rate = `passedFirst / confirmed`. §10.6 paakka.
 - Roster-la **membership marker** pirakkudhu (§7 🅑) — colour mattum podhaadhu, **label-um** venum (indha sheets print + email aagum).
 
 ---
@@ -621,11 +631,29 @@ aana pinnadi**.
 | **Edhu affect aagudhu** | **D1** (#10-oda 4th tab) · Dashboard Needs Attention row 3 · #18 Reinstate (SC10) |
 | **Yaar** | **PM** + **Client Q7** |
 
-### 🟡 10.6 NCLEX Licensure — client confirmation pending *(Q13)*
+### ✅ 10.6 NCLEX Licensure — **RESOLVED, Client Q13 = A (2026-09-09)**
 
-Capture aagura idam **#10 Cohort Detail** (graduate aana pinnadi).
-✅ Ippo `PENDING_Q13_LICENSURE` flag-ku pinnadi gate pannirukkom — Dashboard-la
-pannina adhē pattern-a #10-lum follow pannanum.
+Capture aagura idam **#11 Cohort Overview** (graduate aana pinnadi).
+`PENDING_Q13_LICENSURE` flag **neekkiyaachu** — badhil vandha pinnadi oru gate
+vechirundhaa, adhu adutha reader-oda neram-a mattum thaan vinaadikkum.
+
+⚠️ **Aana badhil shape-a maathiduchu.** Kelvi rendu figure ketchu; avanga moonu
+sonnaanga, and **rendu vera clock**-la:
+
+| | |
+|---|---|
+| `sat` | Yaar exam eluthinaanga — **monthly** ABN report |
+| `confirmed` | Adhula, **annual (January)** report cover panna-vanga |
+| `passedFirst` | Adhula, **mudhal attempt-la** pass aanavanga — ACEN-ku pogura number |
+
+**Rate = `passedFirst / confirmed`** — `sat` illa. March-la exam eluthinavar
+adutha January varaikkum endha annual report-lum varamaattaar, so avara
+denominator-la potta rate ovvoru January-um student-ku sambandham illaadha
+kaaranathukku thaavum. Muzhu derivation `src/screens/cohorts/licensure.js`-la.
+
+🟠 **Oru pudhu kelvi** — *"expected level of achievement"* nu sonnaanga, aana
+antha **number enna-nu sollala**. So rate **colour illama** print aagudhu
+(#10-oda progression-ku irukkura adhே rule). Q22, block pannaadhu.
 
 ### ✅ 10.7 Programme advertised length — **RESOLVED, Client Q12 (2026-09-07)**
 
@@ -847,8 +875,8 @@ Indha module-oda velai illa, aana **roadmap-a maathum** — so pathivu:
 | 3 | **`track` / `sitting` field schema-la irukkaa?** | **PM** | ❌ Illa — demoData-la naame vekkurom |
 | 4 | ~~**Mobility = thani cohort-aa?**~~ | **Client** | ✅ **MUDINJUDUCHU** — Q17 = **A**. Thani cohort, sem 4+5 class share. §12.2-oda decision confirm aachu |
 | 5 | **Programme length versioned-aa?** | **PM** | ❌ Illa — #13-oda default-a mattum affect pannum |
-| 6 | ~~🔴 **Client-oda arithmetic — moonu kelvi (§10.8)**~~ | **Client** | ✅ **BADHIL VANDHUDUCHU 2026-09-08** — Q14 = B · Q15 = A · Q16 = A. §13 paakka. **Aana pudhu kelvi Q18 vandhurukku.** |
-| 7 | 🟡 **Q13 NCLEX — badhil illa** | **Client** | ❌ Illa — `PENDING_Q13_LICENSURE` flag-ku pinnadi gated |
+| 6 | ~~🔴 **Client-oda arithmetic — moonu kelvi (§10.8)**~~ | **Client** | ✅ **BADHIL VANDHUDUCHU 2026-09-08** — Q14 = B · Q15 = A · Q16 = A. §13 paakka. Adhula vandha **Q18-um 2026-09-09-la badhil vandhuduchu** — **A**, closed term restate aagum |
+| 7 | ~~🟡 **Q13 NCLEX — badhil illa**~~ | **Client** | ✅ **MUDINJUDUCHU 2026-09-09** — **A**. `licensure.js` build aachu, flag neekkiyaachu. §10.6 paakka |
 
 > ### 👉 Mudivu: **Cohorts flow FULL-aa clear. #9-la design aarambikkalaam.**
 > Migudhi irukkura 7-lum **onnu koodа #9, #10(Overview/Roster), #11, #12, #13,
@@ -1022,13 +1050,57 @@ colour-a eduthu potten.
 
 ---
 
-## 14.5 Q18 — muzhu screen-a gate pannala
+## 14.5 Q18 — muzhu screen-a gate pannala *(and 2026-09-09-la badhil vandhuduchu)*
 
 Mudhalla “Q18 varum varaikkum indha tab-a build panna mudiyaadhu” nu
-ninaichen. **Adhu thappu.** Mudinja term ellaam `held: 0` — antha Incomplete
-ellaam eppove resolve aayiduchu. So **ella closed figure-um settle aachu**.
+ninaichen. **Adhu thappu.** Antha neram mudinja term ellaam `held: 0`-aa
+irundhadhu, so **ella closed figure-um settle aayirundhadhu**.
 
-Q18 **odura term-oda** held Incomplete-a mattum thoduthu.
+Q18 **odura term-oda** held Incomplete-a mattum thoduthu — antha neram.
+
+> ### ✅ 2026-09-09 — **Q18 = A. Closed term RESTATE aagum.**
+>
+> Ippo indha tab-la **rendu pudhu state** irukku, and rendum **oru chinna
+> number-aala** sollave mudiyaadhu:
+>
+> | State | Enna artham | Eppadi theriyum |
+> |---|---|---|
+> | **HOLDING** | Term close aachu, aana **correction bakki** irukku | Row-oda keezhe Incomplete colour-la — *"1 unresolved Incomplete — Ended is restated to 18 (90%) when it finishes"*. **Number-e sollum**, "maaralaam" nu illa |
+> | **RESTATED** | Correction **pannaachu** | Ended and Progression cell-la **pazhaya number strike-la**, pudhusu pakkathula. #16-oda repeat grade-ku irukkura adhே idiom (Q3) |
+>
+> **Demo data-la rendum irukku** — 1226 PN sem 1 restated, sem 2 innum
+> holding. Onnu innoru-ku mela, adhu thaan rendum **vera vera state** nu
+> theriya oru vazhi.
+>
+> ### ⚠️ Chain arithmetic-um maaridichu
+>
+> ```
+> next started  =  ended  +  held  +  joined
+> ```
+>
+> Held student **advance aagraar** (Q14) — avar adutha term class-la
+> irukkaar, indha term-oda Ended-la mattum illa. So connector — mudhalla
+> reinstated joiner-ku mattum vandhadhu — **ippo held-ukkum varum**. Rendum
+> ottha kelvi: *"indha extra student enga irundhu vandhaanga?"*
+>
+> ### 🔴 Innoru vishayam — Q18 **#18-la oru defect-a kandupidichadhu**
+>
+> *Resolve Incomplete* padikkiravanga-kitta sonnadhu: **fail**-aa resolve
+> aanaa student *"Still not counted"*-la irupaar. **Illa.** `held` nu
+> soldradhu `counts: false` rule irukkuravanga mattum, and adhu
+> `incomplete`-ku mattum thaan irukku. `nursing` / `academic`-aa maarina
+> student **count aagraar** — avar cohort-la thaan irukkaar, and *repeat oru
+> exit illa*.
+>
+> ```
+> carrying I     started 5  stillIn 4  held 1  ended 3   60%
+> resolved pass  started 5  stillIn 4  held 0  ended 4   80%
+> resolved FAIL  started 5  stillIn 4  held 0  ended 4   80%   ← ottha number
+> ```
+>
+> **Rendu outcome-um ottha alavu restate pannudhu.** Vithyaasam — advance-aa
+> repeat-aa. Adhu thaan `termBoundary.js` **yedhukkaaga extract pannomo antha
+> conflation**, vera oru veshathula.
 
 ### ⚠️ Adhoda note-a UI-la irundhu **NEEKKIYAACHU** (Dinesh kettaar)
 

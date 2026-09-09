@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { gradeRecord, TRANSITION_PREREQ, COURSES } from "../courses";
+import {
+  gradeRecord,
+  nonProgressionWatch,
+  TRANSITION_PREREQ,
+  COURSES,
+} from "../courses";
 import {
   CheckCircleIcon,
   ClockIcon,
@@ -49,11 +54,29 @@ import {
    its courses with no grade, because the courses are known long before the
    marks are — and that IS the useful view for a director planning ahead.
 
-   ⚠️ THE DOSAGE GATE HAS NOWHERE TO LIVE. Their handbook: "Courses with a
-   dosage calculation component require an 85% grade in that component to pass
-   the entire course." It is a pass/fail gate INSIDE a course, not a course, so
-   it has no row — and we do not know which courses carry it. Question 4 to
-   Betty, sent 2026-09-08. Stated on the screen rather than quietly omitted.
+   ── THE DOSAGE GATE STAYS OUT, AND THAT IS NOW HER DECISION ─────────────
+   Their handbook: "Courses with a dosage calculation component require an 85%
+   grade in that component to pass the entire course." Q19 asked whether to
+   record the dosage result beside the grade, and she answered B: "the course
+   grade on its own is enough. If they fail dosage they fail the course, and
+   that is what gets recorded."
+
+   ⚠️ WHICH MADE A LINE ON THIS SCREEN WRONG. It read "a passing grade alone
+   does not always mean a pass" — true while we assumed the two were recorded
+   separately, and false under B. Under B the grade IS the outcome: the dosage
+   rule has already been applied by the time anyone types a letter here, so
+   there is no case where this tab shows a pass over a dosage failure. The line
+   now says the useful half of that — the rule exists, and the grade already
+   accounts for it — which is what stops a reader hunting for a figure this
+   system will never hold.
+
+   ── AND A `W` IS A CELL VALUE, WITH A RULE READING ACROSS THEM ──────────
+   Q20 = A: two course withdrawals in SEPARATE semesters is non-progression,
+   and she asked to be warned as soon as it happens. The withdrawals show as
+   `W` cells in the semesters they happened in; the warning sits at the top of
+   this tab, because that is the one screen where both of them are visible at
+   once. The rule itself is in courses.js — see the note there on why counting
+   withdrawals instead of semesters is the wrong build.
    ========================================================================= */
 
 const STATE = {
@@ -77,6 +100,15 @@ const STATE = {
     dot: "bg-step-now-fill text-step-now-text",
     icon: ClockIcon,
   },
+  /* The client's own Withdrew colour, not the failure red. Dropping a course
+     is not failing it, and their COLOR CODES worksheet already separates the
+     two — borrowing red here would say something about the student that the
+     record does not. */
+  withdrawn: {
+    label: "Withdrawn",
+    dot: "bg-st-withdrew-fill text-st-withdrew-text",
+    icon: AlertIcon,
+  },
   ahead: { label: "Not yet taken", dot: "bg-surface-alt text-ink-faint", icon: TermIcon },
   prior: {
     label: "Completed before this cohort",
@@ -93,6 +125,7 @@ function Grade({ course }) {
 
   if (course.grade) {
     const failed = course.state === "failed";
+    const withdrawn = course.state === "withdrawn";
     return (
       <span className="flex items-baseline justify-end gap-2">
         {/* Q3: the replaced attempt stays visible, struck through, BEFORE the
@@ -105,8 +138,12 @@ function Grade({ course }) {
         <span
           className={[
             "font-mono text-h3 font-semibold tabular-nums",
-            failed ? "text-st-nursing-text" : "text-ink",
-          ].join(" ")}
+            failed && "text-st-nursing-text",
+            withdrawn && "text-st-withdrew-text",
+            !failed && !withdrawn && "text-ink",
+          ]
+            .filter(Boolean)
+            .join(" ")}
         >
           {course.grade}
         </span>
@@ -394,8 +431,61 @@ export default function StudentGradesTab({ student, recorded }) {
   );
   if (openSemesters.size === 0) openSemesters.add(record[record.length - 1].semester);
 
+  /* Client Q20. Null unless the handbook's bar has actually been reached, so
+     the banner below cannot appear for a student with one withdrawal — or with
+     two in the same semester, which is not the rule. */
+  const watch = nonProgressionWatch(student);
+
   return (
     <div className="flex flex-col gap-shell p-5">
+      {/* ── NON-PROGRESSION, AND THIS ONE IS AN ALERT ────────────────────
+          The summary row below deliberately is not one — a statistic in an
+          Alert gives a plain fact the voice of an announcement. This is the
+          opposite case. It is not a statistic; it is the system telling the
+          reader something they asked to be told, about a rule that spans two
+          terms and that they said themselves is easy to miss.
+
+          It sits ABOVE the summary because it is not a property of the credit
+          count, and it names the two withdrawals with their terms rather than
+          asserting "two separate semesters" — the reader can then see the rule
+          being satisfied instead of taking our word for it. That is also what
+          makes a false positive obvious rather than authoritative.
+
+          WARN, DO NOT BAR. The handbook says non-progression results; Q7 and
+          Q21 both put the decision with the Director of Nursing Programs and
+          the Associate Dean, and this is the third place that rule holds. */}
+      {watch && (
+        <section
+          data-status="withdrew"
+          className="rounded-lg border-l-4 border-st-withdrew-edge bg-st-withdrew-fill px-5 py-4"
+        >
+          <p className="text-sm font-medium text-st-withdrew-text">
+            Two course withdrawals, in separate semesters
+          </p>
+          <p className="mt-1.5 text-data text-ink-2">
+            The handbook says withdrawing from a course in two separate
+            semesters results in non-progression.
+          </p>
+          <ul className="mt-2.5 flex flex-col gap-1.5">
+            {watch.withdrawals.map((w) => (
+              <li
+                key={w.code}
+                className="flex flex-wrap items-baseline gap-x-2.5 text-data text-ink-2"
+              >
+                <span className="font-mono font-medium text-ink">{w.code}</span>
+                <span>{COURSES[w.code]?.name}</span>
+                <span className="text-ink-muted">
+                  semester {w.semester} &middot; {w.term}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2.5 text-data text-ink-muted">
+            Nothing is blocked. The Director of Nursing Programs and the
+            Associate Dean decide what happens next.
+          </p>
+        </section>
+      )}
       {/* ── A SUMMARY, NOT AN ALERT ──────────────────────────────────────
           This was an `Alert tone="info"`, and that was wrong twice.
 
@@ -575,8 +665,9 @@ export default function StudentGradesTab({ student, recorded }) {
           on it. Same rule as the Q18 note on #10 and the licensure card on
           #7 — the UI states the fact, docs/04-client-questions tracks the ask. */}
       <p className="px-1 text-data text-ink-muted">
-        Some courses also require 85% in a dosage calculation component to pass,
-        so a passing grade alone does not always mean a pass.
+        Some courses also require 85% in a dosage calculation component to pass
+        the course. The grade recorded here is the outcome after that rule has
+        been applied &mdash; the component result itself is not held separately.
       </p>
     </div>
   );

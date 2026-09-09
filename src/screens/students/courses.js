@@ -25,11 +25,19 @@
    course." So a C in BIO 201 and a C in NUR 112 are not the same achievement,
    and this file is where that difference lives.
 
-   ⚠️ There is a third threshold with nowhere to live yet: "Courses with a
-   dosage calculation component require an 85% grade in that component to pass
-   the entire course." It is a pass/fail gate INSIDE a course, so it has no
-   column — and we do not know which courses carry it. That is question 4 to
-   Betty, sent 2026-09-08.
+   ⚠️ AND THE THIRD THRESHOLD DELIBERATELY HAS NO HOME. "Courses with a dosage
+   calculation component require an 85% grade in that component to pass the
+   entire course." It is a pass/fail gate INSIDE a course, so it never had a
+   column; Q19 asked whether to record the component result beside the grade,
+   and she answered B on 2026-09-09 — "the course grade on its own is enough.
+   If they fail dosage they fail the course, and that is what gets recorded."
+
+   So this file holds two pass marks, not three, and that is now her decision
+   rather than a gap. It also means we never learn WHICH courses carry the
+   component, which was the follow-up question — and do not need to, since the
+   grade arrives with the rule already applied. #16's grades tab used to tell
+   the reader "a passing grade alone does not always mean a pass"; under B that
+   is false, and it has been corrected.
    ========================================================================= */
 
 export const COURSES = {
@@ -170,12 +178,137 @@ export const PRIOR_ATTEMPTS = {
   264231: { "BIO 202": { grade: "D", term: "Spring 2026" } }, // Marguerite Pell, PN
 };
 
+/* ── COURSE WITHDRAWALS, AND THE RULE THAT READS ACROSS THEM ─────────────
+   Client Q20 = A, answered 2026-09-09: "warn us as soon as a student reaches a
+   second course withdrawal in a different semester." From her handbook —
+
+     "Withdrawing from a course in two separate semesters results in
+      non-progression."
+
+   ── THIS IS A COURSE WITHDRAWAL, NOT A PROGRAMME ONE ────────────────────
+   And that distinction is why the answer needed anything built at all. The
+   twelve events in events.js model a student LEAVING: Start withdrawal, then
+   Complete withdrawal, which is the client's pale-peach → yellow pair off
+   their COLOR CODES worksheet. Dropping ONE course while staying in the
+   programme is a different act, it has no event, and until Q20 it had nowhere
+   in this system to live. It belongs in the grid as a cell value — a `W`
+   alongside the letter grades and the `I` that TR3 already accepts — which is
+   also where the client records it today.
+
+   ── WHY THE RULE IS EASY TO BUILD WRONG ─────────────────────────────────
+   "Two separate semesters" is doing real work, and the obvious implementation
+   — count the withdrawals, warn at two — is wrong. Two withdrawals in the SAME
+   semester do not trigger it. Imogen Castellanos below is that case and she is
+   in the demo data on purpose: she has two and must NOT warn, so a rule that
+   counts rows instead of semesters fails visibly rather than quietly.
+
+   Nobody would catch this by looking. It is the kind of rule that spans terms,
+   which means the person recording the second withdrawal is looking at a
+   different screen from the one showing the first — her own words for it were
+   "it is easy to miss", and that is exactly why she asked for the warning.
+
+   ── AND IT IS A WARNING, NOT A BAR ──────────────────────────────────────
+   The handbook says non-progression RESULTS. This system says it has happened
+   and leaves the decision where Q7 and Q21 already put it: with the Director
+   of Nursing Programs and the Associate Dean. Consistent with the
+   reinstatement bars, which warn for the same reason.
+
+   ⚠️ #8 IS WHERE THIS FINALLY LANDS. The grid is where a `W` is typed, so the
+   grid is where the warning has to appear at the moment it becomes true — a
+   row flag, next to the row status colour. Reserved, not built: #8 has not
+   been designed yet, and the flag is listed in its notes rather than guessed
+   at here. */
+export const COURSE_WITHDRAWALS = {
+  /* TRIGGERS — two courses, two different semesters. */
+  274427: {
+    name: "Bennett Reyes",
+    courses: {
+      "MTH 100": { semester: 1, term: "Fall 2025" },
+      "PSY 210": { semester: 2, term: "Spring 2026" },
+    },
+  },
+  /* TRIGGERS — the second programme, so the Dashboard row is never a
+     one-name row that only proves the singular case. */
+  264287: {
+    name: "Lorne Yates",
+    courses: {
+      "MTH 100": { semester: 1, term: "Spring 2026" },
+      "BIO 202": { semester: 2, term: "Summer 2026" },
+    },
+  },
+  /* DOES NOT TRIGGER — two withdrawals, ONE semester. The handbook's rule is
+     about separate semesters and she is the proof that this code reads it that
+     way. Delete her and the rule still looks correct while being wrong. */
+  274476: {
+    name: "Imogen Castellanos",
+    courses: {
+      "ENG 101": { semester: 2, term: "Spring 2026" },
+      "PSY 210": { semester: 2, term: "Spring 2026" },
+    },
+  },
+  /* DOES NOT TRIGGER — one withdrawal. The ordinary case, and the one that
+     must stay silent: a single withdrawal is not a problem and warning about
+     it would train everyone to ignore the warning that matters. */
+  274434: {
+    name: "Carys Nakamura",
+    courses: { "SPH 106": { semester: 3, term: "Summer 2026" } },
+  },
+};
+
+/* Flat, and ordered by the semester it happened in — a list a person reads
+   top to bottom as a sequence, which is what makes "two separate semesters"
+   self-evident on screen instead of asserted. */
+export function courseWithdrawals(student) {
+  const row = COURSE_WITHDRAWALS[student?.id];
+  if (!row) return [];
+  return Object.entries(row.courses)
+    .map(([code, w]) => ({ code, ...w, nursing: isNursing(code) }))
+    .sort((a, b) => a.semester - b.semester);
+}
+
+/* Null when the handbook's bar has not been reached, which lets every caller
+   ask without first counting anything. DISTINCT SEMESTERS is the test — see
+   Imogen above. */
+export function nonProgressionWatch(student) {
+  const withdrawals = courseWithdrawals(student);
+  const semesters = [...new Set(withdrawals.map((w) => w.semester))].sort();
+  if (semesters.length < 2) return null;
+  return { withdrawals, semesters };
+}
+
+/* The students the rule has fired for, from the data alone. The Dashboard
+   needs this and cannot reach ALL_STUDENTS — `students/demoData.js` imports
+   `cohorts/demoData.js`, which imports `dashboard/demoData.js` — so the name
+   is carried in the record above rather than looked up. The render test checks
+   each id and name against ALL_STUDENTS, which is the guard that stopped a
+   dead id living in PRIOR_ATTEMPTS. */
+export function nonProgressionStudents() {
+  return Object.entries(COURSE_WITHDRAWALS)
+    .filter(
+      ([, row]) =>
+        new Set(Object.values(row.courses).map((w) => w.semester)).size >= 2,
+    )
+    .map(([id, row]) => ({ id, name: row.name }));
+}
+
 /* ── THE STATE OF ONE CELL ───────────────────────────────────────────────
      passed      a letter at or above the mark for that KIND of course
      failed      a letter below it — Client Q1: "we enter the failing grade
                  and color the row red"
      incomplete  an `I` with a ~30-day deadline (Client Q14 = B: not counted
                  in Ended until it resolves)
+
+   ⚠️ AN EXCEPTION IS NOT PINNED TO THE SEMESTER NOW RUNNING, and that changed
+   on 2026-09-09 with Client Q18 = A. A ~30-day Incomplete deadline taken off
+   an August term close lands in September, by which time the term has closed
+   and the student is sitting in the next one. Their `I` belongs to the term
+   they earned it in — that is the whole point of Q18, since it is THAT term's
+   Ended which gets restated — so the state is set wherever the course sits, up
+   to and including the semester they have reached. Before this the match also
+   required `semester === reached`, and a closed-term Incomplete rendered as a
+   PASS: a grade the student had not been given.
+     withdrawn   a `W` — dropped the course, stayed in the programme. Two of
+                 these in separate semesters is non-progression (Client Q20)
      current     the term is running, no grade yet
      ahead       the cohort has not reached this semester
      exempt      a Mobility student's first three semesters — Client Q2: the
@@ -194,6 +327,7 @@ export function gradeRecord(student) {
 
   const exceptionCourse = courseInNote(student.note);
   const priors = PRIOR_ATTEMPTS[student.id] ?? {};
+  const withdrawn = COURSE_WITHDRAWALS[student.id]?.courses ?? {};
 
   return semesters.map((codes, i) => {
     const semester = i + 1;
@@ -213,7 +347,15 @@ export function gradeRecord(student) {
              complete — just not with this cohort, and not with a grade this
              system holds. */
           state = "prior";
-        } else if (semester === reached && exceptionCourse === code) {
+        } else if (withdrawn[code]) {
+          /* BEFORE the exception branch, and ahead of `passed`, because a
+             withdrawal is a recorded outcome for this course and the fallback
+             would otherwise hand the student a letter grade for a course they
+             did not finish. It sits after `ahead` and `prior` because those
+             are about whether the cell exists at all. */
+          state = "withdrawn";
+          grade = "W";
+        } else if (exceptionCourse === code && semester <= reached) {
           if (student.status === "incomplete") state = "incomplete";
           else if (student.status === "nursing" || student.status === "academic") {
             state = "failed";

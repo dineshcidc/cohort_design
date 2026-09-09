@@ -196,7 +196,8 @@ Adhanaala thaan idhu screen-la **periya element**, and stats-oda keezha **mudhal
 | 2 | *"2 withdrawals in process awaiting a final status"* | `current_status` = withdrawal-in-process · "11 days open" = `STUDENT_STATUS_HISTORY.effective_date`-la irundhu naal count | **Students (#15) → Status Change Drawer (#18)** |
 | 3 | *"3 planned reinstatements for Spring 2027 need a decision"* | Future-dated status intent | **Students (#15) → #18 Reinstate** |
 | 4 | *"1 student unsuccessful in a required academic course"* | `STUDENT_COURSE_GRADES.course_status` + `COURSES.is_nursing_course = false` | **Tracker (#8)** |
-| 5 | *"2 graduated cohorts missing NCLEX licensure figures"* | ⏳ Client Q13 pending | **Cohorts (#10 Cohort Detail)** |
+| 5 | *"N graduated cohorts missing NCLEX licensure figures"* | ✅ **Q13 = A (2026-09-09).** `licensure.js`-la irundhu **derive** aagudhu — headline-la irukkura number-um hard-code illa | **Cohorts (#11 Overview)** |
+| 6 🆕 | *"N students have withdrawn from a course in two separate semesters"* | ✅ **Q20 = A (2026-09-09).** `COURSE_WITHDRAWALS`-la irundhu derive. **"As soon as" nu sonnaanga — adhu thaan idha inga kondu vandhadhu** | **Students (#16 grades tab)** |
 
 ⚠️ Row 1, 3, 5 — **schema dependency irukku.** Open Questions #3, #5, #6.
 
@@ -421,8 +422,9 @@ Roadmap-la agree pannadhu:
 | **Enna missing** | Graduating cohort-ku **tested count** + **passed count** + computed pass rate. Schema-la edhuvum illa. |
 | **Yen venum** | Client-oda *Program Data Excel*-la indha moonu line **ovvoru graduating cohort-kum irukku, values mattum காலியா irukku**. Andha workbook-oda sondha conclusion: *"Licensure tracking belongs inside Easy Cohort's scope… a system that PROMPTS for it would deliver real value."* **Kaali cells thaan problem — adhu scope-ku veliya-nu artham illa.** |
 | **Edhu affect aagudhu** | **Needs Attention row 5** (*"2 graduated cohorts missing NCLEX licensure figures"*). Capture aagura idam: **#10 Cohort Detail** (cohort graduate aana pinnadi). |
-| **Confirm panna** | **Client — Q13** (2026-09-04-la anuppinadhu). Avanga NCLEX results track panraangala, number enga irundhu varudhu (Board anuppudhaa, illa graduates-a kekkuraangala)? |
-| **Ippo enna nilai** | ✅ Code-la **`PENDING_Q13_LICENSURE` flag**-ku pinnadi gate pannirukkom. Client "illa" nu sonna, flag-a `false` pannunga — antha row poidum, vera **edhuvum** maaraadhu. |
+| **Confirm panna** | ~~Client — Q13~~ ✅ **BADHIL VANDHUDUCHU 2026-09-09 — A.** Number **Board-la irundhu** varudhu: **monthly** report yaar test panninaanga, **January annual** report yaar **mudhal attempt-la** pass aanaanga. |
+| **Ippo enna nilai** | ✅ **Flag neekkiyaachu.** Row ippo `licensure.js`-la irundhu **derive** aagudhu — ella graduated cohort-um figure vandha pinnadi row **thaana poidum**. Idhu oruthane queue item, thaana mudiyum. |
+| ⚠️ **Badhil kelvi-ya vida periusu** | ACEN-ku pogura number **first-time** pass rate. Rendu number illa, **moonu**: `sat` · `confirmed` · `passedFirst`. Rate = `passedFirst / confirmed`. `licensure.js` paakka. |
 
 ---
 
@@ -468,7 +470,8 @@ Rendaiyum **UNION** panni, `updated_at` / `effective_date` descending-la sort pa
 |---|---|---|
 | Q5 | PN a / PN b = Martin / Bibb-aa? | ⏳ Pending — item 4-oda serndhadhu |
 | Q7 | Reinstatement testing-through process | ⏳ Pending — item 5-oda serndhadhu |
-| Q13 | NCLEX licensure counts venuma? | ⏳ 2026-09-04-la anuppinadhu — item 6 |
+| Q13 | NCLEX licensure counts venuma? | ✅ **A — 2026-09-09.** Build aachu, gate poidichu |
+| Q20 🆕 | Rendu course withdrawal — warn pannanumaa? | ✅ **A — 2026-09-09.** Pudhu queue row, "as soon as" |
 
 ---
 

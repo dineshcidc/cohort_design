@@ -1,3 +1,6 @@
+import { missingLicensure, LICENSURE_LABEL } from "../cohorts/licensure";
+import { nonProgressionStudents } from "../students/courses";
+
 /* ============================================================================
    DASHBOARD — DEMO DATA
    ----------------------------------------------------------------------------
@@ -27,10 +30,13 @@
    vocabulary, per Betty's answers of 2026-09-02.
    ========================================================================= */
 
-/* Q13 went to the client on 2026-09-04: do they want NCLEX licensure counts
-   per graduating cohort? The queue row is built either way — if the answer is
-   no, flip this to false and it leaves without touching anything else. */
-export const PENDING_Q13_LICENSURE = true;
+/* Q13 CAME BACK A ON 2026-09-09 — yes, hold the NCLEX figures — so the flag
+   that gated this row is gone rather than left standing at `true`. A gate
+   nobody can close is a gate that only costs the next reader time.
+
+   The row it gated is now DERIVED from `licensure.js`, which is also new: the
+   headline used to hard-code "4 graduated cohorts", and the moment one of them
+   was filled in that sentence became a lie nothing would catch. */
 
 /* ── the four stats ──────────────────────────────────────────────────────
    FOUR, not eight. The first pass carried seven figures and it was the exact
@@ -186,22 +192,72 @@ export const NEEDS_ATTENTION = [
     detail: "Errol Mbeki · BIO 201 · 1226 PN",
     href: "#/tracker",
   },
-  /* Conditional on client Q13 — see the flag at the top of this file. */
-  {
+];
+
+/* THE LICENSURE ROW, BUILT FROM THE DATA. Not in the array above because it is
+   the only entry whose existence is conditional — when every graduated cohort
+   has its figures there is nothing to chase, and a row reading "0 cohorts are
+   missing" is worse than no row.
+
+   Client Q8 is "start fresh, nothing historical", so on day one this row names
+   every graduated cohort in the system. It empties itself as the Board's
+   reports are entered, which is the only queue item here that ever finishes on
+   its own. */
+/* CLIENT Q20 = A — "warn us as soon as a student reaches a second course
+   withdrawal in a different semester."
+
+   AS SOON AS is what puts it here. The rule spans two terms, so the person
+   typing the second `W` is looking at a different screen from the one that
+   showed the first, and she said herself it is easy to miss. A warning that
+   only appears once somebody thinks to open that student's record is not a
+   warning — it is a record. This queue is the product's only internal alerting
+   channel, which makes it the only place "as soon as" can mean anything.
+
+   #16's grades tab carries the same warning in full, with both withdrawals and
+   their terms. This row is the part that finds the reader; that one is the
+   part that explains it. */
+function nonProgressionItem() {
+  const students = nonProgressionStudents();
+  if (students.length === 0) return null;
+
+  return {
+    id: "nonprogression",
+    status: "withdrew",
+    headline: `${students.length} ${students.length === 1 ? "student has" : "students have"} withdrawn from a course in two separate semesters`,
+    detail: `${students.map((x) => x.name).join(" · ")} — the handbook calls this non-progression`,
+    /* Straight to the tab that shows both withdrawals when there is one
+       student to go to. With several, the list is the only honest target. */
+    href:
+      students.length === 1
+        ? `#/students/${students[0].id}/grades`
+        : "#/students",
+  };
+}
+
+function licensureItem() {
+  const missing = missingLicensure();
+  if (missing.length === 0) return null;
+
+  return {
     id: "licensure",
     status: "reinstated",
-    headline: "4 graduated cohorts are missing their NCLEX licensure figures",
-    detail: "0825 PN (a.m. and p.m.) · 0525 RN (Traditional and Mobility)",
+    headline: `${missing.length} graduated ${missing.length === 1 ? "cohort is" : "cohorts are"} missing ${missing.length === 1 ? "its" : "their"} NCLEX licensure figures`,
+    detail: missing.map((id) => LICENSURE_LABEL[id] ?? id).join(" · "),
     href: "#/cohorts",
-    requiresQ13: true,
-  },
-];
+  };
+}
 
 /* One place decides what is actually in the queue, because the welcome card
    quotes the count and the panel renders the rows. Two components counting the
    same list separately is how a greeting ends up saying 5 above a list of 4. */
 export function openAttentionItems() {
-  return NEEDS_ATTENTION.filter((i) => !i.requiresQ13 || PENDING_Q13_LICENSURE);
+  /* The two derived rows go last, and both can be absent. Order is
+     deliberate: everything in NEEDS_ATTENTION is about a student in flight
+     this week, non-progression is about a rule that has just been crossed, and
+     licensure is administrative catch-up on cohorts that already left. */
+  return [...NEEDS_ATTENTION, nonProgressionItem(), licensureItem()].filter(
+    Boolean,
+  );
 }
 
 /* ── cohorts in flight ───────────────────────────────────────────────────
@@ -249,9 +305,14 @@ export const COHORTS_IN_FLIGHT = [
     milestone: "Graduate", when: "Dec 12",
   },
   {
+    /* `progression` is 85, not 90, and Q18 is why: semester 2 closed holding
+       one unresolved Incomplete, so its Ended is 17 of 20. When Sunni
+       Aldridge finishes NUR 113 that term is RESTATED to 18 of 20 and this
+       figure becomes 90. A director seeing 85 today is seeing the truth as
+       recorded, and #10 says on the row that a correction is outstanding. */
     id: "1226-pn", code: "1226", program: "PN", track: "Stand-Alone",
     site: "Bibb", sitting: "p.m.", semester: 3, of: 3,
-    students: 18, census: 20, exceptions: 2, progression: 90,
+    students: 18, census: 20, exceptions: 2, progression: 85,
     milestone: "Graduate", when: "Dec 12",
   },
   {

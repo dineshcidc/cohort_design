@@ -30,14 +30,25 @@ const COHORTS = ALL_COHORTS.filter((c) => c.status === "flight");
    land:
 
      Q14  an Incomplete comes OUT of the term's Ended until it resolves
+     Q18  and goes BACK INTO IT when it does — the closed term is restated
      Q16  a reinstated student's completion belongs to their ORIGINAL cohort
      Q6   the handbook's three reinstatement bars
      Q7   passing reinstatement testing completes those semesters
+     Q21  those bars WARN — the Director decides exceptions
 
-   ⚠️ TWO EVENTS ARE WAITING ON BETTY, and both say so at the point of use
-   rather than being disabled: Resolve Incomplete (question 1 — does the closed
-   term's Ended get restated?) and Reinstate (question 6 — block or warn?).
-   Neither blocks the record; both change a figure afterwards.
+   ✅ NOTHING IN THIS FILE IS WAITING ON BETTY ANY MORE. Two events were, and
+   both were answered on 2026-09-09: Resolve Incomplete (Q18 = A, the closed
+   term is restated) and Reinstate (Q21 = B, warn and let the Director
+   through). Both now state what WILL happen rather than that we do not know.
+
+   ⚠️ AND ANSWERING Q18 EXPOSED A DEFECT IN THE EVENT IT ANSWERED. Resolve
+   Incomplete told the reader that a FAILING resolution left them "Still not
+   counted" in Ended. It does not. `held` in termBoundary.js is the set whose
+   rule carries `counts: false`, and only `incomplete` carries it — a student
+   who resolves as `nursing` or `academic` is counted like anyone else, because
+   they are still in the cohort and a repeat is not an exit. Both outcomes
+   restate the term by exactly the same amount; what differs is whether they
+   advance or retake. See the worked figures in termBoundary.js.
    ========================================================================= */
 
 const GONE = ["withdrew", "optedtemp", "optedperm"];
@@ -66,9 +77,17 @@ const state = (student) => {
 export function coursesThisSemester(student, { nursingOnly, academicOnly } = {}) {
   const record = gradeRecord(student);
   if (!record) return [];
-  const block = record.find((b) =>
-    b.courses.some((c) => c.state === "current" || c.state === "incomplete" || c.state === "failed"),
-  );
+  /* `current` FIRST, and the order matters since Q18. A student carrying an
+     Incomplete from a term that has closed has an `incomplete` cell in an
+     EARLIER block than the one they are sitting in — searching the three
+     states together would find that older block and offer semester 2's courses
+     to a student in semester 3. The semester now RUNNING is what a new event
+     is recorded against; the closed one is history. */
+  const block =
+    record.find((b) => b.courses.some((c) => c.state === "current")) ??
+    record.find((b) =>
+      b.courses.some((c) => c.state === "incomplete" || c.state === "failed"),
+    );
   const courses = (block ?? record[record.length - 1])?.courses ?? [];
   return courses
     .filter((c) => {
@@ -85,6 +104,27 @@ export function coursesThisSemester(student, { nursingOnly, academicOnly } = {})
 export const openIncomplete = (student) =>
   student.status === "incomplete" ? courseInNote(student.note) : null;
 
+/* ── WHICH TERM AN INCOMPLETE BELONGS TO ─────────────────────────────────
+   Not necessarily the one the student is sitting in. A ~30-day deadline off an
+   August term close falls in September, by which time that term has closed and
+   they are in the next one — the ordinary case, and the whole reason Q18 was
+   asked. The Incomplete belongs to the term the COURSE is in, because that is
+   the term whose Ended is short.
+
+   Returns null when there is no open Incomplete, so callers can ask without
+   checking status first. */
+export function incompleteTerm(student) {
+  const code = openIncomplete(student);
+  if (!code) return null;
+
+  const record = gradeRecord(student);
+  const block = record?.find((b) => b.courses.some((c) => c.code === code));
+  if (!block) return null;
+
+  const now = student.cohort?.semester ?? student.semester ?? block.semester;
+  return { semester: block.semester, course: code, closed: block.semester < now };
+}
+
 /* ── REINSTATEMENT ELIGIBILITY — the handbook's three bars ────────────────
    From the client's own course document, read 2026-09-08:
 
@@ -95,11 +135,16 @@ export const openIncomplete = (student) =>
      "Students who are unsuccessful in the FIRST semester must apply as a
       new student"
 
-   ⚠️ These WARN, they do not block — question 6 to Betty asks which it should
-   be, and until she answers, the Director is the one who decides exceptions.
-   Warning where we might later block is the safe direction: a warning that
-   turns out to be a bar costs a conversation, a bar that turns out to be a
-   warning costs a student their place. */
+   ✅ THEY WARN, AND THAT IS NOW THE CLIENT'S ANSWER. Q21 asked whether the
+   system should stop a reinstatement in these cases or only warn. She said B:
+   "there may be exceptions the Director decides case by case" — which is Q7's
+   answer seen from a different side, since Q7 already put the decision with
+   the Director of Nursing Programs and the Associate Dean.
+
+   So the holding position turns out to have been the right one, and nothing
+   here changes. Recorded rather than left silent, because "we guessed and were
+   lucky" and "the client confirmed it" are different states, and only one of
+   them means a future reader can stop wondering. */
 export function reinstatementBars(student) {
   const bars = [];
   const from = student.entrySemester ?? student.cohort?.semester ?? null;
@@ -244,29 +289,43 @@ const EVENTS = [
         ["In exception", "+1"],
         ["This term's Ended", "−1 until it resolves"],
       ],
-      note: "Client Q14: a student carrying an unresolved Incomplete is not counted in Ended until it is finished. They still advance — the figure is provisional, not the student.",
+      note: "Client Q14: a student carrying an unresolved Incomplete is not counted in Ended until it is finished. They still advance — the figure is provisional, not the student. Q18 = A completes it: when the work is done they go back into THIS term's Ended, even if it has closed by then, and the term is restated.",
     }),
   },
   {
     key: "resolve-incomplete",
     landsOn: "grades",
-    transition: (s, v) => [
-      [
-        "Status",
-        "Incomplete",
-        v.outcome === "failed" ? "Unsuccessful" : "Active",
-      ],
-      [
-        "Course",
-        openIncomplete(s) ?? "—",
-        v.outcome === "failed" ? "recorded as unsuccessful" : "grade stands",
-      ],
-      [
-        "This term's Ended",
-        "Not counted",
-        v.outcome === "failed" ? "Still not counted" : "Counted again",
-      ],
-    ],
+    /* FOUR ROWS, AND THE THIRD ONE WAS WRONG. It read "Still not counted" on
+       the failing branch, which conflated being counted with passing — see the
+       defect note at the top of this file. Both outcomes are counted; the row
+       that actually differs between them is the fourth, which is why it now
+       exists. And under Q18 the term being restated may not be the one the
+       student is sitting in, so the row names it. */
+    transition: (s, v) => {
+      const term = incompleteTerm(s);
+      const nursing = isNursing(openIncomplete(s));
+      const where = term?.closed
+        ? `Semester ${term.semester}'s Ended`
+        : "This term's Ended";
+      return [
+        ["Status", "Incomplete", v.outcome === "failed" ? "Unsuccessful" : "Active"],
+        [
+          "Course",
+          openIncomplete(s) ?? "—",
+          v.outcome === "failed" ? "recorded as unsuccessful" : "grade stands",
+        ],
+        [
+          where,
+          "Not counted",
+          term?.closed ? "Counted — the term is restated" : "Counted again",
+        ],
+        [
+          "At the next term close",
+          "Advances",
+          v.outcome === "failed" && nursing ? "Repeats the semester" : "Advances",
+        ],
+      ];
+    },
     group: "grade",
     label: "Resolve Incomplete",
     hint: "The outstanding work has been finished.",
@@ -287,21 +346,36 @@ const EVENTS = [
         ],
       },
     ],
-    impact: (s, v) => ({
-      timeline:
-        v.outcome === "failed"
+    impact: (s, v) => {
+      const term = incompleteTerm(s);
+      const nursing = isNursing(openIncomplete(s));
+      const failed = v.outcome === "failed";
+      const closed = Boolean(term?.closed);
+      const where = closed ? `Semester ${term.semester}'s Ended` : "This term's Ended";
+
+      return {
+        timeline: failed
           ? "The Incomplete resolves as unsuccessful."
           : "The Incomplete resolves and the grade stands.",
-      cohort:
-        v.outcome === "failed"
-          ? [["In exception", "unchanged — becomes a course failure"]]
-          : [
-              ["In exception", "−1"],
-              ["Ended", "+1 — they are counted again"],
-            ],
-      pending:
-        "Where that Ended goes is with the college: back into the term that has already closed, or forward into the next term's Started. Until they answer, no closed figure is moved.",
-    }),
+        /* `+1` ON BOTH BRANCHES. The old version moved Ended only when the
+           student passed, and that was the defect: being counted is not the
+           same as passing. What the outcome changes is the LAST row. */
+        cohort: [
+          ["In exception", failed ? "unchanged — it becomes a course failure" : "−1"],
+          [where, "+1 — they are counted again"],
+          ...(closed
+            ? [["That term's progression %", "restated — it goes up"]]
+            : []),
+          [
+            "At the next term close",
+            failed && nursing ? "REPEATS the semester" : "advances",
+          ],
+        ],
+        note: closed
+          ? "Client Q18 = A: the student goes back into the term that has already closed, so that term's Ended and progression % are restated. It does not touch the next term's Started — they were in that classroom either way."
+          : "Client Q14: they were held out of Ended while the Incomplete was open. Resolving it puts them back, whichever way it resolves.",
+      };
+    },
   },
   {
     key: "grade-appeal",

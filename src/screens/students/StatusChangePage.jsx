@@ -15,6 +15,7 @@ import {
   eventByKey,
   coursesThisSemester,
   openIncomplete,
+  incompleteTerm,
   reinstatementBars,
 } from "./events";
 import {
@@ -352,9 +353,9 @@ function Impact({ event, student, values }) {
         </dl>
       </div>
 
-      {/* ⚠️ `impact.note` AND `impact.pending` ARE NOT RENDERED, and that is
-          deliberate. They read as design rationale addressed to us rather than
-          to the person recording the event:
+      {/* ⚠️ `impact.note` IS NOT RENDERED, and that is deliberate. It reads as
+          design rationale addressed to us rather than to the person recording
+          the event:
 
             "A nursing failure gates the sequence, so #12 Advance will default
              them to repeating rather than moving on."
@@ -371,7 +372,14 @@ function Impact({ event, student, values }) {
           Phase 2" clause from #13: the UI states the state, and
           docs/04-client-questions tracks why. The strings stay in events.js
           because that is where a developer asks "why does this figure move?"
-          — see the note at the top of this file. */}
+          — see the note at the top of that file.
+
+          `impact.pending` USED TO BE HERE TOO and no longer exists anywhere:
+          it held the one sentence we could not yet write, on Resolve
+          Incomplete. Q18 came back A on 2026-09-09, so that sentence became a
+          FIGURE — "Semester 2's Ended: +1", named in the rows above — which is
+          the form this screen was always supposed to take. A field that exists
+          only to say "we do not know yet" should leave when we do. */}
     </section>
   );
 }
@@ -410,6 +418,7 @@ export default function StatusChangePage({ studentId }) {
 
   const usable = events.filter((e) => e.enabled).length;
   const incomplete = openIncomplete(student);
+  const incompleteAt = incompleteTerm(student);
   const bars = event?.key === "reinstate" ? reinstatementBars(student) : [];
 
   const setValue = (key, value) => setValues((v) => ({ ...v, [key]: value }));
@@ -614,12 +623,26 @@ export default function StatusChangePage({ studentId }) {
                       Resolving the Incomplete in{" "}
                       <span className="font-mono font-medium">{incomplete}</span>
                       {student.note ? ` — ${student.note}` : ""}.
+                      {incompleteAt?.closed && (
+                        <>
+                          {" "}
+                          It belongs to{" "}
+                          <span className="font-medium">
+                            semester {incompleteAt.semester}
+                          </span>
+                          , which has already closed &mdash; recording this
+                          restates that term&rsquo;s figures.
+                        </>
+                      )}
                     </p>
                   )}
 
-                  {/* ⚠️ The handbook's reinstatement bars. They WARN rather than
-                      block: question 6 asks which it should be, and until she
-                      answers the Director decides exceptions. */}
+                  {/* The handbook's reinstatement bars. They WARN rather than
+                      block, and that is now the client's own answer: Q21 = B,
+                      2026-09-09 — "there may be exceptions the Director decides
+                      case by case". Which is Q7 seen from the other side, since
+                      Q7 already put the decision with the Director of Nursing
+                      Programs and the Associate Dean. */}
                   {bars.length > 0 && (
                     <div className="rounded-lg border-l-4 border-warn-500/40 bg-warn-50 px-4 py-3">
                       <p className="text-sm font-medium text-warn-600">

@@ -211,7 +211,11 @@ export const COHORT_DETAIL = {
     intakeTerm: "Spring 2026",
     seeded: [
       { name: "Errol Mbeki", status: "academic", note: "Unsuccessful · SPH 106" },
-      { name: "Sunni Aldridge", status: "incomplete", note: "NUR 115 · due Oct 11" },
+      /* Q18's case, and the reason it is NUR 113 rather than NUR 115: 113 is
+         a SEMESTER 2 course and semester 2 has closed. Her `I` is the one
+         holding that term's Ended at 17. NUR 115 would have put it in the
+         running term, which is the case #10 could already draw. */
+      { name: "Sunni Aldridge", status: "incomplete", note: "NUR 113 · due Sep 18" },
       { name: "Marguerite Pell", membership: "reinstated", entrySemester: 2, originalCohort: "0526 PN · Bibb" },
     ],
   },
@@ -521,9 +525,28 @@ function studentId(cohort, globalIndex) {
 
        started - ended  =  exits + held
 
-   Every CLOSED term here has `held: 0`, because those Incompletes resolved
-   long ago. What the resolution did to the closed figure is Client Q18, sent
-   2026-09-08 and still open — which is why no closed row shows one.
+   ── AND Q18 = A MEANS A CLOSED `ended` CAN STILL MOVE ───────────────────
+   Answered 2026-09-09: when that Incomplete finishes, the student goes BACK
+   into the term that already closed. So `ended` is not frozen at the boundary,
+   and this table now carries both halves of that on 1226 PN:
+
+     semester 1   RESTATED.  Closed at 18 (90%); an `I` resolved on Jun 12 and
+                  it is now 19 (95%). `restated` carries what it was, so the
+                  change is visible rather than silent.
+     semester 2   STILL HOLDING.  Sunni Aldridge's `I` in NUR 113 outlived the
+                  term — a ~30-day deadline off an August close lands in
+                  September, which is the ordinary case, not an edge one. Ended
+                  is 17 (85%) and will be restated to 18 (90%) when she
+                  finishes. The cohort record's `progression: 85` is that
+                  unrestated figure, which is what a director sees today.
+
+   The chain arithmetic changes with it, and this is the part that is easy to
+   get wrong:
+
+       next started  =  ended  +  held  +  joined
+
+   A held student ADVANCES (Q14) — they are simply not in the number yet. So
+   1226 PN semester 2 reads 17 + 1 + 0 = 18, and 18 is the roster today.
 
    ── TWO COHORTS HAVE NO HISTORY AT ALL, AND THAT IS THE GO-LIVE CASE ────
    0527 PN and 1227 RN are absent from this table on purpose. Client Q8: "start
@@ -543,9 +566,15 @@ export const TERM_HISTORY = {
     { semester: 4, joined: 1, started: 33, exits: { withdrew: 1, optedperm: 1 }, held: 0, ended: 31 },
   ],
 
+  /* The Q18 cohort. Semester 1 has been restated; semester 2 is still owed a
+     correction. Both cases on one tab, one above the other, which is the only
+     way to see that they are different states of the same thing. */
   "1226-pn": [
-    { semester: 1, joined: 0, started: 20, exits: { withdrew: 1 }, held: 0, ended: 19 },
-    { semester: 2, joined: 1, started: 20, exits: { withdrew: 2 }, held: 0, ended: 18 },
+    {
+      semester: 1, joined: 0, started: 20, exits: { withdrew: 1 }, held: 0, ended: 19,
+      restated: { from: 18, to: 19, n: 1, on: "Jun 12, 2026", fromPct: 90, toPct: 95 },
+    },
+    { semester: 2, joined: 1, started: 20, exits: { withdrew: 2 }, held: 1, ended: 17 },
   ],
 
   /* The heaviest term in the demo set: semester 3 loses five. That is the row

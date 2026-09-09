@@ -31,7 +31,7 @@ Kadaisi section thaan mikka mukkiyam. Design correct-a irundhaalum, PM-oda DB sc
 | # | Screen | File | Status |
 |---|---|---|---|
 | 7 | **Dashboard** | [`Dashboard/DASHBOARD.md`](Dashboard/DASHBOARD.md) | ✅ Ezhudhi mudichaachu — 2026-09-04 |
-| **8** | **Progression Tracker** 🔥 | 📚 [`Courses/COURSES.md`](Courses/COURSES.md) | 🔥 **ADUTHA VELAI.** Unblock aachu 2026-09-08 — course list vandhuduchu, cross-check pannachu. Grid **14 column** (RN), 40+ illa. Nursing vs academic = **`NUR` prefix** |
+| **8** | **Progression Tracker** 🔥 | 🔥 [`Progression-Tracker/PROGRESSION-TRACKER.md`](Progression-Tracker/PROGRESSION-TRACKER.md) 🆕 + 📚 [`Courses/COURSES.md`](Courses/COURSES.md) | 🔥 **ADUTHA VELAI.** ✅ **Edhuvume block pannala** — course list 2026-09-08, kadaisi aaru client kelvi 2026-09-09. Grid **14 column** (RN), 40+ illa. ⚠️ Antha pudhu file **"idhu enna, yen irukku"** nu mattum sollum — **design illa, page list illa**. Adhu adutha step |
 | 9–14 | **Cohorts** | [`Cohorts/COHORTS.md`](Cohorts/COHORTS.md) + 🎓 [`06-Dinesh-Explantion/Cohorts/`](../06-Dinesh-Explantion/Cohorts/) | ✅ **Aaru screen-um build aachu — 2026-09-07.** D1–D4 decide aachu · build log irukku · ✅ #10-oda Progress tab-um mudinjadhu 2026-09-08 |
 | 15–18 | **Students** | [`Students/STUDENTS.md`](Students/STUDENTS.md) | ✅ **MUZHUSAA MUDINJUDUCHU 2026-09-08.** #15 list · #16 profile (3 tab) · #17 add/edit (page) · #18 status change (**page**, 4/8 split). S1–S6 ellaam decide aachu |
 

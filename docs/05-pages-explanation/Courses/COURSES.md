@@ -214,20 +214,33 @@ but keep both attempts visible*). Same catalogue, one student instead of many.
 
 ---
 
-# 6 · NEW QUESTIONS THIS RAISED
+# 6 · NEW QUESTIONS THIS RAISED — ✅ **ALL THREE ANSWERED 2026-09-09**
 
-> ✅ **All three are now written up as questions 4, 5 and 6 in**
-> [`../../04-client-questions/OPEN-QUESTIONS.md`](../../04-client-questions/OPEN-QUESTIONS.md),
-> batched into one message with the three that were already waiting. Six
-> questions, six single letters, one interruption.
->
-> None of them blocks #8.
+> Sent as questions 4, 5 and 6 in a batch of six on 2026-09-08. Answered the
+> next day. Full text in
+> [`../../04-client-questions/CLIENT-ANSWERS.md`](../../04-client-questions/CLIENT-ANSWERS.md)
+> — they have **moved** there, and are not duplicated here.
 
-| # | Question | Why |
-|---|---|---|
-| **A** | Where should the **dosage-calculation** result appear? It fails a whole course but is not a course. | It is a pass/fail gate with nowhere to live on the grid |
-| **B** | Does the platform need to **watch for the two-withdrawals rule**, or do staff track it themselves? | It is a cross-semester rule; only #16's Timeline could enforce it |
-| **C** | Should reinstatement **block** ineligible students — first-semester failures, past the one-year window, disciplinary dismissals — or just warn? | #14 currently offers the door to anyone |
+| # | Q | Question | Answer | What it did |
+|---|---|---|---|---|
+| **A** | **Q19** | Where should the **dosage-calculation** result appear? | **B — nowhere.** *"The course grade on its own is enough. If they fail dosage they fail the course, and that is what gets recorded."* | 🟢 **Simplifies #8** — a cell holds a letter grade and nothing beside it. The marker slot being reserved in case of "A" is not needed. 🔴 And it made a line on #16 **wrong**: *"a passing grade alone does not always mean a pass"* is false under B, since the grade IS the outcome. Corrected |
+| **B** | **Q20** | Does the platform need to **watch for the two-withdrawals rule**? | **A — warn**, as soon as the second lands in a different semester | 🟠 **A new concept.** This is a **COURSE** withdrawal, and the twelve events only ever modelled leaving the **programme**. It lives in the grid as a `W` cell. ⚠️ And the obvious build is wrong — two in the SAME semester do **not** trigger it, which is why Imogen Castellanos is in the demo data with exactly that shape |
+| **C** | **Q21** | Should reinstatement **block** ineligible students, or just warn? | **B — warn** | ✅ **Already built that way.** Recorded rather than left silent: *"we guessed and were lucky"* and *"the client confirmed it"* are different states |
+
+> ### 👉 The reading was worth it, and this table is the evidence.
+> Three questions came out of one document read carefully. One **removed** work
+> (Q19), one **found a concept the system did not have** (Q20), and one
+> **confirmed** a judgement call. None of the three would have been asked by
+> looking at the screens.
+
+## 🟠 And one question is still open — from a different answer
+
+Q13's answer said the director tracks the NCLEX first-time pass rate *"against
+the expected level of achievement"* for ACEN, without saying what that level
+is. Carried as **Q22** in
+[`../../04-client-questions/OPEN-QUESTIONS.md`](../../04-client-questions/OPEN-QUESTIONS.md).
+It blocks nothing — the rate prints plain, with no colour, because colouring it
+against a threshold we picked would be inventing an accreditation verdict.
 
 ---
 
