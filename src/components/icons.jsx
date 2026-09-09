@@ -232,3 +232,31 @@ export const TrendIcon = (p) => (
     <path d="M13 5h4.5v4.5" />
   </Icon>
 );
+
+/* ── FULL VIEW, both directions ──────────────────────────────────────────
+   Four corners rather than a diagonal arrow pair, and the difference matters
+   at 20px on a 1.6 stroke: two arrows crossing the middle of the box turn to
+   mush, while four short brackets stay four distinct marks. It is also the
+   shape every spreadsheet and video player uses for this, which is the point —
+   nobody should have to learn what this button does.
+
+   Collapse is the same glyph with the brackets facing inward. Drawn as a
+   separate icon rather than a rotation, because a rotated expand icon is
+   still an expand icon and the button has to say which way it goes. */
+export const ExpandIcon = (p) => (
+  <Icon {...p}>
+    <path d="M8 2.5H2.5V8" />
+    <path d="M12 2.5h5.5V8" />
+    <path d="M12 17.5h5.5V12" />
+    <path d="M8 17.5H2.5V12" />
+  </Icon>
+);
+
+export const CollapseIcon = (p) => (
+  <Icon {...p}>
+    <path d="M2.5 8H8V2.5" />
+    <path d="M17.5 8H12V2.5" />
+    <path d="M17.5 12H12v5.5" />
+    <path d="M2.5 12H8v5.5" />
+  </Icon>
+);

@@ -70,7 +70,9 @@ export default function CohortsListPage() {
     const q = query.trim().toLowerCase();
 
     return ALL_COHORTS.filter((cohort) => {
-      if (status !== "all" && cohort.status !== status) return false;
+      /* No `status === "all"` escape any more — the two lenses are
+         exhaustive, so every cohort is always in exactly one of them. */
+      if (cohort.status !== status) return false;
 
       for (const { key } of FILTERS) {
         if (values[key] != null && cohort[key] !== values[key]) return false;
@@ -101,14 +103,16 @@ export default function CohortsListPage() {
      asked. The lens says how many cohorts are in that state; the filters then
      narrow within it. */
   const counts = useMemo(() => {
-    const out = { all: ALL_COHORTS.length };
-    for (const lens of STATUS_LENSES) {
-      if (lens.key === "all") continue;
+    const out = {};
+    for (const lens of STATUS_LENSES)
       out[lens.key] = ALL_COHORTS.filter((c) => c.status === lens.key).length;
-    }
     return out;
   }, []);
 
+  /* The fallback stays. It is not reachable while every cohort carries a
+     status the lenses name, and it is one character of insurance against the
+     day `cohort_status` gains a third value the PM has not sent us yet —
+     which is an open item, not a hypothetical. */
   const inLens = counts[status] ?? ALL_COHORTS.length;
   const filtered = shown.length !== inLens;
 

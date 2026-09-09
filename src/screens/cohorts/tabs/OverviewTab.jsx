@@ -108,6 +108,24 @@ function Pair({ label, value, note }) {
   );
 }
 
+/* One figure and its qualifier, for the licensure card's row of three. A
+   `Pair` would not do: that is a label-left / value-right row built for a
+   narrow column, and three of them stacked in a wide card wastes the width
+   that made the card wide. */
+function Figure({ label, value, note }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-label text-ink-muted">{label}</dt>
+      <dd className="mt-0.5">
+        <span className="font-mono text-h2 font-semibold text-ink">{value}</span>
+        {note && (
+          <span className="mt-0.5 block text-data text-ink-muted">{note}</span>
+        )}
+      </dd>
+    </div>
+  );
+}
+
 export default function OverviewTab({
   cohort,
   detail,
@@ -242,7 +260,19 @@ export default function OverviewTab({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-shell p-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      {/* `items-start` — WITHOUT IT A GRID STRETCHES EVERY ITEM to the height
+          of the tallest one, so the Exceptions card grew a slab of empty white
+          to match the column beside it. A card whose height is borrowed from
+          its neighbour reads as a card with content missing.
+
+          It also lets the wide card below sit tight under both of them rather
+          than under a pair of stretched boxes. */}
+      <div className="grid grid-cols-1 items-start gap-shell p-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      {/* THE LEFT COLUMN — the cohort's own numbers, stacked. The completion
+          rate (or the exceptions, while it is still running) and then, for a
+          graduated cohort, what happened at licensure. In that order because
+          it is the order the events happen in. */}
+      <div className="flex min-w-0 flex-col gap-shell">
       {/* A FINISHED COHORT GETS THE COMPLETION ARITHMETIC, NOT AN EXCEPTIONS
           CARD. Nobody in it is in an exception state, so the card would say
           "no exceptions" — a true sentence with no reader. What IS read on a
@@ -341,6 +371,127 @@ export default function OverviewTab({
       </Card>
       )}
 
+      {/* ── NCLEX LICENSURE — Client Q13 = A, answered 2026-09-09 ──────────
+          UNDER THE COMPLETION RATE, in the same column, at the same width.
+          It briefly spanned the whole grid and that was too much: a card that
+          wide put its four figures a long way apart and made the licensure
+          block shout louder than the completion rate above it — which is the
+          wrong way round, since completion is the figure the cohort is judged
+          on and licensure is what happens afterwards. Dinesh's call.
+
+          The 1fr column is still wide enough for the thing that mattered about
+          the width: the rate on the left and the three figures ACROSS from it.
+          Read vertically they are four separate facts; read across they are
+          one sentence — how many finished, how many sat, how many the Board
+          has reported on, and what fraction of those passed first time.
+
+          The card draws THREE figures because her answer described three, and
+          the middle one is what a two-figure card would have lost:
+
+            Sat           who has taken it              monthly ABN report
+            Confirmed     who an annual report covers   January report
+            Passed first  the ACEN numerator            January report
+
+          ⚠️ THE RATE DIVIDES BY CONFIRMED, NOT BY SAT. A graduate who sat in
+          March is not in any annual report until the following January, so
+          including them would put a known-unknown in the denominator and the
+          rate would lurch every January for reasons unrelated to the students.
+          See licensure.js for the whole derivation.
+
+          NO COLOUR ON THE RATE, deliberately. She tracks it "against the
+          expected level of achievement" for ACEN and did not say what that
+          level is, so there is no threshold to judge against — and inventing
+          one would be inventing an accreditation verdict. Same rule #10
+          applies to progression, and for the same reason. */}
+      {graduated && (
+        <Card title="NCLEX licensure">
+          {licensure.entered ? (
+            <div className="grid gap-x-8 gap-y-5 px-5 py-5 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)]">
+              {/* THE RATE LEADS. It is the only reason anyone opens this card,
+                  and the fraction under it is what makes it checkable — a bare
+                  86% invites exactly the question the next line answers. */}
+              <div className="md:border-r md:border-line md:pr-8">
+                <p className="font-mono text-display font-bold text-ink">
+                  {licensure.rate}
+                  <span className="text-h2 font-normal text-ink-muted">%</span>
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-ink-2">
+                  First-time pass rate
+                </p>
+                <p className="mt-2 font-mono text-data text-ink-muted">
+                  {licensure.passedFirst} of {licensure.confirmed} confirmed
+                </p>
+              </div>
+
+              <div className="min-w-0">
+                {/* ACROSS, not stacked. Left to right these three read as the
+                    funnel they are: everyone who finished → everyone who has
+                    sat → everyone the Board has reported on. The rate to the
+                    left divides the last of them. */}
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+                  <Figure
+                    label="Graduates"
+                    value={licensure.walked}
+                    note="joiners included"
+                  />
+                  <Figure
+                    label="Have sat NCLEX"
+                    value={licensure.sat}
+                    note={
+                      licensure.notSat > 0
+                        ? `${licensure.notSat} not sat yet`
+                        : "all of them"
+                    }
+                  />
+                  {/* THE WAIT IS ITS OWN FIGURE. These students have a result;
+                      the Board simply has not reported it. That is a different
+                      thing from not having sat, and a director reading "2 not
+                      counted" needs to know which before chasing anyone. */}
+                  <Figure
+                    label="Confirmed by the Board"
+                    value={licensure.confirmed}
+                    note={
+                      licensure.awaiting > 0
+                        ? `${licensure.awaiting} awaiting January`
+                        : "all reported"
+                    }
+                  />
+                </dl>
+
+                <p className="mt-5 border-t border-line-soft pt-3.5 text-data text-ink-muted">
+                  Two reports, two clocks. The Board&rsquo;s{" "}
+                  <span className="font-medium text-ink-2">monthly</span> report
+                  says who tested; only the{" "}
+                  <span className="font-medium text-ink-2">
+                    {licensure.report}
+                  </span>{" "}
+                  annual report says whether each of them passed on the first
+                  attempt &mdash; which is the figure ACEN asks for.
+                </p>
+              </div>
+            </div>
+          ) : (
+            /* NOT AN ERROR STATE. Client Q8 is "start fresh, nothing
+               historical", so on day one every graduated cohort reads like this
+               and will until the first monthly report is entered. The line says
+               what is needed and where it comes from, not that something is
+               wrong. */
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+              <p className="max-w-[68ch] text-sm text-ink-muted">
+                No licensure figures recorded for this cohort yet. They come
+                from the Alabama Board of Nursing &mdash; a monthly report of
+                who tested, and each January an annual report giving the
+                first-attempt result for the previous calendar year.
+              </p>
+              <p className="inline-flex shrink-0 items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
+                Nothing entered
+              </p>
+            </div>
+          )}
+        </Card>
+      )}
+      </div>
+
       <div className="flex min-w-0 flex-col gap-shell">
         <Card title="Census record">
           <dl className="divide-y divide-line-soft">
@@ -370,106 +521,9 @@ export default function OverviewTab({
           </dl>
         </Card>
 
-        {/* NCLEX LICENSURE — Client Q13 = A, answered 2026-09-09, and only ever
-            on a graduated cohort. It was a gated placeholder until then.
-
-            The card draws THREE figures because her answer described three,
-            and the middle one is the one a two-figure card would have lost:
-
-              Sat           who has taken it              monthly ABN report
-              Confirmed     who an annual report covers   January report
-              Passed first  the ACEN numerator            January report
-
-            ⚠️ THE RATE DIVIDES BY CONFIRMED, NOT BY SAT. A graduate who sat in
-            March is not in any annual report until the following January, so
-            including them would put a known-unknown in the denominator and the
-            rate would lurch every January for reasons unrelated to the
-            students. See licensure.js for the whole derivation.
-
-            NO COLOUR ON THE RATE, deliberately. She tracks it "against the
-            expected level of achievement" for ACEN and did not say what that
-            level is, so there is no threshold to judge against — and inventing
-            one would be inventing an accreditation verdict. Same rule #10
-            applies to progression, and for the same reason. */}
-        {graduated && (
-          <Card title="NCLEX licensure">
-            {licensure.entered ? (
-              <>
-                {/* The rate leads, because it is the figure that reaches ACEN
-                    and the only reason anyone opens this card. The fraction
-                    underneath is what makes it checkable — a bare 86% invites
-                    the question this line answers. */}
-                <div className="border-b border-line-soft px-5 py-4">
-                  <p className="font-mono text-display font-bold text-ink">
-                    {licensure.rate}
-                    <span className="text-h2 font-normal text-ink-muted">%</span>
-                  </p>
-                  <p className="mt-0.5 text-sm text-ink-2">
-                    First-time pass rate &mdash;{" "}
-                    <span className="font-mono">
-                      {licensure.passedFirst} of {licensure.confirmed}
-                    </span>{" "}
-                    confirmed
-                  </p>
-                  <p className="mt-2 text-data text-ink-muted">
-                    From the Board&rsquo;s {licensure.report} annual report,
-                    which is the one that says whether each student passed on
-                    the first attempt.
-                  </p>
-                </div>
-
-                <dl className="divide-y divide-line-soft">
-                  <Pair
-                    label="Graduates"
-                    value={licensure.walked}
-                    note="everyone who finished, joiners included"
-                  />
-                  <Pair
-                    label="Have sat NCLEX"
-                    value={licensure.sat}
-                    note={
-                      licensure.notSat > 0
-                        ? `${licensure.notSat} ${licensure.notSat === 1 ? "graduate has" : "graduates have"} not sat it yet`
-                        : "all of them"
-                    }
-                  />
-                  {/* THE WAIT, and it only appears when there is one. These
-                      students have a result; the Board simply has not reported
-                      it yet, and that is a different thing from not having sat
-                      — a director reading "2 not counted" needs to know which
-                      of the two it is before deciding whether to chase anyone. */}
-                  {licensure.awaiting > 0 && (
-                    <Pair
-                      label="Awaiting confirmation"
-                      value={licensure.awaiting}
-                      note={`sat this calendar year — the next January report covers ${licensure.awaiting === 1 ? "them" : "them"}`}
-                    />
-                  )}
-                </dl>
-              </>
-            ) : (
-              /* NOT AN ERROR STATE. Client Q8 is "start fresh, nothing
-                 historical", so on day one every graduated cohort reads like
-                 this and will until the first monthly report is entered. The
-                 line therefore says what is needed and where it comes from,
-                 not that something is wrong. */
-              <div className="px-5 py-4">
-                <p className="text-sm text-ink-muted">
-                  No licensure figures recorded for this cohort yet. They come
-                  from the Alabama Board of Nursing &mdash; a monthly report of
-                  who tested, and each January an annual report giving the
-                  first-attempt result for the previous calendar year.
-                </p>
-                <p className="mt-3 inline-flex items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
-                  Nothing entered
-                </p>
-              </div>
-            )}
-          </Card>
-        )}
-        )}
       </div>
-      </div>
+
+    </div>
     </>
   );
 }

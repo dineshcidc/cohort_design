@@ -151,11 +151,26 @@ export default function RosterTab({
           </Alert>
         </div>
       )}
-      {/* THE ARITHMETIC, before the table. Not a stat card — a sentence, because
-          it is a sum and a sum reads as a sum. Cards would break it into three
-          numbers with nothing joining them, which is how the wrong two get
-          added together. */}
-      <div className="border-b border-line-soft bg-surface-sunk px-5 py-3.5">
+      {/* THE ARITHMETIC, before the table. Not a stat card — a sentence,
+          because it is a sum and a sum reads as a sum. Cards would break it
+          into three numbers with nothing joining them, which is how the wrong
+          two get added together.
+
+          ── INSET ON ALL FOUR SIDES, REVISED 2026-09-09 ────────────────────
+          It was a full-bleed band: edge to edge, square corners, sitting
+          directly under the tab strip. Dinesh's note was that it did not read
+          as belonging below the tab — and it did not, because a full-bleed
+          band with a bottom rule looks like part of the tab CHROME rather than
+          like the first piece of content.
+
+          So it steps in from all four edges and takes a rounded border, which
+          makes it an object on the tab's ground instead of a second bar
+          attached to it. `surface-alt` rather than `surface-sunk`: sunk is
+          slate-25, near enough to white that on a white card it was carrying
+          almost no distinction at all — which is the other half of why it read
+          as chrome. */}
+      <div className="px-5 pt-5">
+        <div className="rounded-lg border border-line bg-surface-alt px-4 py-3.5">
         <p className="text-sm text-ink-2">
           <span className="font-mono font-medium text-ink">{original}</span>{" "}
           original {original === 1 ? "member" : "members"}
@@ -185,9 +200,10 @@ export default function RosterTab({
             <>. That figure is this cohort&rsquo;s completion-rate denominator.</>
           )}
         </p>
+        </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="mt-5 border-t border-line-soft overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse">
           <thead>
             <tr className="border-b border-line-soft">

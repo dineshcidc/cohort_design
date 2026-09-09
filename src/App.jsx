@@ -4,6 +4,7 @@ import ForgotPasswordPage from "./screens/auth/ForgotPasswordPage";
 import ResetPasswordPage from "./screens/auth/ResetPasswordPage";
 import AppShell from "./components/shell/AppShell";
 import DashboardPage from "./screens/dashboard/DashboardPage";
+import TrackerPage from "./screens/tracker/TrackerPage";
 import CohortsListPage from "./screens/cohorts/CohortsListPage";
 import CohortDetailPage from "./screens/cohorts/CohortDetailPage";
 import CohortFormPage from "./screens/cohorts/CohortFormPage";
@@ -71,6 +72,16 @@ const AUTH_ROUTES = {
    grouped. */
 const ROUTES = [
   { path: "/dashboard", shell: "dashboard", render: () => <DashboardPage /> },
+  /* #8. The Dashboard's queue has linked here since 2026-09-04 — two of its
+     rows are Tracker work — so this path existed as an empty section before
+     the screen did. */
+  {
+    path: "/tracker",
+    shell: "tracker",
+    /* The second argument is the shell's state, not a route param. Only the
+       Tracker reads it; every other `render` ignores it. */
+    render: (params, view) => <TrackerPage full={view?.full} />,
+  },
 
   /* ── Cohorts #9–#14 ─────────────────────────────────────────────────── */
   { path: "/cohorts", shell: "cohorts", render: () => <CohortsListPage /> },
@@ -144,6 +155,29 @@ function useHashRoute() {
   return { path, query: new URLSearchParams(search) };
 }
 
+/* ── FULL VIEW — a screen without the shell ──────────────────────────────
+   Added 2026-09-09 on Dinesh's request, for #8 and only for #8.
+
+   The Progression Tracker replaces a spreadsheet, and a spreadsheet is
+   full-screen. The rail and the header cost about 88px of width and 88px of
+   height — on any other screen that is the price of navigation and it is worth
+   paying. On the one screen that is a fourteen-column grid, it is two course
+   columns and two rows of students.
+
+   ── IT IS IN THE URL, NOT IN STATE ──────────────────────────────────────
+   `#/tracker?view=full`. Three things fall out of that and all three matter:
+   a refresh keeps the view, the browser Back button leaves it, and a secretary
+   can bookmark the way they actually work. A `useState` in App would have
+   given none of the three.
+
+   ── AND IT IS A LIST, NOT A FLAG ON THE ROUTE ───────────────────────────
+   Only the Tracker earns this. Every other screen in the app is a document
+   inside a shell, and a page that can hide the navigation is a page a person
+   can get lost on — the way out has to be visible on the screen itself, which
+   means designing one. #8 has that (the toggle sits where it was pressed, and
+   Escape works). Nothing else does, so nothing else is in this set. */
+const FULL_VIEW_ROUTES = new Set(["/tracker"]);
+
 /* One place decides which nav item is lit and which child is marked, so a
    detail screen three levels deep still highlights its section. */
 function Shell({ activeId, path, children }) {
@@ -166,9 +200,23 @@ export default function App() {
 
   const found = matchRoute(path, ROUTES);
   if (found) {
+    const full = FULL_VIEW_ROUTES.has(path) && query.get("view") === "full";
+    const page = found.route.render(found.params, { full });
+
+    /* The same page, without the shell around it. `h-screen` rather than the
+       shell's `min-h`: in full view the whole point is that nothing outside
+       the grid scrolls, so the height is fixed and the grid takes what is
+       left. The ground and the 24px inset stay — a table flush against the
+       window edge reads as a rendering fault, not as more room. */
+    if (full) {
+      return (
+        <div className="flex h-screen flex-col bg-app-bg p-shell">{page}</div>
+      );
+    }
+
     return (
       <Shell activeId={found.route.shell} path={path}>
-        {found.route.render(found.params)}
+        {page}
       </Shell>
     );
   }

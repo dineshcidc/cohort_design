@@ -609,6 +609,53 @@
     display: none !important;
   }
 
+  /* ── #8 PROGRESSION TRACKER ──────────────────────────────────────────
+     The client prints these sheets and emails them. It is a stated
+     requirement, not a nicety, and it is the reason "colour + label, never
+     colour alone" is a locked constraint on that screen.
+
+     Three things have to be undone for the grid to reach paper intact, and
+     all three are invisible until someone actually prints:
+
+       1  THE SCROLL CONTAINER CLIPS. `overflow-x: auto` on screen becomes a
+          guillotine on paper — everything past the viewport width is simply
+          gone, with no scrollbar to hint at it and no error. A fourteen-column
+          grid would print as nine.
+
+       2  STICKY BECOMES NONSENSE. A frozen column has nothing to freeze
+          against in a document with no viewport; left at `sticky` it lands
+          wherever the print engine decides, which is usually on top of the
+          course columns.
+
+       3  THE PAGE IS THE WRONG WAY ROUND. Fourteen columns plus a frozen
+          identity block and a Notes column do not fit portrait. Landscape is
+          not a preference here, it is the difference between a usable sheet
+          and a truncated one.
+
+     Repeating the header row on every page is what makes a two-page cohort
+     readable — `thead { display: table-header-group }` above already does
+     that for every table in the app, and it earns its keep here. */
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  .tracker-scroll {
+    overflow: visible !important;
+  }
+
+  .tracker-scroll th,
+  .tracker-scroll td {
+    position: static !important;
+  }
+
+  /* Cell borders survive a printer that drops backgrounds, so the grid is
+     still a grid on a mono laser. */
+  .tracker-scroll table th,
+  .tracker-scroll table td {
+    border-color: var(--color-slate-300) !important;
+  }
+
   table {
     break-inside: auto;
   }
@@ -686,6 +733,35 @@
     radial-gradient(ellipse 85% 75% at 90% 94%, #000 0%, transparent 72%);
   -webkit-mask-composite: source-over;
   mask-composite: add;
+}
+
+/* ============================================================================
+   BUTTONS POINT — restoring a default Tailwind v4 removed
+   ----------------------------------------------------------------------------
+   Tailwind v3's preflight gave every `<button>` `cursor: pointer`. v4 dropped
+   it, on the reasoning that the UA default is what native buttons do. The
+   result in this app is that NOTHING is clickable-looking: `Button.jsx` plus
+   thirty-five hand-written buttons across twenty-one files all show an arrow.
+
+   Found on 2026-09-09, when Dinesh asked for a cursor on the Tracker's save
+   badge. Fixing it there would have fixed two buttons out of a hundred, and
+   left the app inconsistent in a way nobody could see in a screenshot — the
+   cursor is the one piece of visual design that does not survive a review by
+   image. So it is fixed HERE, once, for everything.
+
+   `:not(:disabled)` is the whole subtlety: a disabled control must keep
+   `not-allowed`, and `Button.jsx` sets that as a utility. Utilities outrank
+   base, so the utility would win anyway — but excluding disabled here means
+   the rule never fights it in the first place.
+
+   `[role="button"]` covers the elements that are buttons without being
+   `<button>`. `<a>` needs nothing: links have always pointed.
+   ========================================================================= */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 /* ============================================================================

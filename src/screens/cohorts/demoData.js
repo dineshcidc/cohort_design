@@ -823,8 +823,23 @@ export const FILTERS = [
   { key: "sitting", label: "Sitting", options: uniq("sitting") },
 ];
 
+/* ── TWO LENSES, AND "ALL" WAS REMOVED 2026-09-09 ────────────────────────
+   The same call #15 made on 2026-09-08, for the same reason, and it lands
+   harder here because the two remaining lenses are EXHAUSTIVE: every cohort in
+   the system is either in flight or graduated. There is no third state, so
+   "All" could never reach a cohort the other two miss.
+
+   That is what made it not a lens. Every other lens says WHO IT HOLDS —
+   "In flight", "Graduated" — while "All" said only "stop filtering". It was an
+   escape hatch for a gap that does not exist, and a control offering to undo a
+   choice the reader has just made teaches them the choice was not worth
+   making.
+
+   ⚠️ It is not a shortcut to seeing all ten. Ten rows across two clicks is not
+   a problem worth a permanent third segment on every visit — and the segment
+   cost more than it looks, because a person scanning three options has to
+   read and reject one of them every time. */
 export const STATUS_LENSES = [
   { key: "flight", label: "In flight" },
   { key: "graduated", label: "Graduated" },
-  { key: "all", label: "All" },
 ];

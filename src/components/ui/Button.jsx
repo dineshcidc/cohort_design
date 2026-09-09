@@ -105,6 +105,35 @@ const VARIANTS = {
     "border border-action-edge bg-action-wash text-action",
     "hover:border-action hover:bg-azure-100 active:bg-action-edge",
   ].join(" "),
+
+  /* ── TWO MORE GROUNDS, ADDED AT #8 ON 2026-09-09 ──────────────────────
+     The Tracker's title row carries THREE actions side by side — Full view,
+     Print and Bulk entry — and they are peers, not a primary with two
+     fallbacks. With only `create` available for a light button all three wore
+     the same azure wash, and Dinesh's note was the right one: a row of three
+     identical buttons tells a reader nothing about which is which, so every
+     press starts by reading a label.
+
+     They are not a hierarchy. `create` keeps the accent for the one that does
+     the WORK; `quiet` and `outline` separate the two that do not, by ground
+     rather than by weight. All three stay 36px and all three stay light —
+     a solid fill at the top of a screen whose entire colour budget is spent on
+     eight status tints would out-shout the data.
+
+       create   azure wash    the action the screen exists for
+       quiet    grey fill     a peer action, ordinary
+       outline  white         a peer action, quietest — chrome, not data */
+  quiet: [
+    "h-9 px-3.5 text-sm font-medium",
+    "border border-line bg-surface-alt text-ink-2",
+    "hover:border-line-strong hover:bg-slate-200 active:bg-slate-300",
+  ].join(" "),
+
+  outline: [
+    "h-9 px-3.5 text-sm font-medium",
+    "border border-line-strong bg-surface text-ink-2",
+    "hover:border-ink-faint hover:bg-surface-sunk active:bg-surface-alt",
+  ].join(" "),
 };
 
 export default function Button({
@@ -123,6 +152,10 @@ export default function Button({
 }) {
   const isDisabled = disabled || loading;
 
+  /* Only `create` has a default glyph, and only because it was born as the
+     "Create cohort" button. The two grounds added at #8 have none: they are
+     grounds, not meanings, and a plus sign on a Print button would be wrong in
+     a way that is hard to notice and easy to ship. */
   const Glyph =
     icon === undefined ? (variant === "create" ? PlusIcon : null) : icon;
 

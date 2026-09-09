@@ -113,7 +113,8 @@ One entry per working day. Newest day at the top.
 | ✅ **#7 Dashboard** | Signed off 2026-09-07 |
 | ✅ **#9–14 Cohorts** | **MUZHUSAA MUDINJUDUCHU** — #10 Progress tab 2026-09-08 |
 | ✅ **#15–18 Students** | **MUZHUSAA MUDINJUDUCHU** — 2026-09-08 |
-| ⏭️ **Adutha** | 🔥 **#8 Progression Tracker — DESIGN.** Pechu 2026-09-09-la mudinjadhu |
+| ✅ **#8 Progression Tracker** | **BUILD AACHU 2026-09-09** — TR1–TR6 + TR8 + print. `#/tracker` |
+| ⏭️ **Adutha** | **Reports · Setup · Admin** + numbers pass |
 | 📤 **Client-kitta** | ✅ **Aaru kelvi-yum badhil vandhuduchu 2026-09-09.** Meedhi **oru kelvi** — Q22, ACEN threshold. Block pannaadhu |
 | 🎓 **Explain file** | Cohorts 3 + Students 3 — [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) |
 | ❓ **Oru mudivu pending** | `No cohort` tab-oda **peru** — 14-la rendu per-ku cohort irukku. Label mattum maathanum |
@@ -127,7 +128,7 @@ One entry per working day. Newest day at the top.
 | Dashboard | #7 | ✅ Signed off |
 | **Cohorts** | #9–14 | ✅ **Complete** |
 | **Students** | #15–18 | ✅ **Complete** |
-| **Progression Tracker** | **#8** | 🔥 **Adutha — design aarambikkalaam** |
+| **Progression Tracker** | **#8** | ✅ **Complete** — 2026-09-09 |
 | Reports · Setup · Admin | — | ⬜ |
 
 **To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
@@ -145,6 +146,8 @@ One entry per working day. Newest day at the top.
 | [`docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
 | [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
 | [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **One question** — Q22, the ACEN threshold. The six-question batch is closed |
+| [`docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md`](docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md) | 🔥 **#8 — idhu enna (§1–8) + build log (§9).** Example vachu, chinnadhaa |
+| [`src/screens/tracker/trackerData.js`](src/screens/tracker/trackerData.js) | 🆕 **#8-oda column and row.** `curriculumProgram()` — Mobility yen RN illa |
 | [`src/screens/cohorts/licensure.js`](src/screens/cohorts/licensure.js) | 🆕 **NCLEX figures + the first-time rate.** Q13's answer, and why the rate divides by `confirmed` |
 | [`src/screens/cohorts/termBoundary.js`](src/screens/cohorts/termBoundary.js) | 🔑 **The term-close arithmetic**, and `restateTerm()` — Q18. One place decides what a status means at a boundary |
 | [`docs/05-pages-explanation/Courses/COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
