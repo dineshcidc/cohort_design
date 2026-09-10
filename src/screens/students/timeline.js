@@ -49,9 +49,10 @@ import { parseTerm, addTerms, termLabel } from "../cohorts/terms";
    own calendar puts it.
    ========================================================================= */
 
-/* The demo's today. Also hard-coded in AddStudentsDrawer, which is one copy
-   too many — but moving it is a refactor across screens that are signed off,
-   so it is recorded here rather than done quietly in the middle of #16. */
+/* The demo's today. It used to be hard-coded a second time in #14's drawer —
+   one copy too many, recorded here rather than fixed mid-#16 because the
+   screens around it were signed off. #14 was rebuilt as a page on 2026-09-10
+   and imports it from here now, so there is one copy again. */
 export const TODAY = "2026-09-07";
 
 const TERM_START = { Spring: [1, 8], Summer: [6, 3], Fall: [8, 27] };

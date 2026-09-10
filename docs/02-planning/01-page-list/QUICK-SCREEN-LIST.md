@@ -252,10 +252,11 @@ requirement of screen #8, and is now load-bearing on its own.
 - **On-time vs late** flag per student
 - Confirm
 
-### 14. Add Students to Cohort *(drawer)*
-- Search / select students
-- Mark as original intake or reinstated joiner
-- Entry semester
+### 14. Add Students to Cohort *(page)*
+- Mark as original intake or reinstated joiner — chosen first, two panels side by side
+- Search / select students, with select-all
+- Entry semester — **per student**, defaulted from their own testing (Q7)
+- Sticky aside: selection, the two headcounts it moves, commit
 
 ---
 

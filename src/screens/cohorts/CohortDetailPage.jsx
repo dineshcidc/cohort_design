@@ -1,13 +1,36 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Tabs, { TabPanel } from "../../components/ui/Tabs";
 import CohortDetailHeader from "./CohortDetailHeader";
 import OverviewTab from "./tabs/OverviewTab";
 import RosterTab from "./tabs/RosterTab";
 import ProgressTab from "./tabs/ProgressTab";
-import AddStudentsDrawer from "./AddStudentsDrawer";
 import { CohortsIcon } from "../../components/icons";
 import Button from "../../components/ui/Button";
 import { cohortById, COHORT_DETAIL, rosterFor } from "./demoData";
+import { readAdds, peekLastAdd, clearLastAdd } from "./cohortAdds";
+
+const TRANSITION_KEY = "easycohort:lastTransition";
+
+/* Pure and repeatable — the CLEARING is an effect, not part of the read.
+
+   ⚠️ This was one read-and-clear inside the `useState` initializer below until
+   2026-09-10, and it was wrong in a way that only showed in development:
+   `<StrictMode>` double-invokes state initializers on mount, so the first call
+   returned the transition and deleted it, the second returned null, and React
+   kept the second. The Advance and Graduate confirmations appeared in a
+   production build and never in `npm run dev` — which is the only place this
+   app is reviewed. Found while giving #14 the same channel; see cohortAdds.js
+   for the longer note. */
+function peekTransition(cohortId) {
+  try {
+    const raw = sessionStorage.getItem(TRANSITION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed.cohortId === cohortId ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 /* ============================================================================
    COHORT DETAIL — screen #10
@@ -50,42 +73,46 @@ import { cohortById, COHORT_DETAIL, rosterFor } from "./demoData";
 const TABS = ["overview", "roster", "progress"];
 
 export default function CohortDetailPage({ cohortId, tab }) {
-  /* Owned by the page, not by the header, because the Roster will want a
-     second way in to the same drawer and two independent open-states would
-     let both render at once. */
-  const [addOpen, setAddOpen] = useState(false);
   /* WHAT THE LAST TRANSITION WROTE. #12 Advance and #13 Graduate are separate
      PAGES, so their result cannot be handed over in component state — it
-     arrives through sessionStorage under ONE key carrying a `kind`, and is read
-     once here then cleared. Transient by nature: a reload should not
-     re-announce a transition that happened before it. One key rather than two
-     because only one transition can be the most recent. */
-  const [transition, setTransition] = useState(() => {
-    try {
-      const raw = sessionStorage.getItem("easycohort:lastTransition");
-      if (!raw) return null;
-      sessionStorage.removeItem("easycohort:lastTransition");
-      const parsed = JSON.parse(raw);
-      return parsed.cohortId === cohortId ? parsed : null;
-    } catch {
-      return null;
-    }
-  });
+     arrives through sessionStorage under ONE key carrying a `kind`, read on
+     mount and cleared by the effect below. Transient by nature: a reload
+     should not re-announce a transition that happened before it. One key
+     rather than two because only one transition can be the most recent. */
+  const [transition, setTransition] = useState(() => peekTransition(cohortId));
   const cohort = cohortById(cohortId);
   const detail = cohort ? COHORT_DETAIL[cohort.id] : null;
 
-  /* ── WHAT #14 ADDS LIVES HERE ─────────────────────────────────────────
-     There is no persistence layer, so a committed add is held in page state.
-     That is enough to make the whole flow real end to end — the roster grows,
-     the arithmetic re-sums, the header figures move — which is what a client
-     has to see to believe the screen works. It resets on reload, and that is
-     the honest limit of a design prototype.
+  /* ── WHAT #14 ADDED ───────────────────────────────────────────────────
+     #14 became its own PAGE on 2026-09-10, which means a committed add no
+     longer arrives as a `setState` from a child — this component is REMOUNTED
+     on the way back from it. So the rows come through `sessionStorage`, the
+     same channel #12 and #13 already use, read once on mount.
 
-     `justAdded` carries the confirmation. See the Alert below. */
-  const [added, setAdded] = useState([]);
+     There is still no persistence layer and this is not the start of one: it
+     is the minimum needed to make the flow real end to end across a
+     navigation. The roster grows, the arithmetic re-sums, the header figures
+     move — which is what a client has to see to believe the screen works. It
+     resets when the tab closes, and that is the honest limit of a design file.
+
+     `justAdded` carries the confirmation. See the Alert in RosterTab. */
+  const [added] = useState(() => readAdds(cohortId));
   /* What the last commit did, for the Alert. Separate from `added` because it
      is dismissible and `added` is not — the rows stay after the message goes. */
-  const [lastAdd, setLastAdd] = useState(null);
+  const [lastAdd, setLastAdd] = useState(() => peekLastAdd(cohortId));
+
+  /* BOTH MESSAGES ARE CONSUMED HERE, not in the initialisers that read them.
+     An effect runs after the state is already captured, so running twice under
+     StrictMode costs nothing — and a reload still finds the keys gone. */
+  useEffect(() => {
+    clearLastAdd();
+    try {
+      sessionStorage.removeItem(TRANSITION_KEY);
+    } catch {
+      /* Private browsing. The message is shown once more than it should be,
+         which is not worth failing a render over. */
+    }
+  }, []);
 
   /* Generated from the ORIGINAL cohort, never the adjusted one. `rosterFor`
      sizes its filler from `cohort.students`, so handing it a cohort whose
@@ -142,21 +169,16 @@ export default function CohortDetailPage({ cohortId, tab }) {
           census: cohort.census + addedOriginal,
         };
 
-  /* ── THE COMMIT LANDS ON THE ROSTER ────────────────────────────────────
-     No confirmation dialog and no toast. The confirmation is the RESULT: the
-     drawer closes, the page moves to the tab that changed, the new rows are
-     marked, and an Alert says what happened in one line.
+  /* ── THE ADD LANDS ON THE ROSTER ───────────────────────────────────────
+     No confirmation dialog and no toast. The confirmation is the RESULT: #14
+     navigates straight to `#/cohorts/:id/roster`, the new rows are marked, and
+     an Alert says what happened in one line.
 
-     Switching tab is the important half. Committing from the header while
-     Overview is showing would leave the reader looking at a screen where
-     nothing visibly moved except two figures — which is how a write starts to
-     feel like it might not have saved. */
-  function handleAdd(students, door) {
-    setAdded((prev) => [...prev.map((s) => ({ ...s, justAdded: false })), ...students]);
-    setLastAdd({ count: students.length, door });
-    setAddOpen(false);
-    if (active !== "roster") goTo("roster");
-  }
+     Landing on the ROSTER is the important half. Returning to Overview would
+     leave the reader looking at a screen where nothing visibly moved except
+     two figures — which is how a write starts to feel like it might not have
+     saved. #14 owns that choice now: it is the screen that knows what it
+     wrote, and the destination is in its `back`. */
 
   /* ── AFTER AN ADVANCE ──────────────────────────────────────────────────
      #12 is its own page, so returning here IS the confirmation — and it lands
@@ -176,7 +198,9 @@ export default function CohortDetailPage({ cohortId, tab }) {
       <CohortDetailHeader
         cohort={view}
         exceptions={exceptions}
-        onAddStudents={() => setAddOpen(true)}
+        onAddStudents={() =>
+          (window.location.hash = `#/cohorts/${cohort.id}/add-students`)
+        }
         onAdvance={() =>
           (window.location.hash = "#/cohorts/" + cohort.id + "/advance")
         }
@@ -220,18 +244,6 @@ export default function CohortDetailPage({ cohortId, tab }) {
           )}
         </TabPanel>
       </section>
-
-      {/* Keyed on the door-resetting concern: remounting per cohort means an
-          unfinished selection never leaks between two cohorts opened in a
-          row. */}
-      <AddStudentsDrawer
-        key={cohort.id}
-        open={addOpen}
-        onClose={() => setAddOpen(false)}
-        cohort={view}
-        detail={detail}
-        onAdd={handleAdd}
-      />
     </>
   );
 }

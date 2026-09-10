@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import ProfilePhoto from "../ui/ProfilePhoto";
 import Menu, { MenuItem, MenuSeparator } from "../ui/Menu";
 import {
+  FlowIcon,
   KeyIcon,
   PanelToggleIcon,
   SearchIcon,
@@ -224,6 +225,25 @@ function UserChip() {
       <MenuSeparator />
       <MenuItem icon={SignOutIcon} href="#/" danger>
         Sign out
+      </MenuItem>
+
+      {/* ── THE WAY INTO THE DEVELOPER GUIDE ─────────────────────────────
+          Added 2026-09-10. One line in a dropdown, under Sign out — NOT a
+          button in the header beside this chip, which was the first idea.
+
+          The client opens this same prototype. A labelled button in the header
+          is a button they press mid-review, and what they find is internal
+          schema and open questions: noise in a conversation about screens. A
+          line down here is quiet enough that it has to be pointed out, which
+          is exactly the reach it should have.
+
+          It stays in the build rather than being stripped before a demo
+          (Dinesh's call). A guide that has to be re-added before every
+          handover is a guide that is stale at the one moment it is needed —
+          and `hint` marks what it is for anyone who does find it. */}
+      <MenuSeparator />
+      <MenuItem icon={FlowIcon} href="#/dev" hint="Internal">
+        Developer guide
       </MenuItem>
     </Menu>
   );

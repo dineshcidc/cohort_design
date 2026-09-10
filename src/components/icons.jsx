@@ -43,6 +43,19 @@ function Icon({ children, size = 20, className = "" }) {
 
 /* ── navigation ─────────────────────────────────────────────────────────── */
 
+/* NOT a navigation icon — it marks the Developer guide, which is not part of
+   the product. A flowchart is the one glyph nobody misreads: a node, a split,
+   two nodes. Drawn with the same 20px grid and 1.6 stroke as the rest so it
+   does not look imported, but it never appears in the rail. */
+export const FlowIcon = (p) => (
+  <Icon {...p}>
+    <rect x="6.5" y="2" width="7" height="5" rx="1.5" />
+    <rect x="1.5" y="13" width="6" height="5" rx="1.5" />
+    <rect x="12.5" y="13" width="6" height="5" rx="1.5" />
+    <path d="M10 7v4M4.5 13v-2h11v2" />
+  </Icon>
+);
+
 export const DashboardIcon = (p) => (
   <Icon {...p}>
     <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" />

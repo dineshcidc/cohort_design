@@ -180,7 +180,7 @@ Eight top-level items. Grouped so the daily workflow sits at the top and configu
 | **C6** | **Edit Cohort & census headcount** | Modal | Cohort details, and the frozen census-date headcount that becomes the denominator for its completion rate. | 🟢 |
 | **C7** | **Advance Cohort to next semester** | Modal | Move the whole cohort forward one semester, showing who advances, who repeats, who has exited, and who joins as a reinstatement. **This single button replaces the manual worksheet-renaming ritual.** | 🟢 |
 | **C8** | **Graduate Cohort** | Modal | Mark the cohort's completions, record actual completion dates, and flag who finished **on-time** versus late — the distinction ACEN requires. | 🟢 |
-| **C9** | **Add students to cohort** | Drawer | Add students to a cohort, either as original intake or as reinstated joiners entering mid-programme. | 🟢 |
+| **C9** | **Add students to cohort** | **Page** | Add students to a cohort, either as original intake or as reinstated joiners entering mid-programme. *(Built as a drawer 2026-09-07; rebuilt as a page 2026-09-10 — see COHORTS.md §14.)* | 🟢 |
 | **C10** | **Planned reinstatements** | Panel | Students expected to join this cohort next term. The client already tracks this in free text — *"4 will join as reinstaters"* — so next term's roster can be planned. | 🟢 |
 
 ---

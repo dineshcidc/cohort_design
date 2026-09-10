@@ -438,18 +438,39 @@ Ovvoru semester-oda summary:
 
 ## Enga irundhu thirakkum?
 
-**#10 View page** → mela **`[+ Add students]`** button → **valathu pakkam oru
-drawer** thirakkum.
+**#10 View page** → mela **`[+ Add students]`** button → **oru PUDHU PAGE**
+thirakkum.
+
+`#/cohorts/1226-rn/add-students`
+
+> ⚠️ **2026-09-10-la maarichu.** Munnadi idhu **drawer**-aa irundhadhu.
+> Ippo #11 · #12 · #13 madhiri **page**. Yen?
+>
+> Indha screen-la **niraiya velai** irukku — vaasal choice · search ·
+> select · ovvoruthanukkum entry semester · impact preview. Drawer-la
+> ellaame **oru box-ukkulla scroll** aagum, and adhu nagarthura **rendu
+> headcount-um** kooda scroll aagi maraiyum.
+>
+> **Adhaavadhu:** thera vendiya edam-um, vilaivu paakka vendiya edam-um
+> **rendu vera scroll position**. Antha thappu thaan indha screen thaduka
+> vandhadhu.
+>
+> Page-la valathu pakkam **sticky aside** — count · number · button
+> moonum **epavum** kannu munnadi.
 
 ---
 
-## Drawer-la moonu step mattum
+## Moonu STEP — number podhu inga
 
 ```
-STEP 1   Rendu vaasal-la EDHU?          ← idhu thaan main
-STEP 2   Student SELECT pannunga
-STEP 3   ADD adikkunga
+┌─ 1 ─  Rendu vaasal-la EDHU?          ← idhu thaan main
+├─ 2 ─  Student SELECT pannunga
+└─ 3 ─  Yaar ENGA nuzhaiyaraanga       ← reinstated-ku mattum velai
 ```
+
+Ovvoru step-um oru **card**, and mudinjaa antha number **azhagaa neela
+circle**-la tick aagidum. **Wizard illa** — ella step-um **thurandhe**
+irukkum, so vaasal-a thirumba maathanumnaa neradiyaa mela poi maathalaam.
 
 ---
 ---
@@ -529,11 +550,28 @@ irundhirukkanum**.
 
 ## Reinstated list-la **extra info** varum
 
+Page aana pinnadi idhu **TABLE** — munnadi drawer-la moonu wrap aana line-aa
+irundhadhu, ippo **column**. Column-nnaa **mela keezha ottha pola padikkalaam**,
+adhu thaan oru pool-a ottharaa paakka udhavum.
+
 ```
-Marcus Teague                                    244103
-From 0527 RN · Martin  ·  left Sem 3 on Sep 5, 2026
-[Withdrew]   Tested through Sem 2
+☐  Student            Came from             How they left   Testing
+───────────────────────────────────────────────────────────────────────
+☐  Marcus Teague      0527 RN · Martin      [Withdrew]      Through Sem 2
+   244103             left Sem 3 · Sep 5
+
+☐  Dwayne Ferris      0526 RN · Martin      [Opted out]     Not yet tested
+   249204             left Sem 2 · Mar 14
 ```
+
+## ➕ `Select all 6` — Q8-ku
+
+Search box pakkathula **`Select all 6`** button. **Filter aanadha mattum**
+select pannum — thedina pinnadi 6 per irundhaa, antha 6 mattum.
+
+**Yen venum?** Client-ku **history onnum illa** (Q8). So go-live-nnaa
+**vaaram kanakkula** paza student-a cohort-la ஏற்ற வேண்டியிருக்கும். Panniru
+box-a kaiyaala tick panradhu **screen ottikkanum**, manushan illa.
 
 | Info | Yen venum |
 |---|---|
@@ -545,19 +583,55 @@ From 0527 RN · Martin  ·  left Sem 3 on Sep 5, 2026
 ---
 ---
 
-# 📅 STEP 3 — Entry semester (reinstated mattum)
+# 📅 STEP 3 — Yaar enga nuzhaiyaraanga
+
+## 🔥 Ovvoruthanukkum THANI control *(2026-09-10-la maarichu)*
+
+**Munnadi (drawer):** motha selection-ukkum **oru** entry semester.
+
+**Ippo (page):** select panna **ovvoru per-kum thani** dropdown.
 
 ```
-Entry semester   [ Semester 4 — where this cohort is now  ▾ ]
+Marcus Teague                     244103          Entry semester
+from 0527 RN · Martin · left Sem 3 ·             [ Semester 3   ▾ ]
+tested through Sem 2                              ↑ their testing
+                                                    reaches here
+Dwayne Ferris                     249204          Entry semester
+from 0526 RN · Martin · left Sem 2 ·             [ Semester 4   ▾ ]
+not yet tested                                    ↑ where this
+                                                    cohort is now
 ```
 
-| Vaasal | Entry semester |
-|---|---|
-| **Original intake** | **Semester 1** (default-aa, kekka maattom) |
-| **Reinstated joiner** | **Kekkurom** — cohort ippo enga irukkudho adhu default |
+**Yen maathinom?** Entry semester-nnu solradhu oru **manushan** pathina fact,
+oru **batch** pathinadhu illa. Drawer-la ondrudhaan irundhadhu — adhu
+**width kaaranamaa vandha compromise**, and adhu **thappu**. Oru naal-la
+reinstate aagura rendu per **sagajamaa vera vera semester-la** nuzhaivaanga.
 
-**Yen maatha vேndum?** Student **exam pass panni** munnadi semester complete
-panniyirundhaa — cohort sem 4-la irundhaalum, avara **sem 3-la** serkkalaam.
+## Default eppadi varudhu (Q7)
+
+```
+testedThrough illa       →  cohort ippo enga irukkudho anga
+testedThrough = 2        →  Sem 3   (aana cohort-a thaanda maattaan)
+```
+
+Client Q7: **reinstatement exam pass pannaa antha semester COMPLETE aagiduchu.**
+So Sem 1–2 exam pass pannaa, avar **Sem 3**-la nuzhaivaar — cohort Sem 4-la
+irundhaalum.
+
+## Testing-a thaandi select pannaa?
+
+**Allow pannuvom** — adhu **Director-oda mudivu**. Aana antha row-la
+**mancha vaarthai-la sollidum**:
+
+> ⚠ *Ahead of Sem 3, which is as far as their testing reaches.*
+
+**Amaidhiyaa vittudaadhu.** Sollum, aana thadukkaadhu.
+
+## Original intake-ku?
+
+**Step 3 illa** — pathila oru **review list** (chip-aa, `×` button-oda).
+Yen? **"Original intake"-nnu solradhoda arthame semester 1.** Anga oru
+dropdown vachaa adhu **oru option mattum irukkura dropdown** — velai illa.
 
 ---
 ---
@@ -608,7 +682,7 @@ Block pannaa — **go-live-e nadakkaadhu.**
         ↓
 1.  Button "Adding…" nu maarum
         ↓
-2.  Drawer moodum
+2.  Page moodum
         ↓
 3.  ROSTER tab-ku thaana poidum
         ↓

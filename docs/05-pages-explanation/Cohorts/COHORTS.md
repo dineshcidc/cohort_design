@@ -45,6 +45,7 @@
 |---|---|---|---|
 | **#11 · #12 · #13 type** | Modal | **PAGE** | Dinesh-oda call. Moonum **niraiya data** — #12-la 36 student-oda disposition, #13-la 28 completion date + on-time flag, #11-la 8 field moonu subject-la. Modal-la antha ellaam oru box-ku ulle scroll aagum, and **live counts + impact preview** kooda scroll aagi poidum. Page-aa aanaa **sticky aside** kidaikkum — counts, impact, commit moonum kannu munnadi nikkum. |
 | **`Modal.jsx`** | Build pannachu | **Delete pannachu** | #11/#12/#13 page aana pinnadi, and Flow 9 ellaam drawer — so consumer illa. Screen-ku munnadi build panna component vachirukkuradhu Day 2-la remove panna adhē thappu. |
+| **#14 type** *(2026-09-10)* | Drawer | **PAGE** | Dinesh-oda call, mela irukkura adhē vidhi #14-kum. §14-oda muzhu vaadham `SCREEN #14`-la. ⚠️ Idhanaala **`Drawer.jsx`-ku ippo consumer illa** — Modal.jsx-a delete panna adhē kaaranam idhukkum poruththum. **Delete pannala**, Dinesh mudivu edukka vendiyadhu: Reports/Setup-la venumaa illaiyaa. |
 | **Native `<select>`** | Vachirundhom | **Custom `Select`** | Dinesh-oda call. Native select-a design panna mudiyaadhu (OS thaan varaiyudhu), and adhu **filled/empty distinction**-um, **option-ku rendaavadhu line**-um carry panna mudiyaadhu — "RN — 5 semesters", "Semester 4 — where this cohort is now". Antha hint thaan thappaana semester-la student-a serkkaama thadukkudhu. |
 | **Form input states** | Ottha look | **Empty ≠ Filled** | Dinesh-oda call. Empty = sunken (slate-25 + soft hairline), filled = raised (white + **strong** hairline + medium weight). Ottha form-a paakkumbodhu **enna migudhi** nu label padikkaama theriyanum. Colour mattum illa — border-um maarudhu, so greyscale-lum theriyum. |
 | **UI-la client question number** | `Awaiting client confirmation · Q13`, `Q14–Q16` | **Neekkiyaachu** | Dinesh-oda call, and correct: namma question log oru **project artefact**. Client "Q13" nu padichaa adhu error code pola theriyum. Tracking `docs/04-client-questions`-la; UI **state**-a mattum sollum. |
@@ -212,7 +213,7 @@ programme-oda *appo irundha* advertised length theriyaama, apparam idha
 | **11** | Create / Edit Cohort | **Page** ⚠️ | Identity define + **denominator freeze** |
 | **12** | Advance to Next Semester | **Page** ⚠️ | 🔥 Rename ritual-a replace panradhu |
 | **13** | Graduate Cohort | **Page** ⚠️ | 🔴 Cohort-a close + ACEN-ku vendiyadha capture |
-| **14** | Add Students to Cohort | Drawer | Manushanga ulle — **rendu vaasal-la** edhaavadhu onnu |
+| **14** | Add Students to Cohort | **Page** ⚠️ | Manushanga ulle — **rendu vaasal-la** edhaavadhu onnu *(drawer-aa irundhadhu, 2026-09-10-la page aachu)* |
 
 **Aaru screen. Adhula moonu (#12/#13/#14) bulk-write.**
 
@@ -389,13 +390,16 @@ ACEN indha distinction-a **kekkudhu**. Design-la idha optional-aa vekka koodaadh
 
 ---
 
-# 📄 SCREEN #14 — Add Students to Cohort *(drawer)* ✅ Designed
+# 📄 SCREEN #14 — Add Students to Cohort *(**PAGE** ⚠️)* ✅ Designed
+
+> ⚠️ **Drawer-aa irundhadhu. 2026-09-10-la PAGE aachu** — Dinesh-oda call.
+> `#/cohorts/:id/add-students` · `AddStudentsPage.jsx`
 
 ### Enna irukku
 
-- Students search / select
+- Students search / select *(table, select-all-oda)*
 - **Original intake-aa illa reinstated joiner-aa** mark panradhu
-- Entry semester
+- Entry semester — **ovvoru student-kum thaniyaa** *(2026-09-10)*
 
 ### Yen indha screen
 
@@ -407,13 +411,76 @@ Cohort-ku ulle varura **rendu vaasal**, and antha rendum **rendu vera vishayam**
 | **Reinstated joiner** | Mid-programme, epavum | 🔥 Denominator-la **seraadhu** — §5 paakka |
 
 Antha rendaavadhu vari thaan **indha screen-oda muzhu kaaranam.** Idhu oru
-"add student" form illa — **rendu vera regulatory meaning-a** oru drawer-la
-vachirukkom.
+"add student" form illa — **rendu vera regulatory meaning** oru screen-la.
+
+### 🔴 Yen drawer-la irundhu page-ku maathinom (2026-09-10)
+
+#11 · #12 · #13 ellaam **idhē vazhiyaa** poidichu. Vidhi ondrudhaan:
+
+> **Drawer-oda interruption-ku vilai irukku. Decision SHORT-aa irundhaa mattum
+> adhu worth.**
+
+#14 short illa: **permanent membership choice** + pool search + multi-select +
+per-student entry semester + **regulatory denominator-a nagarthura impact
+preview**. Half-width sheet-la ellaame oru box-ukkulla scroll aagum — and
+adhoda **rendu headcount-um** kooda scroll aagi poidum. Adhaavadhu, **thera
+vendiya edam-um, vilaivu paakka vendiya edam-um rendu vera scroll position.**
+Antha thappu thaan indha screen thaduka vandhadhu.
+
+Page aana pinnadi #12/#13 madhiri **sticky aside** kedaikkudhu — count ·
+arithmetic · commit, moonum **epavum** thiraiyila. Census figure ippo adha
+nagarthura selection-oda **pakkathulaye** irukku.
+
+**Innum moonu laabam:**
+
+| Enna | Yen mukkiyam |
+|---|---|
+| **URL** | `#/cohorts/0825-pn-am/add-students` — link anuppalaam, refresh thaangum, Back velila kondu varum. Drawer-oda open-state #10-la `useState`-aa irundhadhu — moonum illa |
+| **Table-ku edam** | Pool ippo **column**. "From 0526 RN · left Sem 2 · tested through 2" — 520px-la moonu wrap aana line, inga moonu column |
+| **Step 3** | Drawer-ku edame illa. Keezhe paakka |
+
+### 🔥 Step 3 — per-student entry semester *(Q7)*
+
+Drawer-la **motha selection-ukkum oru** entry-semester control. Adhu **width
+kaaranamaa vandha compromise**, and adhu **thappu**: entry semester-nnu
+solradhu oru **manushan** pathina fact, oru batch pathinadhu illa.
+
+Q7 idha settle pannudhu — **reinstatement exam pass pannaa antha semester
+COMPLETE aagiduchu**. So `testedThrough = 2` nu irundhaa Sem 3-la nuzhaivaar;
+test panname illaadhavar cohort ippo enga irukkaano anga nuzhaivaar. **Oru
+naal-la reinstate aagura rendu per-um sagajamaa vera vera.**
+
+```
+default entry  =  testedThrough == null
+                    ? cohort.semester
+                    : min(testedThrough + 1, cohort.semester)
+```
+
+Testing reach-a thaandi select pannalaam — **Director-oda mudivu adhu** — aana
+antha row-la **sollidum**, amaidhiyaa vittudaadhu.
+
+Original intake-ku indha step illa: **semester 1-nnu irukkuradhu thaan
+"original intake"-oda artham**. Anga step 3 oru **review list** — commit-ku
+munnadi kadaisi paarvai.
 
 ### Design decisions
 
-- Rendu mode-um **oru drawer-la** irukkanumaa, illa rendaa? — **oru drawer, mode toggle** recommend, yenna field-ellaam ondrudhaan, meaning mattum vēra. Aana antha toggle **romba prominent-aa** irukkanum.
-- Reinstated-aa select panna, **entry semester kekkanum** (original intake-ku adhu semester 1).
+- **Moonu numbered step**, wizard illa — ella step-um **thurandhe** irukkum. Student select panna pinnadi door maathuradhu oru **sagaja correction**; adha "back" button-ku pinnadi maraikkuradhu adha **velai-yaa** aakkidum
+- Door **rendu panel, pakkam pakkam** — oru comparison-a mela-keezha vachaa adhu **rendu thani statement** aayidum. Ovvoru panel-um adhoda **pool size**-um **census-ku enna aagum**-num sollum
+- **Select all** — Q8. Client-ku history onnum illa, so go-live-nnaa **vaaram kanakkula** students-a cohort-la ஏற்றுradhu. Panniru box-a kaiyaala tick panradhu screen ottikkanum
+- **Confirm dialog illa.** Impact preview button-oda **pakkathulaye** irukku. Preview-ku appuram innoru "sure-aa?" nu kekkuradhu **double confirm** — adhu manushana rendaiyum thallividura pazhakkathukku kondu poidum
+
+### 🔴 Oru defect — build panra podhu kandupidichadhu
+
+**`<StrictMode>` state initializer-a RENDU THADAVA kootudhu.** #12/#13-oda
+confirmation message `useState(() => { read; remove; })` madhiri irundhadhu —
+mudhal call message-a eduthu **delete** pannum, rendaavadhu `null` thirupppum,
+React **rendaavadhadha** vachukkum.
+
+> Adhaavadhu Advance/Graduate confirmation **production build-la varum**,
+> **`npm run dev`-la varaadhu** — and namma review panradhe dev-la thaan.
+
+Ippo **read pure**, **clear oru effect**. `cohortAdds.js`-la muzhu note.
 
 ---
 
@@ -539,7 +606,7 @@ aaganum, yenna ovvondrum **anju-aaru edathula** reuse aagum:
 
 ### 🅐 Cohort identity chip
 `1226 · RN · Martin` eppadi render aagudhu. Idhu varura idangal: **#9 rows ·
-#10 header · #12 page header · #13 page header · #14 drawer · #8 Tracker
+#10 header · #12 page header · #13 page header · #14 page header · #8 Tracker
 selector · #7 Dashboard · #16 Student profile.**
 **Oru thadava correct-aa design panni, apparam reuse.**
 

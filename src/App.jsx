@@ -8,12 +8,14 @@ import TrackerPage from "./screens/tracker/TrackerPage";
 import CohortsListPage from "./screens/cohorts/CohortsListPage";
 import CohortDetailPage from "./screens/cohorts/CohortDetailPage";
 import CohortFormPage from "./screens/cohorts/CohortFormPage";
+import AddStudentsPage from "./screens/cohorts/AddStudentsPage";
 import AdvanceCohortPage from "./screens/cohorts/AdvanceCohortPage";
 import GraduateCohortPage from "./screens/cohorts/GraduateCohortPage";
 import StudentsListPage from "./screens/students/StudentsListPage";
 import StudentProfilePage from "./screens/students/StudentProfilePage";
 import StudentFormPage from "./screens/students/StudentFormPage";
 import StatusChangePage from "./screens/students/StatusChangePage";
+import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
 import { NAV, activeNavId, navItem } from "./config/navigation";
 
@@ -91,6 +93,15 @@ const ROUTES = [
     shell: "cohorts",
     render: (p) => <CohortFormPage cohortId={p.id} />,
   },
+  /* #14. A PAGE since 2026-09-10 — it was a drawer owned by #10, and the whole
+     argument for the change is at the top of AddStudentsPage. Two literal
+     segments, so it beats `/cohorts/:id/:tab?` without anyone having to
+     remember to write it above that row. */
+  {
+    path: "/cohorts/:id/add-students",
+    shell: "cohorts",
+    render: (p) => <AddStudentsPage cohortId={p.id} />,
+  },
   {
     path: "/cohorts/:id/advance",
     shell: "cohorts",
@@ -124,6 +135,19 @@ const ROUTES = [
     path: "/students/:id/:tab?",
     shell: "students",
     render: (p) => <StudentProfilePage studentId={p.id} tab={p.tab} />,
+  },
+
+  /* ── Developer guide — NOT part of the product ───────────────────────
+     `bare` renders it without the shell, the same reasoning as #8's full view:
+     this is not a document inside the app, so wearing the app's rail and
+     header would claim that it is. It draws its own way out.
+
+     No `shell` key, because there is no nav section to light. Reached from one
+     line in the account menu; deliberately absent from the rail. */
+  {
+    path: "/dev/:topic?",
+    bare: true,
+    render: (p) => <DevGuidePage topic={p.topic} />,
   },
 ];
 
@@ -202,6 +226,11 @@ export default function App() {
   if (found) {
     const full = FULL_VIEW_ROUTES.has(path) && query.get("view") === "full";
     const page = found.route.render(found.params, { full });
+
+    /* A `bare` route owns the whole window — no shell, and no ground or inset
+       either, because it is not a page laid on the app's surface. The Developer
+       guide is the only one. */
+    if (found.route.bare) return page;
 
     /* The same page, without the shell around it. `h-screen` rather than the
        shell's `min-h`: in full view the whole point is that nothing outside
