@@ -8,13 +8,24 @@ import { useEffect, useId, useRef } from "react";
    modals holding WORK, and the reason they became pages still stands. This
    holds an OUTCOME — short, read once, dismissed.
 
+   `Drawer.jsx` went the same way on 2026-09-11, and the two deletions together
+   are the rule this codebase settled on: THE ONLY SURVIVING INTERRUPTION IS
+   ONE THAT REPORTS. Every sheet and every modal that held work became a page —
+   #11, #12, #13, then #18's twelve status events, then #14 — because each of
+   them was a decision long enough that the thing you had already chosen
+   scrolled out of sight while you worked on what followed from it. That is not
+   a fact about drawers; it is a fact about this product, where nearly every
+   write carries an impact preview reaching ACEN. So a new Reports or Setup
+   screen should reach for a page first, and only bring a sheet back from git
+   history if it finds work that genuinely IS short.
+
    ── WHEN A DIALOG IS RIGHT ──────────────────────────────────────────────
    The rule this codebase follows is that a modal earns its interruption when
    the thing inside is short and consequential. "This student now exists, here
    is their number" is exactly that: two lines, no scrolling, and the reader's
    next move is a choice between two paths rather than more form-filling.
 
-   ── SAME FOCUS DISCIPLINE AS `Drawer` ───────────────────────────────────
+   ── THE FOUR THINGS `role="dialog"` PROMISES ────────────────────────────
    Declaring `role="dialog"` and `aria-modal` is a promise that the rest of the
    page is inert, and a promise a keyboard can break in one Tab is worse than
    not making it. So:
@@ -55,6 +66,18 @@ export default function Dialog({
      Escape and the backdrop still close it either way, so nothing is lost but
      the duplicate. */
   showClose = true,
+  /* ── TWO WIDTHS, ADDED AT #48 ON 2026-09-11 ──────────────────────────
+       md   448px. Everything so far: an outcome, or a short column of
+            fields. The default, and it should stay the default.
+       lg   672px. For a form whose fields are naturally a ROW rather than
+            a column — #48 puts theory, lab and clinical side by side
+            because they are one measurement in three parts, and stacking
+            them would turn three numbers into three decisions.
+
+     Not a licence to widen. A dialog that needs more than `lg` is a dialog
+     holding work, and the rule at the top of this file says that becomes a
+     page — which is what happened to #11, #12, #13, #14 and #18. */
+  size = "md",
 }) {
   const panelRef = useRef(null);
   const returnFocusRef = useRef(null);
@@ -122,7 +145,8 @@ export default function Dialog({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={[
-          "relative w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface",
+          "relative w-full overflow-hidden rounded-lg border border-line bg-surface",
+          size === "lg" ? "max-w-2xl" : "max-w-md",
           "shadow-overlay focus-visible:outline-none",
         ].join(" ")}
       >
@@ -148,7 +172,16 @@ export default function Dialog({
           </button>
         )}
 
-        <div className="px-6 pb-5 pt-6">
+        {/* ── HEADER ON ITS OWN GROUND — 2026-09-11, Dinesh's call ────────
+            It used to share the body's white, so a dialog was one block with
+            a footer stuck under it. Now the header takes `surface-sunk` and a
+            hairline, THE SAME PAIR THE FOOTER ALREADY HAD — which is the
+            whole reason it works: the panel reads as sunk / white / sunk,
+            with the thing you act on framed by the two things you read.
+
+            Applies to every dialog in the app rather than to this one, which
+            is the point of the component. */}
+        <div className="border-b border-line bg-surface-sunk px-6 pb-5 pt-6">
           {Glyph && (
             <span
               aria-hidden="true"
@@ -156,7 +189,7 @@ export default function Dialog({
                 "mb-4 inline-flex size-12 items-center justify-center rounded-full",
                 tone === "action"
                   ? "bg-action-wash text-action ring-1 ring-action-edge ring-inset"
-                  : "bg-surface-alt text-ink-2 ring-1 ring-line ring-inset",
+                  : "bg-surface text-ink-2 ring-1 ring-line ring-inset",
               ].join(" ")}
             >
               <Glyph size={24} />
@@ -169,8 +202,11 @@ export default function Dialog({
           {subtitle && (
             <p className="mt-1.5 text-sm text-ink-muted">{subtitle}</p>
           )}
-          {children && <div className="mt-4">{children}</div>}
         </div>
+
+        {/* The body keeps the white. A dialog with no children is all header
+            and footer, and must not leave an empty band between them. */}
+        {children && <div className="px-6 py-5">{children}</div>}
 
         {/* RIGHT-ALIGNED, PRIMARY LAST. The earlier note here argued the
             opposite — primary first, "the first thing the hand reaches" — and

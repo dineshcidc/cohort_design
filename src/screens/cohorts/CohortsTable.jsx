@@ -132,8 +132,8 @@ export default function CohortsTable({ cohorts, status }) {
 
                   One column and two lines, not two columns: separating a
                   number from the denominator that gives it meaning is what
-                  makes it unreadable. The Dashboard settled that — a bare 160
-                  says nothing and "160, of 172 at census" is a fact. */}
+                  makes it unreadable. The Dashboard settled that — a bare 158
+                  says nothing and "158, of 175 at census" is a fact. */}
               <th scope="col" className={[HEAD, "text-right"].join(" ")}>
                 Headcount
               </th>

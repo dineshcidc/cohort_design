@@ -60,11 +60,36 @@ export function fieldClass({ filled, invalid = false, mono = false } = {}) {
        than a page of grey ones, and the fills appear as the form gets
        answered. Contrast is unaffected: `surface-sunk` is slate-25, two points
        off white, and the filled state uses `text-ink` at full strength. */
+    /* ── BORDERS LIGHTENED ONE STEP, 2026-09-11 — Dinesh's call at #57 ────
+       Every resting border drops one rung on the slate ramp:
+
+         empty    line (slate-200)    →  line-soft   (slate-100)
+         filled   line-strong (300)   →  line        (slate-200)
+         hovers   moved down with them, so each still lifts by one rung
+
+       The RELATIONSHIP the rule above depends on is untouched: filled is
+       still a step stronger than empty, in both the fill and the border, so
+       the state is never carried by colour alone.
+
+       ⚠️ AND THE NUMBER, BECAUSE THIS FILE MEASURES ITS OTHER DECISIONS.
+       An empty field is white-on-white, so its border is the only thing
+       drawing the control. slate-200 on white was 1.17:1; slate-100 is
+       1.07:1. Neither meets 1.4.11's 3:1 for a component boundary — this
+       makes an existing shortfall slightly worse rather than creating one.
+
+       It is survivable here and it is worth knowing why: the states where
+       the boundary actually has to be READ all keep a strong border —
+       focus takes `action`, invalid takes `danger-500`, hover lifts a rung
+       — and every field carries a persistent label above it rather than a
+       placeholder inside it, so no control depends on its outline to be
+       found. A field that only whispers until you touch it is a deliberate
+       trade for a quieter page, not an oversight. Revisit if a field ever
+       loses its visible label. */
     invalid
       ? "border-danger-500 bg-surface text-ink hover:border-danger-600"
       : filled
-        ? "border-line-strong bg-surface-sunk font-medium text-ink hover:border-slate-400"
-        : "border-line bg-surface text-ink-muted hover:border-line-strong hover:bg-surface-sunk",
+        ? "border-line bg-surface-sunk font-medium text-ink hover:border-line-strong"
+        : "border-line-soft bg-surface text-ink-muted hover:border-line hover:bg-surface-sunk",
 
     "focus:border-action focus:bg-surface focus:shadow-focus-ring focus:outline-none",
     "focus-visible:outline-none",

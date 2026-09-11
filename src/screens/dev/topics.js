@@ -35,7 +35,7 @@ import StudentsGuide from "./StudentsGuide";
    Reading it first hands a developer the map of the whole system before they
    touch any of it. It is also the cheapest place to establish the habit this
    guide exists to teach — that on this product, no number means what it looks
-   like. 158 is not the roster size, 12 is not everyone with a status, 78% is
+   like. 158 is not the roster size, 12 is not everyone with a status, 77% is
    not the progression rate, and all three are one query away from wrong.
 
    ── ONE LIST, TWO CONSUMERS ─────────────────────────────────────────────

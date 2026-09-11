@@ -11,7 +11,7 @@ import {
 /* ============================================================================
    NAVIGATION
    ----------------------------------------------------------------------------
-   The eight items and five groups exactly as agreed in Part 1 of
+   The SEVEN items and five groups exactly as agreed in Part 1 of
    QUICK-SCREEN-LIST. Not re-derived here — that order was settled against
    three rules at once (most-used first, follows the student's life, work above
    configuration) and they all agreed, which is how we knew it was right.
@@ -104,8 +104,31 @@ export const NAV = [
     href: "#/setup",
     icon: SetupIcon,
     section: "Configuration",
+    /* ── THREE CHILDREN, NOT TWO — Dinesh, 2026-09-11 ────────────────────
+       Part 1 of QUICK-SCREEN-LIST wrote this as "Programs & Curriculum" plus
+       "Sites", with the course catalogue living UNDER Programs. Built that
+       way, it was wrong in a way only the built screen could show:
+
+         · clicking Programs & Curriculum landed on programmes, and the
+           catalogue was reachable only through a button on that page
+         · so every Program Detail page grew a "Course catalogue" button,
+           which said the catalogue belonged to a programme
+         · and it does not. It is ONE college-wide list of fifteen courses,
+           shared by all five programmes. A programme POINTS AT courses; it
+           does not own them, which is what #47's "Used in" column shows from
+           the other side.
+
+       Two things that are not inside each other get two lines. Dinesh:
+       "Program and Course Catalogue rendum thani thani right — so sidebar
+       keep two menu." Yes.
+
+       Order is dependency order, and it is also the order somebody sets the
+       college up in: courses exist, then programmes arrange them, then sites
+       say where they are taught. Programs leads because it is the one opened
+       most — the catalogue is a once-a-year screen. */
     children: [
-      { id: "setup-programs", label: "Programs & Curriculum", href: "#/setup" },
+      { id: "setup-programs", label: "Programs", href: "#/setup" },
+      { id: "setup-courses", label: "Course catalogue", href: "#/setup/courses" },
       { id: "setup-sites", label: "Sites", href: "#/setup/sites" },
     ],
   },

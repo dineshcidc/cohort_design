@@ -44,9 +44,15 @@ const TextField = forwardRef(function TextField(
             "block h-11 w-full rounded-field px-3.5",
             "bg-surface text-body text-ink shadow-field",
             "border transition-[color,background-color,border-color,box-shadow] duration-instant ease-out-soft",
+            /* Lightened with `fieldClass`, 2026-09-11 — line-strong → line,
+               and the hover down one with it. The two have to move together:
+               #57 opens its Change password dialog on top of a page whose
+               fields use `fieldClass`, so a heavier outline here would read
+               as two different input styles on one screen. The measurement
+               and the trade are recorded once, in `Field.jsx`. */
             error
               ? "border-danger-500 hover:border-danger-600"
-              : "border-line-strong hover:border-slate-400",
+              : "border-line hover:border-line-strong",
             "focus-visible:outline-none focus-visible:border-action focus-visible:shadow-focus-ring",
             error && "focus-visible:border-danger-500",
             "disabled:cursor-not-allowed disabled:bg-surface-sunk disabled:text-ink-faint disabled:shadow-none",

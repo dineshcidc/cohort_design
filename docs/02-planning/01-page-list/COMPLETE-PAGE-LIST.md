@@ -60,7 +60,7 @@ Eight top-level items. Grouped so the daily workflow sits at the top and configu
 | **Students** | Every student record, and each student's complete preserved history. | Secretaries |
 | **Graduates & Outcomes** | Graduated cohorts, and the post-graduation data both regulators require: licensure results and employment follow-up. | Secretaries, Director |
 | **Reports** | Operational analytics, plus the two annual regulatory reports. Sub-items: *Analytics · ACEN Annual Report · ABN Annual Report* | Director, Dean |
-| **Setup** | The academic structure the whole system depends on. Sub-items: *Programs & Curriculum · Sites · Academic Terms* | Dean |
+| **Setup** | The academic structure the whole system depends on. Sub-items: *Programs · Course catalogue · Sites* — ⚠️ **three, amended 2026-09-11**; the catalogue is a sibling of Programs, not a page inside it, and Academic Terms was deferred to Phase 2 | Dean |
 | **Administration** | Who can use the system, how it's configured, and what changed. Sub-items: *Users & Access · Settings · Audit Log* | Director |
 
 **Why this order:** three rules that all agree — frequency of use descends steadily top to bottom; the sequence traces a student's life (progression → cohort → individual → after graduation); and everything above Reports *produces* data while Reports *reads* it, with configuration last. The Tracker sits second because it's the reason the product exists. **Cohorts sits above Students** because the client's own workbook is organised cohort-first, the Tracker is cohort-scoped, and individual lookup is served faster by global search.
@@ -71,7 +71,7 @@ Eight top-level items. Grouped so the daily workflow sits at the top and configu
 
 | Element | Purpose |
 |---|---|
-| Sidebar navigation | The eight items above, collapsible to icons to give the Tracker maximum width |
+| Sidebar navigation | The seven items above *(eight when Graduates & Outcomes returns in Phase 2)*, collapsible to icons to give the Tracker maximum width |
 | Global search | Find a student by name or ID from anywhere — the most common single action |
 | Academic term context | Which term the app is "as of". Staff already think this way. |
 | Current user menu | Profile, change password, sign out |

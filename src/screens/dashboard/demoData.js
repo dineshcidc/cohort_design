@@ -15,10 +15,18 @@ import { nonProgressionStudents } from "../students/courses";
    that the columns don't add up starts auditing arithmetic instead of looking
    at the design:
 
-     175 enrolled at census · 160 active · 12 in an exception state
+     175 enrolled at census · 160 on the rosters · 158 active · 12 in an
+     exception state
      12 exceptions = 3 + 2 + 4 + 2 + 0 + 1 across the six cohorts in flight
-     160 active    = 31 + 18 + 36 + 11 + 22 + 42
+     160 on roster = 31 + 18 + 36 + 11 + 22 + 42
      175 at census = 34 + 20 + 41 + 12 + 24 + 44
+
+   ⚠️ 160 AND 158 ARE BOTH RIGHT, and the gap is the product's whole point.
+   160 is the roster sum; 158 is how many of them are active. The two apart
+   are Marcus Teague (withdrew, 0527 RN) and Priya Nandan (opted out, 0527
+   Transition), who stay on their rosters forever because their cohorts still
+   count them in a denominator. The card says active, so the card says 158 —
+   see the note on the stat itself.
 
    ⚠️ The census line WAS 172, and became wrong the moment #9 gave every cohort
    a real `census` field (decision D2). Six per-cohort figures that sum to 175
@@ -115,7 +123,35 @@ export const STATS = [
     id: "completion",
     icon: "trend",
     label: "On-time completion",
-    value: "78%",
+    /* 77%, NOT 78% — corrected 2026-09-11 in the numbers pass (roadmap #33).
+       78% was invented at #7 and matched nothing once #9 gave the four 2025
+       cohorts real figures. This is the ACEN denominator: who finished, over
+       who was there on census day, across every cohort that has graduated.
+
+         0825 PN a.m.   14 of 16
+         0825 PN p.m.   11 of 12
+         0525 RN trad   36 of 54
+         0525 RN mob    14 of 16
+                        ───────── 75 of 98  =  76.5%  →  77%
+
+       ⚠️ WEIGHTED, not the average of the four percentages. Averaging
+       88 · 92 · 67 · 88 gives 84%, and it is the wrong answer: it lets a
+       cohort of twelve pull the programme figure as hard as a cohort of
+       fifty-four. The one number ACEN judges is not an average of rates.
+
+       And each numerator is the CENSUS INTAKE that finished, never the count
+       who walked — 0825 PN p.m. had thirteen at graduation, but two of them
+       were reinstated joiners who belong to their own original cohorts. The
+       rule is `graduates` in cohorts/demoData.js, and this figure inherits it.
+
+       ── WHY "ON-TIME" IS HONEST HERE ─────────────────────────────────────
+       ACEN wants completion WITHIN the advertised time, which needs a
+       completion date per student — the demo has none. It does not need one:
+       no term in `TERM_HISTORY` holds anybody back (`held` is 0 everywhere),
+       so every student counted above went straight through. On this data
+       on-time completion and completion are the same 75. If a held term is
+       ever added, this figure has to split in two before the label survives. */
+    value: "77%",
     note: "ACEN definition · 2025 cohorts",
     href: "#/reports",
   },
@@ -142,14 +178,18 @@ export const STATS = [
    What was wrong, and what the rosters actually say:
 
      · "4 Incomplete grades … within 7 days" — there are FIVE, and none is
-       within 7 days: the earliest deadline is Oct 2 against today's Sep 7.
+       within 7 days: the earliest deadline is Sep 18 against today's Sep 7.
        Three of the four names given were not Incompletes at all (Marcus Teague
        withdrew, Dana Whitfield is active, Reuben Ortiz failed a nursing course).
+       ⚠️ This line said Oct 2 until 2026-09-11. Oct 2 is the SECOND deadline;
+       Sunni Aldridge's Sep 18 was missed by a reconciliation that counted the
+       rows without sorting them. See the note on the row itself.
      · Withdrawals in process — the count of 2 was right, but Priya Nandan is an
        opt-out, not a withdrawal. It is Iris Kovacs and Cole Bassett.
      · The academic failure named "Jordan Kessler … 0527 PN". No such student
        exists in any roster, and 0527 PN has zero exceptions. It is Errol Mbeki,
-       BIO 201, in 1226 PN.
+       SPH 106, in 1226 PN. ⚠️ This line said BIO 201 until 2026-09-11 — right
+       student, wrong course, and BIO 201 is two years behind him.
      · Licensure — FOUR graduated cohorts are missing figures, not two, and
        there is no "0825 RN". It is 0825 PN twice (a.m. and p.m.) and 0525 RN
        twice (Traditional and Mobility).
@@ -163,8 +203,29 @@ export const NEEDS_ATTENTION = [
     id: "incompletes",
     status: "incomplete",
     headline: "5 Incomplete grades are still unresolved",
-    detail: "Ashley Rowe · Talia Brennan · Hollis Barnwell · +2 more",
-    due: "earliest Oct 2",
+    /* 🔴 SEP 18, NOT OCT 2 — and the names were in the wrong order too.
+       Corrected 2026-09-11 in the numbers pass, and this was the worst figure
+       on the screen. The five deadlines, read off the roster notes:
+
+         Sep 18   Sunni Aldridge    1226 PN   NUR 113
+         Oct 2    Ashley Rowe       0527 RN   NUR 211
+         Oct 4    Talia Brennan     1226 RN   NUR 221
+         Oct 9    Hollis Barnwell   0527 Tr   NUR 211
+         Oct 16   Wren Halloway     1227 RN   NUR 113
+
+       The row said "earliest Oct 2" and named Rowe, Brennan and Barnwell.
+       Sunni Aldridge was in neither — so the ONE person whose deadline is
+       eleven days out was the one person the alert did not mention, and the
+       row understated the urgency by more than a fortnight.
+
+       The 09-07 reconciliation made the same mistake: it corrected the count
+       from four to five and then wrote "the earliest deadline is Oct 2"
+       anyway. Counting the rows and sorting them are different jobs, and only
+       the first one got done.
+
+       A queue row is ordered by what happens first, so its names are too. */
+    detail: "Sunni Aldridge · Ashley Rowe · Talia Brennan · +2 more",
+    due: "earliest Sep 18",
     urgent: true,
     href: "#/tracker",
   },
@@ -189,7 +250,14 @@ export const NEEDS_ATTENTION = [
     id: "academic",
     status: "academic",
     headline: "1 student was unsuccessful in a required academic course",
-    detail: "Errol Mbeki · BIO 201 · 1226 PN",
+    /* SPH 106, NOT BIO 201 — corrected 2026-09-11 in the numbers pass.
+       The 09-07 reconciliation got the student and the cohort right and the
+       course wrong: Errol Mbeki's roster note says "Unsuccessful · SPH 106",
+       and the curriculum is what settles it. He is in SEMESTER 3, where PN
+       puts SPH 106; BIO 201 is a semester 1 course he passed two years ago.
+       Both are non-nursing, so the row itself was always the right row — but
+       it named a course whose failure would not have produced this row. */
+    detail: "Errol Mbeki · SPH 106 · 1226 PN",
     href: "#/tracker",
   },
 ];
@@ -373,9 +441,30 @@ export const RECENT_CHANGES = [
   { id: "c2", status: "reinstated",  student: "Dana Whitfield", event: "Reinstated into Semester 2", context: "1227 RN",              by: "Betty Wilson", when: "Yesterday" },
   { id: "c3", status: "withdrawing", student: "Cole Bassett",   event: "Withdrawal started",         context: "0527 RN · Semester 4", by: "Anita Cross",  when: "Yesterday" },
   { id: "c4", status: "optedtemp",   student: "Priya Nandan",   event: "Opted out temporarily",      context: "returning Fall 2027",  by: "Anita Cross",  when: "Sep 2" },
-  { id: "c5", status: "incomplete",  student: "Ashley Rowe",    event: "Incomplete recorded",        context: "NUR 204",              by: "Anita Cross",  when: "Sep 2" },
-  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 210",     context: "1226 RN · Semester 5", by: "Betty Wilson", when: "Sep 1" },
+  { id: "c5", status: "incomplete",  student: "Ashley Rowe",    event: "Incomplete recorded",        context: "NUR 211",              by: "Anita Cross",  when: "Sep 2" },
+  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 221",     context: "1226 RN · Semester 5", by: "Betty Wilson", when: "Sep 1" },
 ];
+
+/* ⚠️ THE COURSE CODES ON c5 AND c6 WERE INVENTED, AND FIXED 2026-09-11.
+   They read `NUR 204` and `NUR 210`. Neither is a course: `COURSES` in
+   students/courses.js has no such key, because the client's own curriculum has
+   no such course. Both were written at #7, before the course list arrived.
+
+   The right codes are not a guess — each student's own roster note carries one,
+   and the curriculum says it is the course they could possibly be sitting:
+
+     Ashley Rowe    0527 RN, semester 4   note "NUR 211 · due Oct 2"
+                    NUR 211 is RN semester 4                        ✔
+     Reuben Ortiz   1226 RN, semester 5   note "Unsuccessful · NUR 221"
+                    NUR 221 is RN semester 5                        ✔
+
+   This is NOT the status conflation described above, which was a real
+   distinction wrongly flagged. A feed row and a roster note can disagree about
+   STATE, because they describe different moments. They cannot disagree about
+   WHICH COURSE: there is one event here, and a reader clicking through to a
+   grid whose column headers do not include NUR 204 has been told a fact the
+   product cannot show them. Every code in this file is now a key in `COURSES`
+   and a column in that student's own tracker. */
 
 /* One place maps a status key onto its three tokens, so no component has to
    build a class name out of a string and hope Tailwind emitted it. It would

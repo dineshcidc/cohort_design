@@ -201,7 +201,7 @@ Withdrawal in process       1    of 31
 ```
 STEP 1   #8 Tracker-la secretary grade podraar
          ─────────────────────────────────────
-         Reuben Ortiz   ·   NUR 210   ·   FAIL
+         Reuben Ortiz   ·   NUR 221   ·   FAIL
 
 
 STEP 2   App kekkum: "Indha student enna aanaar?"

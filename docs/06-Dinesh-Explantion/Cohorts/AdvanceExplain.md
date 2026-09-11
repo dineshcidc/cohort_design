@@ -35,7 +35,7 @@ velai — **yaaru nagaruvaanga, yaaru nagara maattaanga**.
 | Per | Enna problem |
 |---|---|
 | **Odalys Vergara** | NUR 203 **fail** |
-| **Beckett Lyle** | NUR 204 **fail** |
+| **Beckett Lyle** | NUR 211 **fail** |
 | **Ashley Rowe** | **Incomplete** (`I`) — grade innum varala |
 | **Cole Bassett** | **Withdrawal process**-la |
 

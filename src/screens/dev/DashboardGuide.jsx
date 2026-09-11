@@ -31,7 +31,7 @@ function Sketch() {
         <Zone n={2} label="158" sub="Active" />
         <Zone label="6" sub="Cohorts" />
         <Zone label="12" sub="Exception" />
-        <Zone label="78%" sub="Complete" />
+        <Zone label="77%" sub="Complete" />
       </Row>
 
       <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-2">

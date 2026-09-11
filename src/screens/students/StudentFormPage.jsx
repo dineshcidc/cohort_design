@@ -21,7 +21,7 @@ import { CheckCircleIcon } from "../../components/icons";
        student.cohort?.status === "flight"
 
    So a student placed from this form with a raw COHORTS_IN_FLIGHT object
-   would have a cohort and STILL fall into the No cohort lens — filed as
+   would have a cohort and STILL fall into the `Not studying` lens — filed as
    unplaced on the very screen meant to show they are placed. Caught by
    running a form-shaped student through the real lens function rather than
    by reading either file. */
@@ -483,7 +483,7 @@ export default function StudentFormPage({ studentId }) {
                   ) : (
                     <p className="text-data text-ink-muted">
                       No cohort yet. They appear under{" "}
-                      <span className="text-ink-2">No cohort</span> on the
+                      <span className="text-ink-2">Not studying</span> on the
                       students list until someone places them, on this screen or
                       on a cohort&rsquo;s own Add students.
                     </p>
@@ -624,7 +624,7 @@ export default function StudentFormPage({ studentId }) {
             ) : (
               <>
                 Not placed in a cohort, so they will show under{" "}
-                <span className="font-medium text-ink">No cohort</span> until
+                <span className="font-medium text-ink">Not studying</span> until
                 someone places them.
               </>
             )}

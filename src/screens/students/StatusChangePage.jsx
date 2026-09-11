@@ -38,9 +38,9 @@ import {
    thing is recorded the first time.
 
    ── A PAGE, NOT A DRAWER ────────────────────────────────────────────────
-   It was built as a drawer first — the page list says drawer, and the `Drawer`
-   primitive was already there from #14. Changed 2026-09-08 on Dinesh's call,
-   and the reason is the same one that turned #11, #12 and #13 into pages:
+   It was built as a drawer first — the page list says drawer, and a `Drawer`
+   primitive existed at the time, built for #14. Changed 2026-09-08 on Dinesh's
+   call, and the reason is the same one that turned #11, #12 and #13 into pages:
 
    a drawer is a place to do ONE SHORT THING beside the thing it belongs to.
    This is not short. Choosing among twelve events, reading why five of them

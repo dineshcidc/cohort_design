@@ -65,10 +65,17 @@ import { COHORTS_IN_FLIGHT } from "../dashboard/demoData";
 
    `graduatedFrom` is the census intake and `graduates` the number who
    finished FROM THAT INTAKE — reinstated joiners who graduated alongside them
-   are excluded, which is why 0825 PN p.m. reads 11 of 12 while 14 students
-   actually walked. That exclusion is the client's own rule, and it is the
-   reason the data model must remember both a student's original and their
+   are excluded, which is why 0825 PN p.m. reads 11 of 12 while THIRTEEN
+   students actually walked. That exclusion is the client's own rule, and it is
+   the reason the data model must remember both a student's original and their
    graduating cohort forever.
+
+   ⚠️ It said fourteen until 2026-09-11. `TERM_HISTORY["0825-pn-pm"]` says
+   thirteen — 12 at census, 1 withdrew in semester 1, 2 reinstated joiners in
+   semester 2 — and so does the worked example this cohort exists to carry.
+   Corrected in the numbers pass. The figure is worth stating carefully rather
+   than dropping, because it is the one sentence that explains a 92% completion
+   rate printed above a graduation list of thirteen.
    ========================================================================= */
 
 export const COHORTS_GRADUATED = [

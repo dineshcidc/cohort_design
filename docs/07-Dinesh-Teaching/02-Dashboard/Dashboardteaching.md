@@ -16,7 +16,7 @@ Dashboard **velai seira idam illa** — **velai engo irukku nu kaattura idam**.
 | **Active students** 158 | Ippo padikkura student ethana per |
 | **Cohorts in flight** 6 | Ethana group nagardhukittu irukku |
 | **In exception** 12 | Ethana per-ku problem irukku |
-| **On-time completion** 78% | Regulator (ACEN) paakkura number |
+| **On-time completion** 77% | Regulator (ACEN) paakkura number |
 
 Data **yaarum kai-yaala podadhu**. Student record-um cohort record-um vachu
 **system-e kanakku pannum**.

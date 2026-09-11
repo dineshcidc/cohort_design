@@ -120,9 +120,9 @@ neekkaradhu illa — `status` maarudhu, `membership` adhe. Adhu thaan
 |---|---|---|---|
 | 🅓 | Student identity chip | Shared primitive | ✅ Aachu |
 | **15** | Students List | Page | ✅ **Build aachu** |
-| **16** | Student Profile | Page + 3 tab | ⏭️ **Ippo** |
-| **17** | Add / Edit Student | **PAGE** (S1) | ⬜ |
-| **18** | Status Change Drawer | Drawer + 12 event | ⬜ |
+| **16** | Student Profile | Page + 3 tab | ✅ **Build aachu** |
+| **17** | Add / Edit Student | **PAGE** (S1) | ✅ **Build aachu** |
+| **18** | Status Change | **PAGE** — drawer illa | ✅ **Build aachu** |
 
 ---
 
@@ -134,7 +134,7 @@ naalu filter chip · D4 table pattern.
 ⚠️ **Ippo oru dead-end irukku** — row click pannaa `#/students`-ku thirumbudhu.
 **#16 mudinjaa antha link correct aagum.** Adhu thaan #16-oda mudhal velai.
 
-Anju lens: `Active · In exception · Graduated · No cohort · All`.
+Anju lens: `Active · In exception · Graduated · No cohort · All`. *(`All` Day 7-la poidichu; naalaavadhu lens `Not studying` nu peyar maariduchu 2026-09-11.)*
 Kadaisi lens **subtraction-la** define aagudhu, so **gap varave mudiyaadhu** —
 Day 6-la rendu per (Georgia, Perpetua) ella lens-laiyum vizhundhadhaala.
 
@@ -295,14 +295,14 @@ Field: student number / A number · name · programme, track, site ·
 cohort, start term · administrative field.
 
 ⚠️ **Cohort optional-aa irukkanum.** Client Q8: *"start fresh"* — admit aana
-udane cohort irukkaadhu. #15-oda `No cohort` lens-la **ettu per** ippove
+udane cohort irukkaadhu. #15-oda `Not studying` lens-la **ettu per** ippove
 irukkaanga.
 
 ---
 
 # 📄 SCREEN #18 — Status Change ✅ Designed *(DRAWER illa — PAGE)*
 
-**Oru shell, pannirendu event.** `Drawer` primitive #14-la irundhu already irukku.
+**Oru shell, pannirendu event.** `Drawer` primitive #14-la irundhu irundhadhu — aana idhu **page** aana pinnadi adhukku consumer illaama poachu, **2026-09-11-la delete pannaachu**.
 
 ## Ovvoru event-kum kandippaa venum
 
@@ -466,7 +466,7 @@ varuvaanga-nu sollum (*"will show under Active"*).
 
 ### #18 Status Change — **DRAWER illa, PAGE**
 
-Page list *drawer* nu solludhu, and \`Drawer\` primitive #14-la irundhu
+Page list *drawer* nu solludhu, and `Drawer` primitive #14-la irundhu
 irundhadhu. **Maathachu** — kaaranam #11/#12/#13-oda adhe:
 
 > Drawer oru **chinna vishayathukku**. Idhu chinnadhu illa: 12 event-la

@@ -164,7 +164,7 @@ export default function StudentsTable({ students }) {
                 ) : (
                   /* The note carries WHY there is no cohort: awaiting
                      placement, or which cohort they left. Without it a dash
-                     here would be the most common cell on the "No cohort"
+                     here would be the most common cell on the `Not studying`
                      lens and the least informative. */
                   <span className="text-data text-ink-muted">
                     {student.note ?? "—"}

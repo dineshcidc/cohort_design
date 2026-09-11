@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
-import { currentUser } from "../../config/session";
+import { useProfile } from "../../config/profile";
 
 /* ----------------------------------------------------------------------------
    ProfilePhoto — the signed-in user's picture
@@ -18,21 +18,35 @@ import { currentUser } from "../../config/session";
         to the client, and it cannot ship — Unsplash's licence covers use of
         the photo, not depicting someone as a user of a product.
 
-   The real one arrives with #57 My Profile, which is where staff upload their
-   own. `referrerPolicy` is set so the app's URL is not sent to Unsplash on
-   every page load.
+   `referrerPolicy` is set so the app's URL is not sent to Unsplash on every
+   page load.
+
+   ── READS THE STORE, NOT THE CONSTANT — 2026-09-11, #57 ─────────────────
+   It read `currentUser` from `session.js` until #57 gave staff a way to
+   change their own picture. A constant cannot re-render, so the header would
+   have kept the seed photo while the profile page showed the new one. See
+   `config/profile.js` for why that store exists and why it is not a context.
+
+   ⚠️ `failed` HAS TO RESET WHEN THE SOURCE CHANGES. Without the effect below,
+   one broken URL would latch this component onto the fallback avatar for the
+   rest of the session: upload a good photo afterwards and it would still draw
+   initials, with nothing on screen explaining why. Keyed on `photoUrl` so a
+   new picture gets its own fair attempt at loading.
    -------------------------------------------------------------------------- */
 
 export default function ProfilePhoto({ size = 28, className = "" }) {
+  const profile = useProfile();
   const [failed, setFailed] = useState(false);
 
-  if (failed || !currentUser.photoUrl) {
+  useEffect(() => setFailed(false), [profile.photoUrl]);
+
+  if (failed || !profile.photoUrl) {
     return <Avatar size={size} className={className} />;
   }
 
   return (
     <img
-      src={currentUser.photoUrl}
+      src={profile.photoUrl}
       alt=""
       width={size}
       height={size}

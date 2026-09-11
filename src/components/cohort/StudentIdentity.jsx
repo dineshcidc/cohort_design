@@ -21,7 +21,7 @@
    ── THE ID IS NEVER OPTIONAL ────────────────────────────────────────────
    It is the client's own primary key: their worksheets open with `ID`, then
    last name, then first name. And it is how they tell two students with the
-   same surname apart — which a 239-student list will contain. So the id is
+   same surname apart — which a 251-student list will contain. So the id is
    always rendered, in mono, muted: present for the person who needs it,
    quiet for the person who does not.
 

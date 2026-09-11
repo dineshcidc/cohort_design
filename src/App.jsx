@@ -15,6 +15,10 @@ import StudentsListPage from "./screens/students/StudentsListPage";
 import StudentProfilePage from "./screens/students/StudentProfilePage";
 import StudentFormPage from "./screens/students/StudentFormPage";
 import StatusChangePage from "./screens/students/StatusChangePage";
+import ProgramsListPage from "./screens/setup/ProgramsListPage";
+import ProgramDetailPage from "./screens/setup/ProgramDetailPage";
+import CourseCataloguePage from "./screens/setup/CourseCataloguePage";
+import MyProfilePage from "./screens/admin/MyProfilePage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
 import { NAV, activeNavId, navItem } from "./config/navigation";
@@ -137,6 +141,50 @@ const ROUTES = [
     render: (p) => <StudentProfilePage studentId={p.id} tab={p.tab} />,
   },
 
+  /* ── Setup #43–#50 ───────────────────────────────────────────────────
+     #47 only, so far. `/setup/courses` is its permanent address: the
+     catalogue sits UNDER Programs & Curriculum rather than beside it, and
+     #43 Programs List is what will link to it. */
+  {
+    path: "/setup/courses",
+    shell: "setup",
+    render: () => <CourseCataloguePage />,
+  },
+  /* #43, and the rail's own "Programs & Curriculum" line. It held a temporary
+     pointer to the catalogue between 2026-09-11 morning and the same
+     afternoon, because the menu item otherwise landed on an empty
+     placeholder. That is over: `#/setup` is Programs, and Programs links to
+     the catalogue. */
+  { path: "/setup", shell: "setup", render: () => <ProgramsListPage /> },
+  /* ⚠️ #49 SITES DOES NOT EXIST YET, AND IT STILL NEEDS THIS ROW.
+     `/setup/sites` was a placeholder handled by `EMPTY_SECTIONS`, which is
+     only consulted when NOTHING in this table matches. The wildcard below
+     matches it — `id` would be "sites" — so the rail's Sites line would have
+     landed on "that programme could not be found".
+
+     A literal row beats the wildcard on specificity, and rendering `null`
+     gives exactly what the placeholder gave: rail and header, no content
+     sheet. Replace the render when #49 is built. */
+  { path: "/setup/sites", shell: "setup", render: () => null },
+  /* #44. Literal rows above win on specificity, so `/setup/courses` and
+     `/setup/sites` are matched first without anyone having to order this
+     table — which is the whole reason `router.js` sorts. */
+  {
+    path: "/setup/:id/:tab?",
+    shell: "setup",
+    render: (p) => <ProgramDetailPage programmeId={p.id} tab={p.tab} />,
+  },
+
+  /* ── Administration #53–#64 ─────────────────────────────────────────
+     #57 only, so far. It lights Administration in the rail and marks no
+     child, because My Profile is neither Users & Access nor Settings — it is
+     reached from the account menu, which is the only place it belongs. */
+  {
+    path: "/admin/profile",
+    shell: "admin",
+    render: (p, ctx) => <MyProfilePage section={ctx.query.get("section")} />,
+  },
+
   /* ── Developer guide — NOT part of the product ───────────────────────
      `bare` renders it without the shell, the same reasoning as #8's full view:
      this is not a document inside the app, so wearing the app's rail and
@@ -161,7 +209,11 @@ const EMPTY_SECTIONS = new Set(
     item.href.replace(/^#/, ""),
     ...(item.children ?? []).map((c) => c.href.replace(/^#/, "")),
   ])
-    .concat(["/admin/profile"])
+    /* `/admin/profile` used to be concatenated here: it is linked from the
+       account menu but is not a rail item, so nothing in NAV produced it.
+       #57 gave it a real route on 2026-09-11, and the filter below now drops
+       it on its own — a placeholder for a screen that exists would swallow
+       the screen. */
     .filter((p) => !ROUTES.some((r) => r.path === p)),
 );
 
@@ -225,7 +277,12 @@ export default function App() {
   const found = matchRoute(path, ROUTES);
   if (found) {
     const full = FULL_VIEW_ROUTES.has(path) && query.get("view") === "full";
-    const page = found.route.render(found.params, { full });
+    /* `query` joined the render context on 2026-09-11, for #57's
+       `?section=password`. It was already read here for #8's full view; a
+       screen that wants its own parameter had no way to reach it and would
+       otherwise have parsed `window.location.hash` a second time — two
+       readers of one URL, which is the shape that drifts. */
+    const page = found.route.render(found.params, { full, query });
 
     /* A `bare` route owns the whole window — no shell, and no ground or inset
        either, because it is not a page laid on the app's surface. The Developer

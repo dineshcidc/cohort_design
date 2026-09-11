@@ -285,7 +285,7 @@ function Journey() {
           when="Sep 5"
           event="Complete withdrawal"
           status="Withdrew"
-          lens="No cohort"
+          lens="Not studying"
           note="Now he has left. The cohort's active students drops by one. His row stays on 0527 RN's roster permanently — losing it is the failure this whole product exists to prevent."
         />
 
@@ -600,7 +600,7 @@ const ListSketch = () => (
   <Wire label="#/students">
     <Zone
       n={1}
-      label="Active | In exception | Graduated | No cohort"
+      label="Active | In exception | Graduated | Not studying"
       sub="four lenses, with counts"
     />
     <Zone n={2} label="Programme ▾ Cohort ▾ Site ▾ Status ▾  ·  Search" />
@@ -730,9 +730,9 @@ export default function StudentsGuide() {
               <Part
                 n={1}
                 title="Four lenses, with counts"
-                sub="Active · In exception · Graduated · No cohort."
+                sub="Active · In exception · Graduated · Not studying."
                 data="Active means on a running cohort's roster and has not completed an exit. In exception is a SUBSET of active, never a sibling — a student carrying an Incomplete, a course failure or a withdrawal-in-process appears in BOTH."
-                careful="Someone who withdrew is not active, not in exception, and not graduated — so they fall into the fourth lens. Its name is still under review: it currently reads 'No cohort', but two of the students in it do have a cohort on their record, the one they left."
+                careful="The fourth lens is defined by subtraction — not active, not graduated — so nobody can fall through it however many statuses get added later. Do not read its name as 'has no cohort': two of the students standing in it show a cohort in their own row, the one they left. That row is kept on purpose, because the cohort still counts them in its denominator."
               />
               <Part
                 n={2}

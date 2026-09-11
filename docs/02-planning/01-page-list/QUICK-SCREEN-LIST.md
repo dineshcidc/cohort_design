@@ -56,7 +56,8 @@
 │                                 │
 │  CONFIGURATION                  │
 │  6  Setup                       │
-│       ├ Programs & Curriculum   │
+│       ├ Programs                │
+│       ├ Course catalogue        │
 │       └ Sites                   │
 │                                 │
 │  SYSTEM                         │
@@ -68,6 +69,16 @@
 │  ◀  Collapse                    │
 └─────────────────────────────────┘
 ```
+
+> ⚠️ **AMENDED 2026-09-11 — Setup has THREE children, not two.**
+> Part 1 wrote `Programs & Curriculum` as one line with the course catalogue
+> living inside it. Built that way, the catalogue had no address of its own,
+> so every Program Detail page grew a "Course catalogue" button — which said
+> the catalogue belongs to a programme. It does not: it is ONE college-wide
+> list of fifteen courses that all five programmes point at. Dinesh's call.
+> Two things that are not inside each other get two lines.
+>
+> The full argument is in `src/config/navigation.js`.
 
 ## Why this exact order
 
@@ -467,7 +478,7 @@ In portal order:
 
 ---
 
-## 7️⃣ SETUP — Programs & Curriculum
+## 7️⃣ SETUP — Programs
 
 ### 43. Programs List
 - All programs and tracks: ADN Traditional, ADN Mobility, PN Stand-Alone

@@ -5,6 +5,10 @@ import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import RevealButton from "../../components/ui/RevealButton";
 import TextField from "../../components/ui/TextField";
+import Requirements, {
+  BASE_RULES,
+  evaluate,
+} from "../../components/auth/passwordRules";
 import { institution } from "../../config/institution";
 
 /* ============================================================================
@@ -26,7 +30,9 @@ import { institution } from "../../config/institution";
 
    Either way this belongs on the client question list — the college may
    already have an IT policy we must inherit. When it lands, only MIN_LENGTH
-   and REQUIREMENTS below change; the checklist renders whatever is in it.
+   and the rule list change — both now live in
+   `components/auth/passwordRules.jsx` — and the checklist renders whatever
+   is in them.
 
    WHY A CHECKLIST AND NOT A STRENGTH METER. A meter answers a question nobody
    asked ("how strong is this, on a scale?") and its verdict is unfalsifiable.
@@ -40,99 +46,13 @@ import { institution } from "../../config/institution";
      #/reset-password?token=expired-> expired link
    ========================================================================= */
 
-const MIN_LENGTH = 6;
+/* ⚠️ MIN_LENGTH, the guessable-password check and the three rules moved to
+   `components/auth/passwordRules.jsx` on 2026-09-11, when #57 My Profile
+   needed the same checklist. Behaviour here is unchanged — the rules, the
+   wording, the icons and the reduce are the same ones, in one place instead
+   of two. That file carries the policy note and the reason #57's list has a
+   fourth rule this screen cannot have. */
 const LATENCY_MS = 850;
-
-/* A token stands in for the real list, which belongs on the server — a client
-   bundle is the wrong place to ship 100k passwords, and the check has to
-   happen server-side anyway to be worth anything. */
-const OBVIOUS = [
-  "password",
-  "passw0rd",
-  "12345678",
-  "qwertyuiop",
-  "easycohort",
-  "letmein",
-  "nursing",
-];
-
-/* Proportion, not substring. A plain `includes` rejected "my nursing career
-   started 2019" — a 30-character passphrase — for containing "nursing", which
-   punishes precisely the passwords a length-first policy is trying to
-   encourage. Rejecting only when the weak token IS most of the password
-   catches "password123456" (8 of 14) and leaves the passphrase alone. */
-function looksObvious(value) {
-  const v = value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (!v) return false;
-  return OBVIOUS.some(
-    (bad) => v === bad || (v.includes(bad) && bad.length * 2 >= v.length),
-  );
-}
-
-const REQUIREMENTS = [
-  {
-    id: "length",
-    label: "At least " + MIN_LENGTH + " characters",
-    test: ({ pw }) => pw.length >= MIN_LENGTH,
-  },
-  {
-    id: "obvious",
-    label: "Not an obviously guessable password",
-    test: ({ pw }) => pw.length > 0 && !looksObvious(pw),
-  },
-  {
-    id: "match",
-    label: "Both entries match",
-    test: ({ pw, confirm }) => pw.length > 0 && pw === confirm,
-  },
-];
-
-function TickIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="7" fill="currentColor" />
-      <path
-        d="M5 8.25 7 10.2l4-4.4"
-        stroke="var(--color-slate-0)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function PendingIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function Requirements({ results }) {
-  return (
-    <ul className="flex flex-col gap-1.5">
-      {REQUIREMENTS.map((r) => {
-        const met = results[r.id];
-        return (
-          <li key={r.id} className="flex items-center gap-2">
-            <span className={met ? "text-action" : "text-ink-faint"}>
-              {met ? <TickIcon /> : <PendingIcon />}
-            </span>
-            <span className={met ? "text-sm text-ink-2" : "text-sm text-ink-muted"}>
-              {r.label}
-            </span>
-            {/* The icon and the wording carry the state for anyone who cannot
-                see the colour, and this carries it for anyone who cannot see
-                the icon either. */}
-            <span className="sr-only">{met ? " — met" : " — not yet met"}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 export default function ResetPasswordPage({ token }) {
   const [password, setPassword] = useState("");
@@ -150,11 +70,7 @@ export default function ResetPasswordPage({ token }) {
 
   const linkState = !token ? "invalid" : token === "expired" ? "expired" : "valid";
 
-  const results = REQUIREMENTS.reduce((acc, r) => {
-    acc[r.id] = r.test({ pw: password, confirm });
-    return acc;
-  }, {});
-  const allMet = REQUIREMENTS.every((r) => results[r.id]);
+  const { results, allMet } = evaluate(BASE_RULES, { pw: password, confirm });
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -298,7 +214,7 @@ export default function ResetPasswordPage({ token }) {
           <p className="mb-2 text-micro uppercase text-ink-muted">
             Requirements
           </p>
-          <Requirements results={results} />
+          <Requirements rules={BASE_RULES} results={results} />
         </div>
 
         <Button

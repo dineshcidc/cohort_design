@@ -38,7 +38,7 @@ import {
 
    ⚠️ `In exception` is a SUBSET of `Active`, not a sibling. A student carrying
    an Incomplete is still in their cohort. The three that partition the whole
-   set are Active + Graduated + No cohort = 251; see the note in demoData.
+   set are Active + Graduated + Not studying = 251; see the note in demoData.
 
    ── PAGINATION: NONE, DELIBERATELY ──────────────────────────────────────
    251 rows render in one scroll. Pagination was considered and rejected: the
@@ -196,7 +196,11 @@ function EmptyState({ filtered, lens, onClear }) {
       </span>
 
       <p className="mt-4 text-h3 text-ink">
-        {filtered ? "No students match" : `No students in ${lensLabel}`}
+        {/* `${lensLabel} is empty` rather than "No students in ${lensLabel}":
+            the fourth lens was renamed to `Not studying` on 2026-09-11, and
+            "No students in Not studying" is not a sentence. Putting the label
+            first works for all four names without quoting any of them. */}
+        {filtered ? "No students match" : `${lensLabel} is empty`}
       </p>
 
       <p className="mt-1.5 max-w-sm text-sm text-ink-muted">

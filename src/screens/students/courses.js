@@ -40,26 +40,53 @@
    is false, and it has been corrected.
    ========================================================================= */
 
+/* ── CONTACT HOURS, ADDED 2026-09-11 FOR #47 COURSE CATALOGUE ────────────
+   `theory`, `lab` and `clinical` are weekly contact hours, transcribed from
+   the same document as the rest of this file — the six curriculum tables in
+   `nursing-program-information.md`, which carry them per course.
+
+   NOT INVENTED, AND NOT OPTIONAL. The page list says #48's fields are
+   "exactly ABN's mandated list — number, title, credit, theory hours, lab
+   hours, description", so these are a regulator's fields before they are
+   ours. Adding them here rather than in a Setup-only file keeps ONE course
+   record: #8's grid, #16's grades tab and #47 all read the same object.
+
+   ⚠️ THE WEEKLY TOTAL IS DERIVED, NOT STORED. Their tables print a "Total
+   Weekly Contact Hours" column, and for all fifteen courses it equals
+   theory + lab + clinical exactly. Storing a figure that is always the sum
+   of three others beside it is how the four disagree later; `weeklyHours()`
+   computes it. That the two agree on every row is also the check that the
+   transcription is right.
+
+   ⚠️ CLINICAL IS THEIRS, NOT ABN's. ABN asks for theory and lab; the
+   client's own tables carry a third column, and it is the largest of the
+   three for every nursing course — NUR 221 is 3 theory against 12 clinical.
+   Dropping it to match the regulator's list exactly would throw away the
+   number that actually describes a nursing course. */
 export const COURSES = {
   /* ── Nursing — 7 ─────────────────────────────────────────────────────── */
-  "NUR 112": { name: "Fundamental Concepts of Nursing", credits: 7, nursing: true },
-  "NUR 113": { name: "Nursing Concepts I", credits: 8, nursing: true },
-  "NUR 114": { name: "Nursing Concepts II", credits: 8, nursing: true },
-  "NUR 115": { name: "Evidence Based Clinical Reasoning", credits: 2, nursing: true },
-  "NUR 209": { name: "Concepts for Healthcare Transition", credits: 10, nursing: true },
-  "NUR 211": { name: "Advanced Nursing Concepts", credits: 7, nursing: true },
-  "NUR 221": { name: "Advanced Evidence Based Clinical Reasoning", credits: 7, nursing: true },
+  "NUR 112": { name: "Fundamental Concepts of Nursing", credits: 7, nursing: true, theory: 4, lab: 6, clinical: 3 },
+  "NUR 113": { name: "Nursing Concepts I", credits: 8, nursing: true, theory: 4, lab: 3, clinical: 9 },
+  "NUR 114": { name: "Nursing Concepts II", credits: 8, nursing: true, theory: 5, lab: 0, clinical: 9 },
+  "NUR 115": { name: "Evidence Based Clinical Reasoning", credits: 2, nursing: true, theory: 1, lab: 0, clinical: 3 },
+  "NUR 209": { name: "Concepts for Healthcare Transition", credits: 10, nursing: true, theory: 6, lab: 3, clinical: 9 },
+  "NUR 211": { name: "Advanced Nursing Concepts", credits: 7, nursing: true, theory: 4, lab: 0, clinical: 9 },
+  "NUR 221": { name: "Advanced Evidence Based Clinical Reasoning", credits: 7, nursing: true, theory: 3, lab: 0, clinical: 12 },
 
   /* ── Academic — 8 ────────────────────────────────────────────────────── */
-  "MTH 100": { name: "Intermediate Algebra or higher", credits: 3, nursing: false },
-  "BIO 201": { name: "Anatomy & Physiology I", credits: 4, nursing: false },
-  "BIO 202": { name: "Anatomy & Physiology II", credits: 4, nursing: false },
-  "BIO 220": { name: "General Microbiology", credits: 4, nursing: false },
-  "ENG 101": { name: "English Composition I", credits: 3, nursing: false },
-  "PSY 210": { name: "Human Growth and Development", credits: 3, nursing: false },
-  "SPH 106": { name: "Speech (SPH 106 or 107)", credits: 3, nursing: false },
-  "HUM ELE": { name: "Humanity Elective (Ethics preferred)", credits: 3, nursing: false },
+  "MTH 100": { name: "Intermediate Algebra or higher", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
+  "BIO 201": { name: "Anatomy & Physiology I", credits: 4, nursing: false, theory: 3, lab: 2, clinical: 0 },
+  "BIO 202": { name: "Anatomy & Physiology II", credits: 4, nursing: false, theory: 3, lab: 2, clinical: 0 },
+  "BIO 220": { name: "General Microbiology", credits: 4, nursing: false, theory: 2, lab: 4, clinical: 0 },
+  "ENG 101": { name: "English Composition I", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
+  "PSY 210": { name: "Human Growth and Development", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
+  "SPH 106": { name: "Speech (SPH 106 or 107)", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
+  "HUM ELE": { name: "Humanity Elective (Ethics preferred)", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
 };
+
+/* The client's own "Total Weekly Contact Hours". Derived — see the note above. */
+export const weeklyHours = (course) =>
+  (course?.theory ?? 0) + (course?.lab ?? 0) + (course?.clinical ?? 0);
 
 /* One array per semester, in the client's own order.
 

@@ -146,15 +146,33 @@ export const EXCEPTION_STATUSES = [
    Removing it also removes the one segment whose count could disagree with the
    sum of the others without anybody noticing.
 
-   `No cohort` therefore holds two groups that are genuinely different: the
+   The fourth lens therefore holds two groups that are genuinely different: the
    eight admitted and awaiting placement, and the six who have gone. They are
    one lens rather than two because six segments do not fit at 1024, and the
-   status column plus each row's own note tells them apart inside the list. */
+   status column plus each row's own note tells them apart inside the list.
+
+   ── AND THAT IS WHY THE LABEL IS "NOT STUDYING", 2026-09-11 ───────────
+   It read `No cohort` until today, and an inspection found the label saying
+   something the rule does not: FOURTEEN students sit here, but only twelve
+   have no cohort. Marcus Teague (0527 RN) and Priya Nandan (0527 Transition)
+   show a cohort in their own column while standing in a lens that denies they
+   have one — they withdrew and opted out, and their roster history is kept on
+   purpose, because deleting it would erase the cohort's own denominator.
+
+   The rule was right and the name was wrong, so only the name changed.
+   `Not studying` was chosen over `Left / unplaced` for the same reason the
+   rule is a subtraction: an enumerated label goes stale the moment a third
+   kind of person lands here, which is exactly how the original "Left" lens
+   let Georgia and Perpetua fall through. "Not studying" cannot, because it
+   says nothing about HOW they arrived — only that they are not in a running
+   cohort and have not finished. The `nocohort` KEY is deliberately untouched —
+   it is internal, `matchesLens` is its only reader, and churning it to match a
+   label would put a rename through six files to change nothing on screen. */
 export const STUDENT_LENSES = [
   { key: "active", label: "Active" },
   { key: "exception", label: "In exception" },
   { key: "graduated", label: "Graduated" },
-  { key: "nocohort", label: "No cohort" },
+  { key: "nocohort", label: "Not studying" },
 ];
 
 export function matchesLens(student, lens) {

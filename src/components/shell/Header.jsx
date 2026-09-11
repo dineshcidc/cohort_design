@@ -9,7 +9,7 @@ import {
   SignOutIcon,
   UserIcon,
 } from "../icons";
-import { currentUser } from "../../config/session";
+import { useProfile } from "../../config/profile";
 
 /* ============================================================================
    HEADER
@@ -178,6 +178,10 @@ function SearchBar() {
 }
 
 function UserChip() {
+  /* Reads the store rather than `session.js`, so a photo or a name saved on
+     #57 reaches this chip in the same paint. */
+  const profile = useProfile();
+
   return (
     <Menu
       width="w-64"
@@ -186,7 +190,7 @@ function UserChip() {
         <button
           {...props}
           type="button"
-          aria-label={currentUser.name}
+          aria-label={profile.name}
           className={[
             /* Taller and roomier than the two controls beside it, and the
                LIGHTEST of the three fills. The photo is the anchor here, so
@@ -201,7 +205,7 @@ function UserChip() {
         >
           <ProfilePhoto size={28} />
           <span className="hidden max-w-32 truncate text-label text-ink-2 xl:block">
-            {currentUser.name}
+            {profile.name}
           </span>
         </button>
       )}
@@ -210,16 +214,27 @@ function UserChip() {
         <ProfilePhoto size={36} />
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-ink">
-            {currentUser.name}
+            {profile.name}
           </p>
-          <p className="truncate text-label text-ink-muted">{currentUser.role}</p>
+          <p className="truncate text-label text-ink-muted">{profile.role}</p>
         </div>
       </div>
       <MenuSeparator />
       <MenuItem icon={UserIcon} href="#/admin/profile">
         My profile
       </MenuItem>
-      <MenuItem icon={KeyIcon} href="#/forgot-password">
+      {/* 🔴 POINTED AT `#/forgot-password` UNTIL 2026-09-11, and that was
+          wrong in a way worth recording. Forgot Password is the LOST-key
+          path: it asks for an email address and mails a link, because the
+          person cannot prove who they are any other way. Someone who is
+          signed in already has — they are reading their own name two lines
+          above this menu item. Sending them out to an email round trip to
+          change a password they know is a detour with no purpose.
+
+          It now lands on their own profile with the password section open.
+          The query parameter rather than a fragment because the hash is
+          already carrying the route. */}
+      <MenuItem icon={KeyIcon} href="#/admin/profile?section=password">
         Change password
       </MenuItem>
       <MenuSeparator />

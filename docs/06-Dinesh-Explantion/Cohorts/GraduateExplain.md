@@ -54,7 +54,7 @@
 
 | Per | Enna problem |
 |---|---|
-| **Reuben Ortiz** | NUR 210 **fail** |
+| **Reuben Ortiz** | NUR 221 **fail** |
 | **Talia Brennan** | **Incomplete** (`I`) — grade innum varala |
 | **Iris Kovacs** | **Withdrawal process**-la |
 
@@ -79,7 +79,7 @@
 
    3 per  →  EXCEPTION (list page-la "3")
             │
-            ├─ Reuben Ortiz    (NUR 210 fail)
+            ├─ Reuben Ortiz    (NUR 221 fail)
             ├─ Talia Brennan   (Incomplete)   ══▶  GROUP 2  Cannot complete (2)
             │
             └─ Iris Kovacs     (withdrawal-la) ══▶ GROUP 3  Not graduating (1)

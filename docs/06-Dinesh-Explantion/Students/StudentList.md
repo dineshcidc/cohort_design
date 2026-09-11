@@ -52,7 +52,7 @@ student ku onnē ID** (`274100`). Fix pannaachu.
 ## 3️⃣ Naalu tab — yen indha naalu?
 
 ```
-[ Active 158 | In exception 12 | Graduated 79 | No cohort 14 ]
+[ Active 158 | In exception 12 | Graduated 79 | Not studying 14 ]
 ```
 
 | Tab | Yaaru irukkaanga | Evlo |
@@ -60,7 +60,7 @@ student ku onnē ID** (`274100`). Fix pannaachu.
 | **Active** *(default)* | Odikittu irukkura cohort-la, innum vilagala | **158** |
 | **In exception** | Active-la **problem irukkuravanga** | **12** |
 | **Graduated** | Mudichitaanga | **79** |
-| **No cohort** | Padikkala, mudikkala — **place aagala illa poitaanga** | **14** |
+| **Not studying** | Padikkala, mudikkala — **place aagala illa poitaanga** | **14** |
 
 ### ⚠️ Point 1 — "In exception" oru SUBSET, sibling illa
 
@@ -80,13 +80,13 @@ aavaan.**
 ### ⚠️ Point 2 — Moonu tab mattum thaan ellaraiyum cover pannum
 
 ```
-Active 158  +  Graduated 79  +  No cohort 14  =  251  ✅
+Active 158  +  Graduated 79  +  Not studying 14  =  251  ✅
 ```
 
 **In exception** kootta koodaadhu (adhu subset). Indha moonu **ovvoru
 student-um kandippaa onnula irupaan** — yaarum thavara maatta.
 
-### 🎯 "No cohort" ezhudhina vidham — idhu oru design trick
+### 🎯 "Not studying" ezhudhina vidham — idhu oru design trick
 
 Mudhalla **"Left"** nu oru tab irundhadhu, and adhula moonu exit status list
 pannirundhen. **Rendu student thavarinaanga** — Georgia Pemberton, Perpetua
@@ -102,7 +102,7 @@ Nightingale. Rendu perum **course fail status** vechirundhaanga, aana avanga
 **Fix — kazhikkiradhu (subtraction):**
 
 ```
-No cohort  =  Active illa  AND  Graduated illa
+Not studying  =  Active illa  AND  Graduated illa
 ```
 
 Ippadi ezhudhinaa **naalaikku pudhu status vandhaalum yaarum thavara maatta.**
@@ -197,7 +197,7 @@ sitting** chinna text-la.
 
 **Cohort illaadha student-ku:** dash `—` illa, **kaaranam** kaatuvom —
 *"Admitted Fall 2026"* illa *"Left 0824 PN · Semester 2"*.
-`—` podaathadhukku kaaranam: *"No cohort"* tab-la **adhu thaan romba
+`—` podaathadhukku kaaranam: *"Not studying"* tab-la **adhu thaan romba
 common cell** aayidum, and onnumē solladhu.
 
 ---
@@ -339,9 +339,9 @@ Naalaikku aayiram aana? **Virtualisation**, pagination illa.
 |---|---|---|
 | 1 | `first_name` / `last_name` **thani column** | **PM** |
 | 2 | Column click **sort** venuma? | **Namma** |
-| 3 | **"No cohort"** tab-oda peru சரியில்லை — keezhe paaru | **Namma** |
+| 3 | ~~**"No cohort"** tab-oda peru~~ — ✅ **mudinjadhu 2026-09-11**, keezhe paaru | **Namma** |
 
-### ⚠️ #3 — inspection-la kandupidichadhu (2026-09-08)
+### ✅ #3 — inspection-la kandupidichadhu (2026-09-08), **sari pannaachu (2026-09-11)**
 
 **"No cohort" tab-la 14 per. Aana 12 per-ku thaan cohort illa.**
 
@@ -351,13 +351,32 @@ indha tab-la irukkaanga.
 
 **Yen:** avanga **poitaanga** (withdrew · opted out), aana avanga
 **roster-la innum irukkaanga** — adhu **sari**, history azhiyakkoodaadhu.
+Antha roster row thaan cohort-oda **denominator**.
 
 Tab-oda **rule sari** (Active illa + Graduated illa = yaarum thavara
 maatta). **Peru mattum thaan thappu** — *"No cohort"* nu solludhu, aana
 unmaiyila *"padikkala"* nu artham.
 
-**Naan solra maatru peru:** **"Not studying"** illa **"Left / unplaced"**.
-Ungaloda mudivu — design maaraadhu, **label mattum** maarum.
+### 🎯 Peru: **"Not studying"**
+
+Rendu peru irundhadhu — *"Not studying"* and *"Left / unplaced"*. **Mudhaladhu
+edukkapattadhu**, and kaaranam **rule-oda adhே kaaranam thaan**:
+
+> Tab **kazhikkiradhu** (subtraction) vachu ezhudhapattadhu, so **peru-vum
+> kazhikkiradhu maadhiriye** irukkanum.
+
+*"Left / unplaced"* **innikku irukkura rendu group-a** list pannudhu. Naalaikku
+**moonaavadhu madhiri** oru aal inga vandhaa — antha peru **pazhasaa
+aagidum**. Adhē thappu thaan **mudhal "Left" tab-a** kondu poachu: Georgia-um
+Perpetua-um moonu tab-lum illaama kaanaama poanaanga.
+
+*"Not studying"* **eppadi vandhaanga** nu **onnume solladhu** — *"odura
+cohort-la illa, mudikka-vum illa"* nu mattum solludhu. Adhu **pazhasaa
+aaga vazhiye illa**.
+
+⚙️ **Code-la `nocohort` KEY maathala** — adhu ullе irukkura peru,
+`matchesLens` mattum padikkum. Key-ya maathinaa aaru file-la rename, screen-la
+**onnume maaraadhu**.
 
 ---
 

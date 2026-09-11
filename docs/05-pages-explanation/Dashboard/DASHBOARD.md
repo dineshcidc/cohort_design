@@ -44,22 +44,23 @@ Idhu romba mukkiyam, edhanaala-na **indha oru fact thaan screen-oda layout-a dec
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Dashboard                                          [ 🔲 ]   │  ← 1. Page Header
-│  Thursday, 4 September 2026                                  │     (background illa)
+│  Monday, September 7, 2026                                   │     (background illa)
 └──────────────────────────────────────────────────────────────┘
                             ↕ 32px
 ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐
 │ Active     │ │ Cohorts    │ │ In         │ │ On-time    │  ← 2. Stat Cards
 │ students   │ │ in flight  │ │ exception  │ │ completion │     (4 white cards)
-│ 160        │ │ 6          │ │ 12         │ │ 78%        │
+│ 158        │ │ 6          │ │ 12         │ │ 77%        │
 └────────────┘ └────────────┘ └────────────┘ └────────────┘
                             ↕ 32px
 ┌────────────────────────────────────┐ ┌──────────────────┐
-│  Needs attention              (5)  │ │ Recent changes   │  ← 3 + 4
-│  ● 4 Incompletes … 6 days      >   │ │ ● Marcus Teague  │
+│  Needs attention              (6)  │ │ Recent changes   │  ← 3 + 4
+│  ● 5 Incompletes · Oct 2       >   │ │ ● Marcus Teague  │
 │  ● 2 withdrawals in process    >   │ │ ● Dana Whitfield │
 │  ● 3 planned reinstatements    >   │ │ ● Cole Bassett   │
 │  ● 1 academic course failure   >   │ │ …  (scroll)      │
-│  ● 2 cohorts missing NCLEX     >   │ │                  │
+│  ● 2 non-progression warnings  >   │ │                  │
+│  ● 1 cohort missing NCLEX      >   │ │                  │
 └────────────────────────────────────┘ └──────────────────┘
                             ↕ 32px
 ┌──────────────────────────────────────────────────────────────┐
@@ -110,13 +111,13 @@ Edhuvum illa — idhu **orientation** mattum. Action illa.
 ### Yen indha section
 D1-la *"headline counts"* nu kekkuraanga. Aana **naanga 7 figure-la irundhu 4-ku kammi pannirukkom** — reasoning Section 8-la.
 
-Ovvoru card-ku **rendaavadhu oru line** irukku. Idhu romba mukkiyam: வெறும் `160` nu podradhu padikka mudiyaadha number. `160 — of 172 at census` nu podumbodhu adhu oru **fact**. Indha oru 12px line thaan "admin use panra dashboard"-ukkum "admin paakkave maatanga-nra dashboard"-ukkum vithyaasam.
+Ovvoru card-ku **rendaavadhu oru line** irukku. Idhu romba mukkiyam: வெறும் `158` nu podradhu padikka mudiyaadha number. `158 — of 175 at census` nu podumbodhu adhu oru **fact**. Indha oru 12px line thaan "admin use panra dashboard"-ukkum "admin paakkave maatanga-nra dashboard"-ukkum vithyaasam.
 
 **Ovvoru card-um oru LINK.** Page list rule: *"a dashboard number nobody can verify is a number nobody trusts"* — indha figures kadaisila ACEN/ABN regulatory submission-ukkulla poidum, so ovvoru number-um adhoda pinnadi irukkura students-a kaamikkanum.
 
 ---
 
-### 2.1 — Active students · `160` · *of 172 at census*
+### 2.1 — Active students · `158` · *of 175 at census*
 
 | | |
 |---|---|
@@ -126,17 +127,17 @@ Ovvoru card-ku **rendaavadhu oru line** irukku. Idhu romba mukkiyam: வெற�
 | **Menu / module** | **Students (#15 Students List)** |
 | **Click pannaa** | → `#/students` |
 | **Admin action** | Enrolment size paakka; number thappaa irundha students list-ku poi verify panna |
-| ⚠️ **Dependency** | *"of 172 at census"* — **`census_date` schema-la ILLA.** Open Question #1 paarunga. |
+| ⚠️ **Dependency** | *"of 175 at census"* — **`census_date` schema-la ILLA.** Open Question #1 paarunga. |
 
 ---
 
-### 2.2 — Cohorts in flight · `6` · *3 graduate in December*
+### 2.2 — Cohorts in flight · `6` · *2 graduate in December*
 
 | | |
 |---|---|
 | **Enna** | Ippo nadandhukittu irukkura cohort count |
 | **Yen** | Client-oda workbook-e **oru cohort-ku oru worksheet** thaan. Cohort thaan avanga mental model. |
-| **Data** | `COHORTS.is_active = true` count · "3 graduate in December" = `COHORTS.expected_graduation_date` andha maasathula irukkuradhu |
+| **Data** | `COHORTS.is_active = true` count · "2 graduate in December" = `COHORTS.expected_graduation_date` andha maasathula irukkuradhu |
 | **Menu / module** | **Cohorts (#9 Cohorts List)** |
 | **Click pannaa** | → `#/cohorts` |
 | **Admin action** | December-la 3 cohort graduate aaguthu-nu munnadiye theriyum → #13 Graduate Cohort-ku plan panna |
@@ -160,13 +161,13 @@ Ovvoru card-ku **rendaavadhu oru line** irukku. Idhu romba mukkiyam: வெற�
 
 ---
 
-### 2.4 — On-time completion · `78%` · *ACEN definition · 2025 cohorts*
+### 2.4 — On-time completion · `77%` · *ACEN definition · 2025 cohorts*
 
 | | |
 |---|---|
 | **Enna** | Advertised time-kulla graduate aana students-oda percentage |
 | **Yen** | **ACEN judge panra single figure idhu thaan.** Accreditation-ku direct-a idhu thaan mukkiyam. |
-| **Data** | Graduates ÷ census-date intake, on-time only. On-time = `STUDENT_COHORT_ENROLLMENTS.completion_date` ≤ `COHORTS.expected_graduation_date` |
+| **Data** | Graduates ÷ census-date intake, on-time only. On-time = `STUDENT_COHORT_ENROLLMENTS.completion_date` ≤ `COHORTS.expected_graduation_date`. **Demo-la `77%` = 75 ÷ 98**, naalu 2025 cohort-um serthu — `(14+11+36+14) ÷ (16+12+54+16)`. ⚠️ **Weighted, naalu percentage-oda average illa** — average pannaa 84% varum, and 12 per irukkura cohort-um 54 per irukkura cohort-um samamaa izhukkum. Numerator **census intake-la irundhu mudichavanga** mattum; reinstated joiners avanga sondha cohort-ku poavaanga |
 | **Menu / module** | **Reports → Analytics (#28 Cohort Completion Report, #29 Graduation Rates)** |
 | **Click pannaa** | → `#/reports` |
 | **Admin action** | Rate kammiyaa irundha, #28-ku poi disaggregate panni yaar drop aanaanga-nu paarkka |
@@ -192,8 +193,8 @@ Adhanaala thaan idhu screen-la **periya element**, and stats-oda keezha **mudhal
 
 | # | Row | Data source | Menu / module |
 |---|---|---|---|
-| 1 | *"4 Incomplete grades reach their deadline within 7 days"* | `STUDENT_COURSE_GRADES.course_status` = incomplete | **Tracker (#8)** |
-| 2 | *"2 withdrawals in process awaiting a final status"* | `current_status` = withdrawal-in-process · "11 days open" = `STUDENT_STATUS_HISTORY.effective_date`-la irundhu naal count | **Students (#15) → Status Change Drawer (#18)** |
+| 1 | *"5 Incomplete grades are still unresolved · earliest Sep 18"* | `STUDENT_COURSE_GRADES.course_status` = incomplete | **Tracker (#8)** |
+| 2 | *"2 withdrawals in process awaiting a final status"* | `current_status` = withdrawal-in-process · "opened Sep 1" = `STUDENT_STATUS_HISTORY.effective_date` | **Students (#15) → Status Change (#18)** |
 | 3 | *"3 planned reinstatements for Spring 2027 need a decision"* | Future-dated status intent | **Students (#15) → #18 Reinstate** |
 | 4 | *"1 student unsuccessful in a required academic course"* | `STUDENT_COURSE_GRADES.course_status` + `COURSES.is_nursing_course = false` | **Tracker (#8)** |
 | 5 | *"N graduated cohorts missing NCLEX licensure figures"* | ✅ **Q13 = A (2026-09-09).** `licensure.js`-la irundhu **derive** aagudhu — headline-la irukkura number-um hard-code illa | **Cohorts (#11 Overview)** |
@@ -205,7 +206,7 @@ Adhanaala thaan idhu screen-la **periya element**, and stats-oda keezha **mudhal
 Ovvoru row-um **click pannina antha vela irukkura screen-ku** kondu pogum. Idhu oru list illa — **oru work queue**. Row-a click panni, vela mudichu, thirumba vandha row poyirum.
 
 ### Design decisions
-- **Row-gal vaakkiyam (sentence), label/value pair illa.** *"4 Incomplete grades reach their deadline within 7 days"* — idhukku interpretation thevai illa. Template version-la `INCOMPLETE` nu oru badge-um pakkathula `4`-um irukkum, adhu oru puzzle.
+- **Row-gal vaakkiyam (sentence), label/value pair illa.** *"5 Incomplete grades are still unresolved · earliest Sep 18"* — idhukku interpretation thevai illa. Template version-la `INCOMPLETE` nu oru badge-um pakkathula `5`-um irukkum, adhu oru puzzle.
   Idhula innoru benefit: **ovvoru row-um adhoda status-a vaarthaiyila sollidudhu**, so design system-oda rule — *"colour is never the only signal"* — automatic-a satisfy aagidudhu.
 - **Marker = dot + pale halo.** Client-oda sondha status colours — saturated `edge` dot-ku, pale `fill` ring-ku. Staff already indha 8 colours-a avanga spreadsheet-la fluent-a padikkiraanga, so queue-a kathukka nேரம் aagaadhu.
 - **Urgency order, type-wise grouping illa.** Category-wise group pannina, Friday-ku enna due-nu theriya panna mothamum padikkanum.
@@ -275,7 +276,7 @@ Nejamaana kelvi idhu: **naalu per oree data-va share panraanga.** So *"naan paak
 
 > ⚠️ **Developer kandippa theriya vendiyadhu:** indha feed **rendu table-a merge pannudhu.**
 > · Status events → `STUDENT_STATUS_HISTORY`
-> · Grade events (*"Incomplete recorded · NUR 204"*, *"Unsuccessful · NUR 210"*) → `STUDENT_COURSE_GRADES.updated_at` + `updated_by`
+> · Grade events (*"Incomplete recorded · NUR 211"*, *"Unsuccessful · NUR 221"*) → `STUDENT_COURSE_GRADES.updated_at` + `updated_by`
 > Idhu oru **UNION query**, oru table select illa.
 
 ### Admin enna panna mudiyum
@@ -301,7 +302,7 @@ Idhu oru mukkiyamaana list. Yaaraavadhu *"idhu yen illa?"* nu kettaa, indha tabl
 | **Progression rate** stat | Completion-oda serndhe move aagum. Rendum kaamichaa **oree vishayathai rendu thadava** sollradhu. |
 | **Graduated this year** stat | September-la yaarum indha number-a vechu edhuvum pannamaataanga. Lagging number. |
 | **Reinstated** stat | Exceptions-oda **subset**. Queue-la already actionable-a irukku. |
-| **Total students** separate stat | Adhukku badhil `160 — of 172` nu **denominator-a active card-kulla** kondu vandhurukkom. Oru card kammi, meaning adhigam. |
+| **Total students** separate stat | Adhukku badhil `158 — of 175` nu **denominator-a active card-kulla** kondu vandhurukkom. Oru card kammi, meaning adhigam. |
 | **Notification bell** | Page list rule: *"no bell icon with a badge"*. Internal alerting-ku **oru veedu** thaan — Needs Attention. |
 | **Search bar** (Cohorts in flight-la) | **6 row.** Search-nnu irukkuradhu paakka mudiyaadha vishayathai thedradhukku — inga ellame already screen-la irukku. Mேlum header-la **global search (Ctrl/⌘K)** already irukku, adhu *"the single most common action in the app"*. Rendaavadhu search box adhukku competition. |
 | **Filter** (Cohorts in flight-la) | 6 row-ku filter podradhu, filter illaadhadha vida **mosam** — list nееламa irukkura maadhiri oru thappaana feeling kudukkum. Table 10 row thaandina, **programme filter chips (RN/PN/Transition)** thaan sari — text search illa. Adhu Director yosikkura vidham. Aana client **Q4** (real course list + programme structure) answer varattum. |
@@ -360,7 +361,7 @@ Roadmap-la agree pannadhu:
 |---|---|
 | **Enna missing** | `COHORT_SEMESTERS`-la `start_date`, `end_date` mattum irukku. **`census_date` field-e illa.** First day of classes-um illa. |
 | **Yen venum** | Rendu regulator-um **vera vera moment-la** headcount edukkuraanga — ABN *first day of classes*-la, ACEN *census date*-la. Idha real data-va store pannaalе thaan, **antha rendu number-aiyum thirumba prove panna mudiyum.** |
-| **Edhu affect aagudhu** | Dashboard: stat 2.1-oda *"of 172 at census"* · stat 2.4 completion rate-oda **denominator**. Vera: **#28 Cohort Completion**, **#29 Graduation Rates**, **#32 Enrolment As-At-Date**, **#46 Semester Requirements Editor** (inga thaan capture aaganum), **ACEN + ABN reports rendum**. |
+| **Edhu affect aagudhu** | Dashboard: stat 2.1-oda *"of 175 at census"* · stat 2.4 completion rate-oda **denominator**. Vera: **#28 Cohort Completion**, **#29 Graduation Rates**, **#32 Enrolment As-At-Date**, **#46 Semester Requirements Editor** (inga thaan capture aaganum), **ACEN + ABN reports rendum**. |
 | **Confirm panna** | **PM** — `COHORT_SEMESTERS`-la `census_date` (+ first day of classes) serkka mudiyuma? |
 | **Status** | ⚠️ Already flag pannachu (roadmap-oda "three data requirements", #2). Reply illa. |
 
@@ -385,7 +386,7 @@ Roadmap-la agree pannadhu:
 |---|---|
 | **Enna missing** | `STUDENT_COURSE_GRADES`-la `grade_value`, `course_status`, `updated_by`, `updated_at` mattum. **Incomplete eppo expire aagum-nu solra date field-e illa.** |
 | **Yen venum** | Client docs-la **~30-day Incomplete deadline** pathi irukku, and page list-la D2 explicit-a *"unresolved Incompletes **approaching their deadline**"* nu kekkudhu. |
-| **Edhu affect aagudhu** | **Needs Attention-oda mudhal row** — *"4 Incomplete grades reach their deadline within 7 days"*. Idhu screen-la **mikka prominent-aana vishayam**, and ippo **compute panna mudiyaadhu.** Vera: **#8 Tracker** (Incomplete cell), **#18**. |
+| **Edhu affect aagudhu** | **Needs Attention-oda mudhal row** — *"5 Incomplete grades are still unresolved · earliest Sep 18"*. Idhu screen-la **mikka prominent-aana vishayam**, and ippo **compute panna mudiyaadhu.** Vera: **#8 Tracker** (Incomplete cell), **#18**. |
 | **Confirm panna** | **PM** — `STUDENT_COURSE_GRADES`-la `incomplete_deadline` (or `resolve_by`) date serkka mudiyuma? **Client** — deadline evlo naal, and adhu grade podra dhinathula irundhaa illa semester end-la irundhaa? |
 | **Status** | 🆕 **Innum flag pannala.** PM-kitta poganum. |
 
@@ -447,7 +448,7 @@ Developer-ku theriyanum: indha feed **oru table select illa**.
 | Event type | Table |
 |---|---|
 | Status changes (Withdrew, Reinstated, Opted out…) | `STUDENT_STATUS_HISTORY` |
-| Grade events (*Incomplete recorded*, *Unsuccessful · NUR 210*) | `STUDENT_COURSE_GRADES` (`updated_at`, `updated_by`) |
+| Grade events (*Incomplete recorded*, *Unsuccessful · NUR 221*) | `STUDENT_COURSE_GRADES` (`updated_at`, `updated_by`) |
 
 Rendaiyum **UNION** panni, `updated_at` / `effective_date` descending-la sort pannanum.
 
