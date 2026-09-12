@@ -258,6 +258,11 @@ function Semester({ block, program, defaultOpen }) {
   );
   const running = block.courses.some((c) => c.state === "current");
   const complete = done === block.courses.length;
+  /* Read BEFORE complete and before the fallback. A prior semester passes
+     neither test — nothing in it is `passed` — so without this it fell to the
+     bottom of the chain and borrowed the words meant for a semester the
+     student has not reached yet. */
+  const prior = block.prior === true;
   const panelId = `sem-${block.semester}-panel`;
 
   return (
@@ -285,16 +290,18 @@ function Semester({ block, program, defaultOpen }) {
                   ? "bg-st-nursing-fill text-st-nursing-text"
                   : running
                     ? "bg-step-now-fill text-step-now-text"
-                    : complete
-                      ? "bg-step-done-fill text-step-done-text"
-                      : "bg-surface-alt text-ink-faint",
+                    : prior
+                      ? "bg-st-reinstated-fill text-st-reinstated-text"
+                      : complete
+                        ? "bg-step-done-fill text-step-done-text"
+                        : "bg-surface-alt text-ink-faint",
               ].join(" ")}
             >
               {attention.length ? (
                 <AlertIcon size={18} />
               ) : running ? (
                 <ClockIcon size={18} />
-              ) : complete ? (
+              ) : prior || complete ? (
                 <CheckCircleIcon size={18} />
               ) : (
                 <TermIcon size={18} />
@@ -326,6 +333,16 @@ function Semester({ block, program, defaultOpen }) {
               <span className="rounded-sm bg-step-now-fill px-2 py-0.5 text-label font-medium text-step-now-text">
                 In progress
               </span>
+            ) : prior ? (
+              /* NOT "Not yet taken", and not a credit count either. This
+                 semester IS behind them — Client Q7: passing reinstatement
+                 testing means those semesters "count as completed" — but the
+                 credits were earned somewhere this system cannot add up, so
+                 printing "0/5 passed · 0 cr" would be a second wrong answer
+                 dressed as arithmetic. The word, and only the word. */
+              <span className="rounded-sm bg-st-reinstated-fill px-2 py-0.5 text-label font-medium text-st-reinstated-text">
+                Completed before this cohort
+              </span>
             ) : (
               <span className="font-mono text-data text-ink-muted">
                 {done > 0
@@ -345,7 +362,48 @@ function Semester({ block, program, defaultOpen }) {
         </button>
       </h3>
 
-      <div id={panelId} hidden={!open} className="overflow-x-auto">
+      <div id={panelId} hidden={!open}>
+        {/* ── WHERE THESE RAN, AND WHY THE GRADE COLUMN IS EMPTY ──────────
+            The rows below each say "Completed before this cohort" and that is
+            only half an answer. Betty asked the other half — WHERE — and a
+            reader who opens this panel is asking it too, because a table of
+            ticks with an empty Grade column looks like data that failed to
+            load.
+
+            Two sentences, because there are two different facts and they come
+            from different places. The first is the college’s rule (Q7:
+            reinstatement testing means those semesters count as completed).
+            The second is about US — this app did not exist yet. Merging them
+            would let a reader think the missing grade is the rule, and it is
+            not: it is our own history, and it stops being true for anyone
+            reinstated from here on.
+
+            🔴 SO THIS WILL NEED A SECOND SHAPE. Once a student is reinstated
+            out of a cohort Easy Cohort itself ran, the grades WILL be held and
+            this panel should show them rather than explain their absence. The
+            question is with Betty. */}
+        {prior && (
+          <p className="flex items-start gap-2.5 border-b border-line-soft bg-surface-sunk px-5 py-3">
+            <span aria-hidden="true" className="mt-px shrink-0 text-st-reinstated-text">
+              <CheckCircleIcon size={15} />
+            </span>
+            <span className="min-w-0 text-data text-ink-muted">
+              {block.priorCohort ? (
+                <>
+                  These ran in{" "}
+                  <span className="font-medium text-ink-2">{block.priorCohort}</span>
+                  , and reinstatement testing counted them as complete.
+                </>
+              ) : (
+                "These ran with an earlier cohort, and reinstatement testing counted them as complete."
+              )}{" "}
+              That cohort finished before Easy Cohort held records, so no
+              grades were captured for it.
+            </span>
+          </p>
+        )}
+
+        <div className="overflow-x-auto">
         <table className="w-full min-w-[32rem] border-collapse text-left">
           <caption className="sr-only">
             Semester {block.semester} courses for this {program} student
@@ -372,6 +430,7 @@ function Semester({ block, program, defaultOpen }) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* The licensure note their own document attaches to this semester. A

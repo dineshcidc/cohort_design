@@ -358,8 +358,23 @@ export function gradeRecord(student) {
 
   return semesters.map((codes, i) => {
     const semester = i + 1;
+    /* ⚠️ THE BLOCK HAS TO CARRY THIS, NOT JUST ITS COURSES. Every course in
+       here was already marked `prior`, and the tab still told the reader the
+       opposite: its header counts PASSED courses, a prior course is not
+       passed, so a semester this student finished announced "Not yet taken"
+       — the same four words a semester they have not reached uses. Betty
+       found it on 2026-09-12: "where are the grades from his previous two
+       semesters? I didn’t see them." She was reading the header, and the
+       header was wrong.
+
+       The cohort travels with it because the answer to "where are they" is a
+       PLACE, and the block is the only thing that knows the semester is
+       behind the student rather than ahead of them. */
+    const before = semester < entryAt;
     return {
       semester,
+      prior: before,
+      priorCohort: before ? (student.originalCohort ?? null) : null,
       note: SEMESTER_NOTE[program]?.[semester] ?? null,
       credits: codes.reduce((n, c) => n + (COURSES[c]?.credits ?? 0), 0),
       courses: codes.map((code) => {

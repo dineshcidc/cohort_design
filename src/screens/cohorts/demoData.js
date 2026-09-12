@@ -33,10 +33,27 @@ import { COHORTS_IN_FLIGHT } from "../dashboard/demoData";
 
    ── TWO STRUCTURAL CASES THESE ROWS EXIST TO PROVE ──────────────────────
 
-   1. SITTING IS THE ONLY DISCRIMINATOR.  0825 PN Martin a.m. and 0825 PN
-      Martin p.m. are the same code, programme, track AND site. They differ by
-      one token. This is the case decision D3 designed the identity chip's
-      fourth part for, and it is on screen rather than argued about.
+   1. 🔴 THIS PAIR NO LONGER PROVES WHAT IT WAS BUILT TO PROVE — 2026-09-12.
+      It read: "SITTING IS THE ONLY DISCRIMINATOR. 0825 PN Martin a.m. and
+      0825 PN Martin p.m. are the same code, programme, track AND site."
+
+      Betty, on the prototype: "There are two PN Stand-alone programs. One at
+      Bibb and one at Martin, both are p.m. (evening programs)."
+
+      Bibb p.m. we had right. Martin p.m. is THIS cohort — the one whose
+      figures are hers — and we had filed it as Embedded. So its track is now
+      Stand-Alone, and the a.m. row beside it stays Embedded: an evening PN
+      runs on its own, a daytime one sits in the ADN room.
+
+      ⚠️ WHAT THAT COSTS. The a.m./p.m. pair now differ by TRACK as well as
+      sitting, so the identity chip's fourth part is no longer exercised by
+      any two rows in this data. The chip is unchanged and still correct; it is
+      the DEMONSTRATION that has gone. Worth restoring with a pair that is
+      genuinely the client's, not by keeping one of her cohorts mislabelled to
+      make a point about our own component.
+
+      The a.m. row remains ours, invented — only the three blocks quoted above
+      are hers, and Martin p.m. is one of them.
 
    2. MOBILITY IS ITS OWN COHORT.  0525 RN Traditional and 0525 RN Mobility
       graduate the same month from the same site, and their students sit in the
@@ -87,7 +104,7 @@ export const COHORTS_GRADUATED = [
     milestone: "Graduated", when: "Aug 8, 2025",
   },
   {
-    id: "0825-pn-pm", code: "0825", program: "PN", track: "Embedded",
+    id: "0825-pn-pm", code: "0825", program: "PN", track: "Stand-Alone",
     site: "Martin", sitting: "p.m.", semester: 3, of: 3,
     students: 0, census: 12, exceptions: 0,
     graduates: 11, completion: 92,
