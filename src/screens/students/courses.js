@@ -133,14 +133,14 @@ export const TRANSITION_PREREQ = [
 export const SEMESTER_NOTE = {
   RN: {
     1: "Eligible for the Nursing Assistant Certification Exam after this semester.",
-    3: "Eligible to sit NCLEX-PN and leave as an LPN after this semester.",
-    5: "Eligible to sit NCLEX-RN.",
+    3: "Eligible to apply to sit for the NCLEX-PN and leave as an LPN after this semester.",
+    5: "Eligible to apply to sit for the NCLEX-RN.",
   },
   PN: {
     1: "Eligible for the Nursing Assistant Certification Exam after this semester.",
-    3: "Eligible to sit NCLEX-PN.",
+    3: "Eligible to apply to sit for the NCLEX-PN.",
   },
-  Transition: { 3: "Eligible to sit NCLEX-RN." },
+  Transition: { 3: "Eligible to apply to sit for the NCLEX-RN." },
 };
 
 export const PASS_MARK = { nursing: 75, academic: 70 };

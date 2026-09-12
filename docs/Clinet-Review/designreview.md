@@ -7,9 +7,16 @@ Designer Comments: Done — applied everywhere the phrase appeared, not only on 
 
 3. The wording Eligible to Sit for the NCLEX needs to be changed to Eligible to Apply to Sit for the NCLEX
 
+Designer Comments: Done. The wording now reads “Eligible to apply to sit for the NCLEX-PN” and “Eligible to apply to sit for the NCLEX-RN”. It is held in one place, so it corrected in all four spots at once: ADN after semester three and after semester five, PN after semester three, and Transition after semester three. It appears on the student’s Course & grade tab under each semester, and on the Programme screen in Setup under the matching semester and on the PN exit point band.
+
+One thing we have left alone for you to confirm: after semester one, both programmes still read “Eligible for the Nursing Assistant Certification Exam after this semester.” That is a different exam and a different sentence, so we did not assume it needed the same change. Tell us if it does.
+
 4. Regarding one the reinstated students, there is text that reads: Ran before Easy Cohort, so the events inside it were never recorded. The link is kept because this cohort still owns their completion rate. Please explain this to me.
 
 5. I like the alert that reads: Has belonged to more than one cohort
+
+Designer Comments: Thank you. Nothing changed. It appears automatically on any student whose record spans more than one cohort — eleven in the prototype.
+
 
 6. Embedded – did I explain to the team what this means?
 

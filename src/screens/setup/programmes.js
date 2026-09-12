@@ -200,8 +200,8 @@ export function semesterBlocks(row) {
       courses,
       totals: totalsOf(courses),
       /* Their document attaches these to particular semesters, and they are
-         not decoration — a student eligible to sit NCLEX-PN after semester
-         three is at a decision point, not a footnote. */
+         not decoration — a student eligible to apply to sit for the NCLEX-PN
+         after semester three is at a decision point, not a footnote. */
       note: notes[i + 1] ?? null,
     };
   });
