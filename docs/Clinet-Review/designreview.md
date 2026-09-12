@@ -1,5 +1,7 @@
 1. I would like to change the wording of Cohorts in Flight to Cohorts in Progress
 
+Designer Comments: Done — applied everywhere the phrase appeared, not only on the Dashboard card. Seventeen places in all: the Dashboard card and its count, the cohort count on the Programme screens in Setup, the warning shown when a programme’s length is edited while cohorts are running, and the internal developer guide. No screen says “in flight” any more.
+
 
 2. Regarding the reinstated student Dewayne Ferris (started Spring 26, joined at semester three), where are the grades from his previous two semester? I didn’t see them.
 

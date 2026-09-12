@@ -26,7 +26,7 @@ import {
    programme, so "RN" on its own has no length, no curriculum and no denominator.
 
    ⚠️ The page list's example names three. There are FIVE, and the two it left
-   out are real: PN Embedded (three cohorts) and Transition (one in flight).
+   out are real: PN Embedded (three cohorts) and Transition (one in progress).
 
    ── 🔴 AND FIVE ROWS CARRY FOUR PROGRAMMES ──────────────────────────────
    The finding this screen exists to make visible, and it could not be seen

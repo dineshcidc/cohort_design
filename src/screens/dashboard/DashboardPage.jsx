@@ -24,7 +24,7 @@ import RecentChanges from "./RecentChanges";
      1  Header         title, date, and one mark — no surface of its own
      2  Stats          four figures, each one a decision
      3  Needs attention  ·  Recent changes
-     4  Cohorts in flight
+     4  Cohorts in progress
 
    There is no chart on this screen, and that is a decision rather than an
    omission. The two figures worth plotting — progression and completion —

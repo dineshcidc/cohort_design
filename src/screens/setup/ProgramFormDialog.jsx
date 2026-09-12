@@ -46,7 +46,7 @@ import { programmeRows, programmeName } from "./programmes";
    It does not save, for the reason `CohortFormPage` stated first: "no
    persistence layer yet — the flow, the derivation and the validation are the
    deliverable at this stage." It does not delete either. A programme with
-   cohorts in flight cannot be removed without deciding what happens to those
+   cohorts in progress cannot be removed without deciding what happens to those
    students, and that question belongs to a screen that can show them.
    ========================================================================= */
 
@@ -329,7 +329,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         {editing && existing?.inFlight > 0 && (
           <Alert tone="warn" title="Cohorts are running on this programme">
             {existing.inFlight} cohort
-            {existing.inFlight === 1 ? " is" : "s are"} in flight with{" "}
+            {existing.inFlight === 1 ? " is" : "s are"} in progress with{" "}
             {existing.students} students. Changing the length moves what
             on-time graduation means for all of them — their expected term was
             derived from the number above.

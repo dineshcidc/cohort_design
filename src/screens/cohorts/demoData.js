@@ -833,7 +833,7 @@ export const FILTERS = [
 /* ── TWO LENSES, AND "ALL" WAS REMOVED 2026-09-09 ────────────────────────
    The same call #15 made on 2026-09-08, for the same reason, and it lands
    harder here because the two remaining lenses are EXHAUSTIVE: every cohort in
-   the system is either in flight or graduated. There is no third state, so
+   the system is either in progress or graduated. There is no third state, so
    "All" could never reach a cohort the other two miss.
 
    That is what made it not a lens. Every other lens says WHO IT HOLDS —

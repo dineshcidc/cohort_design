@@ -384,7 +384,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
           value={row.students}
           note={
             row.inFlight === 0
-              ? "no cohort in flight"
+              ? "no cohort in progress"
               : `across ${row.inFlight} cohort${row.inFlight === 1 ? "" : "s"}`
           }
         />

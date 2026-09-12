@@ -17,7 +17,7 @@ import { nonProgressionStudents } from "../students/courses";
 
      175 enrolled at census · 160 on the rosters · 158 active · 12 in an
      exception state
-     12 exceptions = 3 + 2 + 4 + 2 + 0 + 1 across the six cohorts in flight
+     12 exceptions = 3 + 2 + 4 + 2 + 0 + 1 across the six cohorts in progress
      160 on roster = 31 + 18 + 36 + 11 + 22 + 42
      175 at census = 34 + 20 + 41 + 12 + 24 + 44
 
@@ -53,7 +53,7 @@ import { nonProgressionStudents } from "../students/courses";
    Director do differently depending on this number?"
 
      Active students      the size of the programme right now
-     Cohorts in flight    how many groups are moving, and what is imminent
+     Cohorts in progress  how many groups are moving, and what is imminent
      In exception         the count that IS the client's daily problem
      On-time completion   the single figure both regulators actually judge
 
@@ -93,7 +93,7 @@ export const STATS = [
   {
     id: "cohorts",
     icon: "cohorts",
-    label: "Cohorts in flight",
+    label: "Cohorts in progress",
     value: "6",
     /* WAS "3 graduate in December" — corrected 2026-09-07 while building #9.
        Only TWO rows in COHORTS_IN_FLIGHT carry the Graduate milestone (1226 RN
@@ -320,7 +320,7 @@ function licensureItem() {
    same list separately is how a greeting ends up saying 5 above a list of 4. */
 export function openAttentionItems() {
   /* The two derived rows go last, and both can be absent. Order is
-     deliberate: everything in NEEDS_ATTENTION is about a student in flight
+     deliberate: everything in NEEDS_ATTENTION is about an active student
      this week, non-progression is about a rule that has just been crossed, and
      licensure is administrative catch-up on cohorts that already left. */
   return [...NEEDS_ATTENTION, nonProgressionItem(), licensureItem()].filter(
@@ -328,7 +328,7 @@ export function openAttentionItems() {
   );
 }
 
-/* ── cohorts in flight ───────────────────────────────────────────────────
+/* ── cohorts in progress ─────────────────────────────────────────────────
    The client's whole workbook is one worksheet per cohort. This table is that
    workbook's index page, which is why it gets the full width.
 

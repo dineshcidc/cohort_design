@@ -41,7 +41,7 @@ function Sketch() {
 
       <Zone
         n={5}
-        label="Cohorts in flight"
+        label="Cohorts in progress"
         sub="one row per cohort"
         lines={3}
       />
@@ -89,7 +89,7 @@ export default function DashboardGuide() {
           <Part
             n={2}
             title="Four number cards"
-            sub="Active students · Cohorts in flight · In exception · On-time completion."
+            sub="Active students · Cohorts in progress · In exception · On-time completion."
             data="None of the four is stored anywhere. Each one is counted at the moment the page loads, from students, cohorts and grades."
             click="Each card opens the list that proves its number — students, cohorts, or reports."
             careful="Active students is 158, but the cohort rosters add up to 160. A student who withdrew or opted out stays on their roster forever — that is the whole point of the product — but they are not active. Count the state, not the rows."
@@ -114,7 +114,7 @@ export default function DashboardGuide() {
 
           <Part
             n={5}
-            title="Cohorts in flight"
+            title="Cohorts in progress"
             sub="One row per cohort still running. Code, site, semester, headcount, exceptions, what happens next."
             data="Straight from the cohorts table."
             click="Opens that cohort."

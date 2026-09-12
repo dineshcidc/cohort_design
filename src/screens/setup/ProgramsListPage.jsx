@@ -15,7 +15,7 @@ import { programmeRows, sameCurriculum, programmeName } from "./programmes";
    The page list's example says "ADN Traditional, ADN Mobility, PN Stand-Alone".
    The data has FIVE programme-and-track pairs, and the two missing ones are
    not edge cases: PN Embedded carries three cohorts, Transition carries one
-   in flight right now.
+   in progress right now.
 
    ── THE SEMESTER STRIP IS THE ROW ───────────────────────────────────────
    🔑 The decision worth keeping. A programme is not usefully described by a

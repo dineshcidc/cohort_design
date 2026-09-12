@@ -65,7 +65,7 @@ const CELL = "px-5 py-3.5";
 export default function CohortsInFlight() {
   return (
     <Panel
-      title="Cohorts in flight"
+      title="Cohorts in progress"
       count={COHORTS_IN_FLIGHT.length}
       flush
       action={

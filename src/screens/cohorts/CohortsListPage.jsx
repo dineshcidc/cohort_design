@@ -52,7 +52,7 @@ import { ALL_COHORTS, FILTERS, STATUS_LENSES } from "./demoData";
    so, is the kind of thing discovered during an audit. Hence the lens is a
    visible segmented control rather than a dropdown, and every segment carries
    its own count — so "Graduated 4" is on screen even while you are looking at
-   the six in flight.
+   the six in progress.
    ========================================================================= */
 
 const NO_FILTERS = { program: null, track: null, site: null, sitting: null };
