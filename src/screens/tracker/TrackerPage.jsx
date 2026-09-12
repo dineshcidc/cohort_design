@@ -10,7 +10,6 @@ import {
 } from "../../components/icons";
 import { STATUS_TOKENS } from "../dashboard/demoData";
 import TrackerGrid from "./TrackerGrid";
-import StatusLegend from "./StatusLegend";
 import {
   columnsFor,
   semesterGroups,
@@ -53,7 +52,7 @@ import {
        title + actions        fixed
        cohort strip + save    fixed          ← Save lives here, not at the foot
        THE GRID               scrolls x AND y, headers frozen inside it
-       bulk bar + legend      fixed
+       bulk bar              fixed
 
    `min-h-0` on every flex child in that chain is what makes it work. Without
    it a flex item refuses to shrink below its content, the grid grows to
@@ -79,12 +78,36 @@ import {
    the Escape ladder: cancel an edit first, then leave bulk mode, then leave
    full view. Each press undoes the most recent thing.
 
-   ── THE CELL KEY WENT; THE COLOUR KEY CAME BACK ─────────────────────────
-   Two separate decisions on the same strip, the same day, and both are
-   Dinesh's. The cell values went and stayed gone. The eight status colours
-   went too — and that was WRONG, so they are back. See StatusLegend.jsx: the
-   dropdown carries the WORDS, this strip carries the COLOUR to word mapping,
-   and a person scanning thirty-six rows is reading colour.
+   ── THE STRIP AT THE FOOT IS GONE — 2026-09-12 ──────────────────────────
+   It went in three steps over four days and the whole path is worth keeping,
+   because the middle step was a mistake and the last one was not.
+
+     09-09  the cell key went — I, W, ✓, –, and the pass marks. Stayed gone.
+     09-09  the eight status colours went with it. That was WRONG and they
+            came back the same day: the dropdown carries the WORDS, the strip
+            carried COLOUR → word, and a person scanning thirty-six rows is
+            reading colour. Dinesh caught it.
+     09-12  Betty, on the prototype: "At the bottom of the progression
+            tracking page I would like to remove the options of opted out —
+            temporarily, opted out — permanently, and withdrawal in process."
+            Three came off. Dinesh then took the rest: nothing at the foot of
+            the table, the dropdown alone.
+
+   ⚠️ SO WHY IS THIS NOT THE 09-09 MISTAKE REPEATED? Because in September the
+   colour had NO other explanation and the argument was "the dropdown says it"
+   — which was false, the dropdown is words on white. The reason now is the
+   client asking for her own screen back, and the gap it leaves was checked
+   rather than assumed:
+
+     the dropdown   still lists all eight, by name
+     Notes column   prints every row's status as a WORD, screen and paper
+                    — TrackerGrid.jsx, and it is why the word was put there
+
+   Colour is now a SECOND signal on this screen, never the only one. That was
+   already true; removing the strip is what makes it load-bearing.
+
+   🔴 IF A COLOUR EVER BECOMES THE ONLY CARRIER OF A FACT HERE, this decision
+   has to be reopened — not the strip restored by reflex, the argument re-run.
 
    What stayed gone, and why each was safe to lose:
 
@@ -104,9 +127,10 @@ import {
    prints each row's status as a WORD, and the pass marks print in the column
    headers.
 
-   The general rule it followed: a legend earns its place when it decodes
-   something that has no other explanation on screen. Once the statuses became
-   a filter, this one was decoding its own leftovers.
+   The general rule it followed, and the one that finished the strip off on
+   09-12: a legend earns its place when it decodes something that has no other
+   explanation on screen. The cell values had one. The colours, once the Notes
+   column was carrying the word, had one too.
 
    ── NO PAGE PADDING ─────────────────────────────────────────────────────
    The shell already pads the app. A second `p-shell` here was 24px of ground
@@ -905,7 +929,6 @@ export default function TrackerPage({ full = false }) {
           </div>
         )}
 
-        <StatusLegend />
       </section>
     </div>
   );

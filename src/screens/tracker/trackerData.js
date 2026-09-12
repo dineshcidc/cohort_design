@@ -62,7 +62,7 @@ import {
 
      TR3  the inline editor validates against it
      TR4  the bulk bar prints the hint from it
-     TR6  the legend explains the three that are not letter grades
+     TR6  the Notes column names the status behind every tinted row
 
    `V` maps to `✓` because the client's "requirement met" value is not on a
    keyboard and TR3 asks for it by name. Everything else is the character they
@@ -284,8 +284,19 @@ export const rowTone = (student) =>
    scroll the grid looking for coloured rows.
 
    So the same eight become FILTERS at the top. One click and the grid is those
-   five rows. The chip carries its own status colour, so it is still the legend
-   — it just does the work as well as explaining it.
+   five rows.
+
+   ⚠️ AN EARLIER VERSION OF THIS NOTE CLAIMED THE FILTER "carries its own
+   status colour, so it is still the legend". It does not, and has not since
+   this became a `Select`: the options are a label and a count on white. The
+   sentence was left standing after the control changed shape, which is the
+   ordinary way a comment turns into a lie. Checked and corrected 2026-09-12,
+   while removing the foot strip — the one decision that sentence would have
+   made look safe for the wrong reason.
+
+   What actually keeps colour from being the only signal is the NOTES COLUMN,
+   which prints the status as a word on every tinted row, on screen and on
+   paper. That is the guarantee. Not this control.
 
    ── ALL EIGHT, ALWAYS, INCLUDING THE ZEROS ──────────────────────────────
    Revised 2026-09-09. The first build listed only the statuses present in the
@@ -319,6 +330,7 @@ export const ROW_STATUS_ORDER = [
   "optedperm",
   "reinstated",
 ];
+
 
 export function statusCounts(rows) {
   const counts = {};
