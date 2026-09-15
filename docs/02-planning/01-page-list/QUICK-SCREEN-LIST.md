@@ -173,10 +173,28 @@ Reports consumes everything above it. Placing it after the last data-entry menu 
 - Expired / invalid link state
 - Success → redirect to login
 
-### ~~4. Set Password~~ *(removed 2026-09-03)*
+### ~~4. Set Password~~ *(removed 2026-09-03 · reasoning corrected 2026-09-15)*
 
-Newly invited staff reach a password through **2 → 3** instead: the admin
-creates the account in #54, the person uses *Forgot password*.
+Newly invited staff reach a password through **3**, and the screen stays
+removed — but **not** for the reason recorded here until 2026-09-15.
+
+**What this said:** "the admin creates the account in #54, the person uses
+*Forgot password*." Built that way, #54 told the Director to go and tell the
+new secretary the account existed. Dinesh reversed it while designing #53–56:
+*"invitation is needed to be sent to that person so that person can get
+email."* Right — it made a system event into a human errand, and a secretary
+added on Friday would arrive Monday to a product she could not open and no
+reason to think she had an account.
+
+**So #54 does send an invitation**, which is what its own line below always
+said. #4 is still not needed, because the invitation carries a **one-time
+link** and **#3 Reset Password already receives one** — it takes a `?token=`,
+is built around *choose a new password*, and has an expired-link state written
+for it. A separate Set Password screen would be #3 drawn twice.
+
+⚠️ **The link is not a password.** "Email with credentials" would leave a
+working password sitting in a mailbox — forwardable, searchable, valid for
+months. That is the trade-off being made deliberately, not an omission.
 
 ### ~~5. Session Expired~~ *(removed from design 2026-09-03 — handled in development)*
 
@@ -551,8 +569,10 @@ In portal order:
 
 ### 54. Invite / Add User *(modal)*
 - Name, email
-- Role: Director · Associate Dean · Administrative Secretary
-- Sends the first-sign-in invitation
+- Role: Director · Associate Dean · Administrative Secretary — ⚠️ a **job
+  title, not a permission**. Client Q9a: *"same level of access"*
+- Sends the first-sign-in invitation, carrying a link to **#3** rather than a
+  password. See the note under the removed #4
 
 ### 55. Edit User & Role *(modal)*
 - Details and role

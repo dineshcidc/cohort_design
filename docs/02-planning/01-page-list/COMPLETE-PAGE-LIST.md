@@ -89,7 +89,7 @@ Eight top-level items. Grouped so the daily workflow sits at the top and configu
 | **A1** | **Login** | Page | Email and password entry for internal staff. Includes the "wrong credentials" and "account deactivated" error states. | 🟢 |
 | **A2** | **Forgot Password** | Page | Request a reset link by email. Confirmation state after submitting. | 🟢 |
 | **A3** | **Reset Password** | Page | Set a new password from an emailed link. Includes the expired/invalid-link state. | 🟢 |
-| ~~**A4**~~ | ~~**Set Password (first sign-in)**~~ | ↩️ | **Removed 2026-09-03.** Newly invited staff reach a password through A2 → A3 (*Forgot password*) instead. Accepted costs are recorded in the design roadmap. | — |
+| ~~**A4**~~ | ~~**Set Password (first sign-in)**~~ | ↩️ | **Removed 2026-09-03 · reasoning corrected 2026-09-15.** Still removed, but **#54 does send an invitation** — reinstated by Dinesh while designing #53–56, because the old route made a system event into a human errand. The invitation carries a **one-time link**, never a password, and **A3 already receives one** (it takes a `?token=` and is built around *choose a new password*). A separate Set Password screen would be A3 drawn twice. Full note under #4 in QUICK-SCREEN-LIST. | — |
 | ~~**A5**~~ | ~~**Session Expired**~~ | ↩️ | **Removed from design 2026-09-03**, handled in development. The re-authentication modal is trivial; the part that mattered — not losing a half-entered cohort — now rests entirely on **TR8**. | — |
 
 ---

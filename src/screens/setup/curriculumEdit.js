@@ -381,6 +381,16 @@ export function versionFrom(row, draft, base, previous) {
    Client Q8 is "start fresh, nothing historical", so at real go-live every
    programme here begins at version 1 with no history behind it. These two
    entries illustrate the screen; they are not the college's past.
+
+   ✅ THE CLIENT SEES THEM — Dinesh, 2026-09-15, asked and answered: "client
+   also see that, version history tab oda purpose UI la irundha thaan
+   puriyum." So the seed stays in the build that goes to Betty. She is being
+   shown what the tab DOES, in the only way a tab can show it; an empty
+   history would have to be explained in a sentence instead, and a sentence
+   about a screen is the thing this product keeps removing.
+
+   The dates are ours. If she asks, the answer is the one written above: the
+   history starts empty at go-live.
    ========================================================================= */
 
 /* Two edits ending exactly where the shipped curriculum stands, so the newest

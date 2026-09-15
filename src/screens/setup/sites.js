@@ -95,7 +95,14 @@ import { ALL_STUDENTS, matchesLens } from "../students/demoData";
    ⚠️ AND THE EMPTY PATH IS STILL LIVE. #49 still renders "Not set" for a
    field that is blank, and a site added at #50 arrives with both blank — so
    the honest state is one new site away, rather than deleted from the
-   product to make a demo look finished. */
+   product to make a demo look finished.
+
+   ✅ WHO REPLACES THEM — Dinesh, 2026-09-15: "site address for now we use
+   dummy, development team can add original." So these two rows are a
+   HANDOVER ITEM, not a question still open with the client. The developer
+   building this against real data types Martin's and Bibb's own address and
+   administrator in here, and nothing else in the product has to change —
+   which is the whole reason the four ABN fields live in one file. */
 export const SITES = [
   {
     id: "martin",
