@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import Breadcrumbs from "../../components/ui/Breadcrumbs";
 import Button from "../../components/ui/Button";
+import { currentSemester } from "../tracker/trackerData";
 import Select from "../../components/ui/Select";
 import CohortIdentity from "../../components/cohort/CohortIdentity";
 import MembershipMarker from "../../components/cohort/MembershipMarker";
@@ -256,6 +257,19 @@ export default function AdvanceCohortPage({ cohortId }) {
   );
   const atFinalSemester = (cohort?.semester ?? 0) >= (cohort?.of ?? Infinity);
 
+  /* 🔴 THE NUMBER ON THE BUTTON — Betty's point 7, answered 2026-09-15.
+     `nextSemester` is the next POSITION IN THE RUN, which is what the advance
+     actually moves, and it is what this page's arithmetic needs. It is not
+     what the button should SAY: Betty read "Advance to Sem 3" on a Transition
+     cohort whose next term is semester FOUR, because NUR 209 sits outside the
+     numbering.
+
+     `null` would mean advancing INTO the bridge, which cannot happen — the
+     bridge is a cohort's first term — so the fallback is only ever reached if
+     a programme is reshaped to start with one. */
+  const nextShown =
+    currentSemester({ ...cohort, semester: nextSemester }) ?? nextSemester;
+
   /* The term this takes effect in, derived from the cohort's own intake plus
      its current position — right without being typed, and editable because a
      cohort advanced late is a real thing. */
@@ -386,12 +400,12 @@ export default function AdvanceCohortPage({ cohortId }) {
           items={[
             { label: "All cohorts", href: "#/cohorts" },
             { label: `${cohort.code} ${cohort.program}`, href: back },
-            { label: `Advance to Semester ${nextSemester}` },
+            { label: `Advance to Semester ${nextShown}` },
           ]}
         />
 
         <h1 className="mt-3 text-h1 font-bold text-ink">
-          Advance to Semester {nextSemester}
+          Advance to Semester {nextShown}
         </h1>
         <div className="mt-1.5">
           <CohortIdentity cohort={cohort} inline />

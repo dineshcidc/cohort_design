@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { STATUS_TOKENS } from "../dashboard/demoData";
 import { surnameFirst } from "../../components/cohort/StudentIdentity";
 import { ChevronRightIcon } from "../../components/icons";
-import { cellValue, rowTone } from "./trackerData";
+import { cellValue, currentSemester, rowTone } from "./trackerData";
 
 /* ============================================================================
    TR1 · THE GRID — and TR3 and TR4 inside it
@@ -232,6 +232,13 @@ export default function TrackerGrid({
 }) {
   const refs = useRef(new Map());
 
+  /* 🔴 WHICH NUMBERED SEMESTER THIS COHORT IS IN — and NOT `cohort.semester`,
+     which is its position in the run. The two were the same number for every
+     programme until 2026-09-15, when Betty's answer put NUR 209 outside the
+     numbering and a Transition cohort in its second term became semester
+     FOUR. `null` while it is still on the bridge. See `trackerData`. */
+  const at = currentSemester(cohort);
+
   /* The DOM follows the cursor, rather than the cursor following the DOM. With
      `focus` as the single source of truth, arrow keys, clicks and bulk mode all
      move the same thing and the browser's own focus is a consequence. */
@@ -292,7 +299,14 @@ export default function TrackerGrid({
             {groups.map((g) => {
               /* A prerequisite block is never "now", whatever semester the
                  cohort is in: it sits outside the semesters entirely. */
-              const now = !g.prereq && g.semester === cohort.semester;
+              /* 🆕 2026-09-15. Prerequisites are never "now" — they arrive
+                  with the student. The BRIDGE can be: it is a term these
+                  students attend, and a cohort sitting in it has no numbered
+                  semester yet, which is exactly what `currentSemester`
+                  returns null for. */
+              const now = g.bridge
+                ? at === null
+                : !g.prereq && g.semester === at;
               return (
                 <th
                   key={g.semester}
@@ -314,7 +328,7 @@ export default function TrackerGrid({
                         entry requirements a Mobility student arrives holding —
                         their own document puts them outside the semesters, and
                         numbering them zero would imply a term nobody sat. */}
-                    {g.prereq ? "Prereq" : "Sem " + g.semester}
+                    {g.prereq ? "Prereq" : g.bridge ? "Bridge" : "Sem " + g.semester}
                   </span>
                   {/* The one word that says where the cohort actually is. It
                       goes on the banner and nowhere else on the grid. */}
@@ -359,7 +373,9 @@ export default function TrackerGrid({
             </th>
 
             {columns.map((col) => {
-              const now = !col.prereq && col.semester === cohort.semester;
+              const now = col.bridge
+                ? at === null
+                : !col.prereq && col.semester === at;
               return (
                 <th
                   key={col.code}

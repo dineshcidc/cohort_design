@@ -2,17 +2,23 @@ import { useState } from "react";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import Tabs, { TabPanel } from "../../components/ui/Tabs";
-import CourseIdentity from "../../components/course/CourseIdentity";
 import ProgramFormDialog from "./ProgramFormDialog";
-import { ChevronRightIcon, TermIcon } from "../../components/icons";
+import SemesterTable from "./SemesterTable";
+import {
+  ChevronRightIcon,
+  EditIcon,
+  TermIcon,
+} from "../../components/icons";
 import {
   programmeById,
   programmeName,
   semesterBlocks,
   prereqBlock,
+  bridgeBlock,
   programmeTotals,
-  exitPoint,
 } from "./programmes";
+import { versionsFor } from "./curriculumEdit";
+import { liveCurriculumFrom, useCurriculumStore } from "./curriculumStore";
 
 /* ============================================================================
    SCREEN #44 — PROGRAM DETAIL
@@ -26,9 +32,35 @@ import {
    decision rather than a layout:
 
      semester structure with courses per semester   → their own table, redrawn
-     PN exit point marker for 1plus1 programmes     → DERIVED, not hard-coded
+     PN exit point marker for 1plus1 programmes     → derived, and now a CHECK
+                                                      at #46 rather than a band
      advertised program length                      → semesters, and why
-     tab: curriculum version history                → honest, and empty
+     tab: curriculum version history                → real, and seeded so the
+                                                      populated state is visible
+
+   ── 🔑 #46 IS A PENCIL PER SEMESTER, NOT A MODE — 2026-09-15, Dinesh ────
+   This page briefly carried the editor itself: an "Edit curriculum" button in
+   the header turned all five semesters into a form at once, with one Save and
+   a sticky impact bar along the bottom. Dinesh: "indha UI admin-ku puriyaadhu
+   and kashtama irukkum — semester card inside add panra flow admin-ku easy and
+   clear-aa irukkanum."
+
+   He is right. That design optimised the RARE edit — moving a course between
+   two semesters, which wants to be atomic — at the cost of the common one,
+   which is a Director adding a course to semester three. It made that person
+   turn the whole programme into a form to change one table, and it put a
+   permanent bar under the page while they did.
+
+   So the mode is gone. Each semester header carries a pencil, it opens THAT
+   semester on its own page, and what used to be a bar along the bottom is now
+   a confirmation the admin reads once, at the moment it is a decision.
+   `SemesterEditPage` holds the full argument, including what happens to the
+   atomicity the old design was protecting.
+
+   ⚠️ AND THE TABLE MOVED OUT rather than being copied. `SemesterTable` is
+   rendered read-only here and editable there, because the one real cost of a
+   separate screen is two definitions of a semester drifting apart — different
+   column order, the Total row in a different place. There is one definition.
 
    ── THE SEMESTER BLOCK IS THEIR DOCUMENT ────────────────────────────────
    Every curriculum table in `nursing-program-information.md` is one semester,
@@ -37,23 +69,31 @@ import {
    that we read them right. Semester one of ADN must come out at
    `14 credits · 10 theory · 8 lab · 3 clinical · 21 weekly`, and it does.
 
-   ⚠️ THIS is where the totals row belongs, and #47 says so in its own note:
-   a semester's load is carried by every student in it, while the sum of all
-   fifteen courses in the college is carried by nobody.
+   ── 🗑️ THE EXIT POINT BAND IS GONE — 2026-09-15, Dinesh ─────────────────
+   A full-width tinted band sat between semester three and semester four
+   reading "A student may stop here and leave as an LPN", with three lines
+   under it. Dinesh: "athu ethuku anga, no need — that much of info irudha
+   confusing a irukkum."
 
-   ── 🔑 THE EXIT POINT IS DERIVED ────────────────────────────────────────
-   The page list says "PN exit point marker for 1plus1 programmes", and the
-   obvious build is a hard-coded marker after ADN semester three. It is not
-   hard-coded. `exitPoint()` asks a question instead:
+   🔴 He is right, and the reason is worse than clutter: THE PAGE PRINTED THE
+   SAME SENTENCE TWICE, one line apart. Semester three already carries their
+   handbook's own licensure note —
 
-     are this programme's first N semesters, course for course, the WHOLE of
-     some other programme?
+     "Eligible to apply to sit for the NCLEX-PN and leave as an LPN after
+      this semester."
 
-   ADN's first three ARE the entire PN curriculum — identical, which is what
-   "Embedded" means. So the marker appears because the curriculum says so, and
-   it will move on its own if somebody edits a semester at #46. A hard-coded
-   marker would go on claiming semester three after the thing that made
-   semester three special had moved.
+   — drawn at the foot of the semester block by `SEMESTER_NOTE`. The band then
+   restated it in our words AND appended that same string verbatim, because
+   `exitPoint().note` reads the identical entry. Two paragraphs, one fact.
+
+   The DERIVATION survives and is now doing the only job it was ever needed
+   for: `CurriculumImpact` computes it for every curriculum, before and after
+   an edit, and reports what no screen could otherwise show — that taking
+   SPH 106 out of ADN semester three leaves that semester promising an
+   NCLEX-PN it no longer delivers, and that adding a course to PN semester
+   three deletes ADN's LPN exit on a page the editor never opened.
+
+   The marker was decoration. The derivation is a check.
 
    ── PREREQUISITES ARE NOT SEMESTER ZERO ─────────────────────────────────
    Mobility and Transition open with six courses their document places BEFORE
@@ -62,36 +102,34 @@ import {
    them inside a length they are not part of — and that length is what ACEN
    measures on-time completion against.
 
-   ── AND THE VERSION TAB IS EMPTY ON PURPOSE ─────────────────────────────
-   There is one version of every curriculum and no history to show, because
-   nothing has edited one yet. The tab exists with a state that says what it
-   will hold rather than being left out — the same choice #10 made for its two
-   cohorts with no term history. A tab added later is a tab nobody expected;
-   an empty one explains itself.
+   ⚠️ NO PENCIL ON THAT BLOCK, and that is a real limit rather than an
+   oversight. The six prerequisites are an ADMISSION requirement, not a
+   semester of teaching; they have no Total row in the client's document and
+   no column in #8. Editing them is a different question with a different
+   owner, and the block says so instead of offering a control that would
+   quietly answer it.
    ========================================================================= */
 
 const TABS = ["curriculum", "history"];
 
-const HEAD =
-  "whitespace-nowrap px-4 py-2 text-micro font-medium uppercase text-ink-muted";
-const CELL = "px-4 py-2.5 align-middle";
-
-function Num({ value, strong = false }) {
-  return (
-    <span
-      className={[
-        "font-mono text-sm tabular-nums",
-        value === 0 ? "text-ink-faint" : strong ? "text-ink" : "text-ink-2",
-      ].join(" ")}
-    >
-      {value}
-    </span>
-  );
-}
-
 /* One semester, or the prerequisite block. Same table either way — the only
-   difference is what the header says and whether it is numbered. */
-function Block({ title, eyebrow, courses, totals, note, dashed = false, open = false }) {
+   differences are what the header says, whether it is numbered, and whether
+   it can be edited. */
+function Block({
+  title,
+  eyebrow,
+  courses,
+  totals,
+  note,
+  dashed = false,
+  open = false,
+  /* #46. A URL rather than a callback: editing a semester is a NAVIGATION,
+     so the control is a link, and a link is what lets an admin open two
+     semesters in two tabs, bookmark the one they keep coming back to, and
+     use the browser's own Back to leave without saving. `null` on the
+     prerequisite block — see the header. */
+  editHref = null,
+}) {
   return (
     /* ── AN ACCORDION — Dinesh, 2026-09-11 ────────────────────────────────
        Five semesters stacked open is a page nobody scrolls to the end of, and
@@ -153,94 +191,43 @@ function Block({ title, eyebrow, courses, totals, note, dashed = false, open = f
           {courses.length} courses · {totals.credits} credits ·{" "}
           {totals.weekly} hours a week
         </span>
+
+        {editHref && (
+          /* ── 🆕 THE PENCIL — Dinesh, 2026-09-15 ──────────────────────────
+             At the end of the row the semester's own figures are on, because
+             that is where a reader's eye already is when they decide this is
+             the semester they came to change.
+
+             ⚠️ `stopPropagation` IS NOT OPTIONAL. Everything inside a
+             `<summary>` toggles the `<details>` it belongs to, so without it
+             a click would both open this page and collapse the section behind
+             it — the reader would come back from Save to a shut accordion and
+             reasonably think something went wrong.
+
+             Visible on hover and focus, and always visible once the section
+             is open (`group-open`). A pencil on all five closed summaries at
+             once would turn a reading view into a row of controls; a pencil
+             that only ever appears on hover would be invisible to a keyboard
+             and to anybody who does not sweep the page with a mouse. */
+          <a
+            href={editHref}
+            onClick={(e) => e.stopPropagation()}
+            title={`Edit ${title}`}
+            className={[
+              "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md",
+              "text-ink-muted transition-[color,background-color,opacity] duration-quick ease-out-soft",
+              "hover:bg-surface hover:text-action",
+              "focus-visible:opacity-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
+              "opacity-0 group-hover:opacity-100 group-open:opacity-100",
+            ].join(" ")}
+          >
+            <span className="sr-only">Edit {title}</span>
+            <EditIcon size={16} />
+          </a>
+        )}
       </summary>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[620px] border-collapse text-left">
-          <thead>
-            <tr className="border-b border-line-soft">
-              <th scope="col" className={HEAD}>
-                Course
-              </th>
-              <th scope="col" className={[HEAD, "text-right"].join(" ")}>
-                Credits
-              </th>
-              <th
-                scope="col"
-                className={[HEAD, "border-l border-line-soft text-right"].join(" ")}
-              >
-                Theory
-              </th>
-              <th scope="col" className={[HEAD, "text-right"].join(" ")}>
-                Lab
-              </th>
-              <th scope="col" className={[HEAD, "text-right"].join(" ")}>
-                Clinical
-              </th>
-              <th
-                scope="col"
-                className={[HEAD, "border-r border-line-soft text-right"].join(" ")}
-              >
-                Weekly
-              </th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {courses.map((c) => (
-              <tr key={c.code} className="border-b border-line-soft last:border-b-0">
-                <td className={[CELL, "min-w-[240px]"].join(" ")}>
-                  <CourseIdentity code={c.code} name={c.name} />
-                </td>
-                <td className={[CELL, "text-right"].join(" ")}>
-                  <Num value={c.credits} strong />
-                </td>
-                <td
-                  className={[CELL, "border-l border-line-soft text-right"].join(" ")}
-                >
-                  <Num value={c.theory} />
-                </td>
-                <td className={[CELL, "text-right"].join(" ")}>
-                  <Num value={c.lab} />
-                </td>
-                <td className={[CELL, "text-right"].join(" ")}>
-                  <Num value={c.clinical} />
-                </td>
-                <td
-                  className={[CELL, "border-r border-line-soft text-right"].join(" ")}
-                >
-                  <Num value={c.weekly} strong />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-
-          {/* THEIR OWN TOTAL ROW. Computed from the courses above it, so the
-              table cannot print a total that its own rows do not add up to. */}
-          <tfoot>
-            <tr className="border-t border-line bg-surface-sunk">
-              <td className={[CELL, "text-micro font-medium uppercase text-ink-muted"].join(" ")}>
-                Total
-              </td>
-              <td className={[CELL, "text-right"].join(" ")}>
-                <Num value={totals.credits} strong />
-              </td>
-              <td className={[CELL, "border-l border-line-soft text-right"].join(" ")}>
-                <Num value={totals.theory} strong />
-              </td>
-              <td className={[CELL, "text-right"].join(" ")}>
-                <Num value={totals.lab} strong />
-              </td>
-              <td className={[CELL, "text-right"].join(" ")}>
-                <Num value={totals.clinical} strong />
-              </td>
-              <td className={[CELL, "border-r border-line-soft text-right"].join(" ")}>
-                <Num value={totals.weekly} strong />
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+      <SemesterTable courses={courses} totals={totals} />
 
       {note && (
         <p className="flex items-start gap-2 border-t border-line-soft px-4 py-3 text-data text-ink-2">
@@ -266,10 +253,184 @@ function Figure({ label, value, note }) {
   );
 }
 
+/* ── ONE VERSION, AS A NODE ON A TREE — 2026-09-15, Dinesh ───────────────
+   Was a bordered card per version. Dinesh: "all places we use cards, so keep
+   as timeline tree style with good spacing gap."
+
+   🔑 He is right, and the reason is specific rather than stylistic. A card is
+   a CONTAINER — it says "these things belong together, and the next card is a
+   separate thing." That is true of a cohort, a programme, a student. It is
+   the wrong sentence about a version: versions are not separate things, they
+   are ONE curriculum at successive moments, and the fact that matters most on
+   this tab is that they are a SEQUENCE. A column of cards states the one
+   thing about them that is not true.
+
+   A tree says it in its own shape — a line running from the current version
+   down through the ones it replaced, which is the thing a reader came to
+   trace.
+
+   ── THE IDIOM IS #16's, NOT A NEW ONE ───────────────────────────────────
+   `StudentTimelineTab` already draws this product's timeline: a 32px node, a
+   hairline connector threading BEHIND it through a ring in the page's own
+   surface, title left and date right on one baseline, a hover band pulled out
+   past the text. All of it reused, because a second timeline that looked
+   different would make the product appear to have two.
+
+   ⚠️ WITH ONE DELIBERATE DEPARTURE: no `step-done` / `step-now` colours.
+   `index.css` reserves those two tokens to #16's timeline in as many words,
+   and the reservation is right here for a reason of MEANING rather than of
+   obedience — green and amber say "finished" and "happening now", which are
+   statuses. A curriculum version is current or replaced, and that is a
+   difference in standing, not in progress. So the current node takes the
+   app's own azure and the replaced ones go neutral, which is also what
+   `index.css` says about confirmation: reuse the primary, never add a green.
+
+   Newest at the top, so the line runs backwards in time as the eye travels
+   down. A reader arrives for the current version; the history is what sits
+   under it. */
+function Version({ version, current, last }) {
+  /* Version 1 replaced nothing, so it has no diff and no change count. It
+     still gets a node: it IS the curriculum, and a history whose oldest entry
+     is missing reads as a history that lost something. */
+  const origin = version.diff.length === 0;
+
+  return (
+    <li
+      className={[
+        /* pb-9 — a step above #16's pb-7, because a node here can carry five
+           change lines where an event there carries one. The gap has to stay
+           readable as a span BETWEEN two versions rather than closing up into
+           the block of text above it.
+
+           `-mx-2 px-2` pulls the hover band out past the text, the same way
+           #16 does: a highlight that stops at the glyph reads as a selection
+           rather than as a row. */
+        "group/version relative -mx-2 flex gap-4 rounded-md px-2 pb-9 pt-1 last:pb-1",
+        "transition-colors duration-instant ease-out-soft hover:bg-surface-sunk",
+      ].join(" ")}
+    >
+      {/* THE CONNECTOR. `left-6` is 24px, which is exactly the node's centre —
+          8px of `px-2` plus half of the 32px node. #16 reaches the same line
+          with an arbitrary value; here the arithmetic lands on a scale step,
+          so it is written as one. `top-9` is 36px, 4px of `pt-1` plus the
+          node, so the line starts where the glyph ends instead of under it. */}
+      {!last && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-6 top-9 w-px bg-line"
+        />
+      )}
+
+      <span
+        aria-hidden="true"
+        className={[
+          "relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full",
+          "transition-colors duration-instant ease-out-soft",
+          current
+            ? /* The "you are here" mark. A solid ring rather than a
+                 hole-punch: the current version is always first, so there is
+                 no connector running out of the top of it to hide. */
+              "bg-action-wash text-action ring-2 ring-action"
+            : /* `ring-4` in the page's own surface punches a hole in the
+                 connector so the line threads BEHIND the glyph — and it has
+                 to follow the row's hover fill, or a white disc sits in the
+                 middle of the tinted band. */
+              "bg-surface-sunk text-ink-muted ring-4 ring-surface group-hover/version:ring-surface-sunk",
+        ].join(" ")}
+      >
+        <TermIcon size={16} />
+      </span>
+
+      <div className="min-w-0 flex-1">
+        {/* Title left, date right, on one baseline — a timeline is read
+            ACROSS before it is read down. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span
+              className={[
+                "text-sm",
+                current ? "font-semibold text-ink" : "font-medium text-ink",
+              ].join(" ")}
+            >
+              Version {version.n}
+            </span>
+            {current ? (
+              <span className="rounded-sm bg-action-wash px-2 py-0.5 text-micro font-medium uppercase text-action">
+                Current
+              </span>
+            ) : (
+              <span className="text-micro font-medium uppercase text-ink-muted">
+                Replaced
+              </span>
+            )}
+          </p>
+
+          <p className="shrink-0 font-mono text-data tabular-nums text-ink-muted transition-colors duration-instant group-hover/version:text-ink-2">
+            {/* No date on an unseeded version 1 — the product has not gone
+                live, so there is nothing to date it to, and a made-up day
+                would be the one figure on this tab nobody could check. */}
+            {version.at
+              ? version.at.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              : "at go-live"}
+            {!origin && (
+              <>
+                {" · "}
+                {version.changes} change{version.changes === 1 ? "" : "s"}
+              </>
+            )}
+          </p>
+        </div>
+
+        {origin ? (
+          <p className="mt-1.5 text-data text-ink-muted">
+            The curriculum this programme started with —{" "}
+            {version.curriculum.flat().length} courses across{" "}
+            {version.curriculum.length} semesters. Nothing has replaced it.
+          </p>
+        ) : (
+          /* The changes, one row per semester. A fixed-width label column so
+             the codes line up down the tree instead of stepping in and out
+             with the length of "Semester 5". */
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {version.diff.map((s) => (
+              <li key={s.semester} className="flex flex-wrap gap-x-3 gap-y-1">
+                <span className="w-[86px] shrink-0 text-data text-ink-muted">
+                  Semester {s.semester}
+                </span>
+                <span className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                  {s.added.map((code) => (
+                    <span key={`a-${code}`} className="font-mono text-data text-ink">
+                      + {code}
+                    </span>
+                  ))}
+                  {s.removed.map((code) => (
+                    <span key={`r-${code}`} className="font-mono text-data text-ink">
+                      &minus; {code}
+                    </span>
+                  ))}
+                  {s.reordered && (
+                    <span className="text-data text-ink-muted">reordered</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function ProgramDetailPage({ programmeId, tab }) {
+  const store = useCurriculumStore();
   const row = programmeById(programmeId);
   const [fallback, setFallback] = useState("curriculum");
-  const [editing, setEditing] = useState(false);
+  const [editingProgramme, setEditingProgramme] = useState(false);
+
   const active = TABS.includes(tab) ? tab : fallback;
 
   if (!row) {
@@ -290,10 +451,18 @@ export default function ProgramDetailPage({ programmeId, tab }) {
     );
   }
 
-  const blocks = semesterBlocks(row);
+  /* The curriculum as it stands — shipped, with this session's saves over the
+     top. Every figure below reads it, so a save made at #46 is on this page
+     the moment the reader is sent back to it. */
+  const live = liveCurriculumFrom(store);
+
+  const blocks = semesterBlocks(row, live);
   const prereq = prereqBlock(row);
-  const totals = programmeTotals(row);
-  const exit = exitPoint(row);
+  const bridge = bridgeBlock(row);
+  const totals = programmeTotals(row, live);
+  const courseCount = blocks.reduce((a, b) => a + b.courses.length, 0);
+  const versions = versionsFor(row, store);
+  const edited = versions.length > 1;
 
   const goTo = (key) => {
     setFallback(key);
@@ -341,13 +510,27 @@ export default function ProgramDetailPage({ programmeId, tab }) {
             <p className="mt-1 font-mono text-sm text-ink-muted">
               {row.programme}
               {row.track ? ` · ${row.track}` : ""}
+              {edited && (
+                <span className="text-ink-faint">
+                  {" "}
+                  · curriculum version {versions[versions.length - 1].n}
+                </span>
+              )}
             </p>
           </div>
 
-          {/* Edit opens #45 on THIS programme. It belongs here rather than on
-              the list for the reason the catalogue button did not: it acts on
-              the one record the page is about. #10's header does the same. */}
-          <Button variant="create" icon={null} onClick={() => setEditing(true)}>
+          {/* ⚠️ ONE BUTTON AGAIN. An "Edit curriculum" sat beside this for
+              part of 2026-09-15, while #46 was a mode on this page. It is
+              gone with the mode: the curriculum is edited a semester at a
+              time, from the pencil on that semester, which is where the
+              person deciding to change it is already looking. A header
+              control would have been a second door to the same room, opening
+              on a different floor. */}
+          <Button
+            variant="create"
+            icon={null}
+            onClick={() => setEditingProgramme(true)}
+          >
             Edit programme
           </Button>
         </div>
@@ -373,7 +556,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
               : "semesters"
           }
         />
-        <Figure label="Courses" value={row.courses} note="in the programme" />
+        <Figure label="Courses" value={courseCount} note="in the programme" />
         <Figure
           label="Credits"
           value={totals.credits}
@@ -393,8 +576,12 @@ export default function ProgramDetailPage({ programmeId, tab }) {
       <section className="overflow-hidden rounded-lg border border-line bg-surface">
         <Tabs
           tabs={[
-            { key: "curriculum", label: "Curriculum", count: row.courses },
-            { key: "history", label: "Version history" },
+            { key: "curriculum", label: "Curriculum", count: courseCount },
+            {
+              key: "history",
+              label: "Version history",
+              count: versions.length,
+            },
           ]}
           active={active}
           onChange={goTo}
@@ -412,52 +599,58 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                   title="Prerequisites"
                   courses={prereq.courses}
                   totals={prereq.totals}
-                  note="Taken before admission, and outside the advertised length — which is why this programme is three semesters inside a five-semester one."
+                  note="Taken before admission, and outside the advertised length — which is why this programme is three semesters inside a five-semester one. They are an admission requirement rather than a semester of teaching, so they are not edited here."
+                />
+              )}
+
+              {/* ── 🆕 THE BRIDGE — NUR 209, Betty 2026-09-15 ───────────
+                  "This course does not count in with the five semesters…
+                  it's really a pre-mobility or bridge course."
+
+                  Between the prerequisites and the numbered run, because that
+                  is literally where it falls: after what you arrive with,
+                  before what is counted. Dashed like the prerequisite block —
+                  the dash is this page's mark for "outside the numbering" —
+                  but its own block, because one is admission and the other is
+                  teaching.
+
+                  ⚠️ NO PENCIL. Editing it is the same question as editing the
+                  prerequisites, and it has the same different owner. */}
+              {bridge && (
+                <Block
+                  dashed
+                  eyebrow="Before the numbered semesters"
+                  title="Bridge — NUR 209"
+                  courses={bridge.courses}
+                  totals={bridge.totals}
+                  note="Required of Mobility and Transition students and taught here, but not one of the five semesters — so it carries no semester number. The two semesters below are the ADN programme's own fourth and fifth, which is the room these students sit in."
                 />
               )}
 
               {blocks.map((block) => (
-                <div key={block.semester} className="flex flex-col gap-shell">
-                  <Block
-                    /* Semester one is the one that opens — see the note on
-                       Block. Where a prerequisite block sits above it, that
-                       one opens instead: it is what comes first in the
-                       student's own order. */
-                    open={prereq ? false : block.semester === 1}
-                    eyebrow={`Semester ${block.semester} of ${row.length}`}
-                    title={`Semester ${block.semester}`}
-                    courses={block.courses}
-                    totals={block.totals}
-                    note={block.note}
-                  />
-
-                  {/* 🔑 THE EXIT POINT. Between two semesters, because that is
-                      literally where it is — a fork in the run, not a property
-                      of the semester above or below it. Drawn as a full-width
-                      band so the eye cannot read past it while scanning a
-                      column of near-identical tables. */}
-                  {exit && exit.afterSemester === block.semester && (
-                    <div className="rounded-lg bg-action-wash px-5 py-4 ring-1 ring-action-edge ring-inset">
-                      <p className="text-micro font-medium uppercase text-action">
-                        Exit point
-                      </p>
-                      <p className="mt-1.5 text-body font-medium text-ink">
-                        A student may stop here and leave as an LPN.
-                      </p>
-                      <p className="mt-1 max-w-[76ch] text-data text-ink-2">
-                        These {exit.afterSemester} semesters are the{" "}
-                        <span className="font-medium">whole {exit.programme}</span>{" "}
-                        programme, course for course —{" "}
-                        <span className="font-mono">{exit.credits}</span> of{" "}
-                        <span className="font-mono">{totals.credits}</span>{" "}
-                        credits. It is not a comparison; it is the same
-                        curriculum, which is why an embedded PN cohort sits in
-                        the same room as this one.
-                        {exit.note ? ` ${exit.note}` : ""}
-                      </p>
-                    </div>
-                  )}
-                </div>
+                <Block
+                  key={block.semester}
+                  /* Semester one is the one that opens — see the note on
+                     Block. Where a prerequisite block sits above it, that one
+                     opens instead: it is what comes first in the student's own
+                     order. */
+                  open={!prereq && !bridge && block.semester === row.firstSemester}
+                  /* "Semester 4 of 3" is what `of row.length` produced once
+                     Transition started numbering at four — the length is a
+                     DURATION (three terms, bridge included) and the number is
+                     ADN's. Two different things that only looked like one
+                     while both programmes started at 1. */
+                  eyebrow={
+                    row.firstSemester === 1
+                      ? `Semester ${block.semester} of ${row.length}`
+                      : `Semester ${block.semester} — the ADN programme's own`
+                  }
+                  title={`Semester ${block.semester}`}
+                  courses={block.courses}
+                  totals={block.totals}
+                  note={block.note}
+                  editHref={`#/setup/${row.id}/semester/${block.semester}`}
+                />
               ))}
 
               {/* The programme's own Total, in the same shape their document
@@ -475,34 +668,63 @@ export default function ProgramDetailPage({ programmeId, tab }) {
               </div>
             </div>
           ) : (
-            /* ── VERSION HISTORY ─────────────────────────────────────────
-               Empty, and saying why. #10 does the same for the two cohorts
-               with no term history: a state that explains itself beats a tab
-               that appears later and surprises somebody. */
-            <div className="flex flex-col items-center px-5 py-16 text-center">
-              <span
-                aria-hidden="true"
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface-sunk text-ink-faint"
-              >
-                <TermIcon size={22} />
-              </span>
-              <p className="mt-4 text-h3 text-ink">One version, since go-live</p>
-              <p className="mt-1.5 max-w-[56ch] text-sm text-ink-muted">
-                Nothing has edited this curriculum yet, so there is nothing to
-                compare. Once a semester&rsquo;s courses change, the version it
-                replaced is kept here — a cohort that graduated under the old
-                one has to stay measured against the old one, or its completion
-                rate is answered against a programme it never took.
+            /* ── 🗑️ THE EMPTY STATE IS GONE — 2026-09-15, Dinesh ──────────
+               A centred icon and "One version, since go-live" stood here
+               whenever a curriculum had never been edited. Dinesh asked why
+               the tab was empty at all, and the honest answer is that it
+               never was: "one version" is not zero. The programme HAS a
+               curriculum, that curriculum IS version 1, and drawing a
+               placeholder in front of a real row was the mistake.
+
+               So the list always renders, and a never-edited programme shows
+               its single version rather than a picture of not having one.
+               What the empty state was actually good at — explaining why the
+               replaced versions matter — was never an empty-state job; it is
+               the paragraph below, where it is true in both states. */
+            <div className="flex flex-col gap-shell p-5">
+              {/* FULL WIDTH — Dinesh, 2026-09-15. It was capped at 76ch, the
+                  measure this codebase uses for prose a reader settles into.
+                  This is not that: it is one sentence of context above a tree,
+                  read once on the way past, and a short line ending well short
+                  of the panel edge made the tab look like it began with a
+                  narrow column of body copy. Introductions take the width of
+                  what they introduce. */}
+              <p className="text-sm text-ink-muted">
+                Every version this curriculum has had, newest first. A cohort
+                that graduated under an earlier one stays measured against it —
+                its completion rate has to be answered against the programme it
+                actually took, not the one taught after they left.
               </p>
+
+              {/* ── AN `<ol>`, NOT A `<ul>` ──────────────────────────────────
+                  The order is the content. A screen reader announcing "list of
+                  three" for a curriculum's history says less than one
+                  announcing an ordered list, and the numbering a reader hears
+                  matches the version numbers they see.
+
+                  No `gap` here: the spacing between nodes is `pb-9` INSIDE
+                  each one, so the connector has something to span. A flex gap
+                  would put dead air between the line segments and break the
+                  tree into dashes. */}
+              <ol className="flex flex-col">
+                {[...versions].reverse().map((v, i, all) => (
+                  <Version
+                    key={v.n}
+                    version={v}
+                    current={i === 0}
+                    last={i === all.length - 1}
+                  />
+                ))}
+              </ol>
             </div>
           )}
         </TabPanel>
       </section>
 
       <ProgramFormDialog
-        open={editing}
+        open={editingProgramme}
         programmeId={row.id}
-        onClose={() => setEditing(false)}
+        onClose={() => setEditingProgramme(false)}
       />
     </div>
   );

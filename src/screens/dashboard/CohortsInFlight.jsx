@@ -1,5 +1,6 @@
 import Panel from "../../components/ui/Panel";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
+import { currentSemester } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 import { COHORTS_IN_FLIGHT } from "./demoData";
 
@@ -110,7 +111,7 @@ export default function CohortsInFlight() {
             by forcing every column to one width. */}
         <table className="w-full min-w-[720px] border-collapse">
           <thead>
-            <tr className="border-b border-line-soft">
+            <tr className="border-b border-line bg-surface-sunk">
               {COLUMNS.map((column) => (
                 <th
                   key={column.key}
@@ -180,7 +181,11 @@ export default function CohortsInFlight() {
                 </td>
 
                 <td className={[CELL, "whitespace-nowrap"].join(" ")}>
-                  <SemesterTrack semester={cohort.semester} of={cohort.of} />
+                  <SemesterTrack
+                semester={cohort.semester}
+                of={cohort.of}
+                shown={currentSemester(cohort)}
+              />
                 </td>
 
                 <td className={[CELL, "whitespace-nowrap text-center font-mono text-body text-ink"].join(" ")}>

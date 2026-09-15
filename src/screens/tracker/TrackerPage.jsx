@@ -251,7 +251,11 @@ function CohortStrip({
           className="inline-flex h-11 items-center rounded-field border border-line p-1"
         >
           {[
-            ["flight", "In flight"],
+            /* 🔴 Read "In flight" until 2026-09-15 — the second miss from the
+                pass on Betty's point 1. A segmented control at the top of the
+                Tracker, so she would have seen the old word on the screen the
+                feedback was written about. */
+            ["flight", "In progress"],
             ["graduated", "Graduated"],
           ].map(([key, label]) => (
             <button

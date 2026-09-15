@@ -173,6 +173,84 @@ export const PlusIcon = (p) => (
   </Icon>
 );
 
+/* Deactivate, at #56. A circle with a bar through it — the one glyph nobody
+   misreads as anything but "no entry".
+
+   ⚠️ NOT A BIN, and the difference is the whole of screen #56. Deleting a user
+   would orphan two years of grade changes that name them; deactivating takes
+   the sign-in away and leaves the person on every record they touched. A bin
+   here would promise a thing the product must never do.
+
+   Reactivating uses CheckCircleIcon rather than a mirrored version of this —
+   an "un-ban" glyph does not exist, and a tick is what the row is going back
+   to. */
+export const BanIcon = (p) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="6.5" />
+    <path d="M5.4 5.4 14.6 14.6" />
+  </Icon>
+);
+
+/* View, at #49's action column. An eye, drawn as two arcs rather than an
+   ellipse with a circle in it — at 16px a filled-looking lens turns to a blob,
+   and the pair of arcs keeps the same open-stroke weight as every other glyph
+   in this family.
+
+   ⚠️ IT OPENS A READ-ONLY DIALOG, not a page. There is no site detail screen
+   and there should not be: a site is four facts, three of which are already on
+   the row it was clicked from. What the eye is for is the fourth — reading the
+   record without being in a form that could change it. */
+export const EyeIcon = (p) => (
+  <Icon {...p}>
+    <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" />
+    <circle cx="10" cy="10" r="2.25" />
+  </Icon>
+);
+
+/* Delete, at #49's action column. A bin: lid, body, and the two lines that
+   stop it reading as a plain bucket at 16px.
+
+   ⚠️ IT IS NOT ALWAYS AVAILABLE, and #49 is careful about that rather than
+   hiding it — a site with students on its roster cannot be removed, and the
+   dialog says why. An absent control sends somebody hunting; a present one
+   that explains itself answers the question once. */
+export const TrashIcon = (p) => (
+  <Icon {...p}>
+    <path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5" />
+    <path d="M5 5.5 5.7 16a1 1 0 0 0 1 .9h6.6a1 1 0 0 0 1-.9L15 5.5" />
+    <path d="M8.5 8.5v5M11.5 8.5v5" />
+  </Icon>
+);
+
+/* Edit, at #46. A pencil on the same 20px grid — body, nib and the ferrule
+   line that stops it reading as a plain diagonal at 16px.
+
+   ⚠️ A PENCIL RATHER THAN A GEAR OR A SLIDER, because it opens a screen where
+   you change WHAT IS WRITTEN DOWN. The rail's Setup glyph is sliders and says
+   "configuration"; this says "rewrite this semester", which is a different
+   promise and a much narrower one. */
+export const EditIcon = (p) => (
+  <Icon {...p}>
+    <path d="M4.5 15.5v-3L13 4a1.77 1.77 0 0 1 2.5 2.5L7 15.5H4.5Z" />
+    <path d="M11.5 5.5 14.5 8.5" />
+  </Icon>
+);
+
+/* Remove, at #46. A bare cross on the same grid as PlusIcon — arms from 5.5
+   to 14.5 rather than 4.5 to 15.5, because a diagonal reads optically longer
+   than an orthogonal stroke of the same length and would otherwise sit larger
+   than the plus it undoes.
+
+   ⚠️ NOT A DELETE. It takes a course out of ONE SEMESTER; the course stays in
+   the catalogue and may still be taught by three other programmes. A bin
+   would promise something #46 deliberately does not do, and #48's note says
+   why deletion is nobody's job yet. */
+export const XIcon = (p) => (
+  <Icon {...p}>
+    <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" />
+  </Icon>
+);
+
 export const UserIcon = (p) => (
   <Icon {...p}>
     <circle cx="10" cy="7" r="3" />

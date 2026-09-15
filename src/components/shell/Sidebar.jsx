@@ -79,74 +79,127 @@ function Tooltip({ children }) {
   );
 }
 
-function NavRow({ item, active, collapsed, open, onToggleOpen }) {
+/* ── 🔑 THREE PLATES, NOT TWO — 2026-09-15, Dinesh ───────────────────────
+   The rail had one active look — the white plate — and it sat on the PARENT
+   even when the page was one of its children. So on `#/setup/courses` the
+   rail's brightest object was Setup, and Course catalogue, the row that
+   actually was the page, wore a dim wash underneath it. The eye went to the
+   section and the answer was in the submenu.
+
+   Dinesh's call, and it is the right one: the white plate belongs to WHATEVER
+   ROW IS THE PAGE, parent or child, and a parent whose child is the page
+   steps down to a light wash meaning "the section you are in".
+
+     white   this row IS the page                bg-surface, azure ink
+     light   the page is one of its children     white/15, white ink
+     none    neither                              azure-100 ink
+
+   That makes one active language instead of two competing ones, and it reads
+   correctly at a glance: brightest = where you are, lit = where that sits.
+
+   ⚠️ COLLAPSED IS ALWAYS WHITE. The children are not rendered in the 68px
+   rail, so a light plate there would be a downgrade pointing at nothing — the
+   parent is the only mark available and it has to carry the full weight. */
+const PLATE = {
+  /* WAS the page ground (a literal punch-through: the plate was the same
+     value as the page beyond the rail). Pure WHITE since 2026-09-04.
+
+     It is no longer a punch-through but a LIFT, and that is the better read:
+     white is a step brighter than the ground, so the active item sits above
+     the page rather than continuing it — which is what an active state should
+     do. Measured on the rail's lit top: white 7.95:1 against the ground
+     plate's 7.41. The azure label on it holds 6.69. */
+  white: "bg-surface text-action",
+  /* A step above the inactive hover (white/10) so that resting here never
+     reads as "my cursor is on this row", and below the white plate by a long
+     way so the two are never confused. */
+  light: "bg-white/15 text-slate-0 hover:bg-white/20",
+  none: "text-azure-100 hover:bg-white/10 hover:text-slate-0",
+};
+
+function NavRow({ item, plate, collapsed, open, onToggleOpen }) {
   const Icon = item.icon;
-  const hasChildren = Boolean(item.children);
   const subId = `${item.id}-submenu`;
 
-  return (
-    /* The chevron is a SIBLING of the link, not a child of it. A button inside
-       an anchor is invalid HTML and behaves unpredictably; positioning it
-       absolutely over the row keeps both controls real and independent —
-       clicking the row navigates, clicking the chevron only folds. */
-    <div className="relative">
-      <a
-        href={item.href}
-        aria-current={active ? "page" : undefined}
-        className={[
-          "group relative flex h-9 items-center rounded-md",
-          "transition-colors duration-quick ease-out-soft",
-          collapsed ? "w-9 justify-center" : "gap-2.5 px-2.5",
-          !collapsed && hasChildren ? "pr-8" : "",
-          active
-            ? /* WAS the page ground (a literal punch-through: the plate was
-                 the same value as the page beyond the rail). Pure WHITE since
-                 2026-09-04, Dinesh's call.
+  /* ── 🔑 THE WHOLE ROW FOLDS, NOT A 24px CHEVRON — 2026-09-15, Dinesh ──
+     The chevron used to be the only target, sitting as an absolutely
+     positioned sibling over an anchor that navigated. Two controls in one
+     row, one of them a quarter of an inch wide, and no way to tell by
+     looking which half of the row did which.
 
-                 It is no longer a punch-through but a LIFT, and that is the
-                 better read: white is a step brighter than the ground, so the
-                 active item sits above the page rather than continuing it —
-                 which is what an active state should do. Measured on the
-                 rail's lit top: white 7.95:1 against the ground plate's 7.41.
-                 The azure label on it holds 6.69. */
-              "bg-surface text-action"
-            : "text-azure-100 hover:bg-white/10 hover:text-slate-0",
-        ].join(" ")}
+     Now a parent with children is ONE BUTTON and the whole row folds it.
+     What that gives up is the parent's own link — and it gives up nothing,
+     because every parent in `NAV` has a first child pointing at the same
+     href: Setup → Programs `#/setup`, Reports → Analytics `#/reports`,
+     Administration → Users & Access `#/admin`. The destination did not
+     disappear, it just stopped being reachable two ways from one row.
+
+     It also fixes the markup. A `<button>` absolutely positioned on top of an
+     `<a>` was two overlapping hit areas that a screen reader read as two
+     controls with nearly the same name; one button with `aria-expanded` says
+     exactly one true thing.
+
+     ⚠️ COLLAPSED STAYS A LINK. There is no submenu to fold in the 68px rail,
+     so folding is not an action there — the row navigates, as it always did. */
+  const foldable = Boolean(item.children) && !collapsed;
+
+  const rowClass = [
+    "group relative flex h-9 items-center rounded-md",
+    "transition-colors duration-quick ease-out-soft",
+    /* Tailwind v4 resets `<button>` to `cursor: default`, so every row in
+       this rail states it rather than relying on the element. */
+    "cursor-pointer",
+    /* ⚠️ THE WIDTH IS SET IN ONE PLACE, both arms of the ternary. `w-full` in
+       the shared part and `w-9` here would put two width utilities of equal
+       specificity on the same element, and which one won would be decided by
+       their order in the generated stylesheet rather than by this file —
+       correct today, silently reversible by an unrelated edit.
+       `w-full` is needed at all because a `<button>` shrink-wraps where the
+       old `<a>` was a block-level flex row and filled the rail by itself. */
+    collapsed ? "w-9 justify-center" : "w-full gap-2.5 px-2.5",
+    PLATE[plate],
+  ].join(" ");
+
+  const chevron = (
+    <ChevronDownIcon
+      size={14}
+      /* No colour of its own any more. Inside the button it inherits whichever
+         of the three plates is in force, which is one fewer thing to keep in
+         step — the old sibling carried its own two-way colour rule and would
+         have needed a third for the light plate. */
+      className={[
+        "shrink-0 opacity-70 transition-transform duration-quick ease-out-soft",
+        open ? "rotate-180" : "",
+      ].join(" ")}
+    />
+  );
+
+  if (foldable) {
+    return (
+      <button
+        type="button"
+        onClick={onToggleOpen}
+        aria-expanded={open}
+        aria-controls={open ? subId : undefined}
+        className={rowClass}
       >
         <Icon size={18} />
+        <span className="min-w-0 flex-1 truncate text-left text-label">
+          {item.label}
+        </span>
+        {chevron}
+      </button>
+    );
+  }
 
-        {!collapsed && (
-          <span className="min-w-0 flex-1 truncate text-label">{item.label}</span>
-        )}
-
-        {collapsed && <Tooltip>{item.label}</Tooltip>}
-      </a>
-
-      {!collapsed && hasChildren && (
-        <button
-          type="button"
-          onClick={onToggleOpen}
-          aria-expanded={open}
-          aria-controls={open ? subId : undefined}
-          aria-label={`${open ? "Collapse" : "Expand"} ${item.label} submenu`}
-          className={[
-            "absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center",
-            "rounded transition-colors duration-quick ease-out-soft",
-            active
-              ? "text-action hover:bg-slate-200"
-              : "text-azure-200 hover:bg-white/15 hover:text-slate-0",
-          ].join(" ")}
-        >
-          <ChevronDownIcon
-            size={14}
-            className={[
-              "transition-transform duration-quick ease-out-soft",
-              open ? "rotate-180" : "",
-            ].join(" ")}
-          />
-        </button>
+  return (
+    <a href={item.href} aria-current={plate === "white" ? "page" : undefined} className={rowClass}>
+      <Icon size={18} />
+      {!collapsed && (
+        <span className="min-w-0 flex-1 truncate text-label">{item.label}</span>
       )}
-    </div>
+      {collapsed && <Tooltip>{item.label}</Tooltip>}
+    </a>
   );
 }
 
@@ -231,6 +284,15 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
           const active = item.id === activeId;
           const open = openIds.includes(item.id);
 
+          /* Which of the three plates this row wears — see PLATE above.
+             `collapsed` forces white, because the child that would justify
+             stepping down is not on screen in the 68px rail. */
+          const onChild =
+            active && !collapsed
+              ? Boolean(item.children?.some((c) => c.id === activeChildId))
+              : false;
+          const plate = active ? (onChild ? "light" : "white") : "none";
+
           return (
             <div key={item.id} className="contents">
               {item.section && (
@@ -244,7 +306,7 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
               <div className="py-1.5">
                 <NavRow
                   item={item}
-                  active={active}
+                  plate={plate}
                   collapsed={collapsed}
                   open={open}
                   onToggleOpen={() => toggleOpen(item.id)}
@@ -266,10 +328,16 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
                           href={child.href}
                           aria-current={on ? "page" : undefined}
                           className={[
-                            "block truncate rounded-md px-2.5 py-1.5 text-label",
+                            "block cursor-pointer truncate rounded-md px-2.5 py-1.5 text-label",
                             "transition-colors duration-instant ease-out-soft",
+                            /* 🔑 THE WHITE PLATE, the same one the parent
+                               wears when the parent IS the page. It was
+                               `bg-white/12` — a wash that lost to the parent's
+                               white plate directly above it, so the brightest
+                               thing in the rail was never the page. One active
+                               look, on whichever row is current. */
                             on
-                              ? "bg-white/12 text-slate-0"
+                              ? "bg-surface text-action"
                               : "text-azure-200 hover:bg-white/8 hover:text-slate-0",
                           ].join(" ")}
                         >

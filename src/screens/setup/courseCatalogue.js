@@ -2,6 +2,7 @@ import {
   COURSES,
   CURRICULUM,
   TRANSITION_PREREQ,
+  TRANSITION_BRIDGE,
   isNursing,
   weeklyHours,
 } from "../students/courses";
@@ -36,10 +37,10 @@ import { courseSortKey } from "../../components/course/CourseIdentity";
    inside a length they are not part of. */
 const PROGRAMME_LABEL = { RN: "RN", PN: "PN", Transition: "TR" };
 
-export function usedIn(code) {
+export function usedIn(code, curriculum = CURRICULUM) {
   const out = [];
 
-  for (const [programme, semesters] of Object.entries(CURRICULUM)) {
+  for (const [programme, semesters] of Object.entries(curriculum)) {
     semesters.forEach((codes, i) => {
       if (codes.includes(code)) {
         out.push({
@@ -53,6 +54,22 @@ export function usedIn(code) {
 
   if (TRANSITION_PREREQ.includes(code)) {
     out.push({ key: "TR-pre", programme: "TR", semester: "pre" });
+  }
+
+  /* 🔴 ADDED 2026-09-15, AND IT WAS A REAL DEFECT FOR ABOUT TEN MINUTES.
+     NUR 209 left `CURRICULUM.Transition` that afternoon — Betty's answer put
+     it outside the numbered semesters — and this function only looked at the
+     curriculum and the prerequisites. So the one course the college teaches
+     specifically to bridge students came back "used in nothing", and #47 drew
+     it as an ORPHAN: a course taught by nobody, on the screen whose whole
+     purpose is to make orphans visible.
+
+     Caught by a check written for the old model, which failed for the right
+     reason on the wrong assertion. The lesson is the one the header already
+     states: "Used in" has to read every place a course can be REQUIRED, and
+     the bridge is now one of them. */
+  if (TRANSITION_BRIDGE.includes(code)) {
+    out.push({ key: "TR-bridge", programme: "TR", semester: "bridge" });
   }
 
   return out;

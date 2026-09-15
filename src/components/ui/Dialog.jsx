@@ -148,6 +148,26 @@ export default function Dialog({
           "relative w-full overflow-hidden rounded-lg border border-line bg-surface",
           size === "lg" ? "max-w-2xl" : "max-w-md",
           "shadow-overlay focus-visible:outline-none",
+          /* ── 🔴 THE PANEL COULD GROW PAST THE WINDOW — fixed 2026-09-15 ──
+             Dinesh, on #50: "this popup takes full screen height so half
+             section is cut."
+
+             There was no height limit at all, so a dialog taller than the
+             viewport simply ran off both ends of it — and because the wrapper
+             CENTRES the panel, it was cut at the top and the bottom at once.
+             The title went one way and the buttons the other, which is the
+             worst possible failure for a modal: the reader loses both what
+             they are being asked and every way of answering.
+
+             ⚠️ FIXED ON THE COMPONENT, not on #50. Trimming that one form
+             would have left the same cliff for the next dialog to walk off,
+             and #46's save confirmation is already a long one on a laptop.
+
+             A column, so the HEADER AND FOOTER STAY PUT and only the body
+             scrolls — a dialog that scrolls its own buttons out of reach has
+             the same problem in a politer form. The 2.5rem is the wrapper's
+             own `p-5`, top and bottom. */
+          "flex max-h-[calc(100vh-2.5rem)] flex-col",
         ].join(" ")}
       >
         {showClose && (
@@ -181,7 +201,7 @@ export default function Dialog({
 
             Applies to every dialog in the app rather than to this one, which
             is the point of the component. */}
-        <div className="border-b border-line bg-surface-sunk px-6 pb-5 pt-6">
+        <div className="shrink-0 border-b border-line bg-surface-sunk px-6 pb-5 pt-6">
           {Glyph && (
             <span
               aria-hidden="true"
@@ -206,7 +226,15 @@ export default function Dialog({
 
         {/* The body keeps the white. A dialog with no children is all header
             and footer, and must not leave an empty band between them. */}
-        {children && <div className="px-6 py-5">{children}</div>}
+        {/* `min-h-0` is what actually lets this shrink. A flex child defaults
+            to `min-height: auto`, which refuses to go below its content — so
+            without it the panel would grow straight past its own `max-h` and
+            the overflow would never engage. */}
+        {children && (
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+            {children}
+          </div>
+        )}
 
         {/* RIGHT-ALIGNED, PRIMARY LAST. The earlier note here argued the
             opposite — primary first, "the first thing the hand reaches" — and
@@ -215,7 +243,7 @@ export default function Dialog({
             finishes on, so the primary has to be there or the emphasis sits on
             Cancel. Changed on Dinesh's call, 2026-09-08. */}
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-surface-sunk px-6 py-4">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-surface-sunk px-6 py-4">
             {footer}
           </div>
         )}

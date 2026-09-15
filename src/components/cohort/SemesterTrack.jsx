@@ -23,7 +23,28 @@
    half the rows on #9.
    ========================================================================= */
 
-export default function SemesterTrack({ semester, of, className = "" }) {
+export default function SemesterTrack({ semester, of, shown, className = "" }) {
+  /* ── 🔴 THE PIPS AND THE WORDS ANSWER DIFFERENT QUESTIONS — 2026-09-15 ──
+     Betty's point 7 was about this label: "0527 transition would advance to
+     semester four", and it read "2 of 3".
+
+     The PIPS are how far through the run a cohort is — three terms, second
+     one lit — and that is still exactly right for every programme. The WORDS
+     were the same two numbers written out, which was fine only while every
+     programme's numbering started at one. Transition's no longer does: its
+     second term is semester FOUR, because a Mobility student sits in the ADN
+     classroom for NUR 211.
+
+     `shown` is that number, or `null` while the cohort is still on the bridge.
+     Left out, the label behaves exactly as it always did — which is what the
+     other three programmes want. */
+  const label =
+    shown === undefined
+      ? `${semester} of ${of}`
+      : shown === null
+        ? "Bridge"
+        : `Semester ${shown}`;
+
   return (
     <span className={["inline-flex items-center gap-2.5", className].join(" ")}>
       {/* Decorative: the fraction beside it carries the same fact in words,
@@ -41,7 +62,7 @@ export default function SemesterTrack({ semester, of, className = "" }) {
       </span>
 
       <span className="whitespace-nowrap font-mono text-data text-ink-2">
-        {semester} of {of}
+        {label}
       </span>
     </span>
   );

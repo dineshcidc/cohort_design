@@ -84,7 +84,11 @@ function writeSaved(value) {
    Two letters, first and last word — "Betty Wilson" → BW, "Anita" → A, and a
    middle name is ignored rather than producing three letters in a 28px
    circle. */
-function initialsFor(name) {
+/* 🆕 EXPORTED 2026-09-15, when #53 Users & Access became the screen this
+   note predicted. The initials had no renderer for four days; now four of
+   them sit down the left edge of that table, and they are derived in ONE
+   place rather than a second copy living in `users.js`. */
+export function initialsFor(name) {
   const words = String(name ?? "").trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return "";
   const first = words[0][0];

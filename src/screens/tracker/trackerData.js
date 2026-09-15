@@ -4,6 +4,8 @@ import { sortKey } from "../../components/cohort/StudentIdentity";
 import {
   COURSES,
   TRANSITION_PREREQ,
+  TRANSITION_BRIDGE,
+  firstSemester,
   semestersFor,
   gradeRecord,
   isNursing,
@@ -137,12 +139,25 @@ export function columnsFor(cohort) {
   const semesters = semestersFor(program);
   if (!semesters) return [];
 
-  const blocks =
-    program === "Transition" ? [TRANSITION_PREREQ, ...semesters] : semesters;
-  const offset = program === "Transition" ? 0 : 1;
+  /* ── 🆕 TWO PREFIX BLOCKS FOR TRANSITION, NOT ONE — 2026-09-15 ─────────
+     Betty answered the NUR 209 question: "This course does not count in with
+     the five semesters… it's really a pre-mobility or bridge course." It used
+     to be this grid's first NUMBERED semester; now it sits in front of the
+     numbering with the prerequisites, and the numbered columns that follow
+     carry ADN's own four and five.
+
+     ⚠️ THE TWO PREFIXES ARE NOT THE SAME THING and the grid says so —
+     `prereq` marks courses brought in from elsewhere, `bridge` marks the one
+     this college teaches before the run starts. Both sit outside the banners'
+     numbering; only one of them has a grade anybody here recorded. */
+  const prefix =
+    program === "Transition" ? [TRANSITION_PREREQ, TRANSITION_BRIDGE] : [];
+  const blocks = [...prefix, ...semesters];
+  const first = firstSemester(program);
 
   const out = [];
   blocks.forEach((codes, i) => {
+    const before = i < prefix.length;
     codes.forEach((code, j) => {
       out.push({
         code,
@@ -150,14 +165,43 @@ export function columnsFor(cohort) {
         credits: COURSES[code]?.credits ?? 0,
         nursing: isNursing(code),
         passMark: isNursing(code) ? PASS_MARK.nursing : PASS_MARK.academic,
-        semester: i + offset,
-        prereq: program === "Transition" && i === 0,
+        /* Prefix blocks keep a negative-free unique key so the banner grouping
+           below can still tell them apart; numbered blocks carry the number
+           the college actually uses. */
+        semester: before ? -(prefix.length - i) : first + (i - prefix.length),
+        prereq: before && i === 0,
+        bridge: before && i === 1,
         first: j === 0,
         last: j === codes.length - 1,
       });
     });
   });
   return out;
+}
+
+/* ── 🔴 WHICH NUMBERED SEMESTER A COHORT IS IN — 2026-09-15 ─────────────
+   `cohort.semester` is its POSITION IN THE RUN — "term 2 of 3" — and until
+   today that happened to equal the semester number for every programme,
+   because every programme started at one. Transition no longer does: Betty's
+   answer put NUR 209 outside the numbering, so a cohort in its second term is
+   in semester FOUR.
+
+   ⚠️ The grid compares this against a column's `semester` to decide which
+   block is "now". Left as `cohort.semester` it would have gone looking for a
+   Transition semester 2 that no longer exists, and the current-term highlight
+   would simply have stopped appearing — a silent failure on the one screen
+   that exists to show where a cohort is.
+
+   `null` means the cohort is still on the bridge, which is a real answer and
+   not a missing one. */
+export function currentSemester(cohort) {
+  if (!cohort) return null;
+  const program = curriculumProgram(cohort);
+  /* Terms spent before the numbering starts. One for Transition — the bridge;
+     the six prerequisites are not a term, they arrive with the student. */
+  const before = program === "Transition" ? 1 : 0;
+  const at = (cohort.semester ?? 0) - before;
+  return at < 1 ? null : firstSemester(program) + (at - 1);
 }
 
 /* The semester banners, derived from the same array so a banner can never span
@@ -168,7 +212,13 @@ export function semesterGroups(cohort) {
   for (const c of cols) {
     const at = out[out.length - 1];
     if (at && at.semester === c.semester) at.span += 1;
-    else out.push({ semester: c.semester, span: 1, prereq: c.prereq });
+    else
+      out.push({
+        semester: c.semester,
+        span: 1,
+        prereq: c.prereq,
+        bridge: c.bridge,
+      });
   }
   return out;
 }

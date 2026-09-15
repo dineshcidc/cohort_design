@@ -1,5 +1,6 @@
 import CohortIdentity, { fullName } from "../../components/cohort/CohortIdentity";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
+import { currentSemester } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 
 /* ============================================================================
@@ -111,7 +112,7 @@ export default function CohortsTable({ cohorts, status }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px] border-collapse">
           <thead>
-            <tr className="border-b border-line-soft">
+            <tr className="border-b border-line bg-surface-sunk">
               <th scope="col" className={[HEAD, "text-left"].join(" ")}>
                 Cohort
               </th>
@@ -205,7 +206,11 @@ export default function CohortsTable({ cohorts, status }) {
                        cohort is still moving. */
                     <span className="text-sm text-ink-muted">Complete</span>
                   ) : (
-                    <SemesterTrack semester={cohort.semester} of={cohort.of} />
+                    <SemesterTrack
+                semester={cohort.semester}
+                of={cohort.of}
+                shown={currentSemester(cohort)}
+              />
                   )}
                 </td>
 

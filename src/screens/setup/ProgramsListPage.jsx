@@ -1,9 +1,8 @@
 import { useState } from "react";
-import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import { ChevronRightIcon } from "../../components/icons";
 import ProgramFormDialog from "./ProgramFormDialog";
-import { programmeRows, sameCurriculum, programmeName } from "./programmes";
+import { programmeRows, programmeName } from "./programmes";
 
 /* ============================================================================
    SCREEN #43 — PROGRAMS LIST
@@ -40,12 +39,16 @@ import { programmeRows, sameCurriculum, programmeName } from "./programmes";
    Five rows. #47 has fifteen and skips sorting for the same reason; a control
    that narrows five rows is a control that costs more attention than it saves.
 
-   ── AND IT CARRIES THE ONE FINDING NOTHING ELSE COULD ───────────────────
+   ── 🗑️ IT CARRIED A FINDING, AND IT NO LONGER DOES ──────────────────────
    Two rows resolve to the same curriculum and the same length — ADN Mobility
-   and Transition. Q2 says they are the same thing under two names. #9 has
-   been listing both for weeks and could not show it, because a cohort list
-   shows cohorts. This is the screen where a programme is the row, so this is
-   the screen where it becomes visible. See `programmes.js`.
+   and Transition — and a warn Alert under the table said so. Removed
+   2026-09-15 on Dinesh's call, with the reasoning at the foot of the render.
+
+   In short: Q2 answered it ("Transition and Mobility are the same thing"), so
+   what is left is a data cleanup rather than a standing feature, and a
+   permanent warning under a working table tells every reader on every visit
+   that the screen is unhealthy. The argument is kept in `programmes.js`,
+   which is where it was always really written down.
    ========================================================================= */
 
 const HEAD =
@@ -77,10 +80,33 @@ function SemesterStrip({ row }) {
         </>
       )}
 
+      {/* 🆕 THE BRIDGE — NUR 209, Betty 2026-09-15 ────────────────────────
+          "This course does not count in with the five semesters… it's really
+          a pre-mobility or bridge course." So it is drawn the way the
+          prerequisites are — rounded, dashed, outside the numbered run — and
+          in its own chip rather than inside theirs, because one is what a
+          student arrives with and the other is what this college teaches
+          them first. */}
+      {row.bridge > 0 && (
+        <>
+          <span
+            title={`${row.bridgeCodes.join(", ")} — the bridge course, ${row.bridgeCredits} credits, outside the numbered semesters`}
+            className="inline-flex h-7 items-center rounded-full border border-dashed border-line-strong px-2.5 font-mono text-micro text-ink-muted"
+          >
+            {row.bridgeCodes.join(" ")}
+          </span>
+          <span aria-hidden="true" className="px-0.5 text-ink-faint">
+            ·
+          </span>
+        </>
+      )}
+
       {row.semesters.map((count, i) => (
         <span
           key={i}
-          title={`Semester ${i + 1} — ${count} courses`}
+          /* The number the college uses, not this array's index — Transition
+             starts at four. */
+          title={`Semester ${row.firstSemester + i} — ${count} courses`}
           className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-action-wash font-mono text-sm tabular-nums text-action ring-1 ring-action-edge ring-inset"
         >
           {count}
@@ -105,8 +131,6 @@ function Figure({ value, muted = false }) {
 
 export default function ProgramsListPage() {
   const rows = programmeRows();
-  const duplicates = sameCurriculum(rows);
-
   /* null closed, "" a new programme, an id an existing one — the same single
      piece of state #47 uses for its own two doors into a form. */
   const [editing, setEditing] = useState(null);
@@ -136,7 +160,7 @@ export default function ProgramsListPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-line">
+              <tr className="border-b border-line bg-surface-sunk">
                 <th scope="col" className={HEAD}>
                   Programme
                 </th>
@@ -149,8 +173,13 @@ export default function ProgramsListPage() {
                 <th scope="col" className={[HEAD, "text-right"].join(" ")}>
                   Credits
                 </th>
+                {/* 🔴 "In flight" until 2026-09-15 — a MISS from the
+                     2026-09-12 pass on Betty's point 1, which changed
+                     seventeen places and not this one. It is a table header on
+                     the screen that names what the college teaches, so it is
+                     about as visible as the phrase gets. */}
                 <th scope="col" className={[HEAD, "text-right"].join(" ")}>
-                  In flight
+                  In progress
                 </th>
                 <th scope="col" className={[HEAD, "text-right"].join(" ")}>
                   Students
@@ -238,32 +267,30 @@ export default function ProgramsListPage() {
         </div>
       </section>
 
-      {/* ── THE FINDING ────────────────────────────────────────────────────
-          Below the table rather than as a banner above it: it is a question
-          about the data, not a problem with the screen, and putting it first
-          would make a working list look broken. */}
-      {duplicates.map((group) => (
-        <Alert
-          key={group.map((r) => r.id).join("-")}
-          tone="warn"
-          live={false}
-          title={`${group.map(programmeName).join(" and ")} are the same programme`}
-        >
-          Same length, same curriculum, same fourteen-column grid — and Client
-          Q2 says so directly: &ldquo;Transition and Mobility are the same
-          thing, the terms are used interchangeably.&rdquo; The college records
-          it under both names, so the product does too. Worth settling which
-          name wins before the ACEN report has to pick one.
-        </Alert>
-      ))}
+      {/* ── 🗑️ TWO BLOCKS STOOD HERE, AND BOTH ARE GONE — 2026-09-15 ───────
+          Dinesh: "table below i see unwanted one info card and subtext — ui la
+          idhellam need aa? if no need kindly remove."
 
-      <p className="text-data text-ink-muted">
-        PN is ADN&rsquo;s first three semesters, course for course — which is
-        what <span className="text-ink-2">Embedded</span> means, and why an
-        embedded PN cohort sits in the same room as the ADN one.{" "}
-        <span className="text-ink-2">Stand-Alone</span> teaches the same three
-        semesters as its own cohort.
-      </p>
+          They were a warn `Alert` naming Transition and Mobility as one
+          programme under two names, and a paragraph explaining what Embedded
+          means. Both were TRUE, and neither was this screen's job:
+
+            · the Alert asked a question that has already been answered.
+              Client Q2 — "Transition and Mobility are the same thing, the
+              terms are used interchangeably" — is in `CLIENT-ANSWERS.md`, and
+              what remains is a data cleanup, not a standing product feature.
+              A permanent warning under a working table says the screen is
+              unhealthy every single time it is opened.
+
+            · the paragraph taught the reader the PN/ADN relationship, and #44
+              already shows it where it is actually legible — the courses are
+              on the page, side by side, in the semester tables.
+
+          The ARGUMENT survives where arguments belong. `programmes.js` carries
+          the whole finding in its header ("🔴 AND FIVE ROWS CARRY FOUR
+          PROGRAMMES"), which is why `sameCurriculum()` went with the Alert
+          rather than being left exported with no caller — the same route
+          `StatusLegend.jsx` and `Drawer.jsx` took. */}
 
       <ProgramFormDialog
         open={editing !== null}

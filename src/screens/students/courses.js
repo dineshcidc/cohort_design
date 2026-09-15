@@ -94,13 +94,55 @@ export const weeklyHours = (course) =>
    which is what "Embedded" means and why a PN-Embedded cohort sits in the same
    room as the ADN cohort. 45 credits = 14 + 18 + 13. The arithmetic closes.
 
-   ⚠️ TRANSITION IS MODELLED AS THREE SEMESTERS HERE, and the client's document
-   counts it as two. Both are right and Q12 already said so — "the length
-   depends on the individual student": route A takes NUR 209 (three terms of
-   attendance), route B is an LPN who skips it. `terms.js` hard-codes 3, which
-   is route A, and COURSES.md §3.4 records that as an open correction. The
-   academic courses Mobility students bring with them are `TRANSITION_PREREQ`
-   rather than a semester, because that is where their document puts them. */
+   ── 🔴 NUR 209 IS NOT A SEMESTER — Betty, 2026-09-15 ────────────────────
+   🔑 The answer to the question that had been blocking since 2026-09-12. We
+   asked whether the term a student spends on NUR 209 is semester three, or
+   whether it has its own name with the numbering starting at four. Her reply,
+   in full on the point:
+
+     "This course does not count in with the five semesters, but is required
+      for certain students. I'm not sure what to call this term. On the
+      spreadsheet, it was recorded as TRANS. Could we list it as 209. I'm not
+      sure how semester 00 would work. It's really a pre-mobility or bridge
+      course. I'm open to suggestions."
+
+   So it is OUTSIDE the numbered run, and the two semesters after it are ADN's
+   own fourth and fifth — which is what `FIRST_SEMESTER` below encodes.
+
+   ⚠️ WHAT DID NOT CHANGE: the LENGTH. A route-A student still attends three
+   terms — the bridge, then four, then five — so `terms.js` still says 3 and
+   every cohort code, graduation term and on-time judgement derived from it is
+   untouched. Betty answered a question about NUMBERING, and reading it as a
+   question about duration would have moved figures she did not ask about.
+
+   ── AND THE NAME IS STILL OPEN ──────────────────────────────────────────
+   She offered TRANS (her spreadsheet's word), "209", and "semester 00", and
+   asked for suggestions. The product calls it `Bridge`:
+
+     "209"        is the COURSE number. #8's grid already has a column headed
+                  NUR 209; a term with the same name is one word meaning two
+                  things on one screen
+     "TRANS"      is her own word and the closest call — but "Transition" is
+                  already a programme name, and Q2 already has it colliding
+                  with Mobility. A third use would not survive #43
+     "semester 00" numbers a thing whose whole answer is that it is not
+                  numbered. She doubted it herself
+     "Bridge"     her own phrase — "it's really a pre-mobility or bridge
+                  course" — and the one candidate no other part of the product
+                  has claimed
+
+   🔴 SUGGESTED, NOT SETTLED. If she prefers TRANS the change is this constant
+   and the labels that read it. */
+export const TRANSITION_BRIDGE = ["NUR 209"];
+
+/* Which semester number the FIRST entry of `CURRICULUM[key]` carries. One for
+   everything except Transition, whose two semesters are ADN's fourth and
+   fifth — a Mobility student sits in the same room as the ADN cohort for
+   both, and calling them "one" and "two" told two students in one classroom
+   that they were in different semesters. */
+export const FIRST_SEMESTER = { Transition: 4 };
+
+export const firstSemester = (key) => FIRST_SEMESTER[key] ?? 1;
 export const CURRICULUM = {
   RN: [
     ["NUR 112", "MTH 100", "BIO 201"],
@@ -114,7 +156,10 @@ export const CURRICULUM = {
     ["NUR 113", "ENG 101", "PSY 210", "BIO 202"],
     ["NUR 114", "NUR 115", "SPH 106"],
   ],
-  Transition: [["NUR 209"], ["NUR 211", "BIO 220"], ["NUR 221", "HUM ELE"]],
+  /* 🔴 NUR 209 LEFT THIS ARRAY on 2026-09-15 — it is `TRANSITION_BRIDGE`
+     above. What remains is ADN's semesters four and five, which is what a
+     Mobility student actually sits. */
+  Transition: [["NUR 211", "BIO 220"], ["NUR 221", "HUM ELE"]],
 };
 
 export const TRANSITION_PREREQ = [
@@ -140,7 +185,9 @@ export const SEMESTER_NOTE = {
     1: "Eligible for the Nursing Assistant Certification Exam after this semester.",
     3: "Eligible to apply to sit for the NCLEX-PN.",
   },
-  Transition: { 3: "Eligible to apply to sit for the NCLEX-RN." },
+  /* Keyed by the number shown on screen, so this moved from 3 to 5 with the
+     numbering. It is the same semester it always was — the last one. */
+  Transition: { 5: "Eligible to apply to sit for the NCLEX-RN." },
 };
 
 export const PASS_MARK = { nursing: 75, academic: 70 };

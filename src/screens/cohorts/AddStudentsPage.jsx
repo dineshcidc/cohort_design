@@ -623,7 +623,7 @@ export default function AddStudentsPage({ cohortId }) {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-line-soft">
+                    <tr className="border-b border-line bg-surface-sunk">
                       <th scope="col" className="w-11 py-3 pl-5 pr-0">
                         <span className="sr-only">Select</span>
                       </th>

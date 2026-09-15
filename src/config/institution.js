@@ -27,11 +27,16 @@ export const institution = {
   name: "",
   unit: "Nursing Programs",
 
-  /* The programme's two delivery sites. These ARE real — the client's own
-     model carries them, and ABN requires a name, address, administrator and
-     student count per site. They become editable data on screen #49 (Sites
-     List); this is the stand-in until then. */
-  sites: ["Martin", "Bibb"],
+  /* 🗑️ `sites` STOOD HERE UNTIL 2026-09-15. Its own note said "they become
+     editable data on screen #49 (Sites List); this is the stand-in until
+     then" — and #49 is built, so the stand-in is over.
+
+     ⚠️ It had NO READERS, which is the part worth recording. A white-label
+     constant nobody consults is not protection against hard-coding, it is a
+     second answer waiting to disagree with the first: `terms.js` carried its
+     own copy and that was the one #11's site select actually used. The single
+     list now lives at `screens/setup/sites.js`, alongside the address,
+     administrator and derived headcount the Board of Nursing asks for. */
 
   /* Who a locked-out or deactivated user should contact. There is no IT
      department here — it is one of the four staff. */

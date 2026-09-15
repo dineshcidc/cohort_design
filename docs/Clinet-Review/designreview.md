@@ -29,6 +29,8 @@ Designer Comments: Done. It now reads “Eligible to apply to sit for the NCLEX-
 
 Designer Comments: Corrected. We had 0825 PN Martin p.m. filed as Embedded — that is your own cohort, the one with 12 started and 11 graduating. It now reads Stand-Alone, so PN Stand-Alone has two cohorts, Bibb p.m. and Martin p.m., three semesters each, as you describe.
 
+One thing to confirm: the Martin a.m. PN stays Embedded, on the reading that an evening PN runs on its own and a daytime one sits in the ADN classroom. Is that the rule?
+
 
 10. At the bottom of the progression tracking page. I would like to remove the options of opted out – temporarily, opted out – permanently, and withdrawal in process.
 
@@ -74,9 +76,8 @@ What does not exist yet is the screen for entering them. That belongs in Reports
 
 
 ================================================================
-SECTION 3 — QUESTIONS FOR YOU
-One point we cannot change until you answer, and five smaller questions
-that came out of the work above.
+SECTION 3 — QUESTION FOR YOU
+One point. We cannot change it until you tell us how you count it.
 ================================================================
 
 
@@ -89,12 +90,50 @@ It should follow the ADN numbering, because NUR 211 is the fourth semester cours
 QUESTION: this numbering runs through the tracker grid as well as the cohort pages, so we would rather change it once. What do we call the term a student spends on NUR 209 — is it semester three, standing in for the first three, or does it have its own name with the numbering starting at four?
 
 
-The five smaller ones:
 
-From point 2 — from now on, students will be reinstated out of cohorts this system itself ran, and for those we WILL hold the earlier grades. Should that panel list them in full when we have them?
+================================================================
+SECTION 4 — YOUR ANSWER TO QUESTION 7, AND WHAT WE DID
+Added 15 September, after your email.
+================================================================
 
-From point 3 — after semester one, both programmes read “Eligible for the Nursing Assistant Certification Exam.” That is a different exam, so we left it alone. Should it change too?
 
-From point 8 — the Martin a.m. PN stays Embedded, on the reading that an evening PN runs on its own and a daytime one sits in the ADN classroom. Is that the rule, or is it a coincidence?
+You wrote:
 
-From point 10 — the three you named are gone from the bottom of the page but are still in the status dropdown at the top, so a director can still pull up the withdrawals. Should they leave the dropdown as well?
+"Thank you for your responses. I have not reviewed the updates yet. However, I
+wanted to go ahead and answer your question about the Health Transition course,
+NUR 209. This course does not count in with the five semesters, but is required
+for certain students. I'm not sure what to call this term. On the spreadsheet,
+it was recorded as TRANS. Could we list it as 209. I'm not sure how semester 00
+would work. It's really a pre-mobility or bridge course. I'm open to
+suggestions."
+
+
+Designer Comments: That answered it. NUR 209 is outside the numbering, so the
+two semesters after it are the ADN programme's own fourth and fifth — which is
+what you said in point 7 to begin with. It is done, everywhere it appeared.
+
+0527 Transition now reads semester four and advances to five. The tracker grid
+shows NUR 209 in its own band before the numbered ones, next to the six
+prerequisites, and the programme page shows it the same way.
+
+We have called it Bridge. Your words — "it's really a pre-mobility or bridge
+course" — and it is the only one of the four that is not already taken:
+
+209 is the course number, and the grid already has a column headed NUR 209, so
+the term and the course would share a name on the same screen.
+
+TRANS is your spreadsheet's word and the closest call, but Transition is
+already a programme name and you told us in an earlier answer that Transition
+and Mobility mean the same thing. A third use of it would not survive.
+
+Semester 00 puts a number on the one thing whose answer is that it has no
+number. You doubted it yourself and we agree.
+
+If you would rather it read TRANS, say so and we will change the word. It is
+one line — nothing else moves.
+
+
+One thing worth being explicit about, because it is easy to read the other way:
+we changed the NUMBERING, not the length. A Mobility or Transition student
+still attends three terms — the bridge, then four, then five — so nothing about
+expected graduation dates or on-time completion has moved.

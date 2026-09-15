@@ -17,11 +17,14 @@ import StudentFormPage from "./screens/students/StudentFormPage";
 import StatusChangePage from "./screens/students/StatusChangePage";
 import ProgramsListPage from "./screens/setup/ProgramsListPage";
 import ProgramDetailPage from "./screens/setup/ProgramDetailPage";
+import SemesterEditPage from "./screens/setup/SemesterEditPage";
+import SitesListPage from "./screens/setup/SitesListPage";
+import UsersListPage from "./screens/setup/UsersListPage";
 import CourseCataloguePage from "./screens/setup/CourseCataloguePage";
 import MyProfilePage from "./screens/admin/MyProfilePage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
-import { NAV, activeNavId, navItem } from "./config/navigation";
+import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
 
 /* ============================================================================
    ROUTING — a table, matched by specificity
@@ -46,8 +49,8 @@ import { NAV, activeNavId, navItem } from "./config/navigation";
 
    Two other things fell out of it. Every route names its own shell section, so
    `<AppShell activeId="cohorts">` is written once rather than five times. And
-   the eight nav sections stopped being a special case: they are rows in the
-   same table as everything else.
+   the nav sections stopped being a special case: they are rows in the same
+   table as everything else.
    ========================================================================= */
 
 /* ── THE SHELL-LESS SCREENS ───────────────────────────────────────────────
@@ -141,10 +144,14 @@ const ROUTES = [
     render: (p) => <StudentProfilePage studentId={p.id} tab={p.tab} />,
   },
 
-  /* ── Setup #43–#50 ───────────────────────────────────────────────────
-     #47 only, so far. `/setup/courses` is its permanent address: the
-     catalogue sits UNDER Programs & Curriculum rather than beside it, and
-     #43 Programs List is what will link to it. */
+  /* ── Setup #43–#50, and #53–56 ───────────────────────────────────────
+     Complete as of 2026-09-15, and it grew a fifth address the same day:
+     Users & Access moved in here when Administration left the rail, so
+     `/setup/users` is now a Setup route. `navigation.js` holds that check.
+
+     `/setup/courses` is the catalogue's permanent address — it is a SIBLING
+     of Programs rather than a page inside it, which is the correction made on
+     2026-09-11 and argued in `navigation.js`. */
   {
     path: "/setup/courses",
     shell: "setup",
@@ -156,16 +163,51 @@ const ROUTES = [
      placeholder. That is over: `#/setup` is Programs, and Programs links to
      the catalogue. */
   { path: "/setup", shell: "setup", render: () => <ProgramsListPage /> },
-  /* ⚠️ #49 SITES DOES NOT EXIST YET, AND IT STILL NEEDS THIS ROW.
-     `/setup/sites` was a placeholder handled by `EMPTY_SECTIONS`, which is
-     only consulted when NOTHING in this table matches. The wildcard below
-     matches it — `id` would be "sites" — so the rail's Sites line would have
-     landed on "that programme could not be found".
+  /* #49, built 2026-09-15. This row predates the screen: it existed rendering
+     `null` because the wildcard below would otherwise have matched
+     `/setup/sites` with `id` = "sites" and landed the rail's own Sites line
+     on "that programme could not be found". A literal row beats the wildcard
+     on specificity, which is still why it is written out. */
+  { path: "/setup/sites", shell: "setup", render: () => <SitesListPage /> },
+  /* ⚠️ #53–56 USERS & ACCESS DOES NOT EXIST YET, AND IT STILL NEEDS THIS ROW.
+     Exactly the trap `/setup/sites` fell into before #49 was built, and the
+     reason it is written out again rather than left to `EMPTY_SECTIONS`:
+     that set is only consulted when NOTHING in this table matches, and the
+     `/setup/:id/:tab?` wildcard below matches `/setup/users` happily, with
+     `id` = "users". The rail's own Users & Access line would have landed on
+     "that programme could not be found" — a routing bug wearing a data bug's
+     clothes, which is the failure the route table was built to end.
 
-     A literal row beats the wildcard on specificity, and rendering `null`
-     gives exactly what the placeholder gave: rail and header, no content
-     sheet. Replace the render when #49 is built. */
-  { path: "/setup/sites", shell: "setup", render: () => null },
+     A literal row beats the wildcard on specificity, which is still why it
+     is written out rather than left to `EMPTY_SECTIONS`. */
+  { path: "/setup/users", shell: "setup", render: () => <UsersListPage /> },
+  /* 🆕 #46, 2026-09-15. Reached from the pencil on a semester's header at #44
+     and from nowhere else, which is why it is a URL rather than a mode: an
+     admin can open two semesters in two tabs, bookmark the one they keep
+     coming back to, and leave without saving using the browser's own Back.
+
+     Two literal segments against #44's one, so `router.js` sorts it first
+     without this table having to be read as a puzzle about precedence. */
+  {
+    path: "/setup/:id/semester/:n",
+    shell: "setup",
+    /* ⚠️ KEYED, so React remounts rather than reusing the component when the
+       address changes from one semester to another. The page seeds its draft
+       ONCE, from the curriculum as it stood when it opened — which is right,
+       because a half-finished edit should not be thrown away by a save in
+       another tab. Reused across a param change, that same `useState`
+       initialiser would not re-run and semester 4 would open holding
+       semester 3's draft. No link in the product does this today; a typed URL
+       does, and one prop is cheaper than a note asking the next person to
+       remember. */
+    render: (p) => (
+      <SemesterEditPage
+        key={`${p.id}-${p.n}`}
+        programmeId={p.id}
+        semester={p.n}
+      />
+    ),
+  },
   /* #44. Literal rows above win on specificity, so `/setup/courses` and
      `/setup/sites` are matched first without anyone having to order this
      table — which is the whole reason `router.js` sorts. */
@@ -178,10 +220,30 @@ const ROUTES = [
   /* ── Administration #53–#64 ─────────────────────────────────────────
      #57 only, so far. It lights Administration in the rail and marks no
      child, because My Profile is neither Users & Access nor Settings — it is
-     reached from the account menu, which is the only place it belongs. */
+     reached from the account menu, which is the only place it belongs.
+
+     🔴 `child: null` HAD TO BECOME EXPLICIT on 2026-09-15. It used to be true
+     by accident: the submenu was matched on an EXACT path, `/admin/profile`
+     matched nothing, and marking no child was what the bug happened to do.
+     Fixing that bug — so a programme detail page keeps Programs marked — made
+     the default a URL prefix, and `/admin` is a prefix of `/admin/profile`,
+     so Users & Access would have started claiming this page. The sentence
+     above was always the intent; now it is also the code. */
   {
     path: "/admin/profile",
-    shell: "admin",
+    /* 🗑️ WAS `shell: "admin"` until 2026-09-15, when Administration left the
+       rail — Settings was cut and Users & Access moved into Setup, and
+       `navigation.js` holds the whole check. `null` lights nothing, which is
+       the honest state: this page is reached from the account menu and the
+       rail cannot take you to it.
+
+       ⚠️ The ADDRESS stays. `#/admin/profile` is an account-menu address, not
+       a rail one, so nothing about it depended on the section existing —
+       `child: null` has said as much since #57 was built. Moving it would
+       churn the Header's two links and the page's own note to rename a path
+       nobody navigates by. */
+    shell: null,
+    child: null,
     render: (p, ctx) => <MyProfilePage section={ctx.query.get("section")} />,
   },
 
@@ -256,13 +318,29 @@ const FULL_VIEW_ROUTES = new Set(["/tracker"]);
 
 /* One place decides which nav item is lit and which child is marked, so a
    detail screen three levels deep still highlights its section. */
-function Shell({ activeId, path, children }) {
-  const parent = navItem(activeId);
-  const child = parent?.children?.find(
-    (c) => c.href.replace(/^#/, "") === path,
-  );
+function Shell({ activeId, path, route, children }) {
   return (
-    <AppShell activeId={activeId} activeChildId={child?.id}>
+    <AppShell
+      activeId={activeId}
+      /* 🔴 Was an exact path match here, which left the submenu unmarked on
+         every detail screen — see the note on `activeChildId`. The rule now
+         lives beside `activeNavId` in `navigation.js`, because the parent and
+         the child are the same question asked of the same list.
+
+         ⚠️ A ROUTE MAY OVERRIDE IT, and exactly one does. The rule is a URL
+         prefix — `#/setup/rn-traditional` belongs to Programs because it is
+         underneath it — and that is true of every page a section's own
+         navigation leads to. It is not true of a page that arrives from
+         somewhere else: My Profile lives at `#/admin/profile` and is reached
+         from the account menu, so marking Users & Access would claim it is
+         somewhere the rail can take you. A route that is not part of its
+         section's navigation says `child: null` and this defers to it. */
+      activeChildId={
+        route && "child" in route
+          ? route.child
+          : activeChildId(navItem(activeId), path)
+      }
+    >
       {children}
     </AppShell>
   );
@@ -301,7 +379,7 @@ export default function App() {
     }
 
     return (
-      <Shell activeId={found.route.shell} path={path}>
+      <Shell activeId={found.route.shell} path={path} route={found.route}>
         {page}
       </Shell>
     );

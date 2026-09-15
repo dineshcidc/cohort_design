@@ -409,6 +409,16 @@ function Semester({ block, program, defaultOpen }) {
             Semester {block.semester} courses for this {program} student
           </caption>
           <thead>
+            {/* ⚠️ WHITE, while every list table in the product took
+                `bg-surface-sunk` on its header on 2026-09-15. Not an
+                oversight: this table opens directly under a semester header
+                that is already `bg-surface-sunk`, and two tinted bands with
+                one hairline between them read as a single grey block rather
+                than as a heading and a table.
+
+                The rule, which `SemesterTable` states at length for the same
+                reason: a header is tinted when it is the top band of a WHITE
+                sheet, and stays white when it opens under a sunk one. */}
             <tr className="bg-surface">
               <th scope="col" className="py-2 pl-5 pr-3 text-micro font-medium uppercase text-ink-muted">
                 Course

@@ -4,6 +4,8 @@ import { PROGRAMME_TRACKS, semestersFor } from "../cohorts/terms";
 import {
   CURRICULUM,
   TRANSITION_PREREQ,
+  TRANSITION_BRIDGE,
+  firstSemester,
   COURSES,
   SEMESTER_NOTE,
   isNursing,
@@ -51,7 +53,7 @@ import {
    in the Tracker makes the same jump, and for the same reason: `cohort.program`
    reads "RN" while only `track` says Mobility. One rule, stated twice, is one
    too many; this reads it from the same place the grid does. */
-function curriculumKey(programme, track) {
+export function curriculumKey(programme, track) {
   return track === "Mobility" ? "Transition" : programme;
 }
 
@@ -84,6 +86,15 @@ export function programmeRows() {
         0,
       );
 
+      /* 🆕 NUR 209, outside the numbered run — Betty, 2026-09-15. Counted
+         like the prerequisites and for the same reason: it is required, it
+         costs credits, and it is not a semester. */
+      const bridge = key === "Transition" ? TRANSITION_BRIDGE : [];
+      const bridgeCredits = bridge.reduce(
+        (a, code) => a + (COURSES[code]?.credits ?? 0),
+        0,
+      );
+
       const cohorts = ALL_COHORTS.filter(
         (c) => c.program === programme && (c.track ?? null) === track,
       );
@@ -105,6 +116,12 @@ export function programmeRows() {
         credits,
         prereq: prereq.length,
         prereqCredits,
+        bridge: bridge.length,
+        bridgeCredits,
+        bridgeCodes: bridge,
+        /* Where this programme's numbering starts — 1 everywhere but
+           Transition, which begins at ADN's fourth. */
+        firstSemester: firstSemester(key),
 
         cohorts: cohorts.length,
         inFlight: inFlight.length,
@@ -127,35 +144,23 @@ export function programmeRows() {
   );
 }
 
-/* Two rows that are the same programme wearing two names.
+/* ⚠️ `sameCurriculum()` STOOD HERE UNTIL 2026-09-15, and the finding it
+   computed is the one the header above sets out at length: ADN Mobility and
+   Transition are one programme filed under two names. It powered a warn Alert
+   at the foot of #43, and that Alert is gone — Dinesh's call, because Q2 has
+   already answered the question and a permanent warning under a working table
+   makes a healthy screen look broken on every visit.
 
-   🔴 SHARING A CURRICULUM IS NOT ENOUGH, and the first version of this got it
-   wrong by stopping there. PN Embedded and PN Stand-Alone share the PN
-   curriculum and its length exactly — and that is their DEFINITION, not a
-   duplicate. They are one programme delivered two ways: embedded means the
-   cohort sits inside the ADN classroom, stand-alone means it runs on its own.
-   Flagging them would have told the Director to fix something correct.
+   🔑 The test it applied is worth keeping written down, because the first
+   version of it was WRONG in an instructive way. Sharing a curriculum is not
+   enough: PN Embedded and PN Stand-Alone share the PN curriculum exactly, and
+   that is their DEFINITION rather than a duplicate — one programme delivered
+   two ways. Flagging them would have told the Director to fix something
+   correct. The real test is the PROGRAMME NAME: same curriculum, same length,
+   and two different programme names means the college has filed one thing
+   twice.
 
-   The real test is the PROGRAMME name. Same curriculum, same length, and two
-   different programmes on the record means the college has filed one thing
-   twice:
-
-     RN     + Mobility   → Transition curriculum, 3 semesters
-     Transition + none   → Transition curriculum, 3 semesters
-
-   Returned as groups rather than as flags on rows, because "this one is a
-   duplicate" is half a sentence without the other one. */
-export function sameCurriculum(rows) {
-  const groups = new Map();
-  for (const r of rows) {
-    const key = `${r.curriculumKey}-${r.length}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(r);
-  }
-  return [...groups.values()].filter(
-    (g) => g.length > 1 && new Set(g.map((r) => r.programme)).size > 1,
-  );
-}
+   If this returns it belongs in a data-health view, not under a list. */
 
 export const programmeName = (row) =>
   row.track ? `${row.family} ${row.track}` : `${row.family} ${row.programme}`;
@@ -191,18 +196,26 @@ const totalsOf = (courses) => ({
    every course in the college is carried by nobody, while a SEMESTER's load
    is carried by every student in it. This is that row, and it should
    reproduce their document line for line. */
-export function semesterBlocks(row) {
+export function semesterBlocks(row, curriculum = CURRICULUM) {
   const notes = SEMESTER_NOTE[row.curriculumKey] ?? {};
-  return (CURRICULUM[row.curriculumKey] ?? []).map((codes, i) => {
+  const first = firstSemester(row.curriculumKey);
+
+  return (curriculum[row.curriculumKey] ?? []).map((codes, i) => {
     const courses = codes.map(course);
+    /* 🔴 NOT `i + 1`. Transition's two semesters are ADN's fourth and fifth —
+       Betty, 2026-09-15 — so the number a reader sees is the number the
+       college uses, not this array's index. Everything downstream reads
+       `block.semester`, so the offset is applied once, here. */
+    const semester = first + i;
     return {
-      semester: i + 1,
+      semester,
       courses,
       totals: totalsOf(courses),
       /* Their document attaches these to particular semesters, and they are
          not decoration — a student eligible to apply to sit for the NCLEX-PN
-         after semester three is at a decision point, not a footnote. */
-      note: notes[i + 1] ?? null,
+         after semester three is at a decision point, not a footnote. Keyed by
+         the SHOWN number, so Transition's NCLEX-RN note sits on five. */
+      note: notes[semester] ?? null,
     };
   });
 }
@@ -215,8 +228,25 @@ export function prereqBlock(row) {
   return { courses, totals: totalsOf(courses) };
 }
 
-export const programmeTotals = (row) =>
-  totalsOf(semesterBlocks(row).flatMap((b) => b.courses));
+/* ── 🆕 THE BRIDGE — NUR 209, 2026-09-15 ─────────────────────────────────
+   Betty: "This course does not count in with the five semesters, but is
+   required for certain students… it's really a pre-mobility or bridge
+   course." So it is drawn the way the prerequisites are — outside the
+   numbered run — and NOT the way a semester is.
+
+   ⚠️ IT IS NOT THE SAME THING AS THE PREREQUISITES, which is why it is a
+   second block rather than six courses becoming seven. The prerequisites are
+   an ADMISSION requirement, brought in from elsewhere and never taught here;
+   the bridge is a course this college teaches, to these students, in a term
+   they attend. One is what you arrive with, the other is what you do first. */
+export function bridgeBlock(row) {
+  if (row.curriculumKey !== "Transition") return null;
+  const courses = TRANSITION_BRIDGE.map(course);
+  return { courses, totals: totalsOf(courses) };
+}
+
+export const programmeTotals = (row, curriculum = CURRICULUM) =>
+  totalsOf(semesterBlocks(row, curriculum).flatMap((b) => b.courses));
 
 /* ── THE PN EXIT POINT, DERIVED ──────────────────────────────────────────
    🔑 The page list asks for a "PN exit point marker for 1plus1 programmes",
@@ -234,19 +264,47 @@ export const programmeTotals = (row) =>
 
    Derived, it survives a curriculum edit at #46. Hard-coded, it would keep
    claiming semester three long after somebody moved a course. */
-export function exitPoint(row) {
-  const mine = CURRICULUM[row.curriculumKey] ?? [];
+export function exitPoint(row, curriculum = CURRICULUM) {
+  return exitPointFor(row.curriculumKey, curriculum);
+}
 
-  for (const [otherKey, otherSems] of Object.entries(CURRICULUM)) {
-    if (otherKey === row.curriculumKey) continue;
+/* The same question asked of a KEY rather than of a row, because #46 has to
+   ask it of every curriculum in the college at once — editing PN moves ADN's
+   exit point, and nothing else in the product would say so. A row carries
+   four other things this function never reads, and building five rows to
+   answer one question would be building rows to throw away. */
+export function exitPointFor(key, curriculum = CURRICULUM) {
+  const mine = curriculum[key] ?? [];
+
+  for (const [otherKey, otherSems] of Object.entries(curriculum)) {
+    if (otherKey === key) continue;
     if (otherSems.length === 0 || otherSems.length >= mine.length) continue;
 
-    const matches = otherSems.every(
-      (codes, i) =>
-        mine[i] &&
-        codes.length === mine[i].length &&
-        codes.every((c, j) => mine[i][j] === c),
-    );
+    /* ── 🔴 SET, NOT SEQUENCE — fixed 2026-09-15 at #46 ──────────────────
+       The first version of this compared the two semesters POSITION BY
+       POSITION, and nothing could show that it was wrong: no screen could
+       reorder a semester, so no semester ever differed from another by order
+       alone. #46 added reordering, and the defect surfaced in the first
+       check written against it — moving BIO 201 up inside ADN semester one
+       deleted the ADN exit point, while the courses taught were identical.
+
+       The question this function asks is "does a student who stops after
+       semester three leave having completed the whole PN programme". A
+       student takes every course in a semester AT THE SAME TIME, so the
+       order two courses appear in a table cannot be part of that answer.
+
+       ⚠️ ORDER STILL MATTERS — just not here. `CURRICULUM[key]` flattened is
+       the column order of #8's grid, which is why #46 has reorder controls
+       at all and why its impact panel reports a reorder as a real change.
+       Two different questions: what is TAUGHT, and how it is SHOWN. This one
+       is about what is taught. */
+    const matches = otherSems.every((codes, i) => {
+      const ours = mine[i];
+      if (!ours || ours.length !== codes.length) return false;
+      const a = [...codes].sort();
+      const b = [...ours].sort();
+      return a.every((c, j) => c === b[j]);
+    });
     if (!matches) continue;
 
     const courses = otherSems.flat().map(course);
@@ -254,7 +312,7 @@ export function exitPoint(row) {
       afterSemester: otherSems.length,
       programme: otherKey,
       credits: totalsOf(courses).credits,
-      note: (SEMESTER_NOTE[row.curriculumKey] ?? {})[otherSems.length] ?? null,
+      note: (SEMESTER_NOTE[key] ?? {})[otherSems.length] ?? null,
     };
   }
 

@@ -55,9 +55,26 @@ One entry per working day. Newest day at the top.
 | **Phase 1 scope** | **59 screens** · **22 done** — #1–3 Auth · #6 App Shell · ✅ **#7 Dashboard** · 🔥 ✅ **#8 Progression Tracker** · ✅ **#9–14 Cohorts** · ✅ **#15–18 Students** · 🆕 ✅ **#57 My Profile** · 🆕 🔄 **Setup #43 · #44 · #45 · #47 · #48** *(5 of 8)* |
 | **App state** | Naalu menu **muzhusaa mudinjadhu** — Dashboard · Tracker · Cohorts · Students. 🆕 **Setup aarambichaachu**: Programs list · Program detail · Add/Edit programme · Course catalogue · Add/Edit course. 🆕 **#57 My Profile** + Change password popup. ⚠️ **Sidebar-la Setup-ku ippo MOONU child** — Programs · Course catalogue · Sites *(2026-09-11-la pirinjadhu)*. 🆕 **`#/dev` Developer guide**, product-ku veliye. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | 🎉 **ONNUME ILLA.** Moonu kelvi client-kitta irukku — Q22 ACEN threshold · course description enga irukku · Humanity elective-ku code irukkaa. **Moonum block pannaadhu.** [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) |
+| **Blocked on** | 🟠 **Oru vishayam.** `#7` Transition-oda semester number — Betty badhil sonna pinnadi thaan. **Design velai block aagala**, `#46` poalaam. Meedhi kelvi: Q22 ACEN threshold · course description · Humanity elective code. [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) |
 
 ## 👉 NEXT ACTION — start here after a restart
+
+> ### 📤 2026-09-12 — **CLIENT-KITTA IRUKKU, BADHIL-KU KAATHIRUKKOM**
+>
+> Betty-oda **paththu feedback** mudinjaachu —
+> [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md).
+> Moonu section: **maathinadhu (5)** · **vilakkam (4)** · **kelvi (1)**.
+> Dinesh **client-ku anuppitaar**.
+>
+> **Badhil vandhadhum mudhalla `#7`** — Transition-oda semester number.
+> `NUR 209`-ku enna number nu theriyanum. Adhu **oru cohort-oda** vishayam
+> illa: **#8 Tracker-oda column · #9 · #10 · #7 Dashboard** ellaam asaiyum, so
+> **oru murai** sari pannanum.
+>
+> **Kaathirukkumbodhu `#46` poalaam** — block aagala.
+>
+> 🔴 **Naalu file commit pannala:** `cohorts/demoData.js` ·
+> `students/courses.js` · `StudentGradesTab.jsx` · `designreview.md`
 
 > ### ⚠️ MUDHALLA — Dinesh **kannaala paaka-num**
 >
@@ -147,8 +164,9 @@ One entry per working day. Newest day at the top.
 | 🔴 **Sidebar maaridichu** | Setup-ku ippo **moonu child** — Programs · Course catalogue · Sites. Catalogue oru programme-oda sondham illa |
 | ✅ **Numbers pass** | **Mudinjadhu 2026-09-11** — **aaru thappu** sari pannaachu. Mikka periyadhu: Incompletes queue row *"earliest Oct 2"* nu sonnadhu, unmaiyila **Sep 18** |
 | 🔬 **Test** | **Aaru suite, 1,980 check, 0 fail.** Scratchpad-la — repo-la vekkalaamaa nu **Dinesh mudivu** |
-| 🔴 **Commit** | **Innaikku onnume commit pannala** — ettu naal velai |
-| ⏭️ **Adutha** | 🔴 **#46 Semester Requirements** — appuram #49 · #50, appuram Users & Access |
+| 🔴 **Commit** | **Naalu file bakki** — 09-12-oda review velai. Dinesh 09-12-la naalu commit poattaar |
+| 📤 🆕 **Client review** | **2026-09-12 — paththu point-um mudinjaachu.** Rendu nejamaana thappu kedaichadhu. Client-kitta poachu |
+| ⏭️ **Adutha** | ⏸️ **`#7` Betty badhil** · kaathirukkumbodhu 🔴 **#46 Semester Requirements** — appuram #49 · #50 |
 | 📤 **Client-kitta** | ✅ **Aaru kelvi-yum badhil vandhuduchu 2026-09-09.** Meedhi **oru kelvi** — Q22, ACEN threshold. Block pannaadhu |
 | 🎓 **Explain file** | Cohorts 3 + Students 3 — [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) |
 | ✅ **Rendu mudivu-um mudinjadhu** *(2026-09-11)* | 1 · `No cohort` → **`Not studying`**. Rule kazhikkiradhu, so peru-um kazhikkiradhu maadhiri irukkanum — *Left / unplaced* moonaavadhu madhiri aal vandhaa pazhasaa aagidum · 2 · **`Drawer.jsx` DELETE pannaachu** — `Modal.jsx` poana adhē vazhi. Vaadham `Dialog.jsx` thalைppu-la: vēlai vachukkura sheet ellaame page aagiduchu, so Reports/Setup **page-la aarambikkanum** |
@@ -200,8 +218,186 @@ One entry per working day. Newest day at the top.
 | [`src/components/course/CourseIdentity.jsx`](src/components/course/CourseIdentity.jsx) | 🆕 🅒 **Setup-oda primitive.** Nursing marked, academic illa — yen |
 | [`src/config/navigation.js`](src/config/navigation.js) | 🔴 **Setup-ku yen MOONU child** — muzhu vaadham inga. Catalogue oru programme-oda sondham illa |
 | [`src/config/profile.js`](src/config/profile.js) | 🆕 **#57-oda live store.** `useSyncExternalStore`, and yen module constant podhaadhu |
+| [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 🆕 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Moonu section — maathinadhu · vilakkam · kelvi. **Client-ku appadiye copy-paste**. `**` symbol illa, vēnumnu |
 | [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material + our understanding of each of the 4 topics |
 
+---
+# 📅 2026-09-12 (Day 11)
+
+> **Design velai illa. Muzhu naalum CLIENT FEEDBACK.**
+>
+> Dinesh `docs/Clinet-Review/designreview.md` konduvandhaar — **Betty-oda
+> paththu point**, namma share panna naalu menu-oda prototype-a paathu.
+> Setup **nirutthi vechom**, #46 aarambikkala.
+>
+> **Vazhi:** paththaiyum ottraiyaa paakkaama, **ondru ondraa**. Ovvondrukkum —
+> naan kaattuven → Dinesh mudivu → maathi, `Designer Comments:` reply. Paththu
+> mudinjadhum file-a **appadiye client-ku copy-paste**.
+>
+> 🔴 **Rendu nejamaana thappu kedaichadhu**, rendum Betty kettadhaala mattum
+> theriyudhu — ondru **mudicha semester-a "Not yet taken" nu sonnadhu**, ondru
+> **avanga sondha cohort thappaana track-la irundhadhu**.
+>
+> ✅ `vite build` clean. Naalu commit Dinesh poattaar, **naalu file bakki**.
+
+---
+
+## PAGUDHI 1 — Paththu point, varisai easy → kashtam
+
+| # | Betty | Enna aachu |
+|---|---|---|
+| 1 | Cohorts in Flight → **in Progress** | ✏️ **17 edam** |
+| 3 | Eligible to **Apply** to Sit | ✏️ **5 edam**, ore source |
+| 5 | *"belonged to more than one cohort"* — pidichadhu | ⚪ Velai illa |
+| 6 | Embedded — vilakkinenaa? | 💬 Badhil |
+| 4 | *"Ran before Easy Cohort"* — vilakkungo | 💬 Badhil |
+| 10 | Tracker adiyila moonu status | 🗑️ **Adi muzhusaa** poachu |
+| 2 | Dwayne-oda munnadi rendu semester | 🔴 **DEFECT** |
+| 9 | NCLEX data enga irukkum | 💬 Badhil — Reports |
+| 8 | Rendu PN Stand-alone | 🔴 **DATA THAPPU** |
+| 7 | Transition semester **4** | ⏸️ **Betty badhil** |
+
+---
+
+## PAGUDHI 2 — 🔴 Thappu 1: *"Not yet taken"* *(#2)*
+
+Betty: *"Dewayne Ferris-oda munnadi rendu semester grade enga?"*
+
+**Naan mudhalla thappaa sonnen** — *"antha semester varave varaadhu"*.
+`gradeRecord` adha **kaattudhu**, `state = "prior"` nu. Nejamaana prachanai
+**vēra, and mōsam**:
+
+```js
+done = courses.filter(c => c.state === "passed").length   // prior ≠ passed
+done > 0 ? `${done}/5 passed` : "Not yet taken"           // 🔴 inga vizhundhudhu
+```
+
+> **Ottha naalu vaarthai, rendu ethir artham:**
+> *"Not yet taken"* = **innum poagala** · *"Not yet taken"* = **mudichitaar, vēra cohort-la**
+
+Betty accordion **thirakkave illa** — **header padichaanga**, header **poi sonnadhu**.
+
+**Moonu maatram:** header `Completed before this cohort` · icon grey → **pachai
+tick** · panel-la **banner** *(enga padichaar, yen grade illa)*.
+
+🔑 **`0/5 passed · 0 cr` nu podala** — antha credit **vēra edathula** kedaichadhu,
+namma-aala **koottave mudiyaadhu**. Zero **rendaavadhu poi**.
+
+⚠️ **Banner naalaikku poi aagum** — Easy Cohort **ullē** odina cohort-la irundhu
+oruthar reinstated aanaa, grade **irukkum**. 🔴 code-la mark pannen, Betty-kitta
+kettom.
+
+---
+
+## PAGUDHI 3 — 🔴 Thappu 2: avanga sondha cohort *(#8)*
+
+Betty: *"Rendu PN Stand-alone. Ondru Bibb, ondru Martin, **rendum p.m.**"*
+
+`demoData.js:17` solludhu — **moonu block avanga workbook-la irundhu**, and
+`0825 PN Martin p.m.` **antha moonula ondru**. `0825 PN Martin a.m.` **namma
+kandupidichadhu**.
+
+| Cohort | Site · Sitting | Munnadi | Ippo |
+|---|---|---|---|
+| `1226-pn` | Bibb · p.m. | Stand-Alone | ✅ sari-yaave irundhadhu |
+| **`0825-pn-pm`** ⭐ | **Martin · p.m.** | 🔴 Embedded | ✅ **Stand-Alone** |
+
+**`#43 Programs`:** PN Stand-Alone **1 → 2 cohort**. Betty sonna *"rendu"*.
+
+⚠️ **Oru vishayam poachu.** Antha rendu `0825` cohort *"SITTING IS THE ONLY
+DISCRIMINATOR"* nu oru case-a **nirooபiccadhu** — identity chip-oda naalaavadhu
+pagudhi. Ippo **track-lum vēra**, so antha case illa. **Comment-la muzhusaa
+ezhudhiyaachu:** thirumba serkkanum, aana **avanga data vachu** — *"not by
+keeping one of her cohorts mislabelled to make a point about our own component."*
+
+---
+
+## PAGUDHI 4 — 🗑️ Tracker-oda adi *(#10)*
+
+Betty **moonu status** neekka sonnaanga. **Trap:** `ROW_STATUS_ORDER` **ondru**,
+adi-la legend-um mēl-la filter-um **adhaiye** use pannuchu.
+
+Mudhalla `LEGEND_STATUS_ORDER` (5) nu **pirichen**. Appuram **Dinesh mudivu:**
+*"client sonnadhu table bottom — adi-la edhum vēnaam, dropdown mattum."* So
+**`StatusLegend.jsx` DELETE**, `Drawer.jsx` poana adhē vazhi — **vaadham
+`TrackerPage.jsx`-ku** thookkittu.
+
+🔴 **Neekkumbodhu oru poi kedaichadhu.** `trackerData.js:287` sonnadhu:
+
+> *"The chip carries its own status colour, **so it is still the legend**."*
+
+**Thappu.** Filter oru `Select` — **label + count**, colour **illa**. Antha
+vaakkiyam filter **chip-aa irundha kaalathu**; control vadivam maarina podhu
+comment **maathala**. Adhu *"strip neekkuradhu paravaayilla"* nu **thappaana
+aadhaaram** sollikittu irundhadhu. **Sari pannitten.**
+
+✅ **Nejamaana aadhaaram: Notes column** — `TrackerGrid.jsx:536` ovvoru row-oda
+status-a **vaarthaiyaa** print pannudhu, **screen-lum paper-lum**. Colour ippo
+**rendaavadhu signal**.
+
+---
+
+## PAGUDHI 5 — 📄 `designreview.md` — moonu section
+
+Dinesh-oda call: reply **chinnadhaa**, `**` symbol **vēnaam**, **question-aa**
+pirikkanum.
+
+| Section | Enna | Point |
+|---|---|---|
+| **1 · UI Design Changes** | *"maathiyaachu, paarunga"* | 1 · 2 · 3 · 8 · 10 |
+| **2 · Our Explanations** | *"ippadi velai seiyudhu"* | 4 · 5 · 6 · 9 |
+| **3 · Question for You** | *"idha sollunga"* | **7** |
+
+🔑 **Ellaa kelviyaiyum section 3-ku** thookkinen — mudhal rendu section **summa
+padikkalaam**, badhil sollavēndiyadhu **oru edam** mattum.
+
+**Reply neelam `904 → 498` vaarthai (−45%).** Vidhi: *Betty-kku **onnu maathum**
+vaakkiyam vekkanum, **namma velai** pathi pēsuna vaakkiyam neekkanum.*
+
+🔑 **Anju kelvi-ya ondraa kuraichen** — Dinesh sonnaar *"idhu namma extra"*, and
+avar sari. **Dwayne/Dewayne** *(namma sondha demo peru)*, **#10 filter**
+*(avanga "bottom" nu thelivaa sonnaanga)*, **#2 naalaiku** *(Q8 = start fresh)*,
+**#3 NAC exam** *(chinna vaarthai)* — **naalum neekkinen**. Meedhi **ondru**:
+`#8`-oda *"evening = Stand-Alone vidhi-yaa?"* — adhu **namma ennikitta**
+vishayam, **thappaanaa moonu screen thappu**.
+
+> **Ottha alavu velai. Vēra alavu nambikkai.** Anju kelvi = *"naan paththu
+> sonnen, avanga anju thirumba kekkuraanga"*. Oru kelvi = *"kavanamaa
+> pannirukkaanga."*
+
+---
+
+## 🔑 Decisions made
+
+| # | Mudivu | Yen |
+|---|---|---|
+| 1 | **Ondru ondraa**, paththum ottraiyaa illa | Dinesh: *"paththu sērndhu paakkumbodhu confusion"* |
+| 2 | `in flight` **ellaa edathulum**, Setup serthu | Product-la **oru vaarthai rendu artham koodaadhu** |
+| 3 | `COHORTS_IN_FLIGHT` · `CohortsInFlight.jsx` **maathala** | **Ulle irukkura peru**. 09-11-oda `nocohort` mudivu-oda adhē vazhi |
+| 4 | `#2`-la **`0/5 passed` podala** | Credit **vēra edathula**. Zero **rendaavadhu poi** |
+| 5 | 🔴 **`StatusLegend.jsx` DELETE**, anju chip illa | Dinesh: client *"table bottom"*. **Adi-la edhum vēnaam** |
+| 6 | Neekkina file-oda **vaadham `TrackerPage.jsx`-ku** | `Drawer`→`Dialog` (09-11) adhē vidhi |
+| 7 | `0825-pn-pm` → **Stand-Alone**, pudhu cohort serkkala | Betty-oda **nejamaana cohort**. Pudhu cohort **unmai sari pannaadhu** |
+| 8 | `#7` **code thoda-la** | `NUR 209`-ku **enna number** nu theriyaadhu. #8 Tracker column asaiyum — **oru murai** sari pannanum |
+| 9 | Reply-la `**` **vēnaam**, chinnadhaa | Client-ku **copy-paste**. Markdown symbol **tholaichal** |
+| 10 | **Anju kelvi → ondru** | Naalum **namma extra**. Kelvi kammi = nambikkai jaasthi |
+
+---
+
+## ⏸️ Pending / blocked
+
+| Enna | Yaar |
+|---|---|
+| 📤 **Doc client-ku poachu** — Betty-oda badhil-ku **kaathirukkom** | **Betty** |
+| 🔴 **`#7` Transition semester 4** — badhil vandha odane. **#8 Tracker column · #9 · #10 · #7 Dashboard** asaiyum | **Betty** |
+| ⚠️ **`#8`** — *evening = Stand-Alone* **vidhi-yaa?** Thappaanaa `0825-pn-am`-um thappu | **Betty** |
+| 🔴 **Naalu file commit pannala** | **Dinesh** |
+| ⚠️ **`#2` banner naalaikku poi aagum** — system-la irukkura cohort-la irundhu reinstated aanaa | Betty badhil |
+| ⚠️ **"Sitting alone" demo case poachu** — thirumba vēnum, **avanga data vachu** | **Dinesh** |
+| ⚠️ **Moonu naal-oda screen innum kannaala paakkala** (09-09 · 09-10 · 09-11) | **Dinesh** |
+| ❓ Check script repo-la · page subtitle size · `#7` date live | **Dinesh** |
+
+**Design velai block aagala** — Betty badhil varum varaikkum `#46` poalaam.
 ---
 # 📅 2026-09-11 (Day 10)
 

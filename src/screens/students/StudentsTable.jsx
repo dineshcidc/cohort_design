@@ -85,7 +85,7 @@ export default function StudentsTable({ students }) {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[900px] border-collapse">
         <thead>
-          <tr className="border-b border-line-soft">
+          <tr className="border-b border-line bg-surface-sunk">
             <th scope="col" className={[HEAD, "text-left"].join(" ")}>
               Student
             </th>

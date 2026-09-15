@@ -105,7 +105,15 @@ export const PROGRAMME_TRACKS = {
   Transition: [],
 };
 
-export const SITES = ["Martin", "Bibb"];
+/* 🔴 WAS `["Martin", "Bibb"]`, DECLARED HERE — until #49 landed on
+   2026-09-15 and made sites real data. Two lists of the same two strings is
+   how a college adds a third campus and finds it missing from the cohort
+   form, so this now re-exports the one in `setup/sites.js`.
+
+   Kept as an export rather than changing #11's import: the site select is a
+   TERM-adjacent concern from that screen's point of view, and a re-export
+   costs one line where a rename would touch a signed-off form. */
+export { SITE_NAMES as SITES } from "../setup/sites";
 export const SITTINGS = ["a.m.", "p.m."];
 
 /* One integer per term, so "how many terms apart" is subtraction. */

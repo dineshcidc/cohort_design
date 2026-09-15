@@ -5,16 +5,19 @@ import {
   StudentsIcon,
   ReportsIcon,
   SetupIcon,
-  AdminIcon,
 } from "../components/icons";
 
 /* ============================================================================
    NAVIGATION
    ----------------------------------------------------------------------------
-   The SEVEN items and five groups exactly as agreed in Part 1 of
-   QUICK-SCREEN-LIST. Not re-derived here — that order was settled against
-   three rules at once (most-used first, follows the student's life, work above
-   configuration) and they all agreed, which is how we knew it was right.
+   SIX items and four groups. The ORDER is Part 1 of QUICK-SCREEN-LIST and is
+   not re-derived here — it was settled against three rules at once (most-used
+   first, follows the student's life, work above configuration) and all three
+   agreed, which is how we knew it was right.
+
+   ⚠️ It was SEVEN items until 2026-09-15, when Administration left the rail —
+   Settings cut, Users & Access folded into Setup. The note at the foot of this
+   file carries the check that was run before agreeing to it.
 
    Two things about it that look wrong and are not:
 
@@ -104,7 +107,7 @@ export const NAV = [
     href: "#/setup",
     icon: SetupIcon,
     section: "Configuration",
-    /* ── THREE CHILDREN, NOT TWO — Dinesh, 2026-09-11 ────────────────────
+    /* ── CHILDREN — the catalogue split out, Dinesh, 2026-09-11 ──────────
        Part 1 of QUICK-SCREEN-LIST wrote this as "Programs & Curriculum" plus
        "Sites", with the course catalogue living UNDER Programs. Built that
        way, it was wrong in a way only the built screen could show:
@@ -126,24 +129,120 @@ export const NAV = [
        college up in: courses exist, then programmes arrange them, then sites
        say where they are taught. Programs leads because it is the one opened
        most — the catalogue is a once-a-year screen. */
+    /* ── 🆕 A FOURTH CHILD — Users & Access, 2026-09-15, Dinesh ──────────
+       "Move Users & Access to Setup inside, remove Administration for now."
+
+       Administration was a top-level section holding two lines. One of them
+       (Settings) is gone — see the note below — and a whole rail section, a
+       group heading and an icon standing over ONE remaining page is a menu
+       describing itself rather than the product.
+
+       🔑 It sits under Setup rather than becoming its own top-level line
+       because of who does it and when. Setup is everything a person
+       configures once and then lives with: which programmes exist, which
+       courses they require, where they are taught — and, now, who can sign in
+       to keep all that true. At a college with four staff and no IT
+       department, the Dean who adds the third campus is the same person who
+       adds the secretary who will type into it.
+
+       ⚠️ THE ARGUMENT AGAINST, recorded because it is real: Setup elsewhere
+       means ACADEMIC structure, owned by the Dean, and user accounts are not
+       academic. If Users & Access ever grows roles, permissions and an audit
+       trail, it has outgrown this menu and should take its own line back. */
     children: [
       { id: "setup-programs", label: "Programs", href: "#/setup" },
       { id: "setup-courses", label: "Course catalogue", href: "#/setup/courses" },
       { id: "setup-sites", label: "Sites", href: "#/setup/sites" },
-    ],
-  },
-  {
-    id: "admin",
-    label: "Administration",
-    href: "#/admin",
-    icon: AdminIcon,
-    section: "System",
-    children: [
-      { id: "admin-users", label: "Users & Access", href: "#/admin" },
-      { id: "admin-settings", label: "Settings", href: "#/admin/settings" },
+      { id: "setup-users", label: "Users & Access", href: "#/setup/users" },
     ],
   },
 ];
+
+/* ── 🗑️ ADMINISTRATION STOOD HERE UNTIL 2026-09-15 ──────────────────────
+   Two children — Users & Access and Settings. Users & Access moved up
+   into Setup; Settings was CUT, on Dinesh's proposal, and the check
+   before agreeing to it is worth keeping because the cut is not free in
+   the way it first looks.
+
+   ── WHAT SETTINGS HELD, AND WHAT HAPPENS TO EACH ──────────────────
+     #58 Settings Home       a door to the other five. Nothing of its own
+     #60 Statuses & Colours  the white-label lever. Not a v1 requirement —
+                             #63 Branding was already deferred saying so
+     #62 Completion Rules    🔑 FREE. Its two inputs had already left:
+                             programme length lives at #44/#45, and the
+                             census date moved onto the cohort earlier the
+                             same day. It was describing a home that no
+                             longer existed
+     #64 Data Export         requirement 18 is "generate and export an
+                             operational report" — that is Reports' job
+
+   ⚠️ AND TWO THAT CARRY DATA THE REGULATORS NEED:
+
+     #59 Institution Profile  the NCLEX program code. `abn.md` step 6:
+                              "Enter your complete NCLEX program code,
+                              including US78" — it is the ABN portal's
+                              identifier for this college. Plus the
+                              institution name, blank in `institution.js`
+                              to this day
+     #61 ELA Targets          the ACEN report builder prints a target and
+                              a Yes/No "at or above?" verdict per outcome,
+                              and its validation panel enforces the ELA
+                              lower bound. No targets, no ACEN report
+
+   🔑 NEITHER NEEDS A SCREEN — both need VALUES. Both are "configured
+   once, reused annually" in the client's own understanding doc, so a
+   config file the developer holds serves the two reports exactly as well
+   as a form would.
+
+   🔴 ONE THING FOR BETTY, and it is not blocking: an ELA target is
+   FACULTY-SET and can be revised after an accreditation review. Held in
+   config, that revision needs a developer. Once a year, at a college with
+   four staff, that is a reasonable trade — but it is her trade to accept,
+   not ours to make quietly.
+
+   ── #57 MY PROFILE IS UNAFFECTED ──────────────────────────────────
+   It keeps `#/admin/profile` and it never belonged to this menu anyway —
+   it is reached from the account menu and its route has always carried
+   `child: null` saying so. What changes is that it now lights no rail
+   section at all, which is the honest state for a page the rail cannot
+   take you to.
+
+   `AdminIcon` stays in `icons.jsx` with no caller, the same way the rail
+   kept a Graduates glyph through that section's deferral. */
+
+/* ── 🔴 WHICH CHILD IS MARKED — fixed 2026-09-15, Dinesh ─────────────────
+   This used to live in `App.jsx` as an EXACT path comparison, and it was
+   wrong on every detail screen in the app:
+
+     #/setup                   → Programs marked      ✅
+     #/setup/rn-traditional    → nothing marked       🔴
+     #/setup/courses           → Course catalogue     ✅
+
+   Open a programme and the submenu went blank. The rail still lit Setup, so
+   the section was right and the line inside it simply lost its mark — which
+   reads as "you have left Programs" at the exact moment you are deepest
+   inside it. Dinesh: "keep all time as Programs as selected one."
+
+   The rule is the one `activeNavId` below already uses on the parents, and
+   the reason it has to be the same rule is that Programs sits at the SECTION
+   ROOT: `#/setup` is a prefix of `#/setup/courses` and of `#/setup/sites`
+   too, so a plain "starts with" would mark Programs on all three. Longest
+   match wins, so each of the three keeps its own pages and Programs keeps
+   everything else in the section — including every programme detail page.
+
+   Both functions live here rather than in the router because they answer the
+   same question about the same list, and a nav that disagrees with itself
+   about which item is current is worse than one that is wrong twice. */
+export function activeChildId(parent, path) {
+  let best = null;
+  for (const child of parent?.children ?? []) {
+    const base = child.href.replace(/^#/, "");
+    if (path === base || path.startsWith(base + "/")) {
+      if (!best || base.length > best.href.replace(/^#/, "").length) best = child;
+    }
+  }
+  return best?.id ?? null;
+}
 
 /* Longest match wins, so #/setup/sites resolves to Setup rather than falling
    through to the first prefix that happens to fit. */

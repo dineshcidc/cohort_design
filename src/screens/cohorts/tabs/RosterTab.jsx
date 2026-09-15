@@ -206,7 +206,7 @@ export default function RosterTab({
       <div className="mt-5 border-t border-line-soft overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse">
           <thead>
-            <tr className="border-b border-line-soft">
+            <tr className="border-b border-line bg-surface-sunk">
               <th scope="col" className={[HEAD, "text-left"].join(" ")}>
                 Student ID
               </th>

@@ -168,7 +168,7 @@ export default function CoursesTable({
       <table className="w-full min-w-[880px] border-collapse text-left">
         <thead>
           {/* ── the grouping row — their document's shape ──────────────── */}
-          <tr className="border-b border-line-soft">
+          <tr className="border-b border-line bg-surface-sunk">
             <th className={HEAD} />
             <th className={[HEAD, "text-right"].join(" ")} />
             <th
