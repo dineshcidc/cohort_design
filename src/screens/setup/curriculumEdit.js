@@ -191,9 +191,16 @@ export function pickable(row, draft, index, base = CURRICULUM) {
   const after = curriculumWith(row, draft, base);
   const here = new Set(draft[index] ?? []);
 
+  /* 🔴 `firstSemester`, not `i + 1` — fixed 2026-09-16 alongside `usedIn()`.
+     The picker's reason line is a SENTENCE A READER CHECKS AGAINST THE PAGE
+     BEHIND IT: "Already in semester 4" has to name the semester whose header
+     says Semester 4. On Transition it said "semester 1", naming a semester
+     that programme does not have. */
+  const first = firstSemester(row.curriculumKey);
+
   const elsewhere = new Map();
   draft.forEach((codes, i) => {
-    if (i !== index) codes.forEach((code) => elsewhere.set(code, i + 1));
+    if (i !== index) codes.forEach((code) => elsewhere.set(code, first + i));
   });
 
   /* Everything this programme already requires OUTSIDE its numbered

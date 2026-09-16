@@ -195,12 +195,31 @@ export function columnsFor(cohort) {
    `null` means the cohort is still on the bridge, which is a real answer and
    not a missing one. */
 export function currentSemester(cohort) {
+  return semesterAt(cohort, cohort?.semester);
+}
+
+/* ── 🆕 THE SAME QUESTION, ASKED OF ANY POSITION — 2026-09-16, Dinesh ────
+   `currentSemester` answered it only for the term a cohort is in now, and
+   #16's Programme journey needs it for every node on the track: a Transition
+   student's three terms are the bridge, semester four and semester five, and
+   the panel was numbering them one, two, three.
+
+   🔑 Generalised rather than copied. A second function converting a run
+   position into a semester number is a second place for the offset to be got
+   wrong — which is exactly how `usedIn()` and the picker's reason line ended
+   up saying "TR 1" on 2026-09-15 while the programme page said Semester 4.
+   One rule, every caller.
+
+   `position` is 1-based and counts TERMS — "the second term this cohort has
+   run". The return is the number the college prints, or `null` where that
+   term has no number because it sits in front of the run. */
+export function semesterAt(cohort, position) {
   if (!cohort) return null;
   const program = curriculumProgram(cohort);
   /* Terms spent before the numbering starts. One for Transition — the bridge;
      the six prerequisites are not a term, they arrive with the student. */
   const before = program === "Transition" ? 1 : 0;
-  const at = (cohort.semester ?? 0) - before;
+  const at = (position ?? 0) - before;
   return at < 1 ? null : firstSemester(program) + (at - 1);
 }
 

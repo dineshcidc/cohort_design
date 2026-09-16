@@ -1,6 +1,11 @@
 import { STATUS_TOKENS } from "../../dashboard/demoData";
 import { COHORT_DETAIL } from "../../cohorts/demoData";
 import { parseTerm, addTerms, termLabel, formatDate } from "../../cohorts/terms";
+/* 🔴 2026-09-16. This panel numbered a cohort's terms 1..n, which stopped
+   being the same thing as its semester numbers when Betty's bridge answer
+   moved Transition to four and five. `semesterAt` is the one rule that
+   converts a term position into the number the college prints. */
+import { semesterAt } from "../../tracker/trackerData";
 import {
   TrendIcon,
   UserIcon,
@@ -80,7 +85,21 @@ const EXIT_LABEL = {
 /* ── ONE SEMESTER, FIVE POSSIBLE MEANINGS ────────────────────────────────
    `done` · `current` · `ahead` not yet reached · `before` ran without a
    reinstated student · `left` the term they went in, which is NOT done. */
-function Node({ state, semester, term, entry, exitLabel }) {
+/* A term position, in the words a reader sees — "semester 4", or "the bridge"
+   where that term carries no number. Module level rather than inside
+   `Journey`, because the detail rows below say the same thing about the same
+   student and two spellings of one fact on one tab is how they drift. */
+const semesterName = (cohort, position) => {
+  const n = semesterAt(cohort, position);
+  return n === null ? "the bridge" : `semester ${n}`;
+};
+
+function Node({ state, semester, shown, term, entry, exitLabel }) {
+  /* `null` is the bridge — a term the college teaches that carries no number.
+     The dot holds a dash rather than a digit, which is this product's mark for
+     "there is no number here" (#43 draws an untaught programme the same way),
+     and the chip under it says which term it is in words. */
+  const bridge = shown === null;
   const dot = {
     done: "bg-action text-surface",
     current: "bg-action text-surface ring-4 ring-action-wash",
@@ -102,7 +121,7 @@ function Node({ state, semester, term, entry, exitLabel }) {
           dot,
         ].join(" ")}
       >
-        {semester}
+        {bridge ? "–" : shown}
       </span>
 
       <span className="flex flex-col items-center gap-1 text-center">
@@ -116,8 +135,21 @@ function Node({ state, semester, term, entry, exitLabel }) {
                 : "text-ink-2",
           ].join(" ")}
         >
-          {term ?? `Sem ${semester}`}
+          {term ?? (bridge ? "Bridge" : `Sem ${shown}`)}
         </span>
+
+        {/* ── THE BRIDGE, NAMED ──────────────────────────────────────────
+            Only where a term label is already carrying the line, because
+            otherwise the label above says "Bridge" and this would say it
+            twice. Neutral, not one of the status tints: this is what the
+            term IS, not something happening to the student in it. The word
+            is the tracker's own — `TrackerGrid` banners read
+            "Prereq │ Bridge │ Sem 4". */}
+        {bridge && term && (
+          <span className="rounded-sm bg-surface-sunk px-1.5 py-0.5 text-micro font-medium uppercase text-ink-muted">
+            Bridge
+          </span>
+        )}
 
         {entry && (
           <span className="rounded-sm bg-st-reinstated-fill px-1.5 py-0.5 text-micro font-medium uppercase text-st-reinstated-text">
@@ -147,6 +179,23 @@ function Journey({ student, cohort, detail }) {
   const reached = graduated ? cohort.of : cohort.semester;
   const entryAt = student.membership === "reinstated" ? student.entrySemester : 1;
 
+  /* ── TERM POSITION vs SEMESTER NUMBER — keep the two apart ─────────────
+     🔑 Everything that DECIDES something below — which node is filled, where
+     the connector starts and stops, how many terms ran without a reinstated
+     student — is a position in this cohort's run, and stays one. Only what is
+     PRINTED converts to the number the college uses. Mixing the two is how a
+     Transition student ends up with a filled node under the wrong heading.
+
+     `SemesterTrack` drew the same line on 2026-09-15: the pips count the run,
+     the words name the semester. */
+  const shownAt = (position) => semesterAt(cohort, position);
+  const nameAt = (position) => semesterName(cohort, position);
+  /* True where this cohort's numbering does not start at one — Transition
+     today, and any programme given a `FIRST_SEMESTER` tomorrow. Derived by
+     asking, rather than by naming the programme, so nothing here has to be
+     touched when the second one arrives. */
+  const renumbered = shownAt(cohort.of) !== cohort.of;
+
   const nodes = Array.from({ length: cohort.of }, (_, i) => {
     const semester = i + 1;
     let state;
@@ -160,6 +209,7 @@ function Journey({ student, cohort, detail }) {
     else state = "ahead";
     return {
       semester,
+      shown: shownAt(semester),
       state,
       entry: semester === entryAt && entryAt > 1,
       exitLabel: EXIT_LABEL[student.status] ?? null,
@@ -194,11 +244,24 @@ function Journey({ student, cohort, detail }) {
         </div>
 
         <span className="rounded-md bg-surface px-2.5 py-1.5 font-mono text-data text-ink-2 ring-1 ring-action-edge ring-inset">
+          {/* ── 🔴 "SEMESTER 4 OF 3" IS WHAT `of cohort.of` PRODUCES ───────
+              once a programme stops numbering from one, and it is the same
+              trap `ProgramDetailPage` fell into with its eyebrow. The two
+              numbers answer different questions — one names the semester, the
+              other counts the terms — so where they differ the chip says both
+              and labels each. Where they do not, it reads exactly as before:
+              every other programme is untouched. */}
           {graduated
             ? "all terms complete"
-            : gone
-              ? `stopped at ${reached} of ${cohort.of}`
-              : `semester ${reached} of ${cohort.of}`}
+            : renumbered
+              ? [
+                  gone ? "stopped on" : "in",
+                  nameAt(reached),
+                  `· term ${reached} of ${cohort.of}`,
+                ].join(" ")
+              : gone
+                ? `stopped at ${reached} of ${cohort.of}`
+                : `semester ${reached} of ${cohort.of}`}
         </span>
       </div>
 
@@ -238,7 +301,7 @@ function Journey({ student, cohort, detail }) {
           <>
             Joined at{" "}
             <span className="font-medium text-ink">
-              semester {student.entrySemester}
+              {nameAt(student.entrySemester)}
             </span>{" "}
             by reinstatement
             {student.originalCohort && (
@@ -257,12 +320,12 @@ function Journey({ student, cohort, detail }) {
         ) : (
           <>
             <span className="font-medium text-ink">Original intake</span>{" "}
-            &mdash; in this cohort from semester 1.
+            &mdash; in this cohort from {nameAt(1)}.
           </>
         )}{" "}
         {gone ? (
           <span className="text-ink-muted">
-            They left during semester {reached}, so that term was never
+            They left during {nameAt(reached)}, so that term was never
             completed and the ones after it never began. The record stays in
             full.
           </span>
@@ -453,7 +516,7 @@ export default function StudentOverviewTab({ student }) {
                 }
                 hint={
                   student.membership === "reinstated"
-                    ? `at semester ${student.entrySemester}${joinedTerm ? ` · ${joinedTerm}` : ""}`
+                    ? `at ${semesterName(cohort, student.entrySemester)}${joinedTerm ? ` · ${joinedTerm}` : ""}`
                     : detail?.intakeTerm
                       ? `since ${detail.intakeTerm}`
                       : null

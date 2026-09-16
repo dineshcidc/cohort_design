@@ -3,6 +3,7 @@ import {
   CURRICULUM,
   TRANSITION_PREREQ,
   TRANSITION_BRIDGE,
+  firstSemester,
   isNursing,
   weeklyHours,
 } from "../students/courses";
@@ -41,12 +42,26 @@ export function usedIn(code, curriculum = CURRICULUM) {
   const out = [];
 
   for (const [programme, semesters] of Object.entries(curriculum)) {
+    /* 🔴 NOT `i + 1` — fixed 2026-09-16, and it was wrong on screen for a day.
+       `FIRST_SEMESTER` arrived with Betty's bridge answer on 2026-09-15 and
+       every OTHER reader of a curriculum array was taught to offset by it:
+       #44's blocks, #43's strip, #46's index, #8's columns. This one was
+       missed, so `NUR 211` read `RN 4 · TR 1` while the programme page two
+       clicks away titled the same semester "Semester 4".
+
+       🔑 The lesson is not "remember the offset". It is that a curriculum
+       array's INDEX is not a semester number, and anywhere the two are
+       written as if they were the same thing is a place this will come back.
+       `firstSemester()` is the only thing allowed to make one out of the
+       other. */
+    const first = firstSemester(programme);
     semesters.forEach((codes, i) => {
       if (codes.includes(code)) {
+        const n = first + i;
         out.push({
-          key: `${programme}-${i + 1}`,
+          key: `${programme}-${n}`,
           programme: PROGRAMME_LABEL[programme] ?? programme,
-          semester: String(i + 1),
+          semester: String(n),
         });
       }
     });

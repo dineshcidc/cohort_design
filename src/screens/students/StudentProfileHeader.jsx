@@ -4,6 +4,11 @@ import MembershipMarker from "../../components/cohort/MembershipMarker";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
 import { ChevronRightIcon, TermIcon, CohortsIcon, GraduatesIcon } from "../../components/icons";
 import { STATUS_TOKENS } from "../dashboard/demoData";
+/* 🔴 ADDED 2026-09-16. #9, #10 and #7 all pass `shown` to `SemesterTrack`;
+   this header was the one caller that did not, so a Transition student's
+   position read "2 of 3" — the exact label Betty's point 7 was about, left
+   standing on the screen a director opens per student. */
+import { currentSemester } from "../tracker/trackerData";
 
 /* ============================================================================
    STUDENT PROFILE HEADER — the summary that outlives the tab
@@ -173,6 +178,13 @@ export default function StudentProfileHeader({
     student.status,
   );
 
+  /* The semester number this cohort's PROGRAMME would print — four and five
+     for Transition, the run position for everything else — or `null` while a
+     Transition cohort is still on the bridge. One helper, shared with #7, #9
+     and #10, so the same cohort cannot be called semester 2 here and semester
+     4 one click away. */
+  const shownSemester = currentSemester(cohort);
+
   return (
     <div className="flex flex-col gap-shell">
       <div className="min-w-0">
@@ -293,7 +305,13 @@ export default function StudentProfileHeader({
               : graduated
                 ? `${cohort.code} ${cohort.program} · ${cohort.when}`
                 : gone
-                  ? `${cohort.code} ${cohort.program} · left in semester ${cohort.semester}`
+                  ? /* The semester they LEFT IN, in the programme's own
+                       numbering — and "the bridge" where there is no number,
+                       because a Transition student who left during NUR 209
+                       did not leave in a numbered semester at all. */
+                    `${cohort.code} ${cohort.program} · left ${
+                      shownSemester === null ? "on the bridge" : `in semester ${shownSemester}`
+                    }`
                   : `${cohort.code} ${cohort.program} · ${cohort.milestone}`
           }
           tone={exception ? "attention" : undefined}
@@ -305,7 +323,11 @@ export default function StudentProfileHeader({
           ) : gone ? (
             <span className="text-h3 text-ink-2">Left</span>
           ) : (
-            <SemesterTrack semester={cohort.semester} of={cohort.of} />
+            <SemesterTrack
+              semester={cohort.semester}
+              of={cohort.of}
+              shown={shownSemester}
+            />
           )}
         </Stat>
 
