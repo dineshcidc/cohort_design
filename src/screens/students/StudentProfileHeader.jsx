@@ -8,7 +8,7 @@ import { STATUS_TOKENS } from "../dashboard/demoData";
    this header was the one caller that did not, so a Transition student's
    position read "2 of 3" — the exact label Betty's point 7 was about, left
    standing on the screen a director opens per student. */
-import { currentSemester } from "../tracker/trackerData";
+import { currentSemester, milestoneLabel } from "../tracker/trackerData";
 
 /* ============================================================================
    STUDENT PROFILE HEADER — the summary that outlives the tab
@@ -312,7 +312,7 @@ export default function StudentProfileHeader({
                     `${cohort.code} ${cohort.program} · left ${
                       shownSemester === null ? "on the bridge" : `in semester ${shownSemester}`
                     }`
-                  : `${cohort.code} ${cohort.program} · ${cohort.milestone}`
+                  : `${cohort.code} ${cohort.program} · ${milestoneLabel(cohort)}`
           }
           tone={exception ? "attention" : undefined}
         >

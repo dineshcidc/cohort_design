@@ -1,6 +1,6 @@
 import Panel from "../../components/ui/Panel";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
-import { currentSemester } from "../tracker/trackerData";
+import { currentSemester, milestoneLabel } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 import { COHORTS_IN_FLIGHT } from "./demoData";
 
@@ -208,7 +208,7 @@ export default function CohortsInFlight() {
                 </td>
 
                 <td className={[CELL, "whitespace-nowrap"].join(" ")}>
-                  <span className="block text-sm text-ink-2">{cohort.milestone}</span>
+                  <span className="block text-sm text-ink-2">{milestoneLabel(cohort)}</span>
                   <span className="block font-mono text-data text-ink-muted">
                     {cohort.when}
                   </span>

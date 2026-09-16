@@ -1,6 +1,6 @@
 import CohortIdentity, { fullName } from "../../components/cohort/CohortIdentity";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
-import { currentSemester } from "../tracker/trackerData";
+import { currentSemester, milestoneLabel } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 
 /* ============================================================================
@@ -248,7 +248,7 @@ export default function CohortsTable({ cohorts, status }) {
                 </td>
 
                 <td className={[CELL, "whitespace-nowrap"].join(" ")}>
-                  <span className="block text-sm text-ink-2">{cohort.milestone}</span>
+                  <span className="block text-sm text-ink-2">{milestoneLabel(cohort)}</span>
                   <span className="mt-0.5 block font-mono text-data text-ink-muted">
                     {cohort.when}
                   </span>

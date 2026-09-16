@@ -22,6 +22,12 @@ import SitesListPage from "./screens/setup/SitesListPage";
 import UsersListPage from "./screens/setup/UsersListPage";
 import CourseCataloguePage from "./screens/setup/CourseCataloguePage";
 import MyProfilePage from "./screens/admin/MyProfilePage";
+import ReportsHomePage from "./screens/reports/ReportsHomePage";
+import TermProgressionPage from "./screens/reports/TermProgressionPage";
+import CohortOutcomesPage from "./screens/reports/CohortOutcomesPage";
+import AttritionPage from "./screens/reports/AttritionPage";
+import EnrolmentPage from "./screens/reports/EnrolmentPage";
+import ReportResultPage from "./screens/reports/ReportResultPage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
@@ -229,6 +235,76 @@ const ROUTES = [
      the default a URL prefix, and `/admin` is a prefix of `/admin/profile`,
      so Users & Access would have started claiming this page. The sentence
      above was always the intent; now it is also the code. */
+  /* ── 🆕 #26 REPORTS HOME — 2026-09-16 ─────────────────────────────────
+     The first Reports screen, and the first time `/reports` renders anything:
+     until today it fell through to `EMPTY_SECTIONS`, which draws the rail and
+     the header with no content sheet at all.
+
+     ⚠️ `shell: "reports"` with no `child`, so the rail lights Reports AND its
+     Analytics line — `navigation.js` gives Analytics the parent's own href,
+     the same shape Setup uses for Programs. A `child` here would be naming a
+     second thing to keep in step with that file. */
+  { path: "/reports", shell: "reports", render: () => <ReportsHomePage /> },
+
+  /* ── 🆕 #27 TERM PROGRESSION — 2026-09-16 ─────────────────────────────
+     The workspace (filters, Generate, the list of what has been generated)
+     and the result view, which is ONE component for all four reports — a
+     saved report carries its own columns, so nothing about drawing it is
+     specific to term progression.
+
+     Two literal segments against one, so `router.js` sorts the result view
+     ahead of the workspace without this table having to be read as a puzzle
+     about precedence. */
+  {
+    path: "/reports/progression",
+    shell: "reports",
+    render: () => <TermProgressionPage />,
+  },
+  {
+    path: "/reports/progression/:savedId",
+    shell: "reports",
+    render: (p) => <ReportResultPage reportId="progression" savedId={p.savedId} />,
+  },
+
+  /* ── 🆕 #28 COHORT OUTCOMES — 2026-09-16 ──────────────────────────────
+     Same two addresses as #27 and the same two components behind them. The
+     only thing that differs between the two reports is the module that counts
+     the rows, which is the whole point of the split. */
+  {
+    path: "/reports/outcomes",
+    shell: "reports",
+    render: () => <CohortOutcomesPage />,
+  },
+  {
+    path: "/reports/outcomes/:savedId",
+    shell: "reports",
+    render: (p) => <ReportResultPage reportId="outcomes" savedId={p.savedId} />,
+  },
+
+  /* ── 🆕 #31 ATTRITION & EXITS — 2026-09-16 ────────────────────────── */
+  {
+    path: "/reports/attrition",
+    shell: "reports",
+    render: () => <AttritionPage />,
+  },
+  {
+    path: "/reports/attrition/:savedId",
+    shell: "reports",
+    render: (p) => <ReportResultPage reportId="attrition" savedId={p.savedId} />,
+  },
+
+  /* ── 🆕 #32 ENROLMENT SNAPSHOT — 2026-09-16. The last Analytics report. */
+  {
+    path: "/reports/enrolment",
+    shell: "reports",
+    render: () => <EnrolmentPage />,
+  },
+  {
+    path: "/reports/enrolment/:savedId",
+    shell: "reports",
+    render: (p) => <ReportResultPage reportId="enrolment" savedId={p.savedId} />,
+  },
+
   {
     path: "/admin/profile",
     /* 🗑️ WAS `shell: "admin"` until 2026-09-15, when Administration left the

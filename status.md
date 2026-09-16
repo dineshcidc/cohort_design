@@ -52,78 +52,71 @@ One entry per working day. Newest day at the top.
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
-| **Phase 1 scope** | 🔴 **53 screens** *(was 59 — Settings cut 2026-09-15)* · **35 done** — #1–3 Auth · #6 App Shell · ✅ **#7 Dashboard** · 🔥 ✅ **#8 Progression Tracker** · ✅ **#9–14 Cohorts** · ✅ **#15–18 Students** · ✅ **Setup #43–#50 MUZHUSAA** · 🆕 ✅ **Users & Access #53–56** · ✅ **#57 My Profile** |
-| **App state** | **Reports thavira ellaam mudinjadhu.** Dashboard · Tracker · Cohorts · Students · **Setup (8-la 8)** · **Users & Access (4)** · My Profile. 🔴 **Rail ippo AARU item** — Administration poachu, Settings ratthaachu, Users & Access **Setup-ukkulla** *(2026-09-15)*. Setup-ku **naalu child**: Programs · Course catalogue · Sites · Users & Access. 🆕 **`#/dev` Developer guide**, product-ku veliye. |
+| **Phase 1 scope** | 🔴 **50 screens** *(53 → 50, Analytics 8 → 5 on 2026-09-16)* · **40 done** — #1–3 Auth · #6 App Shell · ✅ **#7 Dashboard** · 🔥 ✅ **#8 Progression Tracker** · ✅ **#9–14 Cohorts** · ✅ **#15–18 Students** · ✅ **Setup #43–#50** · ✅ **Users & Access #53–56** · ✅ **#57 My Profile** · 🆕 ✅ **Reports → Analytics, anju-la anju** |
+| **App state** | 🆕 **Analytics-um mudinjadhu. ACEN and ABN mattum bakki.** Dashboard · Tracker · Cohorts · Students · **Setup (8-la 8)** · **Users & Access (4)** · My Profile. 🔴 **Rail ippo AARU item** — Administration poachu, Settings ratthaachu, Users & Access **Setup-ukkulla** *(2026-09-15)*. Setup-ku **naalu child**: Programs · Course catalogue · Sites · Users & Access. 🆕 **`#/dev` Developer guide** — ippo **ettu map**, Setup-oda naalum serthu. 🆕 **`#/reports`** — anju screen, ovvondrukkum generate · archive · CSV · print. |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
-| **Blocked on** | 🎉 **Ondrum illa.** `#7` Transition semester number — **Betty 2026-09-15-la badhil sonnaanga**, `NUR 209` ippo **Bridge**, numbering **4-la aarambikkudhu**. Meedhi kelvi edhuvum block pannaadhu: Q22 ACEN threshold · `#8` evening vidhi · ELA target yaaru maathuvaanga. [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) |
+| **Blocked on** | 🔴 **ELA target · NCLEX program code.** Antha rendu value **enga irukkum** nu innum mudivu pannala, and **ACEN-um ABN-um adhu illaama katta mudiyaadhu** — naalaikku mudhal velai. Analytics-a idhu block pannala (adhu ellaathaiyum namma data-la irundhu kanakku poattadhu). Meedhi kelvi block pannaadhu: Q22 ACEN threshold · `#8` evening vidhi · ELA target yaaru maathuvaanga. [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-09-16 — **REPORTS. Mudhalla pechu, appuram design.**
+> ### ⏭️ 2026-09-17 — **ACEN and ABN**
 >
-> `#8` panna adhe vazhi. Reports **~17 screen**, ABN mattum **19 page**.
+> Analytics anju-um mudinjadhu. Bakki **onbadhu screen**.
 >
 > ```
-> Analytics    #26–33   ~8 screen
-> ACEN         #34–38   ~5 screen    ELA target vendum
-> ABN          #39–42   ~4 screen    19 page
+> ACEN   #34–38   5 screen
+> ABN    #39–42   4 screen    17 module
 > ```
 >
-> ⚠️ **Rendu vishayam aarambikkura munnadi:**
+> 🔴 **AANA MUDHALLA — antha rendu value.** Idhu ippo **nejamaana block**:
 >
-> **1 · ELA target and NCLEX program code enga irukku?**
-> Settings ratthu pannumbodhu *"config file-la, developer thaanguvaar"* nu
-> mudivu pannom. **ACEN report target illaama katta mudiyaadhu**, ABN report-ku
-> **NCLEX program code** vendum. Report aarambikkumbodhu antha rendu value-yum
-> **enga irukkum nu mudivu pannanum**.
+> | Vendiyadhu | Yaaru-ku | Nilai |
+> |---|---|---|
+> | **ELA target** *(ovvoru learning area-kkum %)* | ACEN | 🔴 Engayum illa |
+> | **NCLEX program code** *(`US78…`)* | ABN login-um adaiyaalamum | 🔴 Engayum illa |
 >
-> **2 · Numbers pass thirumba odaikkanum.**
-> Kadaisiyaa 2026-09-11-la odachom, **aaru thappu** kedaichadhu. Appuram
-> **Setup muzhusum, Users & Access, and Bridge maatram** vandhurukku — niraiya
-> pudhu number.
+> Settings ratthu pannumbodhu *"config-la, developer thaanguvaar"* nu mudivu
+> pannom. **Antha rendu illaama ACEN-um ABN-um katta mudiyaadhu.**
+>
+> ⚠️ Rendum ondre illa — `NCLEX code` oru thadava poattaa poadhum (config sari),
+> `ELA target` **faculty adikkadi maathuvaanga** (config-la irundhaa ovvoru
+> maatramum developer velai). Naan `ACEN report-ukkulla chinna edit` solren.
+>
+> 🔑 **Analytics idhaala block aagala** — anju-um namma sondha data-la irundhu
+> kanakku poattadhu. ACEN and ABN mattum veliyila irundhu vara value kekkudhu.
 
-> ### 🔴 UDANE — **Dinesh mudivu pannanum**
+> ### 🔴 UDANE — **commit pannanum**
 >
-> **`New programme` button innaikku VELAI SEIYA MUDIYAADHU.**
+> **Padhinezhu pudhu file bakki**, and `App.jsx` maarichu:
 >
-> Form-la thеrndhedukka mudiyura **ovvoru serkkai-yum** eppove table-la irukku —
-> ADN+Traditional, ADN+Mobility, PN+Embedded, PN+Stand-Alone, Transition.
-> Endha ondru poattaalum *"already exists"* nu marukkum.
+> ```
+> src/screens/reports/      15 file   2,668 vari
+> docs/05-pages-explanation/Reports/   REPORTS.md · ANALYTICS-PAGES.md
+> src/App.jsx               anju pudhu route
+> ```
+
+> ### ⚠️ Rendu vishayam — **Dinesh mudivu pannanum**
+>
+> Innaikku Phase 1 audit pannen (`Reports thavira ellaam`). Product **nallaa
+> irukku** — 52 address render aagudhu, reference ellaam sari, orphan illa,
+> `TODO`/`console.log` illa. **Aana rendu vishayam kedaichadhu:**
 >
 > | | Enna |
 > |---|---|
-> | **A** | Button-a **neekkuradhu** — anju programme fix, **edit mattum** |
-> | **B** | Rendu dropdown-aiyum **type panna mudiyura madhiri** maatturadhu |
->
-> Naan **A** solren — pudhu nursing programme **varusha kanakkula** nadakkum,
-> and adhukku **accreditation anumathi** vendum.
+> | 🔴 **Roadmap padhimoonu screen pinnadi** | `DESIGN-ROADMAP.md` **22/59** nu solludhu; nejamaa **40/50**. `#46` `#49` `#50` `#53–56` innum ⬜, and **ratthu panna aaru Settings screen** innum pending madhiri ninnukkidhu. Dev team idha **scope list**-aa padichaa thappaa purinjukkuvaanga |
+> | ❓ **Ezhu screen pechula varave illa** | **Data Import & First-Run (6)** + **Global Search (1)**. Roadmap-oda Phase 1-la irukku; status.md *"Reports thaan kadaisi"* nu solradhaala **maraiyudhu**. Idhu **scope mudivu** — Phase 1-aa, Phase 2-aa? |
 
-> ### ⚠️ MUDHALLA — Dinesh **kannaala paaka-num**
+> ### 📤 Betty-kku
 >
-> Setup-um Users-um **muzhusaa pudhusu**. Logic · number ellaam verify
-> pannaachu (**278 check, 0 fail**), `vite build` clean. **Pixel mattum bakki.**
->
-> | Paakka | Enna |
-> |---|---|
-> | `#/setup` | **Aaru row** — kadaisi `ADN Paramedic` **kaali**, ellaam dash |
-> | `#/setup/rn-traditional` | Semester header-la **pencil** → `#46` thani page |
-> | `#/setup/rn-traditional/history` | **Timeline tree**, moonu version |
-> | `#/setup/transition-none` | 🔴 **Bridge block**, appuram **Semester 4 · 5** |
-> | `#/setup/sites` | Anju column, **eye · pencil · bin** |
-> | `#/setup/users` | 🆕 Naalu aal, monogram, `YOU` chip, deactivated row |
-> | `#/tracker` → 0527 Transition | Banner: **Prereq │ Bridge │ Sem 4 │ Sem 5** |
-> | `#/cohorts` | 0527 Transition ippo **Semester 4** |
->
-> 🔑 **Kaali programme flow** — `#/setup` kadaisi row → ullе poai → semester
-> pencil → course serthu Save → thirumbi vandhaa **dash number-aa maarum**.
+> [`designreview.md`](docs/Clinet-Review/designreview.md) **Section 4** innum
+> anuppala *(2026-09-15-la irundhu bakki)*. Innaikku evening link anuppa
+> ninaichom.
 
-> ### 📤 Betty-kku anuppanum
+> ### ⚠️ Innum odaikkaadha vishayam
 >
-> [`designreview.md`](docs/Clinet-Review/designreview.md)-la **Section 4**
-> thayaar — avanga email + namma badhil + `Bridge` yen.
->
-> Avanga *"I have not reviewed the updates yet"* nu sonnaanga — prototype
-> paarthadhukku appuram **innum feedback varalaam**.
+> **Numbers pass** — kadaisiyaa 2026-09-11 *(aaru thappu)*. Appuram Setup
+> muzhusum, Users & Access, Bridge maatram, **and ippo Analytics anju screen**
+> vandhurukku. 🔴 **Innum odaikkala.**
 
 **Ippo enna nilai — oru glance**
 
@@ -133,21 +126,21 @@ One entry per working day. Newest day at the top.
 | ✅ **#9–14 Cohorts** | Complete 2026-09-08 · #14 page aachu 09-10 |
 | ✅ **#15–18 Students** | Complete 2026-09-08 |
 | 🔥 ✅ **#8 Progression Tracker** | 2026-09-09. `#/tracker` · full view · print |
-| ⚙️ ✅ **Setup #43–#50** | 🆕 **8-la 8 MUDINJADHU 2026-09-15.** #46 semester-ku oru page · #49 Sites · #50 form |
-| 👤 ✅ **Users & Access #53–56** | 🆕 **2026-09-15.** `#/setup/users` · role = velai peru, permission illa |
+| ⚙️ ✅ **Setup #43–#50** | 8-la 8, 2026-09-15 |
+| 👤 ✅ **Users & Access #53–56** | 2026-09-15. Role = velai peru, permission illa |
 | ✅ **#57 My Profile** | 2026-09-11 |
-| 🗑️ **Settings ratthu** | 🆕 **2026-09-15.** Aaru screen poachu. Rendukku mattum **value vendum** — ELA target · NCLEX code |
-| 🔴 **Rail maaridichu** | 🆕 **Ezhu → AARU item.** Administration poachu. Setup-ku **naalu child** |
-| 🔴 **#7 Bridge** | 🆕 **Betty badhil 2026-09-15.** `NUR 209` ippo **Bridge**, Transition numbering **4-la** aarambikkum |
-| 🔴 **Naalu thappu kedaichadhu** | 🆕 `exitPoint()` order-sensitive · `Dialog` max-height illa · Betty #1 rendu edathula bakki · `usedIn()` bridge-a paakkala |
-| 🎓 **Explain file** | Cohorts 3 + Students 3 + 🆕 **Setup/Programms/programslist.md** *(zero-la irundhu, rendu thadava ezhudhinadhu)* |
-| 🎤 **Call script** | Anju, ~19 nimisham — [`docs/07-Dinesh-Teaching/`](docs/07-Dinesh-Teaching/) |
-| 🔬 **Test** | 🆕 **Patthu suite, 278 check, 0 fail.** Scratchpad-la — repo-la vekkalaamaa nu **Dinesh mudivu** |
-| ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11 *(aaru thappu)*. 🔴 **Reports-ku munnadi thirumba odaikkanum** |
-| 🔴 **Commit** | **Anju file + explain folder bakki** |
-| 🔴 **Dinesh mudivu** | **`New programme` button velai seiyaadhu** — A (neekku) illa B (type panna vidu) |
-| 📤 **Betty-kku** | `designreview.md` **Section 4** thayaar — anuppanum |
-| ⏭️ **Adutha** | **REPORTS** — mudhalla pechu, appuram design |
+| 📈 ✅ **Reports → Analytics** | 🆕 **2026-09-16. Anju-la anju.** `#/reports` · progression · outcomes · attrition · enrolment |
+| ⬜ **Reports → ACEN** | #34–38, **naalaikku** |
+| ⬜ **Reports → ABN** | #39–42, 17 module |
+| 🎤 ✅ **Developer guide** | 🆕 **Ettu map** — naalu module + **Setup-oda naalu** *(2026-09-16)* |
+| 🔴 **Naalu edathula semester number thappu** | 🆕 **2026-09-16-la sari pannaachu.** `usedIn()` · picker reason · `#16` header · `#16` journey. `semesterAt()` nu pudhu helper |
+| 🔬 **Test** | 🆕 **Padhinondru suite, Reports mattum.** Scratchpad-la — repo-la vekkalaamaa nu **Dinesh mudivu** |
+| ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11 *(aaru thappu)*. 🔴 **Innum odaikkala** |
+| 🔴 **Commit** | 🆕 **Padhinezhu file + `App.jsx`** |
+| 🔴 **Roadmap stale** | 🆕 **22/59 nu solludhu, nejamaa 40/50** |
+| ❓ **Ezhu screen scope** | 🆕 Data Import (6) + Global search (1) — Phase 1-aa? |
+| 📤 **Betty-kku** | `designreview.md` **Section 4** innum anuppala |
+| ⏭️ **Adutha** | **ACEN and ABN** — mudhalla antha rendu value |
 
 **Ellaa module-um oru glance-la**
 
@@ -160,11 +153,15 @@ One entry per working day. Newest day at the top.
 | **Students** | #15–18 | ✅ **Complete** |
 | **Progression Tracker** | **#8** | ✅ **Complete** — 2026-09-09 |
 | ⚙️ **Setup** | #43–50 | ✅ **Complete** — 2026-09-15 |
-| 👤 **Users & Access** | #53–56 | ✅ **Complete** — 2026-09-15. Setup-ukkulla |
+| 👤 **Users & Access** | #53–56 | ✅ **Complete** — 2026-09-15 |
 | 👤 **My Profile** | #57 | ✅ 2026-09-11 |
 | 🗑️ ~~**Settings**~~ | ~~#58–62 · #64~~ | 🔴 **RATTHU 2026-09-15** — value config-la |
-| Reports | #26–42 | ⬜ **Kadaisiyaa** — Setup-la irundhu padikkum |
-| 🆕 **Developer guide** *(product illa)* | `#/dev` | ✅ Naalu topic — 2026-09-10 |
+| 📈 **Reports — Analytics** | #26–33 → **anju** | 🆕 ✅ **Complete — 2026-09-16** |
+| 🎓 **Reports — ACEN** | #34–38 | ⬜ **Naalaikku** |
+| 🏛️ **Reports — ABN** | #39–42 | ⬜ |
+| ❓ **Data Import & First-Run** | #66–70 | ⬜ **Scope mudivu vendum** |
+| ❓ **Global Search** | — | ⬜ **Scope mudivu vendum** |
+| 🆕 **Developer guide** *(product illa)* | `#/dev` | ✅ **Ettu map** — 2026-09-16 |
 
 **To run the app:** `npm run dev` — 5173-la varum, illaati 5174/5175/5176.
 
@@ -172,36 +169,309 @@ One entry per working day. Newest day at the top.
 
 | Document | What it is |
 |---|---|
-| [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ **The design progress map.** 59 Phase 1 screens in order. Where we are, what's next. |
-| [`docs/02-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/02-planning/PHASE-1-UNDERSTANDING-TA.md) | 🇮🇳 **Phase 1 முழு புரிதல் (தமிழ்)** — purpose, deliverable, all nine flows, how they connect, design order. Written 2026-09-03 for design-phase clarity. |
+| [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ The design progress map. ⚠️ **Padhimoonu screen pinnadi irukku** — update pannanum |
+| [`docs/05-pages-explanation/Reports/REPORTS.md`](docs/05-pages-explanation/Reports/REPORTS.md) | 🆕 📊 **REPORTS — idhu enna, yen, moonu submenu yen.** Design-ku munnadi ezhudhinadhu |
+| [`docs/05-pages-explanation/Reports/ANALYTICS-PAGES.md`](docs/05-pages-explanation/Reports/ANALYTICS-PAGES.md) | 🆕 📈 **Analytics anju page** — enna kattinom, **enna katta mudiyaadhu, yen** |
+| [`src/screens/reports/ReportWorkspace.jsx`](src/screens/reports/ReportWorkspace.jsx) | 🆕 🔑 **Naalu report-um pangidum shell.** Filter · Generate · archive · delete |
+| [`src/screens/reports/reportStore.js`](src/screens/reports/reportStore.js) | 🆕 🔑 **Indha product-la stored data sari-yaana ore edam** — and yen |
+| [`src/screens/reports/reportFilters.js`](src/screens/reports/reportFilters.js) | 🆕 Naalu report-ukkum **oru filter vocabulary**. Date range yen illa |
+| [`docs/02-planning/PHASE-1-UNDERSTANDING-TA.md`](docs/02-planning/PHASE-1-UNDERSTANDING-TA.md) | 🇮🇳 Phase 1 முழு புரிதல் (தமிழ்) |
 | [`docs/02-planning/02-design-system/DESIGN-SYSTEM.md`](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) | 🎨 Stage 0 — the tokens every screen is built from |
 | [`src/index.css`](src/index.css) | The design system implementation — the single source of truth |
-| [`docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md`](docs/02-planning/01-page-list/QUICK-SCREEN-LIST.md) | 📄 What goes inside each of the 70 screens |
-| [`docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md`](docs/02-planning/01-page-list/COMPLETE-PAGE-LIST.md) | The detailed page list — 17 flows, ~115 screens and states, closed checklist in §22 |
 | [`docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md`](docs/01-understanding/COMPLETE-PROJECT-UNDERSTANDING.md) | ⭐ The full project understanding (v2) |
-| [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim. Was: The 12 questions ready to send to Betty |
-| [`docs/04-client-questions/OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) | 📤 **One question** — Q22, the ACEN threshold. The six-question batch is closed |
-| [`docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md`](docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md) | 🔥 **#8 — idhu enna (§1–8) + build log (§9).** Example vachu, chinnadhaa |
-| [`src/screens/tracker/trackerData.js`](src/screens/tracker/trackerData.js) | 🆕 **#8-oda column and row.** `curriculumProgram()` — Mobility yen RN illa |
-| [`src/screens/cohorts/licensure.js`](src/screens/cohorts/licensure.js) | 🆕 **NCLEX figures + the first-time rate.** Q13's answer, and why the rate divides by `confirmed` |
-| [`src/screens/cohorts/termBoundary.js`](src/screens/cohorts/termBoundary.js) | 🔑 **The term-close arithmetic**, and `restateTerm()` — Q18. One place decides what a status means at a boundary |
-| [`docs/05-pages-explanation/Courses/COURSES.md`](docs/05-pages-explanation/Courses/COURSES.md) | 📚 **The course list, read and cross-checked.** What #8 is built from |
-| [`docs/05-pages-explanation/Students/STUDENTS.md`](docs/05-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) — flow contract + build log |
-| [`docs/07-Dinesh-Teaching/`](docs/07-Dinesh-Teaching/) | 🎤 **CLIENT CALL — anju reading script** (`01`–`05`, ~19 min) + Dinesh-oda **19 kelvi–badhil**. Grey box-la irukkuradhu **appadiye padikkalaam**. `06` *eppadi build pannom* nu sollum; `07` *client-kitta enna pēsanum* nu sollum |
-| [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) | 🎓 **The teaching version — for answering the dev team.** Cohorts (3 files) + Students (#15 list · #16 view · #18 record change). Same screens as `05`, written for Dinesh instead of a PM |
-| [`src/screens/dev/`](src/screens/dev/) | 🆕 **THE DEVELOPER GUIDE** — `#/dev`. `pieces.jsx` mudhalla padi: **yen mudhal version thoathadhu**, and antha wireframe+number format yen. Appuram naalu `*Guide.jsx` |
-| [`src/screens/cohorts/AddStudentsPage.jsx`](src/screens/cohorts/AddStudentsPage.jsx) | 🆕 **#14, page-aa.** Yen drawer podhaadhu, and Q7 yen per-student entry semester-a kettadhu |
-| [`src/screens/cohorts/cohortAdds.js`](src/screens/cohorts/cohortAdds.js) | 🆕 #14 serthadhu #10-ku eppadi poagudhu — and **StrictMode defect**-oda muzhu note |
-| [`docs/05-pages-explanation/Setup/PROGRAMS.md`](docs/05-pages-explanation/Setup/PROGRAMS.md) | 🆕 ⚙️ **SETUP — idhu enna, yen, yaaru use panuvaanga.** Design-ku munnadi ezhudhinadhu. 🔑 **Setup MELE irukku** — naalu menu-kkum idhu thaan oottudhu |
-| [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | 🆕 **#43 · #44-oda row and semester block.** `exitPoint()` — PN exit point yen **derive** aagudhu, hard-code illa |
-| [`src/screens/setup/courseCatalogue.js`](src/screens/setup/courseCatalogue.js) | 🆕 **#47-oda row.** `usedIn()` — course endha programme-la, `CURRICULUM`-la irundhu |
-| [`src/components/course/CourseIdentity.jsx`](src/components/course/CourseIdentity.jsx) | 🆕 🅒 **Setup-oda primitive.** Nursing marked, academic illa — yen |
-| [`src/config/navigation.js`](src/config/navigation.js) | 🔴 **Setup-ku yen MOONU child** — muzhu vaadham inga. Catalogue oru programme-oda sondham illa |
-| [`src/config/profile.js`](src/config/profile.js) | 🆕 **#57-oda live store.** `useSyncExternalStore`, and yen module constant podhaadhu |
-| [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 🆕 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Moonu section — maathinadhu · vilakkam · kelvi. **Client-ku appadiye copy-paste**. `**` symbol illa, vēnumnu |
-| [`docs/03-client-docs/`](docs/03-client-docs/) | The client's real material + our understanding of each of the 4 topics |
+| [`docs/04-client-questions/CLIENT-ANSWERS.md`](docs/04-client-questions/CLIENT-ANSWERS.md) | ⭐ **Source of truth** — every answer Betty has given, verbatim |
+| [`docs/03-client-docs/ACEN Annual Report Information/UNDERSTANDING.md`](docs/03-client-docs/ACEN%20Annual%20Report%20Information/UNDERSTANDING.md) | 🎓 **ACEN muzhusum** — moonu outcome, moonu vera kaalam. **Naalaikku idhu** |
+| [`docs/03-client-docs/Alabama Board of Nursing/UNDERSTANDING.md`](docs/03-client-docs/Alabama%20Board%20of%20Nursing/UNDERSTANDING.md) | 🏛️ **ABN muzhusum** — portal, 17 module, 30 naal. **Naalaikku idhu** |
+| [`docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md`](docs/05-pages-explanation/Progression-Tracker/PROGRESSION-TRACKER.md) | 🔥 #8 — idhu enna + build log |
+| [`src/screens/cohorts/licensure.js`](src/screens/cohorts/licensure.js) | 🆕 **NCLEX figures**, and yen rate `confirmed`-aala vagukkudhu |
+| [`src/screens/cohorts/termBoundary.js`](src/screens/cohorts/termBoundary.js) | 🔑 The term-close arithmetic — Q18 |
+| [`src/screens/tracker/trackerData.js`](src/screens/tracker/trackerData.js) | 🆕 `semesterAt()` — **run position → college-oda semester number**. Naalu screen padikkudhu |
+| [`docs/05-pages-explanation/Students/STUDENTS.md`](docs/05-pages-explanation/Students/STUDENTS.md) | 👤 Students module (#15–18) |
+| [`docs/07-Dinesh-Teaching/`](docs/07-Dinesh-Teaching/) | 🎤 **CLIENT CALL — anju reading script** (~19 min) + 19 kelvi–badhil |
+| [`docs/06-Dinesh-Explantion/`](docs/06-Dinesh-Explantion/) | 🎓 **Teaching version.** Cohorts (3) · Students (3) · 🆕 **Setup (3)** — programslist · programdetail · coursecatalogue |
+| [`src/screens/dev/`](src/screens/dev/) | 🆕 **DEVELOPER GUIDE** — `#/dev`, **ettu map**. `pieces.jsx` mudhalla padi |
+| [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | `exitPoint()` — **set, sequence illa** |
+| [`src/config/navigation.js`](src/config/navigation.js) | 🔴 Setup-ku yen naalu child — muzhu vaadham inga |
+| [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Section 4 **anuppala** |
 
 ---
+
+# 📅 2026-09-16 (Day 13)
+
+> **Moonu velai: teaching file mudichadhu · developer guide-la Setup · and
+> REPORTS → Analytics anju-la anju.**
+>
+> 🔴 **Naalu edathula oru semester-number thappu** — Dinesh oru kelvi
+> kettadhula irundhu kedaichadhu.
+>
+> ✅ `vite build` clean · **padhinondru check suite, ellaam pass**.
+
+---
+
+## PAGUDHI 1 — 🔴 Oru kelvi, naalu thappu
+
+**Dinesh kettadhu:** *"`Used in`-la `RN 1`, `PN 1` apdina enna, epdi athu varudhu?"*
+
+Vilakka poai, **thappa pidichen**.
+
+```
+CURRICULUM.Transition = [ ["NUR 211","BIO 220"], ["NUR 221","HUM ELE"] ]
+                              ^ list-la 1-vadhu      ^ 2-vadhu
+
+usedIn()  "list-la ethanaavadhu edam" nu ezhudhichu:
+              NUR 211  ->  TR 1          🔴
+#44 antha adhe semester-a          ->  "Semester 4"
+```
+
+`FIRST_SEMESTER = { Transition: 4 }` nu 09-15-la serthom. **Aaru edam antha
+offset-a padikkudhu, naalu edam padikkala:**
+
+| Edam | Nilai |
+|---|---|
+| `usedIn()` — `#47` Used in | 🔴 → sari |
+| `pickable()` — `#46` picker reason | 🔴 → sari |
+| `#16` StudentProfileHeader | 🔴 → sari *(Transition student `2 of 3` nu kaattichu)* |
+| `#16` Programme journey | 🔴 → sari *(node `1 · 2 · 3`)* |
+
+### 🔴 Anjaavadhu edam — naal mudiya mundhi kedaichadhu
+
+Dinesh client call-ku *"Betty-kku enga kaattanum"* nu kettaar. Kaatta poara
+screen-a sodhikkumbodhu:
+
+```
+#/cohorts  ->  0527 Transition
+               SemesterTrack        "Semester 4"           OK
+               milestone            "Advance to Sem 3"     THAPPU
+```
+
+🔴 `cohort.milestone` oru **STORED string**, and adhukku ulle oru semester
+number irukku. 09-15-la `SemesterTrack` sari pannaachu, **antha label sari
+pannala** — so `#/cohorts/0527-tr`-la irukkura **periya azure button**
+*"Advance to Sem 3"* nu sollikittirundhadhu. Antha programme-ku **semester
+3-e kidaiyaadhu**.
+
+⚠️ **Adhu thaan Betty ezhudhina vaakkiyam** — *"0527 transition would advance
+to semester four"*. Avanga sutti-kaattina antha label, avangalukku kaatta
+poara screen-la, **innum thappaa irundhadhu**.
+
+🆕 **`milestoneLabel(cohort)`** — number ippo **derive**. Stored field
+*"enna vagai"* (advance / graduate) nu mattum sollum. Anju edathula
+maathiyaachu: cohort list · detail button · detail note · dashboard ·
+student header.
+
+🆕 **`semesterAt(cohort, position)`** nu pudhu helper. `currentSemester()` ippo
+adhaiye kooppidudhu — **rendaavadhu function ezhudhinaa, adhu thaan indha thappu
+thirumba varra vazhi**.
+
+> 💡 **Paadam:** oru array-oda **index oru semester number illa**. Rendaiyum
+> ondru nu ezhudhura ovvoru edamum, indha thappu **kaathirukkum edam**.
+
+⚠️ `#16` header thappu **Betty-oda point 7** thaan — `#9`, `#10`, `#7` moonum
+sari pannikkichu, `#16` mattum vittu poanadhu.
+
+---
+
+## PAGUDHI 2 — 🎓 Teaching file rendu
+
+`docs/06-Dinesh-Explantion/Setup/Programms/`
+
+| File | Enna |
+|---|---|
+| 🆕 **`programdetail.md`** | `#44` + `#46` + `#45` — accordion · dashed block · pencil yen prereq-la illa · exit point band yen poachu · version timeline · moonu popup moonu alavu |
+| 🆕 **`coursecatalogue.md`** | `#47` + `#48` — `Used in` = orphan velila varum · `All` lens yen poachu · type yen kekkala · `HUM ELE` vs `ELEC` |
+
+🔑 Rendu file-lum **Dinesh-oda ovvoru call-um** ezhudhiyirukku, and **naan enga
+thappu pannen** nu.
+
+---
+
+## PAGUDHI 3 — 🎤 Developer guide: Setup serndhadhu
+
+`#/dev` rail-la **Setup** nu oru group, naalu child. **Ettu map aachu.**
+
+🔴 `topics.js`-la irundha pazhaya vaakkiyam thirutthinen —
+*"Setup: configuration, it follows whatever the schema settles on."*
+**Adhu thappu.** Setup schema-va follow pannala; **meedhi naalu menu-um
+edhukku ethiraa alakkudho adhu**.
+
+### ⚠️ Mudhal version romba neelam — Dinesh thiruppinaar
+
+> *"Honestly ithe developer padikka kashtama irukkum."*
+
+**Avar sari.** Naan fold-ukku munnadi **rendu essay**, oru data-shape code
+block, naalu-card table, rules grid, ezhu blocker poattirundhen. **Ellaam
+unmai. Ondrum antha nimisham thevai illa.**
+
+| | Vaarthai | Oru screen-ku |
+|---|---|---|
+| Munnadi | ~2,500 | perusu |
+| **Ippo** | **1,381** | **345** — Cohorts guide-oda **adhe density** |
+
+> 💡 **Guide oru document illa.** Editor thorandhu vachukittu padikkura vishayam.
+
+---
+
+## PAGUDHI 4 — ✅ Phase 1 audit *(Reports thavira)*
+
+Dinesh kettaar: *"dev team build panni Betty-kku kaattinaa velai seiyumaa?"*
+
+**Seiyum.** Naan sodhichadhu:
+
+```
+52 address render                          ondrum odaiyala, thappaa 404 illa
+cohort→site · student→cohort · student→site  ellaa reference-um sari
+catalogue orphan                            ondrum illa
+programme strip vs course vs length          oththu poagudhu
+duplicate student id                         illa
+TODO · FIXME · console.log · Lorem           ondrum illa
+```
+
+🔴 **Aana rendu vishayam** — antha `NEXT ACTION`-la mela irukku: roadmap
+**padhimoonu screen pinnadi**, and **ezhu screen** (Data Import 6 + Global 1)
+namma pechula varave illa.
+
+---
+
+## PAGUDHI 5 — 📊 REPORTS: mudhalla pechu
+
+Rendu doc, design-ku **munnadi**:
+
+**`REPORTS.md`** — moonu submenu yen:
+
+```
+📈 Analytics   NAMMA kelvi          yaarum kekkala
+🎓 ACEN        accreditation        poanaa degree madhippu poagum
+🏛️ ABN         SATTAM               poanaa college moodum
+```
+
+**`ANALYTICS-PAGES.md`** — data audit panni, appuram page list:
+
+🔴 **`#32` Enrolment As-At-Date — katta mudiyaadhu.** *"Headcount on any past
+date"* kekkudhu; namma kitta **term** mattum (`Summer 2026`), **naal illa**.
+Padhilaa **`Enrolment snapshot`** — *innaikku*.
+
+🔴 **Job placement — oru field-um illa.** ACEN moonu outcome kekkudhu; moonaavadhu
+data app-la engayume illa.
+
+```
+Roadmap ettu page        ->  namma ANJU
+#29 Graduation rates     ->  A3-la serndhadhu
+#30 Retention            ->  A2-la serndhadhu
+#32 As-at-date           ->  KATTA MUDIYAADHU
+#33 Filters & export     ->  page illa, PATTERN
+```
+
+---
+
+## PAGUDHI 6 — 📈 Analytics anju-la anju
+
+| | Screen | Route |
+|---|---|---|
+| **A1** | Reports home | `#/reports` |
+| **A2** | Term progression | `#/reports/progression` |
+| **A3** | Cohort outcomes | `#/reports/outcomes` |
+| **A4** | Attrition & exits | `#/reports/attrition` |
+| **A5** | Enrolment snapshot | `#/reports/enrolment` |
+
+### 🔑 Mikka mukkiyamaana mudivu — *"generate"* nu-na enna
+
+Naan mudhalla ninaichadhu: **live table**, filter maathina number maarum.
+**Adhu thappu.**
+
+```
+June    generate     0527 RN, semester 3    32 of 34
+July    oru student withdraw
+Sept    adhe filter                         31 of 34
+```
+
+**Rendum sari. Aana ondru thaan avanga ANUPPINADHU.** Live table rendaavadhu
+number-a mattum kaattum — so *"namma enna report panninom?"* nu oru varusham
+kazhichu **badhil sollave mudiyaadhu**.
+
+> **Generate = antha nodi-la irukkura number-a poottu vekkuradhu**, edutha
+> naal-oda. `reportStore.js` — **indha product-la store pannuradhu sari-yaana
+> ore edam**, and antha vaadham anga muzhusaa irukku.
+
+### Shell ondru, report naalu
+
+Dinesh: *"indha A2 maari thaan remaining card-kaana page, data thaan maarum."*
+
+```
+ReportWorkspace.jsx    naalu report-um IDHE use pannum
+ReportResultPage.jsx   naalu report-um IDHE use pannum
+TermProgressionPage    37 vari      CohortOutcomesPage   35 vari
+AttritionPage          30 vari      EnrolmentPage        30 vari
+```
+
+### Dinesh-oda UI thiruthangal *(pathu-ku mela)*
+
+| Enna sonnaar | Enna panninen |
+|---|---|
+| A1-la `Regulatory reports` section vendaam | Neekkiten — **sidebar-la eppove irukku**. `#44` catalogue button-oda **adhe thappu** |
+| Card adi text vendaam | Scope foot poachu — *"edhu vendum"* nu kelvikku badhil illa, **vera kelvikku** badhil sollikittirundhadhu |
+| Title/subtext vendaam, tab podu | `h1` poachu — `#26` card oru click munnadi sollirundhadhu |
+| Tab better, light bg selected | Product-la **eppove irukkura** segmented lens (`#47`/`#15`), appuram **vella track + azure chip** |
+| Dropdown vettappadudhu | 🔴 **z-index illa** — naan poatta `overflow-hidden` **clip** pannidhu. Clip aana pinnadi endha z-index-um velai seiyaadhu |
+| Generate-ku loading | 420ms spinner, meedhi form-oda adhe |
+| `Left, by route` puriyala | 🔴 **Neenga sari** — header-la `Left` = idadhu pakkam. **`Exits, by route`** |
+| Caveat vari vendumaa | Form-la irundhu **report-ku nagarthiten** — anga oru thadava, form-la ovvoru visit-lum |
+
+### Report-la kedaicha vishayam
+
+- 🔴 **Programme filter-la rendu option `ADN`** nu ore peru — Transition-um Paramedic-um track illaadhadhaala. `programmeName()` use pannaama naane peru kootti irundhen
+- 🔴 **`PN Embedded · Bibb · 0`** — anga antha programme **odave illa**. Ippo `—`. *Nejamaana 0* (cohort irukku, aal illa) thaan **indha table-oda mikka bayangaramaana cell**, adhu alangaara 0-oda koottathula poagakoodaadhu
+- ⚠️ Ellaa rate-um **koottinadhukku appuram vaguthadhu** — rate-oda saraasari illa. 12 aal cohort-um 54 aal cohort-um ore edai aagidum
+
+---
+
+## 🔑 Decisions made
+
+| # | Mudivu | Yen |
+|---|---|---|
+| 1 | 🔴 **`New programme` button IRUKKUM** | Neekkinaa dev team-um client-um *"antha button kidaiyaadhu"* nu nenaipaanga. *"Already exists"* varradhu **demo-oda vaal** |
+| 2 | 🆕 **`semesterAt()`** — oru vidhi | Rendaavadhu function = antha thappu thirumba varra vazhi |
+| 2b | 🆕 **`milestoneLabel()`** — number derive, store illa | Kai-yaala ezhudha mudiyaadha label-a **kai-yaala thappaa ezhudha mudiyaadhu** |
+| 3 | **Dev guide-la Setup, naalu child** | Setup schema-va follow pannala — **meedhi naalum edhukku ethiraa alakkudho adhu** |
+| 4 | **Guide kurusaa irukkanum** | *"Developer padikka kashtama irukkum"* — neelam-e adha kashtam aakkudhu |
+| 5 | 📈 **Analytics anju page, ettu illa** | Moonu merge/neekku. `#32` **katta mudiyaadhu** — term date illa |
+| 6 | 🔑 **Generate = frozen snapshot** | *"Namma enna report panninom"* nu badhil solla vendum. Live table adha solla mudiyaadhu |
+| 7 | **Naalu report, oru shell** | Naalu thadava ezhudhina, **peru · thedhi · yaaru** moonum vera aagidum |
+| 8 | **NCLEX `A3`-ku ulle**, thani page illa | Naalu row-ku oru page perusu. Rendum *"graduate aana cohort enna aachu"* |
+| 9 | **A3 peru `Cohort outcomes`** | NCLEX-um ulle irukku, so *"completion"* podhaadhu |
+| 10 | **Caveat report-la, form-la illa** | Form-la ovvoru visit-lum ore vaarthai = **furniture** (`#46`-oda adhe paadam) |
+| 11 | **`—` vs `0`** | *"Anga odave illa"* vs *"cohort irukku, aal illa"* — rendum **vera vishayam** |
+| 12 | **CSV mattum, `.xlsx` illa** | Colour · formula · pala sheet thevai illa. Excel CSV-a ore madhiri thorakkum |
+| 13 | **File-la filter-um thedhi-yum** | Illaati adhu **thappaana aadhaaram**, and antha number ACEN-ku poagum |
+| 14 | **Moonu demo report seed** | Archive-oda madhippe adhu **serum** nu — kaali-yaa review pannaa yaarum use pannaadha list madhiri |
+
+---
+
+## ⏸️ Pending / blocked
+
+| Enna | Yaar |
+|---|---|
+| 🔴 **ELA target · NCLEX code enga irukkum** — ACEN/ABN-ku **kattaayam** | **Dinesh** *(naan `B` solren — ACEN report-ukkulla chinna edit)* |
+| 🔴 **Padhinezhu file + `App.jsx` commit pannala** | **Dinesh** |
+| 🔴 **Roadmap padhimoonu screen pinnadi** | **Dinesh** |
+| ❓ **Data Import (6) + Global search (1)** — Phase 1-aa? | **Dinesh** |
+| ⚠️ **Numbers pass** innum odaikkala | **Dinesh** |
+| 🔬 **Padhinondru suite** scratchpad-la — repo-la vekkalaamaa | **Dinesh** |
+| 📤 `designreview.md` **Section 4** Betty-kku | **Dinesh** |
+| ⚠️ **ELA target faculty maathinaa developer vendum** — Betty oppukkanum | **Betty** |
+| ⚠️ `#8` **evening = Stand-Alone vidhi-yaa?** | **Betty** |
+| ❓ Q22 ACEN threshold | **Betty** |
+
+---
+
+## ⏭️ Naalaikku — **ACEN and ABN**
+
+```
+ACEN   #34–38   5 screen    Jul–Jun · Oct census · calendar year — MOONU KAALAM
+ABN    #39–42   4 screen    Oct–Sep · portal · 17 module · 30 naal
+```
+
+🔴 **Mudhalla antha rendu value.** Appuram design.
+
 # 📅 2026-09-15 (Day 12)
 
 > **Migapperiya naal. Setup mudinjadhu, Users & Access mudinjadhu,
@@ -238,7 +508,7 @@ move) sari pannuradhukku, **thinamum nadakkura edit**-a kashtam aakkichu.
 **thani page**. Save-ku munnadi **confirmation popup** — *enna asaiyum* nu.
 
 ⚠️ **Table rendu thadava varaiyala** — `SemesterTable.jsx` pirichaachu. `#44`
-read-only, `#46` editable. Thani screen-oda **orе nejamaana vilai** adhu thaan.
+read-only, `#46` editable. Thani screen-oda **ore nejamaana vilai** adhu thaan.
 
 Course-a `x` poattu neekkumbodhum **chinna confirmation** — Dinesh kettadhu.
 Antha popup *"idhu vera enga padikkappadudhu"* nu sollum, illa 🔴 *"idhukku
@@ -251,7 +521,7 @@ count**. 🔑 **Moonu type, naalaavadhu KANAKKU** — type panna headcount **typ
 panna naal mattum** sari.
 
 🔑 **Site list rendu edathula irundhadhu** — `institution.js` (**oru reader-um
-illa**) and `terms.js` (oru reader). Ippo `sites.js` **ondrе**.
+illa**) and `terms.js` (oru reader). Ippo `sites.js` **ondre**.
 
 ---
 
@@ -658,7 +928,7 @@ git history-la irundhu thirumba edukkalaam.
 14 per antha lens-la, **12 per-ku thaan cohort illa**. Marcus Teague
 (`0527 RN`) and Priya Nandan (`0527 Transition`) — rendu perukkum
 **cohort column-la cohort theriyum**, avanga vittu poana cohort. Antha row
-vேnumnu vechirukkom: adhu thaan cohort-oda **denominator**.
+venumnu vechirukkom: adhu thaan cohort-oda **denominator**.
 
 **Rendu peru irundhadhu.** *Left / unplaced* edukkala, and kaaranam idhu:
 
@@ -671,12 +941,12 @@ adhē thappu thaan **mudhal "Left" tab-a** kondu poachu (Georgia, Perpetua
 moonu tab-lum illaama kaanaama poanaanga). *"Not studying"* **eppadi
 vandhaanga** nu onnume solladhu, so pazhasaa aaga vazhiye illa.
 
-⚙️ **`nocohort` KEY maathala** — adhu ullе irukkura peru, `matchesLens` mattum
+⚙️ **`nocohort` KEY maathala** — adhu ulle irukkura peru, `matchesLens` mattum
 padikkum. Screen-la onnume maaraadhu, aana aaru file-la rename varum.
 
 🪤 **Oru chinna vishayam:** `#15`-oda empty state *"No students in
 {lens}"* nu irundhadhu. *"No students in Not studying"* **vaakkiyame illa**.
-Ippo `"{lens} is empty"` — naalu peyar-kum velை seiyum, quote thேvaiyilla.
+Ippo `"{lens} is empty"` — naalu peyar-kum velை seiyum, quote thevaiyilla.
 
 ---
 
@@ -730,7 +1000,7 @@ sonnadhu. **Sunni Aldridge rendu edathula-yum illa.**
 > Yaaroda deadline **pathinoru naal-la** irukkodho, **avanga peyar mattum**
 > antha alert-la illa. And row urgency-ya **rendu vaaram kuraichu** sonnadhu.
 
-Idhu **product-oda orே internal alerting channel**. Inga miss aanaa,
+Idhu **product-oda ore internal alerting channel**. Inga miss aanaa,
 product-la mothamaa miss aagum — bell icon illa, email illa, **idhu mattum thaan**.
 
 ⚠️ **09-07-la panna reconciliation-um idhē thappu pannirukku:** count-a
@@ -788,7 +1058,7 @@ illa. 0825 PN p.m.-la **pathimoonu per nadandhaanga**, aana rendu per
 reinstated joiners, avanga **sondha cohort-ku** poavaanga.
 
 **"On-time" nu solradhu inga nyaayam-aa?** ✅ — `TERM_HISTORY`-la **entha
-term-um yaaraiyum nirutthala** (`held` ellaa edathulaiyum 0), so mேlே ennina
+term-um yaaraiyum nirutthala** (`held` ellaa edathulaiyum 0), so mele ennina
 ovvoruthanum **neraa poayirukkaar**. Oru `held` term serntha odane indha
 figure **rendaa pirikkanum**, illaati label thappaagidum. Adhu comment-la
 ezhudhiyaachu.
@@ -1052,7 +1322,7 @@ Setup
 # 📅 2026-09-10 (Day 9)
 
 > **Rendu vishayam.** #14 **drawer-la irundhu PAGE** aachu — module-la kadaisi
-> drawer poidichu. And **pudhusaa oru vishayam**: `#/dev`, product-ku veLiyе
+> drawer poidichu. And **pudhusaa oru vishayam**: `#/dev`, product-ku veLiye
 > oru **Developer guide**, naalu menu-kkum varaiyappatta map.
 >
 > 🔴 **Antha guide-oda mudhal version-a naan thooki erinjen.** Dinesh:
@@ -1065,7 +1335,7 @@ Setup
 
 ## PAGUDHI 1 — #14 Add Students: **drawer → PAGE**
 
-Module-oda kadaisi drawer. #11 · #12 · #13 ellaam idhே vazhiyaa poidichu, and
+Module-oda kadaisi drawer. #11 · #12 · #13 ellaam idhe vazhiyaa poidichu, and
 vidhi ondrudhaan:
 
 > **Drawer-oda interruption-ku vilai irukku. Decision SHORT-aa irundhaa mattum
@@ -1075,7 +1345,7 @@ vidhi ondrudhaan:
 per-student entry semester + **regulatory denominator-a nagarthura impact
 preview**. 520px sheet-la ellaame oru box-ukkulla scroll aagum — and adhu
 nagarthura **rendu headcount-um** kooda scroll aagi maraiyum. Adhaavadhu
-*thера vேndiya edam-um, vilaivu paakka vேndiya edam-um rendu vேra scroll
+*theра vendiya edam-um, vilaivu paakka vendiya edam-um rendu vera scroll
 position*. **Antha thappu thaan indha screen thaduka vandhadhu.**
 
 ### Enna kedaichadhu — page aana pinnadi
@@ -1085,7 +1355,7 @@ position*. **Antha thappu thaan indha screen thaduka vandhadhu.**
 | **Sticky aside** | #12/#13 madhiri — count · arithmetic · commit **epavum** thiraiyila |
 | **URL** | `#/cohorts/:id/add-students` — link anuppalaam, refresh thaangum, Back velila kondu varum |
 | **Table** | Pool ippo **column**. *"From 0526 RN · left Sem 2 · tested through 2"* — moonu wrap aana line **moonu column** aachu |
-| 🔥 **Step 3** | Drawer-ku edamе illa. Keezhe |
+| 🔥 **Step 3** | Drawer-ku edame illa. Keezhe |
 | **Select all** | Q8 — client-ku history illa, so go-live-nnaa **vaaram kanakkula** student ஏற்றuvaanga |
 
 Moonu **numbered step**, wizard illa — ella step-um thurandhe. Student select
@@ -1105,7 +1375,7 @@ default  =  testedThrough == null
 ```
 
 Q7: reinstatement exam pass pannaa antha semester **complete aagiduchu**. Oru
-naal-la reinstate aagura rendu per **sagajamaa vேra vேra semester-la**
+naal-la reinstate aagura rendu per **sagajamaa vera vera semester-la**
 nuzhaivaanga. Testing-a thaandi select pannalaam — **Director-oda mudivu** —
 aana antha row-la **mancha vaarthai-la sollidum**.
 
@@ -1120,11 +1390,11 @@ src/screens/cohorts/
 
 `cohortAdds.js` yen thani module: #14 ippo **navigate** pannudhu, so #10
 **remount** aagum — `setState` velை seiyaadhu. `sessionStorage` vazhiyaa,
-#12/#13 already use panra adhே channel.
+#12/#13 already use panra adhe channel.
 
-⚠️ **`Drawer.jsx`-ku ippo consumer illa.** `Modal.jsx`-a delete panna adhே
+⚠️ **`Drawer.jsx`-ku ippo consumer illa.** `Modal.jsx`-a delete panna adhe
 kaaranam idhukkum poruththum. **Naan neekkala** — Dinesh mudivu edukka
-vேndiyadhu.
+vendiyadhu.
 
 ### 🔴 DEFECT — `<StrictMode>` state initializer-a **rendu thadava** kootudhu
 
@@ -1160,13 +1430,13 @@ naan evlo sonaalum puriyaathu. Indha project UI enakke confusion aa iruku."*
 
 **Profile photo → dropdown → Sign out-ku keezhe.** Header-la button **illa**.
 
-> Client **idhே prototype** thirakkuraanga. Header-la label pota button-a
+> Client **idhe prototype** thirakkuraanga. Header-la label pota button-a
 > avanga **design review naduvula** thattuvaanga, and anga irukkuradhu internal
-> schema and open question — **screen pathi pேசura pேchula sattham**.
+> schema and open question — **screen pathi peசura pechula sattham**.
 
 Build-la **appadiye irukkum**, demo-ku munnadi neekka maattom (Dinesh-oda
-mudivu). Ovvoru handover-ku munnadi thirumba serkka vேndiya guide-nnaa, adhu
-**thேvaippadura antha oru nேrathula pazhasaa** irukkum.
+mudivu). Ovvoru handover-ku munnadi thirumba serkka vendiya guide-nnaa, adhu
+**thevaippadura antha oru nerathula pazhasaa** irukkum.
 
 ### Shell illa, canvas
 
@@ -1174,7 +1444,7 @@ App shell **illave illa** — #8 full view madhiri, muzhu window. Idhu
 product-ukkulla irukkura page illa; app-oda rail podhu *"idhu app-oda oru
 part"* nu solli vidum.
 
-**Dot grid on white** — ellorum *"velை seiyura mேsai, mudincha page illa"* nu
+**Dot grid on white** — ellorum *"velை seiyura mesai, mudincha page illa"* nu
 padikkura oru convention. Adhu thaan sari: idhu **thiruthapadura padam**.
 
 Canvas **full width**, **32px padding**. Rail-la `← Back to the app` + **peyar
@@ -1208,7 +1478,7 @@ Dinesh: **"suthma puriyathu bro — ithu physics subject maari."**
 Ulagathula **pazhaya, ellorukkum puriyura** handover format. Screen-a varai.
 Part-a number podu. Ovvoru number-aiyum vilakku.
 
-Ovvoru part-um **adhே moonu vari, adhே varisai**:
+Ovvoru part-um **adhe moonu vari, adhe varisai**:
 
 | | |
 |---|---|
@@ -1220,18 +1490,18 @@ Rendu part padicha odane, moonaavadhu part-la **label-ye padikka maattaanga**.
 
 Sketch **idadhu pakkam ottikkum** (`sticky`), number-oda vilakkam valadhu
 pakkam scroll aagum — number 4 edha kaattudhu nu **nyaabagam vekka
-vேndiyadhilla**. Antha oru vishayathukkaaga thaan canvas full width.
+vendiyadhilla**. Antha oru vishayathukkaaga thaan canvas full width.
 
 ⚠️ **Edhuvum LAYOUT-a describe pannaadhu.** Layout vaaram-thoRum maarum;
-oru panel-a edhu ஊட்டுdho adhu maaraadhu. Sketch **vேnumnu grey-aa**
+oru panel-a edhu ஊட்டுdho adhu maaraadhu. Sketch **venumnu grey-aa**
 varainjirukku — nejamaana screen maadhiri theriya aarambichaa, devs adha
 layout spec-aa padippaanga.
 
-### Naalu topic, ovvondrum vேra shape
+### Naalu topic, ovvondrum vera shape
 
 | Topic | Adhoda sondha padam |
 |---|---|
-| **Dashboard** | *"Idhu **onnum ezhudhaadhu**"* — anju part, ellaame vேra edathula irundhu padikkudhu. **Mudhalla idhu** — index-a padikkiradhu maadhiri |
+| **Dashboard** | *"Idhu **onnum ezhudhaadhu**"* — anju part, ellaame vera edathula irundhu padikkudhu. **Mudhalla idhu** — index-a padikkiradhu maadhiri |
 | **Progression Tracker** | 🎨 **Aaru step (Excel) vs rendu step (#8)**. Oru paarvai-la muzhu screen-oda kaaranam |
 | **Cohorts** | 🎨 **0825 PN p.m.** — client-oda sondha cohort, sondha number. Aaru screen **accordion**-aa |
 | **Students** | 🎨 **Marcus Teague-oda payanam** + panniru event **status colour**-oda |
@@ -1263,7 +1533,7 @@ browser thaanaave thirakkum). Moodi irukkumbodhu **antha aaru thalaippe flow**.
 Marcus Teague-oda payanam, ovvoru event-ku appuram avar **endha list lens**-la
 poagraar nu column-oda. Panniru event **moonu group**-la, ovvondrukkum
 **`BECOMES` status chip** — `STATUS_TOKENS` import pannirukken, so guide-la
-paakkura colour **app-la irukkura adhே colour**.
+paakkura colour **app-la irukkura adhe colour**.
 
 🔴 **Rendu section thirumba ezhudhinen** — Dinesh: *"first 3 section suthma
 purila, kolapputhu"*:
@@ -1312,13 +1582,13 @@ mattum.
 |---|---|---|
 | 1 | **#14 page** | Module-la kadaisi drawer. Decision short illa |
 | 2 | **Entry semester per student** | Q7 — adhu oru **manushan** pathina fact |
-| 3 | **Developer guide profile dropdown-la**, header-la illa | Client idhே prototype thirakkuraanga |
-| 4 | **Guide build-la thangum**, demo-ku munnadi neekka maattom | Thirumba serkka vேndiyadhu = pazhasaa irukkum |
+| 3 | **Developer guide profile dropdown-la**, header-la illa | Client idhe prototype thirakkuraanga |
+| 4 | **Guide build-la thangum**, demo-ku munnadi neekka maattom | Thirumba serkka vendiyadhu = pazhasaa irukkum |
 | 5 | 🔴 **Anju abstract block → wireframe + number** | Devs **screen** kattа poraanga. Guide avanga velை-ya vachu irukkanum |
 | 6 | **Q-number, formula, function peru guide-la illa** | Devs namma question log padikkalaye |
 | 7 | **Screen number rail-la illa** | Adhu namma numbering, avangalukku theriyaadha code |
 | 8 | **Canvas full width, 32px** | Inga irukkuradhu diagram, prose illa |
-| 9 | **Diagram library illa** | Repo-la thேvaiyillaadha dependency onnum illa. Box + CSS podhum |
+| 9 | **Diagram library illa** | Repo-la thevaiyillaadha dependency onnum illa. Box + CSS podhum |
 | 10 | **`<details>` accordion**, React state illa | Ctrl+F thaanaave thirakkum |
 | 11 | **Read pure, clear effect-la** | StrictMode initializer-a rendu thadava kootudhu |
 
@@ -1699,7 +1969,7 @@ src-la cite panna **8/8 docs path** irukku, `vite build` clean.
 > Mudhal stale-check **false-positive kuduthadhu** — en regex `0[23467]-…`
 > **pudhu** peraiyum match panniduchu (`03-client-docs`). Literal pazhaya per-a
 > mattum thedina appo thaan unmai theriyudhu. **Day 7-la naalaavadhu thadava**
-> idhே paadam: *substring illa, sari-yaana vishayathai check pannu.*
+> idhe paadam: *substring illa, sari-yaana vishayathai check pannu.*
 
 ### 🎓 `docs/06-Dinesh-Explantion/` — pudhu folder, and Students-ku moonu file
 
@@ -1757,7 +2027,7 @@ maathalaam — **design maaraadhu, label mattum**.
 > defect-a kandupidikkum.**
 > #15 duplicate student · #10 Progress census mismatch · **#16 grade tab ELU
 > course name**. Ovvoru thadavaiyum **script-la** check pannen, kannaala illa —
-> yenna sari-yaa irundhadhum adhே maadhiri thaan theriyudhu.
+> yenna sari-yaa irundhadhum adhe maadhiri thaan theriyudhu.
 
 ---
 
@@ -1792,7 +2062,7 @@ folder README-la ezhudhirukken). D1–D4 decide aachu. Apparam build:
 | **14** | Add Students | Drawer · **rendu vaasal** · **candidate list door-oda maarudhu** · census past-aa irundhaa warn, block illa |
 
 **3. ✅ #7 Dashboard SIGN OFF aachu** — aana adhukku munnadi **anju data defect**
-fix pannachu (keezhе paakka). #7-oda **structure edhuvum maarala**; figures,
+fix pannachu (keezhe paakka). #7-oda **structure edhuvum maarala**; figures,
 oru table pattern, and oru shared component mattum.
 
 **4. Documentation sync.** COHORTS.md (modal→page, `✅ Designed`, **build log**),
@@ -1887,8 +2157,8 @@ poyirukkum.
 | 🔴 **Rendu student, ottha ID** — `Marcus Teague` (0527 RN) and `Amara Whitlock` (0527 PN) **rendum `274100`**. ID per-cohort index-la irundhadhu | Duplicate check |
 | 🔴 **Marcus Teague RENDU per-aa irundhaar** — reinstatement pool-la oru id, roster-la innoru id | Cross-check pannadhula. Ippo **roster-la irundhu derive** aagum |
 | 🔴 **Dashboard `Active students 160`** — adhu **roster size**. Marcus (withdrew) and Priya (opted out) rendum roster-la irukkaanga (**correct** — history azhikka koodaadhu), aana **active illa** | #15-oda Active lens **158** nu vandhadhu. → Dashboard-um **158**-aa correct aachu |
-| 🟠 **`withdrawing`-a reinstatement pool-la** vachirundhen | **Innum veLiyе pogala** — reinstate panna mudiyaadhu. #12-um adhē kaaranathula advance panna maattadhu |
-| 🟠 **Rendu student endha lens-lum illa** — Georgia and Perpetua, demo-ku veLiyе irukkura cohort-la irundhu ponavanga | Coverage check. Ippo kadaisi lens **subtraction-la** define aagum, so **gap varave mudiyaadhu** |
+| 🟠 **`withdrawing`-a reinstatement pool-la** vachirundhen | **Innum veLiye pogala** — reinstate panna mudiyaadhu. #12-um adhē kaaranathula advance panna maattadhu |
+| 🟠 **Rendu student endha lens-lum illa** — Georgia and Perpetua, demo-ku veLiye irukkura cohort-la irundhu ponavanga | Coverage check. Ippo kadaisi lens **subtraction-la** define aagum, so **gap varave mudiyaadhu** |
 | 🟠 **Ettu per ottha surname** (`Achebe`) — 31 surname-ku 239 student | #15 surname order-la sort aagum, so mudhal aaru row-um "Achebe". Ippo **47 surname**, max 5 per |
 
 > 💡 **Ovvoru defect-um oru pattern kaamikkudhu:** oru screen **thaniyaa**

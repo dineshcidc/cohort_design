@@ -2,7 +2,7 @@ import Button from "../../components/ui/Button";
 import Menu, { MenuItem } from "../../components/ui/Menu";
 import CohortIdentity from "../../components/cohort/CohortIdentity";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
-import { currentSemester } from "../tracker/trackerData";
+import { currentSemester, milestoneLabel } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 
 /* ============================================================================
@@ -139,7 +139,7 @@ export default function CohortDetailHeader({
 
             {!graduated && !graduating && (
               <Button variant="action" icon={null} onClick={onAdvance}>
-                {cohort.milestone}
+                {milestoneLabel(cohort)}
               </Button>
             )}
 
@@ -197,7 +197,7 @@ export default function CohortDetailHeader({
               />
             )
           }
-          note={graduated ? cohort.when : `${cohort.milestone} · ${cohort.when}`}
+          note={graduated ? cohort.when : `${milestoneLabel(cohort)} · ${cohort.when}`}
         />
 
         <Stat

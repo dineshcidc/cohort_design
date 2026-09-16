@@ -223,6 +223,41 @@ export function semesterAt(cohort, position) {
   return at < 1 ? null : firstSemester(program) + (at - 1);
 }
 
+/* ── 🔴 THE MILESTONE LABEL, DERIVED — 2026-09-16 ───────────────────────
+   `cohort.milestone` is a STORED string — "Advance to Sem 3", "Graduate" —
+   and it carries a semester number inside it. That was harmless while every
+   programme numbered from one. Betty's bridge answer broke it on 2026-09-15
+   and nobody noticed, because the fix that day went to `SemesterTrack` and
+   stopped there.
+
+   🔴 So `0527 Transition` read "Semester 4" in its own track and "Advance to
+   Sem 3" on the button beside it — a semester that programme does not have,
+   on the most prominent control of the page, saying the exact thing Betty
+   wrote in to complain about:
+
+     "0527 transition would advance to semester four"
+
+   ⚠️ Found on 2026-09-16 while checking what to show her on a call. The stored
+   string was right for three cohorts and wrong for the one she asked about.
+
+   🔑 So the NUMBER is no longer read from the string. The stored field says
+   what KIND of milestone it is — advance, or graduate — and the number comes
+   from the same rule every other screen uses. A label that cannot be written
+   by hand cannot be written wrong by hand.
+
+   Everything that is not an advance is passed through untouched: "Graduate"
+   and "Graduated" carry no number and mean the same on every programme. */
+export function milestoneLabel(cohort) {
+  if (!cohort?.milestone) return "";
+  if (!cohort.milestone.startsWith("Advance")) return cohort.milestone;
+
+  /* The term AFTER the one they are in, in the college's own numbering.
+     `null` would mean the next term is the bridge — which cannot happen,
+     because the bridge is always a cohort's first. */
+  const next = semesterAt(cohort, (cohort.semester ?? 0) + 1);
+  return next === null ? cohort.milestone : `Advance to Sem ${next}`;
+}
+
 /* The semester banners, derived from the same array so a banner can never span
    a different number of columns than the columns it sits above. */
 export function semesterGroups(cohort) {
