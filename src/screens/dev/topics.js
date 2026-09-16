@@ -3,11 +3,20 @@ import {
   TrackerIcon,
   CohortsIcon,
   StudentsIcon,
+  SetupIcon,
+  TermIcon,
+  EditIcon,
+  AdminIcon,
+  UserIcon,
 } from "../../components/icons";
 import DashboardGuide from "./DashboardGuide";
 import TrackerGuide from "./TrackerGuide";
 import CohortsGuide from "./CohortsGuide";
 import StudentsGuide from "./StudentsGuide";
+import SetupProgramsGuide from "./SetupProgramsGuide";
+import SetupCatalogueGuide from "./SetupCatalogueGuide";
+import SetupSitesGuide from "./SetupSitesGuide";
+import SetupUsersGuide from "./SetupUsersGuide";
 
 /* ============================================================================
    DEVELOPER GUIDE — the topics
@@ -24,6 +33,26 @@ import StudentsGuide from "./StudentsGuide";
    the grid that replaces the spreadsheet, the cohort lifecycle that holds both
    rates, the student record that must never lose its history — and the
    Dashboard, which owns none of them.
+
+   ── 🔴 SETUP WAS ADDED ON 2026-09-16, AND THE LINE ABOVE WAS WRONG ──────
+   "Configuration. It follows whatever the schema settles on." That sentence
+   was written on 2026-09-10, before Setup was designed, and designing it
+   turned the claim inside out.
+
+   🔑 SETUP DOES NOT FOLLOW THE SCHEMA. IT IS WHAT THE OTHER FOUR MEASURE
+   AGAINST. The Tracker's columns are a programme's semesters; a cohort's
+   graduation term is derived from a programme's length; on-time is judged
+   against it; ACEN's completion rate is a fraction of it; ABN's course table
+   is the catalogue. A developer who builds Setup last builds four menus on
+   top of numbers they invented, and every one of them looks right.
+
+   Dinesh asked for it as ONE menu with its own four, mirroring the product's
+   own rail, and that shape is right for a second reason: these four are not
+   peers of Cohorts and Students. They are the layer underneath all of them.
+
+   ⚠️ ALL FOUR ARE DRAWN as of 2026-09-16. Reports is the only menu left, and
+   it stays out until it is designed — a map of an undesigned screen is
+   fiction.
 
    ── DASHBOARD IS FIRST, AND THAT WAS A CORRECTION ───────────────────────
    It was left out on the first pass, on the argument that it "has no rules of
@@ -43,7 +72,7 @@ import StudentsGuide from "./StudentsGuide";
    and a guide that disagrees with itself is worse than no guide.
 
    `guide` is the drawn map. A topic without one falls back to the empty
-   canvas, which is how the three still to be drawn behave: honestly empty
+   canvas, which is how the ones still to be drawn behave: honestly empty
    rather than half-filled.
    ========================================================================= */
 
@@ -83,9 +112,67 @@ export const TOPICS = [
     line: "One person’s whole record, and the history that must never be lost.",
     guide: StudentsGuide,
   },
+
+  /* ── 🆕 A GROUP, NOT A TOPIC — 2026-09-16 ─────────────────────────────
+     `children` and no `guide` of its own, which is what makes the rail draw
+     "Setup" as a heading with four items under it rather than as a fifth
+     clickable name.
+
+     🔑 No overview page behind the heading, deliberately. The obvious move is
+     a "Setup" landing map saying "these four configure the college", and that
+     page would carry one sentence of content and one more click between a
+     developer and the thing they came for. The heading already says the four
+     belong together; the sentence belongs at the top of the first child,
+     where somebody is actually reading. */
+  {
+    id: "setup",
+    label: "Setup",
+    icon: SetupIcon,
+    children: [
+      {
+        id: "setup-programs",
+        label: "Programs",
+        icon: TermIcon,
+        app: "#/setup",
+        line: "The curriculum. Four screens that decide what every other menu measures against.",
+        guide: SetupProgramsGuide,
+      },
+      {
+        id: "setup-courses",
+        label: "Course catalogue",
+        icon: EditIcon,
+        app: "#/setup/courses",
+        line: "Fifteen courses, one college-wide list. A programme points at them, it does not own them.",
+        guide: SetupCatalogueGuide,
+      },
+      {
+        id: "setup-sites",
+        label: "Sites",
+        icon: AdminIcon,
+        app: "#/setup/sites",
+        line: "Where teaching happens. Four fields ABN asks for, one of them a count rather than an entry.",
+        guide: SetupSitesGuide,
+      },
+      {
+        id: "setup-users",
+        label: "Users & Access",
+        icon: UserIcon,
+        app: "#/setup/users",
+        line: "Four people, one level of access. Role is a job title, not a permission.",
+        guide: SetupUsersGuide,
+      },
+    ],
+  },
 ];
 
-export const topicById = (id) => TOPICS.find((t) => t.id === id) ?? null;
+/* Flat list of everything that can be OPENED — every topic and every child,
+   minus the group headings. The router hands us one id and has no idea about
+   nesting, so the lookup cannot either. */
+export const OPENABLE = TOPICS.flatMap((t) =>
+  t.children ? t.children : [t],
+);
+
+export const topicById = (id) => OPENABLE.find((t) => t.id === id) ?? null;
 
 /* ── THE SHAPE EVERY TOPIC FOLLOWS ───────────────────────────────────────
    Not a data structure any more — a habit, and it is short enough to hold:

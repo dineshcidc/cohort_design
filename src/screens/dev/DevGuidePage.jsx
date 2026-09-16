@@ -35,7 +35,7 @@ import { TOPICS, topicById } from "./topics";
    Dinesh's call on the first pass, 2026-09-10. It carried a title block
    ("Developer guide", one line of explanation) and a footer note as well, and
    both were cut for the same reason: a short rail of names does not need a
-   heading telling you it is a rail of four items. The canvas already says
+   heading telling you it is a rail of names. The canvas already says
    what this is. What is left is the exit and the choice.
 
    ── THE CANVAS IS A CANVAS ──────────────────────────────────────────────
@@ -45,10 +45,11 @@ import { TOPICS, topicById } from "./topics";
    deliverable.
 
    ── WHAT IS BUILT SO FAR ────────────────────────────────────────────────
-   Dashboard and Progression Tracker are drawn. Cohorts and Students are not,
-   and they render the EMPTY CANVAS rather than a skeleton — a half-filled map
-   gets reviewed as though it were finished, and an obviously empty one does
-   not. `topics.js` decides which is which by whether a topic has a `guide`.
+   All four original menus are drawn, and so are all four of Setup, finished
+   2026-09-16. Nothing renders the EMPTY CANVAS today — it stays in the build
+   because Reports is still to come, and a half-filled map gets reviewed as
+   though it were finished while an obviously empty one does not. `topics.js`
+   decides which is which by whether a topic has a `guide`.
    ========================================================================= */
 
 /* The whiteboard ground. Inline rather than a utility in `index.css`, because
@@ -73,7 +74,7 @@ const CANVAS = {
    Screen numbers still belong in block 2, beside the route they name, where
    there is enough around them to make them mean something. In a rail they are
    noise on the one control that has to be obvious. */
-function RailItem({ topic, active }) {
+function RailItem({ topic, active, nested = false }) {
   const Icon = topic.icon;
   return (
     <a
@@ -82,18 +83,58 @@ function RailItem({ topic, active }) {
       className={[
         "flex items-center gap-2.5 rounded-md border px-2.5 py-2.5",
         "transition-[background-color,border-color,color] duration-quick ease-out-soft",
+        /* Indented, and the indent is the only thing saying "this belongs to
+           the heading above". A vertical hairline down the group was the other
+           candidate and it is one line of decoration for a list of four. */
+        nested ? "pl-8" : "",
         active
           ? "border-action-edge bg-action-wash text-action"
           : "border-transparent text-ink-2 hover:border-line hover:bg-surface",
       ].join(" ")}
     >
       <span className={active ? "text-action" : "text-ink-muted"}>
-        <Icon size={18} />
+        <Icon size={nested ? 16 : 18} />
       </span>
       <span className="min-w-0 truncate text-sm font-medium">
         {topic.label}
       </span>
     </a>
+  );
+}
+
+/* ── 🆕 A GROUP — 2026-09-16, Dinesh ─────────────────────────────────────
+   Setup is four maps, so the rail names it once and lists them under it. The
+   product's own rail does exactly this, which is the point: a developer who
+   has the app open in the next tab should not have to work out that "Programs"
+   here is "Setup › Programs" there.
+
+   ⚠️ THE HEADING IS NOT A LINK, and that is a decision rather than an
+   omission. In the PRODUCT, `Setup` is both a parent and a page — it opens the
+   programmes list. Here there is no Setup map to open, and a heading that
+   looks clickable and is not is worse than one that never offered. It is
+   styled as a label: smaller, uppercase, muted, no hover.
+
+   The whole group is `<ul>` inside `<li>` so the nesting is real for a screen
+   reader rather than drawn with padding. */
+function RailGroup({ group, activeId }) {
+  const Icon = group.icon;
+  return (
+    <li>
+      <p className="flex items-center gap-2.5 px-2.5 pb-1 pt-4 text-micro font-medium uppercase text-ink-muted">
+        <span className="text-ink-faint">
+          <Icon size={15} />
+        </span>
+        {group.label}
+      </p>
+
+      <ul className="flex flex-col gap-1">
+        {group.children.map((child) => (
+          <li key={child.id}>
+            <RailItem nested topic={child} active={activeId === child.id} />
+          </li>
+        ))}
+      </ul>
+    </li>
   );
 }
 
@@ -216,13 +257,13 @@ function TopicCanvas({ topic }) {
    -------------------------------------------------------------------------- */
 export default function DevGuidePage({ topic: topicId }) {
   /* An unrecognised topic falls back to the empty canvas rather than 404-ing.
-     There is no bookmark worth breaking here, and "pick one of three" is a
-     better answer than an error. */
+     There is no bookmark worth breaking here, and "pick one from the rail"
+     is a better answer than an error. */
   const topic = topicById(topicId);
 
   return (
     <div className="flex h-screen bg-surface">
-      {/* ── THE RAIL — the way out, then three names ──────────────────── */}
+      {/* ── THE RAIL — the way out, then the names ────────────────────── */}
       <aside className="flex w-64 shrink-0 flex-col border-r border-line bg-surface-sunk">
         {/* THE WAY BACK, AND IT IS FIRST. This screen leaves the product's
             navigation behind, so the exit cannot be somewhere you have to look
@@ -248,11 +289,15 @@ export default function DevGuidePage({ topic: topicId }) {
           className="min-h-0 flex-1 overflow-y-auto px-3 py-3"
         >
           <ul className="flex flex-col gap-1">
-            {TOPICS.map((t) => (
-              <li key={t.id}>
-                <RailItem topic={t} active={topic?.id === t.id} />
-              </li>
-            ))}
+            {TOPICS.map((t) =>
+              t.children ? (
+                <RailGroup key={t.id} group={t} activeId={topic?.id} />
+              ) : (
+                <li key={t.id}>
+                  <RailItem topic={t} active={topic?.id === t.id} />
+                </li>
+              ),
+            )}
           </ul>
         </nav>
       </aside>
