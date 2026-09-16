@@ -63,7 +63,14 @@ const SEASON_MONTH = { Spring: "05", Summer: "08", Fall: "12" };
    numbers of terms. 3 is the route-A default used to SUGGEST a graduation
    term; it is never enforced, and #13 captures on-time vs late per student
    precisely because this number cannot decide it. */
-export const PROGRAMME_SEMESTERS = { RN: 5, PN: 3, Transition: 3 };
+export const PROGRAMME_SEMESTERS = {
+  RN: 5,
+  PN: 3,
+  Transition: 3,
+  /* 🆕 The empty demo programme — see `CURRICULUM.Paramedic`. Three
+     semesters, none of them taught yet. */
+  Paramedic: 3,
+};
 
 /* ⚠️ LENGTH IS NOT A PROPERTY OF THE PROGRAMME ALONE. The TRACK overrides it,
    and missing this produced a wrong cohort code on the first pass: 0525 RN
@@ -103,6 +110,8 @@ export const PROGRAMME_TRACKS = {
   RN: ["Traditional", "Mobility"],
   PN: ["Embedded", "Stand-Alone"],
   Transition: [],
+  /* No track, like Transition — a bridge is one route, not two. */
+  Paramedic: [],
 };
 
 /* 🔴 WAS `["Martin", "Bibb"]`, DECLARED HERE — until #49 landed on

@@ -591,6 +591,25 @@ export default function ProgramDetailPage({ programmeId, tab }) {
         <TabPanel idPrefix={`programme-${row.id}`} tabKey={active}>
           {active === "curriculum" ? (
             <div className="flex flex-col gap-shell p-5">
+              {/* ── 🆕 NOTHING TAUGHT YET — 2026-09-15, Dinesh ──────────────
+                  A programme is created with its semesters numbered and
+                  EMPTY, and until #46 fills them this page is three blocks
+                  saying "No courses in this semester" with no explanation of
+                  why or what to do.
+
+                  🔑 One line, and it names the next click. It is the only
+                  moment in Setup where a screen is genuinely unfinished
+                  rather than merely quiet, and the difference has to be
+                  written down or it reads as a fault. */}
+              {courseCount === 0 && (
+                <Alert tone="info" title="This programme has no courses yet" live={false}>
+                  Its {row.length} semesters exist and are numbered, but
+                  nothing is taught in them. Open a semester with the pencil
+                  on its header and add courses from the catalogue. No cohort
+                  can start on this programme until every semester has some.
+                </Alert>
+              )}
+
               {prereq && (
                 <Block
                   dashed

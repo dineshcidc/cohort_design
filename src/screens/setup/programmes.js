@@ -60,7 +60,7 @@ export function curriculumKey(programme, track) {
 /* Their own shorthand. `ADN` and `PN` are what the client writes on every
    worksheet; `RN` is what the data carries, and the two have to be shown
    together or the screen and the record stop matching. */
-const FAMILY = { RN: "ADN", PN: "PN", Transition: "ADN" };
+const FAMILY = { RN: "ADN", PN: "PN", Transition: "ADN", Paramedic: "ADN" };
 
 export function programmeRows() {
   const out = [];

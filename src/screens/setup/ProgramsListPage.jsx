@@ -223,11 +223,31 @@ export default function ProgramsListPage() {
 
                   <td className={[CELL, "align-middle"].join(" ")}>
                     <SemesterStrip row={row} />
+                    {/* ── 🆕 A PROGRAMME WITH NO COURSES YET — 2026-09-15 ────
+                        Dinesh: the empty state has to be visible, not
+                        described. A brand-new programme is created with its
+                        semesters NUMBERED and EMPTY, and the row already says
+                        so in dashes — but dashes alone read as "no data",
+                        which is the same thing a broken row looks like.
+
+                        🔑 So the line says which of the two it is, and what
+                        to do next. It is the one moment this screen can hand
+                        somebody the next step, and the next step is a
+                        different page. */}
                     <span className="mt-1.5 block text-data text-ink-muted">
-                      {row.length} semesters
-                      {row.prereq > 0
-                        ? `, after ${row.prereq} prerequisites`
-                        : ""}
+                      {row.courses === 0 ? (
+                        <span className="text-ink-2">
+                          {row.length} semesters, none taught yet — open it to
+                          add courses
+                        </span>
+                      ) : (
+                        <>
+                          {row.length} semesters
+                          {row.prereq > 0
+                            ? `, after ${row.prereq} prerequisites`
+                            : ""}
+                        </>
+                      )}
                     </span>
                   </td>
 

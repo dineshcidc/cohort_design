@@ -156,6 +156,28 @@ export const CURRICULUM = {
     ["NUR 113", "ENG 101", "PSY 210", "BIO 202"],
     ["NUR 114", "NUR 115", "SPH 106"],
   ],
+  /* ── 🆕 A PROGRAMME WITH NO COURSES YET — 2026-09-15, Dinesh ─────────
+     "Admin oru programme create pani save pannum, name and semester all
+      zero, then view page-la add pannanum — atha live UI-la irundha dev team
+      and client-ku puriyum."
+
+     🔑 He is right, and it was a gap. Every programme in this demo arrived
+     fully taught, so the ONE state a new installation actually starts in —
+     created, numbered, and empty — existed nowhere anybody could look at it.
+     A flow you can only describe is a flow that gets built wrong.
+
+     Three empty semesters. #43 draws it as [0][0][0] with dashes across the
+     row; #44 opens three blocks reading "No courses in this semester"; #46's
+     pencil fills them. Add a course, save, and the dashes turn into numbers
+     on the list behind you — which is the whole flow, visible, in four
+     clicks.
+
+     ⚠️ DEMO DATA. The college does not run this programme. It is here to
+     show an empty programme, it is named so that the all-dashes row cannot be
+     mistaken for something they teach, and the developer building against
+     real data deletes these four lines. */
+  Paramedic: [[], [], []],
+
   /* 🔴 NUR 209 LEFT THIS ARRAY on 2026-09-15 — it is `TRANSITION_BRIDGE`
      above. What remains is ADN's semesters four and five, which is what a
      Mobility student actually sits. */

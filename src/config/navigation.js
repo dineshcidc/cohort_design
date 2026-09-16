@@ -10,10 +10,32 @@ import {
 /* ============================================================================
    NAVIGATION
    ----------------------------------------------------------------------------
-   SIX items and four groups. The ORDER is Part 1 of QUICK-SCREEN-LIST and is
-   not re-derived here — it was settled against three rules at once (most-used
-   first, follows the student's life, work above configuration) and all three
-   agreed, which is how we knew it was right.
+   SIX items and four groups.
+
+   ── THE ORDER, AND THE ONE PLACE IT CHANGED ─────────────────────────────
+   Part 1 of QUICK-SCREEN-LIST settled it against three rules at once —
+   most-used first, follows the student's life, work above configuration —
+   and all three agreed, which is how we knew it was right.
+
+   🔄 REPORTS AND SETUP SWAPPED on 2026-09-16, Dinesh: "move Reporting menu as
+   last, move Setup above it."
+
+   ⚠️ That contradicts the third rule as written, so the reading has to change
+   with it — and it does, honestly. "Work above configuration" was about the
+   DAILY tools: a secretary opens the Tracker every day and Setup once a year,
+   so Setup sits low. Reports is not daily work. It is the OUTPUT — two annual
+   submissions and an analytics screen read at the end of a term.
+
+   So the rail now reads as the order the year actually runs in:
+
+     daily work  ->  records  ->  what the college teaches  ->  what it files
+
+   Setup above Reports also puts them in DEPENDENCY order, which is the same
+   argument the Setup children are already in: programmes and courses exist,
+   then the reports are computed from them. ACEN's completion rate is a
+   fraction of a programme's length; ABN's site module counts students against
+   a curriculum. Reports cannot be right if Setup is wrong, and a rail that
+   lists the input above the output says so without a word.
 
    ⚠️ It was SEVEN items until 2026-09-15, when Administration left the rail —
    Settings cut, Users & Access folded into Setup. The note at the foot of this
@@ -90,18 +112,6 @@ export const NAV = [
     icon: StudentsIcon,
   },
   {
-    id: "reports",
-    label: "Reports",
-    href: "#/reports",
-    icon: ReportsIcon,
-    section: "Reporting",
-    children: [
-      { id: "reports-analytics", label: "Analytics", href: "#/reports" },
-      { id: "reports-acen", label: "ACEN Annual Report", href: "#/reports/acen" },
-      { id: "reports-abn", label: "ABN Annual Report", href: "#/reports/abn" },
-    ],
-  },
-  {
     id: "setup",
     label: "Setup",
     href: "#/setup",
@@ -154,6 +164,18 @@ export const NAV = [
       { id: "setup-courses", label: "Course catalogue", href: "#/setup/courses" },
       { id: "setup-sites", label: "Sites", href: "#/setup/sites" },
       { id: "setup-users", label: "Users & Access", href: "#/setup/users" },
+    ],
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    href: "#/reports",
+    icon: ReportsIcon,
+    section: "Reporting",
+    children: [
+      { id: "reports-analytics", label: "Analytics", href: "#/reports" },
+      { id: "reports-acen", label: "ACEN Annual Report", href: "#/reports/acen" },
+      { id: "reports-abn", label: "ABN Annual Report", href: "#/reports/abn" },
     ],
   },
 ];
