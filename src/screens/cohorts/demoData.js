@@ -863,7 +863,25 @@ export const FILTERS = [
    a problem worth a permanent third segment on every visit — and the segment
    cost more than it looks, because a person scanning three options has to
    read and reject one of them every time. */
+/* 🔴 THE LABEL READ "In flight" UNTIL 2026-09-16 — the third and last miss
+   from Betty's point 1, which the 2026-09-12 pass reported as "seventeen
+   places changed".
+
+   It missed three, and this was the worst of them: the segmented control at
+   the top of #9 Cohorts, and the DEFAULT lens — so it is the first word that
+   screen renders, on the screen her feedback was mostly about. The other two
+   turned up on 2026-09-15: #43's column header and #8's own filter.
+
+   ⚠️ WHY THREE COULD BE MISSED AT ONCE. The phrase lives in four different
+   shapes — this label, a column header, a filter option, and the internal key
+   `flight`, which deliberately did NOT change. A find-and-replace on the word
+   would have renamed the key too and broken every filter; skipping the key by
+   eye is exactly how three labels got skipped along with it.
+
+   🔑 The key stays `flight`. It is internal, nothing renders it, and churning
+   it to match a label would put a rename through six files to change nothing
+   on screen — the same rule `STUDENT_LENSES` states for `nocohort`. */
 export const STATUS_LENSES = [
-  { key: "flight", label: "In flight" },
+  { key: "flight", label: "In progress" },
   { key: "graduated", label: "Graduated" },
 ];
