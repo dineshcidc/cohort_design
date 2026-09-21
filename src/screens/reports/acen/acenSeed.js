@@ -1,3 +1,4 @@
+import { EXPECTED_LEVELS } from "../../../config/acen";
 import { acenSheet } from "./acenSheet";
 import {
   peekAcenState,
@@ -50,13 +51,21 @@ const DEMO_BY = "Betty Coleman";
    the whole reason the seed exists — showed a column of dashes. A filed report
    with nothing in it teaches nobody what a filed report looks like.
 
-   ⚠️ THESE ARE INVENTED, AND THAT IS ONLY ALLOWED HERE. The live 2026
-   worksheet still opens with empty targets, because questions 3, 4 and 5 to
-   Betty ask what the faculty's expected levels actually are and the answers
-   have not come back — putting numbers there would be the product asserting
-   targets nobody agreed to. A DEMO RECORD OF A PAST YEAR is the same kind of
-   thing as an invented cohort: clearly historical, clearly ours, and the only
-   way to review the screen that draws it.
+   ⚠️ THE FIGURES ARE INVENTED, AND THAT IS ONLY ALLOWED HERE. A demo record of
+   a past year is the same kind of thing as an invented cohort: clearly
+   historical, clearly ours, and the only way to review the screen that draws
+   it.
+
+   🔴 THE TARGETS ARE NOT INVENTED ANY MORE — 2026-09-22. This block used to
+   say the live worksheet "still opens with empty targets, because questions 3,
+   4 and 5 to Betty ask what the faculty's expected levels actually are and the
+   answers have not come back". They have come back, so the seed reads the same
+   `config/acen.js` the live worksheet does.
+
+   🔑 One source or the archive drifts. A 2025 sheet carrying a target the
+   college never set, beside a 2026 worksheet carrying the one it did, is two
+   answers to "what were we aiming at?" on the one screen whose whole job is to
+   say what was filed.
 
    ── ONE OF THEM MISSES, ON PURPOSE ──────────────────────────────────────
    ADN's licensure rate comes in at 78.26 against a target of 80. It is the
@@ -74,7 +83,10 @@ const DEMO_WORKSHEETS = [
     nclexRate: 78.26,
     surveyReplies: 31,
     surveyEmployed: 27,
-    ela: { completion: 70, licensure: 80, placement: 85 },
+    /* Spread, never the object itself — a stored record the store then
+       patches must not share a reference with the config every other worksheet
+       starts from. */
+    ela: { ...EXPECTED_LEVELS.adn },
     shortfall: {
       completion: "",
       licensure:
@@ -87,7 +99,11 @@ const DEMO_WORKSHEETS = [
     nclexRate: null,
     surveyReplies: null,
     surveyEmployed: null,
-    ela: { completion: 70, licensure: 80, placement: 85 },
+    /* 🔴 AND PN'S PLACEMENT TARGET IS 20, NOT 85. Betty's own reason: most
+       embedded PN graduates carry on into the ADN programme rather than take
+       a job. Reading it from config is what keeps the two sections of the
+       archive honestly different instead of accidentally identical. */
+    ela: { ...EXPECTED_LEVELS.pn },
     shortfall: { completion: "", licensure: "", placement: "" },
   },
 ];

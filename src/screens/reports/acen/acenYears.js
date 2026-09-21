@@ -50,10 +50,31 @@ export const CURRENT_REPORT_YEAR = 2026;
 
    `code` and `name` are ACEN's vocabulary. `id` is the URL segment, so the
    address a Director copies out of the bar reads `/2026/adn` rather than
-   carrying an index nobody can check. */
+   carrying an index nobody can check.
+
+   ── 🔴 `exam` — AND IT IS HERE BECAUSE THE PAGE HAD IT WRONG ────────────
+   Both the worksheet card and the sheet row read "NCLEX-RN first-time pass
+   rate", hard-coded, for every programme type. So the PN worksheet asked Betty
+   for a rate on an exam her PN students never sit: an ADN graduate sits the
+   NCLEX-RN, a PN graduate sits the NCLEX-PN, and they are two different papers
+   with two different pass rates published separately by the Board.
+
+   🟢 Betty's answer to question 4 is what surfaced it — "80% or greater for
+   both RN and PN". One target, two exams. The target was the thing we asked
+   about; the two exams were sitting underneath the answer.
+
+   ⚠️ The exam name belongs to the PROGRAMME TYPE and nowhere else. Written on
+   the card it is a label; written here it is the fact that a type is defined
+   by the licence it leads to — and the two screens that print it, plus the
+   archive that freezes it, all read the one string. */
 const TYPES = [
-  { id: "adn", code: "ADN", name: "Associate Degree Nursing" },
-  { id: "pn", code: "PN", name: "Practical Nursing" },
+  {
+    id: "adn",
+    code: "ADN",
+    name: "Associate Degree Nursing",
+    exam: "NCLEX-RN",
+  },
+  { id: "pn", code: "PN", name: "Practical Nursing", exam: "NCLEX-PN" },
 ];
 
 /* ── WHICH OF THE COLLEGE'S PROGRAMMES ROLL UP INTO EACH ─────────────────

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { expectedLevelsFor } from "../../../config/acen";
 
 /* ============================================================================
    ACEN — THE TWO THINGS THIS MODULE REMEMBERS
@@ -132,11 +133,21 @@ export const submissionFor = (state, year) =>
    replied to the survey", "nobody passed" — and the screen has to be able to
    print those without them being confused with an unanswered field.
 
-   🔑 `ela` holds no defaults. The plan calls for the faculty's targets to come
-   from config, and there is no config value to give: questions 3, 4 and 5 ask
-   the client what their expected levels are and the answers have not come
-   back. Inventing 70/80/85 here would put three numbers on a regulator's form
-   that no faculty meeting ever agreed to. */
+   🔴 `ela` IS THE ONE EXCEPTION, AND IT ONLY BECAME ONE ON 2026-09-22. This
+   note used to read "`ela` holds no defaults … inventing 70/80/85 here would
+   put three numbers on a regulator's form that no faculty meeting ever agreed
+   to", and it was right for as long as it stood: questions 3, 4 and 5 asked
+   Betty what the faculty's levels are, and nobody had answered.
+
+   🟢 She has. So the targets now come from `config/acen.js` — the college's
+   own numbers, kept where an institution-specific value belongs, and a
+   different three per programme type because job placement is 85 for ADN and
+   20 for PN.
+
+   ⚠️ STILL A DEFAULT AND NOT A LOCK. The field is editable, clearing it writes
+   `null`, and `null` goes on meaning "nobody has said" — which is what the
+   sheet's gap list and every verdict line read. A worksheet whose target was
+   deliberately emptied behaves exactly as one that was never filled. */
 export function emptyWorksheet(year, programme) {
   return {
     year,
@@ -144,7 +155,7 @@ export function emptyWorksheet(year, programme) {
     nclexRate: null,
     surveyReplies: null,
     surveyEmployed: null,
-    ela: { completion: null, licensure: null, placement: null },
+    ela: expectedLevelsFor(programme),
     /* ACEN asks for an explanation whenever a target is missed, so the note
        belongs to the outcome rather than to the worksheet. */
     shortfall: { completion: "", licensure: "", placement: "" },

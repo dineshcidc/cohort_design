@@ -112,7 +112,11 @@ export function acenSheet(year, state) {
 
       {
         key: "licensure",
-        label: "NCLEX-RN first-time pass rate",
+        /* 🔴 THE EXAM IS THE TYPE'S, NOT THE SHEET'S — 2026-09-22. This row
+           said "NCLEX-RN" for both sections, so the PN half of a sheet Betty
+           copies into ACEN's form named the wrong paper. `acenYears.js` owns
+           the mapping; this row asks it. */
+        label: `${type.exam} first-time pass rate`,
         period: periods.licensure,
         fill: "board",
         value: rate(sheet.nclexRate),
@@ -120,7 +124,7 @@ export function acenSheet(year, state) {
       {
         key: "licensure-ela",
         label: "Expected level of achievement",
-        gapLabel: "Expected level — NCLEX pass rate",
+        gapLabel: `Expected level — ${type.exam} pass rate`,
         indent: true,
         fill: "faculty",
         value: rate(sheet.ela.licensure),
@@ -208,8 +212,19 @@ export function acenSheet(year, state) {
          something Betty forgot. It carries `blankNote` and says so on its own
          row instead.
 
-         What is left is exactly what a person has to fetch: the Board's rate,
-         the two survey counts, and the faculty's three targets. */
+         What is left is exactly what a person has to fetch: the Board's rate
+         and the two survey counts.
+
+         🔴 THE FACULTY'S THREE TARGETS USED TO BE ON THAT LIST — 2026-09-22.
+         They are not jobs any more: Betty gave us the levels, they arrive
+         prefilled from `config/acen.js`, and a gap list that keeps naming them
+         is sending her to fetch a number already on the page.
+
+         ⚠️ The `faculty` test STAYS in the filter below, and deliberately. A
+         target that has been cleared, or a programme type config has no entry
+         for, is genuinely missing — and on that day it belongs on this list
+         again. The filter asks whether the value is there, never whether it
+         was typed. */
       missing: rows
         .filter(
           (row) =>

@@ -43,7 +43,26 @@ import { useSyncExternalStore } from "react";
    both is generating a new report. The only two verbs are open and delete.
    ========================================================================= */
 
-const KEY = "easycohort.reports";
+/* ── 🔴 THE KEY CARRIES A VERSION — 2026-09-21 ───────────────────────────
+   A saved report freezes its own `columns` with its rows, deliberately: a
+   report opened next year must draw the report that was TAKEN, not the one
+   this product would produce today. That rule is right and it is not changing.
+
+   ⚠️ It has one consequence nobody expects the first time. Term progression's
+   `Joined` column became `Reinstated` today, and the reports already sitting
+   in a reviewer's `sessionStorage` kept the old header — correctly, by that
+   rule, but they are DEMO SEEDS rather than history, and a prototype showing
+   two names for one column across two cards teaches the confusion the rename
+   was fixing.
+
+   🔑 So the key is versioned. Bumping it retires the old seeds and
+   `reportSeed.js` writes fresh ones; a genuine installation would migrate
+   instead, which is the developer's call and not a prototype's.
+
+   ⚠️ BUMP THIS whenever a column key or label changes in any of the four
+   report modules. If it is not bumped, the old cards are not wrong — they are
+   just older than the vocabulary, which on a demo is worse. */
+const KEY = "easycohort.reports.v2";
 
 /* Wrapped, because storage throws rather than returning null in a private
    window and in some embedded webviews — and a saved-reports list is not a

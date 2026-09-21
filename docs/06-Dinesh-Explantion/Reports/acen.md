@@ -198,33 +198,53 @@ nadathudhu. Yaaru pass, yaaru fail nu **namma record-la illave illa**.
 **Betty enga paapaanga:**
 
 ```
-🔴  ENGA-YUM ILLA
+📧  AARU MAASAM KAZHICHU anuppura EMAIL SURVEY-oda badhil
 ```
 
-**Yen:**
+---
+
+#### 🔴 **2026-09-22 — inga naan ezhudhinadhu THAPPU**
+
+Munnadi inga *"🔴 ENGA-YUM ILLA — antha velaiye ippo nadakkala"* nu
+ezhudhi irundhen. **Adhu thappu.** Betty kelvi 8-ku badhil sonnaanga, and
+**rendu survey irukku**:
 
 ```
-Idha theriya  ->  college padippa mudicha student-ku PHONE pannanum
-              ->  "velai kidaichudhaa?" nu kekkanum
-              ->  badhil-a ezhudhi vekkanum
+GRADUATION NAAL
+   "pre-employment survey"
+   -> "velai offer kedaichaachaa?"   98%-ku contingent offer irukku
+   -> student-oda PERSONAL EMAIL-um inga thaan vaanguraanga
 
-🔴 ANTHA VELAIYE IPPO NADAKKALA.
+AARU MAASAM KAZHICHU
+   Director of Nursing Programs email survey anupuraanga
+   -> "nejamaave velai-la irukkeengala?"
+   🔑 ACEN-ku VENDIYADHU IDHU MATTUM
 ```
 
-Betty-oda Excel workbook-la **antha column-e kidaiyaadhu**. Yaarum graduate-ku
-phone panradhu illa.
+---
 
-🔑 **Adhaan antha card-oda mela manjal band poattirukken:**
+#### 🔴 Adhaala **pudhu aabathu** — and idhu palaya-dha vida mosam
 
-> *"These two figures come from contacting graduates after they leave. That is
-> not something the college does today…"*
+Mudhal survey-oda number (**98%**) — **perisaa irukku, kai-la irukku,
+THAPPU.** Adhu **velai OFFER** ennikkudhu, **velai** illa.
 
-⚠️ **Sollaaita enna aagum?** Betty rendu kaali box paapaanga, and *"enga-yo
-oru Excel sheet-la irukkum, naan thedanum"* nu **illaadha file-a thedi
-poavaanga**. Adhu **illaadha number illa — illaadha VELAI**.
+⚠️ Antha 98%-a inga type pannaa, ACEN-oda form-la **offer-la irundhu vandha
+oru placement rate** poagum — and **appuram adha yaaraalum pudikka
+mudiyaadhu**.
 
-> ⚠️ Betty-kku poana **kelvi 8**: *"Graduate-kitta thodarbu kondureengalaa?
-> Yaaru, epdi — phone, email, survey?"*
+🔑 **Adhaan card-oda mela innum oru vari irukku** — aana *"survey illa"*
+nu illa, ***"EDHU survey"*** nu:
+
+> *"Both figures come from the survey the Director of Nursing Programs emails
+> graduates six months after they leave — not the pre-employment survey they
+> fill in on graduation day, which records job offers rather than
+> employment."*
+
+⚠️ **Manjal band poachu.** Onnum thappu illa — oru process irukku. Manjal
+ngradhu *"idha sari pannu"* nu artham, idhu *"idha padi"* nu solludhu.
+
+🔑 **Rendu kelvi-um survey peru-a solludhu** — *"How many replied to the
+six-month survey?"* — so band-a padikkaama-ve badhil theriyum.
 
 ---
 
@@ -344,8 +364,10 @@ NAAL 3
 
 
 NAAL 4
-   Survey rendu number?  ->  🔴 ILLA. Antha velaiye nadakkala.
-   ->  kaali-yaa-ve vidraanga
+   Survey rendu number?  ->  aaru maasa email survey-oda badhil eduthu
+   ->  type panraanga
+
+   ⚠️  graduation naal survey-oda 98% ILLA — adhu velai OFFER
 
 
 NAAL 5
@@ -376,8 +398,9 @@ ORU VARUSHAM KAZHICHU
     Namma velai: sariyaana number-a sariyaana varisaila kaattradhu.
 
 2.  Padhinaalu number-la MOONU mattum namma-dhu.
-    Meedhi: Board-la irundhu, faculty file-la irundhu,
-    and oru survey — adhu ippo nadakkave nadakkala.
+    Meedhi: Board-la irundhu (January email), faculty ilakku
+    (ippo config/acen.js-la), and graduate survey
+    (aaru maasam kazhichu Director anupuradhu).
 
 3.  Anuppinadha URAIYA VEKKANUM.
     Innaikku 89.29. Naalaikku oru graduation thedhi thiruthinaa 88.50.
@@ -388,16 +411,45 @@ ORU VARUSHAM KAZHICHU
 ---
 ---
 
-## 9️⃣ Innum bakki — **Betty badhil sonnaa maarum**
+## 9️⃣ ✅ **Betty badhil sonnaachu — 2026-09-22.** Enna maarichu
 
-| Kelvi | Enna maarum |
-|---|---|
-| **3 4 5** — ELA moonu | Antha number app-la varum. Betty ovvoru varusham-um type panna vendaam |
-| **8** — graduate survey | Nadakkudhaa illaiyaa nu urudhi. Nadandhaa antha band eduthudalaam |
-| **10** — NCLEX enga | Oru hint vari |
-| **11** — Embedded PN | ADN-aa PN-aa nu — number oru tab-la irundhu innoru tab-ku nagarum |
-| **1** — portal-aa file-aa | File-na, sheet-ku **Export** button |
-| **12** — Traditional / Mobility | 🔴 Thani-thani nu sonnaa **section enniikkai maarum** — idhu mattum periya maatram |
+Padhinaalu kelvi poachu, **padhimoonu-ku badhil vandhaachu**. Idho ovvondrum
+enna panniyadhu:
+
+| Kelvi | Badhil | Enna maarichu |
+|---|---|---|
+| **3 4 5** — ELA moonu | 50 · 80 · **85 (ADN) / 20 (PN)** | ✅ `src/config/acen.js`. Betty ovvoru varusham-um type panna vendaam. Field innum **maatha mudiyum** |
+| **6** — licensure ELA venumaa | *"Yes, required — 80%"* | ✅ Antha kaali kelvi hint poachu |
+| **8** — graduate survey | **Rendu survey irukku** | 🔴 **Manjal band poachu.** Ippo *"edhu survey"* nu solludhu — mela 3️⃣ paaru |
+| **10** — NCLEX enga | **January**-la Director-ku email + ABN website | ✅ Hint-la rendum irukku |
+| **11** — Embedded PN | *"We count embedded under PN"* | ✅ **Namma assumption sari.** `programmes.js` maatha vendaam |
+| **12** — Traditional / Mobility | *"Added together"* | ✅ **Namma panradhe adhu thaan.** Periya maatram illa |
+| **13** — pre-nursing | *"We do not count them"* | ✅ App-la adhu illave illa |
+| **1** — portal-aa file-aa | *"I log in and type"* | ✅ **Export button vendaam.** Sheet + Copy sari |
+| **9** — placement period | Adhe July–June | ✅ Sari |
+| **14** — census thedhi | *"every October"* | 🟡 **October 13 poachu** — ippo *"October 2026"* mattum. Thedhi Betty confirm pannala |
+| **4** — NCLEX 80% *"both RN and PN"* | — | 🔴 **Oru DEFECT pudichadhu:** card 3 rendu type-ku-um *"NCLEX-RN"* nu kaattichu. Ippo **type vaariyaa** — ADN → NCLEX-RN, PN → NCLEX-PN |
+| **7** — ELA-ku keezha vandhaa | *"plan for improvement"* | ✅ Box-oda peru ippo **"Your plan for improvement"** |
+| **2** — Section 1 General Info | *"Wednesday-ku appuram anupparen"* | ⏳ **Kaathirukom.** Vandhaa sheet-la oru pudhu section |
+
+---
+
+### 🔴 Innum **anju kelvi** poirukku *(2026-09-22)*
+
+| # | Kelvi | Yen |
+|---|---|---|
+| **15** | October-la **edhu thedhi**? | Screen-la thedhi print aagum — Betty use pannaadha naal-a print panna koodaadhu |
+| **16** | 85% — **ellaa** graduates-aa, **badhil sonna** graduates-aa? | ACEN badhil sonnavanga-la kanakku poadum. Rendum vera number — **verdict thappaa "No" nu sollidum** |
+| **17** | Student-oda **personal email** app-la vekkanumaa? | Ippo Students-la email field-e illa. Vechaa aaru maasa survey-ku **list app-e kudukkum** |
+| **18** | Section 1 General Information | Reminder mattum |
+| **19** | Report **November**-la poagudhu, June graduate-oda survey **December**-la thaan. Placement-la **yaaru** irukkaanga? | Ellaarum nu ennina, aana paadhi per-a mattum survey pannirundhaa, **namma rate kammiyaa kaattum** |
+
+⚠️ **Anju-um onnum block panraadhu.** Badhil vandhaa **oru value, oru vari
+text** — adhaan.
+
+🔑 **Padhonpadhu mattum konjam vera.** Adhu naan **yosichu kandupidichadhu**,
+Betty sonnadhu illa — so **UI-la onnum assert pannala**. Badhil vandha
+appuram thaan antha figure-ku oru note vaikka mudiyum.
 
 ---
 

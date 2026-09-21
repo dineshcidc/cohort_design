@@ -130,23 +130,52 @@ Ethinomaa?      ❌ Illa   ->  "yen?" nu ezhudhanum
 | Ethanai per neratthula mudichaanga? | ✅ **Aamaa.** Namma kitta ellaa data-vum irukku |
 | Ippo ethanai per padikkiraanga? | ✅ **Aamaa** |
 | NCLEX mudhal thadava pass rate? | ⚠️ **Illa.** Adhu **Board veliyidra number** — namma kanakku poadura vishayam illa. Betty adha type pannuvaanga |
-| Ethanai per velai-ku poanaanga? | ❌ **Illave illa.** Adha **yaarum track panradhu illa** — avanga Excel-la kooda antha field-e kidaiyaadhu |
+| Ethanai per velai-ku poanaanga? | ⚠️ **Namma kanakku poada mudiyaadhu — aana college-kitta irukku.** Director aaru maasam kazhichu email survey anupuraanga. Betty antha number-a type pannuvaanga *(sari pannadhu 2026-09-22)* |
 | ELA ilakku? | ⚙️ **Faculty vaikkiraanga.** Namma vaikka koodaadhu |
 
 ### 🔴 Job placement — oru vinaadi nillunga, idhu perusu
 
 ACEN kekkudhu: *"Mudichavangalula ethanai per nursing velai-ku poanaanga?"*
 
-Adha theriya, **college graduate-kitta phone pannanum**. Email anuppanum.
-Badhil vaanganum.
+Adha theriya, **college graduate-kitta email anuppanum. Badhil vaanganum.**
 
-**Antha velai-ye ippo nadakkala.** Betty-oda workbook-la adhukku oru column
-kooda illa.
+---
 
-🔑 So indha screen Betty-kitta *"antha number enga?"* nu kekka koodaadhu.
-Adhu **illaadha oru number illa — illaadha oru VELAI**. Screen adha
-**thelivaa solla vendum**, illaataa Betty illaadha oru Excel sheet-a thedi
-poaven.
+#### 🔴 **2026-09-22 — naan inga ezhudhinadhu THAPPU. Sari pannaachu.**
+
+Indha pagudhi munnadi ippadi irundhadhu:
+
+> *"Antha velai-ye ippo nadakkala. Betty-oda workbook-la adhukku oru column
+> kooda illa. Adhu illaadha oru number illa — illaadha oru VELAI."*
+
+**Adhu thappu.** Betty Q8-ku badhil sonnadhula **rendu survey irukku**:
+
+| Eppo | Enna | Yaaru |
+|---|---|---|
+| **Graduation naal** | Pre-employment survey — *"velai offer kedaichaachaa?"*. **98%-ku contingent offer irukku.** Inga thaan students **personal email** kuduppaanga | Students fill panraanga |
+| **Aaru maasam kazhichu** | Email survey — **velai-la irukkaangala nu urudhi** pannradhu | **Director of Nursing Programs** anupuraanga |
+
+**Oru process irukku. Adhukku oru sonthakkaaran irukku, oru time table irukku.**
+Namma Betty-kitta *"idhu nadakkave illa"* nu sonnom.
+
+---
+
+#### 🔴 Adhaala **aabathu edam maarirukku** — and pudhusu perusu
+
+**ACEN-ku vendiyadhu RENDAAVADHU survey mattum.**
+
+Mudhal survey-oda number (**98%**) —
+- **perisaa irukku**
+- **kai-la irukku**
+- **thappu**
+
+Adhu **velai OFFER** ennikkudhu, **velai** illa. Antha 98%-a inga type pannaa,
+regulator-oda form-la **offer-la irundhu vandha oru placement rate** poagum —
+and **adhukku appuram adha yaaraalum pudikka mudiyaadhu**.
+
+🔑 So screen **innum oru vari sollum**, aana **"survey-e illa"** nu illa —
+**"EDHU survey"** nu. Adhu thaan indha page-ku antha thappai nirutha iruka
+**ore edam**.
 
 ---
 

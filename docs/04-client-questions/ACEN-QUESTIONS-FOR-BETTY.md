@@ -21,8 +21,12 @@ just say so and we will leave it.
 **1.** When you file the ACEN Annual Report, do you log in to ACEN's website
 and type the numbers in, or do you send them a file?
 
+Answer: I log in and type in the numbers
+
 **2.** Could you send us **Section 1: General Information** from the report?
 We have the Program Outcomes part, but not that one.
+
+Answer: I will type that out and send to you after Wednesday
 
 ---
 
@@ -35,17 +39,33 @@ a result met your target.
 **3.** What is your expected level of achievement for the **program
 completion rate**?
 
+Answer: 50 % or greater for all program options
+
+
 **4.** What is it for the **NCLEX first-time pass rate**?
 
+Answer: 80% or greater for both RN and PN
+
+
 **5.** What is it for the **job placement rate**?
+
+Answer: 85% or greater of graduates will be employed within one year (For Registered Nurses (RNs) and
+
+For embedded PNs the ELA is 20% or greater, because the majority of those students continue in the ADN program (RN)
+
 
 **6.** Does ACEN ask for an expected level of achievement on the licensure
 pass rate as well, or only on completion and job placement?
 
+Answer: Yes, there is a required ELA for licensure. It is 80% or greater for all first-time test takers.
+
+
 **7.** When a rate comes in **below** your expected level, what does ACEN ask
 you next?
 
----
+Answer: The nursing program will have to submit a plan for improvement
+
+---     
 
 ## Job placement
 
@@ -56,8 +76,13 @@ working in nursing. We have the first one. We have nothing for the other two.
 **8.** Do you contact graduates after they leave to ask whether they found a
 nursing job? If you do, who does it, and how — phone, email, a survey?
 
+Answer: Students complete a pre-employment survey at graduation asking if they have been offered a job. 98% of all students have contingent job offers before they take their respective board exam. The students are also asked to list their personal email addresses on the pre-employment survey so that six months post-graduation the Director of Nursing Programs can contact the graduates via an email survey to verify employment.
+
+
 **9.** For the job placement numbers, which period does ACEN want — the same
 July to June year as the completion rate?
+
+Answer: Yes
 
 ---
 
@@ -67,6 +92,8 @@ July to June year as the completion rate?
 Nursing — is it published on their website, or do you have to ask them for
 it?
 
+Answer: An annual report is sent to the Director of Nursing Programs in January. The ABN also publishes annual pass rates for all nursing programs on their website.
+
 ---
 
 ## Who gets counted
@@ -75,17 +102,96 @@ it?
 ADN or under PN when you report to ACEN? ACEN wants each student counted
 once, so we need to know which side they belong on.
 
+Answer: We count embedded under PN
+
+
 **12.** Does ACEN want **ADN Traditional** and **ADN Mobility** reported
 separately, or added together as one Associate figure?
+
+Answer: Added together as one Associate Degree figure
+
 
 **13.** Do you keep records for **pre-nursing students**? ACEN says to leave
 them out of the enrolment count, so we want to be sure we are not including
 anyone we should not.
 
+Answer: No, we do not count pre-nursing students
+
 **14.** Is **13 October** the enrolment census date every year, or does ACEN
 change it?
+
+Answer : No, it is every October for ACEN
 
 ---
 
 Thank you — these will make the ACEN screens accurate from the first day you
 use them.
+
+---
+
+# 2026-09-22 — five more, after your answers
+
+Hi Betty,
+
+Thank you for these — they answered almost everything, and we have already
+started changing the screens to match. Five things came out of your replies
+that we would like to get right before we build them in.
+
+As before, **none of these holds us up.** Answer whichever you can.
+
+---
+
+**15.** You said the census is **every October**. Which day in October should
+the report use — the 1st, the 13th, the 31st, or whichever day ACEN's email
+asks for that year?
+
+*Why we ask:* the screen prints the date beside the enrolment number, and we
+do not want to print a day you have never used.
+
+Answer:
+
+
+**16.** Your job placement target is **85%**. Is that 85% of **everyone who
+graduated**, or 85% of **the graduates who replied to your survey**?
+
+*Why we ask:* ACEN works the rate out from the graduates who replied. If your
+85% means all graduates, the two are different numbers and the app would tell
+you that you missed a target you actually met.
+
+Answer:
+
+
+**17.** Should Easy Cohort store each student's **personal email address**,
+the one they give on the pre-employment survey?
+
+*Why we ask:* you said the Director emails them six months after graduation.
+If the app holds those addresses, it can give you the list when the time
+comes. If you would rather keep them in your own file, we will leave them out.
+
+Answer:
+
+
+**18.** Section 1: General Information — you said you would type it out and
+send it after Wednesday. Whenever it is ready, we will add it to the report.
+No rush.
+
+Answer:
+
+
+**19.** You send the report to ACEN in **November**, and a student who
+graduates in **June** would not get the six-month survey until **December** —
+after the report has already gone.
+
+When you fill in the job placement numbers, do you include **everyone who
+graduated that year**, or only **the graduates you have already surveyed** by
+the time you file?
+
+*Why we ask:* the app can show you either, but it has to know which. If it
+counts everyone and you only surveyed some of them, the rate it works out will
+be lower than the one you actually report.
+
+Answer:
+
+---
+
+Thank you again — these five are the last of it.

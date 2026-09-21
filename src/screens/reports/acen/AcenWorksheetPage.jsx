@@ -6,6 +6,7 @@ import {
   ChevronRightIcon,
   EyeIcon,
 } from "../../../components/icons";
+import { expectedLevelReason } from "../../../config/acen";
 import { acenProgrammeTypes, acenYearRows } from "./acenYears";
 import { acenFigures, acenPeriods } from "./acenFigures";
 import {
@@ -65,22 +66,50 @@ import {
 
        where does this number come from?
 
-   "From your graduates" carries a second payload for free — it is the only
-   one naming a source that does not exist yet, which is exactly what the warn
-   band on card 4 has to explain at length.
+   ⚠️ "From your graduates" used to carry a second payload — it was "the only
+   one naming a source that does not exist yet". That is no longer true, and
+   the tag is better for it: all four now name a source that really exists, so
+   the set reads as one question with four honest answers rather than three
+   answers and an apology.
 
-   ── 🔴 THE ONE THING THAT IS NOT A MISSING NUMBER ───────────────────────
-   Job placement is not a blank field. It is a JOB NOBODY DOES — the college
-   does not survey its graduates, and Betty's workbook has no column for it.
-   Card 4 says so plainly, because a screen that just shows two empty boxes
-   sends her hunting for a spreadsheet that does not exist.
+   ── 🔴 JOB PLACEMENT — WE HAD THIS BACKWARDS UNTIL 2026-09-22 ───────────
+   This block read: "Job placement is not a blank field. It is a JOB NOBODY
+   DOES — the college does not survey its graduates, and Betty's workbook has
+   no column for it." Card 4 said so on screen, in a warn band, at length.
 
-   ── AND THE TARGETS ARE EMPTY ON PURPOSE ────────────────────────────────
-   The design sketch had 70, 80 and 85 against the three outcomes. They are
-   not in the product, because nobody has told us what they are: questions 3,
-   4 and 5 to Betty ask for exactly these and the answers have not come back.
-   Three invented numbers on a regulator's form that no faculty meeting agreed
-   to is not a placeholder, it is a fabrication.
+   🟢 IT WAS WRONG, AND BETTY'S ANSWER TO QUESTION 8 IS THE WHOLE STORY:
+   students complete a pre-employment survey at graduation and give their
+   personal email addresses on it, and SIX MONTHS LATER the Director of Nursing
+   Programs emails them to verify employment. There is a process. It has an
+   owner and a schedule. We had told her there was nothing.
+
+   🔴 SO THE REAL RISK MOVED, AND IT IS SHARPER THAN THE OLD ONE. There are
+   TWO surveys, and only the second one answers ACEN. The first is taken on
+   graduation day and 98% of students have a contingent offer by then — a
+   number that is high, close to hand, and the wrong one. Typing it here would
+   put a placement rate on a regulator's form drawn from job OFFERS rather than
+   verified employment, and nothing downstream could tell.
+
+   🔑 So card 4 still opens with a line, and it still says something the fields
+   cannot. It just says which survey, instead of saying there isn't one.
+
+   ── 🔴 THE TARGETS ARE FILLED IN NOW — BETTY ANSWERED, 2026-09-22 ───────
+   This block used to say they were empty on purpose: "the design sketch had
+   70, 80 and 85 … nobody has told us what they are … three invented numbers on
+   a regulator's form that no faculty meeting agreed to is not a placeholder,
+   it is a fabrication." That held for exactly as long as the questions were
+   open.
+
+   🟢 Questions 3, 4 and 5 came back, and the sketch was wrong on two of the
+   three: completion is 50, not 70, and job placement is 85 for ADN but 20 for
+   PN. Guessing would have shipped two wrong targets on a regulator's form —
+   which is the case for having left them blank, arriving a week late.
+
+   🔑 They come from `config/acen.js`, not from this file. A target is the most
+   college-specific number in the module, the next institution has its own, and
+   the field stays editable so a faculty meeting that moves one does not need a
+   developer. Clearing a box still writes `null`, and `null` still means
+   "nobody has said" everywhere that reads it.
    ========================================================================= */
 
 /* ── WHERE A FIGURE CAME FROM ────────────────────────────────────────────
@@ -442,7 +471,7 @@ function CountedFigure({ question, period, source = "counted", value, unit, work
    unit sits outside the box, and a pasted "89%" has the sign stripped rather
    than rejected — refusing a paste that is obviously correct teaches people
    the field is fussy, not that it is careful. */
-function TypedField({ question, period, source, value, unit, onChange, hint, error, max, id }) {
+function TypedField({ question, period, source, value, unit, onChange, hint, reason, error, max, id }) {
   return (
     <Row>
       <div className="min-w-0 max-w-[30rem]">
@@ -474,6 +503,40 @@ function TypedField({ question, period, source, value, unit, onChange, hint, err
               </span>
             )}
             <span>{error ?? hint}</span>
+          </p>
+        )}
+
+        {/* ── 🆕 WHY THIS TARGET IS THIS NUMBER — 2026-09-22 ──────────────
+            🔴 BUILT FOR ONE FIELD, AND THAT FIELD IS PN'S JOB PLACEMENT. Its
+            target is 20 where ADN's is 85, and Betty's reason is a real one:
+            most embedded PN graduates carry on into the ADN programme instead
+            of taking a job. Without the reason on screen, 20 reads as a typo —
+            and the helpful thing to do with a typo is correct it. This line
+            exists to stop somebody helpfully putting 85 on a regulator's form.
+
+            🔑 THE ICON IS THE POINT, NOT THE WORDS. A second grey paragraph
+            under a grey hint is a paragraph nobody reads, and Dinesh made
+            exactly this correction on 09-21 about the chevron: "betty ku athu
+            miss ana vaipu unnu". The icon is what survives a skim, and it is
+            the same `AlertIcon` at `ink-faint` the working notes already use —
+            this page's established mark for "a fact worth stopping on",
+            distinct from the danger tone an error takes.
+
+            ⚠️ AND IT IS NOT A WARNING. Nothing is wrong with a target of 20;
+            it is the honest one. So no warn band, no colour — the treatment
+            says "read this", not "fix this".
+
+            ⚠️ WORKSHEET ONLY, NEVER THE SHEET. Screen 3 is a transcription
+            list, one flat run in ACEN's order, and prose in it competes with
+            the figure beside the box it belongs in. The reason is needed where
+            the number is UNDERSTOOD, which is here; on the sheet it is already
+            settled. */}
+        {reason && !error && (
+          <p className="mt-2 flex items-start gap-2 text-sm text-ink-2">
+            <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
+              <AlertIcon size={14} />
+            </span>
+            <span>{reason}</span>
           </p>
         )}
       </div>
@@ -582,15 +645,25 @@ function Verdict({ actual, target, unit = "%", note, onNote, id }) {
           it is a blank box with no context. */}
       {known && !met && (
         <div className="mt-4">
+          {/* 🔴 "A PLAN FOR IMPROVEMENT" — Betty, 2026-09-22, and the words are
+              hers. Question 7 asked what ACEN does when a rate comes in under
+              target: "The nursing program will have to submit a plan for
+              improvement."
+
+              ⚠️ So this is not a note. It is a named document ACEN requires,
+              and the field said "what is being done about it?" — which reads
+              as a comment box somebody can leave blank. Calling it what ACEN
+              calls it is the difference between a box skipped and a box
+              answered. */}
           <label htmlFor={id} className="text-label text-ink-2">
-            What happened, and what is being done about it?
+            Your plan for improvement
           </label>
           <textarea
             id={id}
             rows={3}
             value={note}
             onChange={(e) => onNote(e.target.value)}
-            placeholder="ACEN asks for this whenever a result comes in under your expected level."
+            placeholder="ACEN requires a plan for improvement whenever a result comes in under your expected level. What happened, and what is being done about it?"
             className={[
               "mt-2 block w-full rounded-field border px-3 py-2.5 text-sm",
               "transition-[color,background-color,border-color,box-shadow] duration-instant ease-out-soft",
@@ -741,6 +814,13 @@ export default function AcenWorksheetPage({ year, programme }) {
     if (parsed !== undefined)
       updateNested(reportYear, programme, "ela", key, parsed);
   };
+
+  /* 🔑 Asked per OUTCOME, not per field, and asked for all three even though
+     only one has an answer today. A lookup that existed solely where a reason
+     is currently known would have to be found and widened by whoever adds the
+     second one — config decides which targets need explaining, and the page
+     simply offers the slot. */
+  const reasonFor = (outcome) => expectedLevelReason(programme, outcome);
 
   const rateError = (value) =>
     parse(value) === undefined
@@ -925,13 +1005,14 @@ export default function AcenWorksheetPage({ year, programme }) {
 
           <TypedField
             id="ela-completion"
+            reason={reasonFor("completion")}
             question="Your expected level of achievement"
             source="faculty"
             value={text.elaCompletion}
             unit="%"
             onChange={(v) => writeEla("completion", "elaCompletion", v)}
             error={rateError(text.elaCompletion)}
-            hint="The level your faculty agreed for this outcome — it is in their own evaluation plan, not something ACEN sets."
+            hint="Filled in from your faculty's evaluation plan, not set by ACEN. Change it here if the faculty has moved it."
           />
 
           <Verdict
@@ -945,7 +1026,13 @@ export default function AcenWorksheetPage({ year, programme }) {
           />
         </Card>
 
-        <Card index="3" title="NCLEX-RN first-time pass rate">
+        {/* 🔴 THE EXAM NAME IS THE PROGRAMME TYPE'S — 2026-09-22. This title
+            was hard-coded "NCLEX-RN", so opening the PN worksheet asked Betty
+            for a pass rate on a paper her PN students do not sit. A wrong
+            label over a right box is worse than an empty card: she would have
+            typed the RN figure into the PN section and the sheet would have
+            carried it to ACEN looking correct. */}
+        <Card index="3" title={`${type.exam} first-time pass rate`}>
           <TypedField
             id="nclex-rate"
             question="What share of your graduates passed at the first attempt?"
@@ -959,18 +1046,40 @@ export default function AcenWorksheetPage({ year, programme }) {
                a graduate who fails and passes on a retake is a pass to the
                student and a FAIL to this figure. `licensure.js` records the
                same rule for the cohort screens. */
-            hint="The Board publishes this. A graduate who passed on a retake does not count here."
+            /* 🟢 WHEN IT ARRIVES, NOT JUST THAT IT EXISTS — Betty, 2026-09-22.
+               Question 10 asked how she gets the official rate: "An annual
+               report is sent to the Director of Nursing Programs in January.
+               The ABN also publishes annual pass rates for all nursing
+               programs on their website."
+
+               🔑 The whole job of the "From the Board" tag is to say WHICH
+               DRAWER TO OPEN, and a month is most of that answer — it tells
+               her whether this box is waiting on the Board or on her. Both
+               routes are named because the email is the one that arrives and
+               the website is the one she can go and check. */
+            hint="The Board emails this to the Director of Nursing Programs each January, and publishes it on their website. A graduate who passed on a retake does not count here."
           />
 
           <TypedField
             id="ela-licensure"
+            reason={reasonFor("licensure")}
             question="Your expected level of achievement"
             source="faculty"
             value={text.elaLicensure}
             unit="%"
             onChange={(v) => writeEla("licensure", "elaLicensure", v)}
             error={rateError(text.elaLicensure)}
-            hint="Question 6 to Betty asks whether ACEN wants a target on this one at all."
+            /* 🔴 THIS READ "Question 6 to Betty asks whether ACEN wants a
+               target on this one at all." It was an open question printed on
+               a working screen, and it is answered: "Yes, there is a required
+               ELA for licensure. It is 80% or greater for all first-time test
+               takers."
+
+               ⚠️ Required is the word that matters, and it is the only one of
+               the three ACEN itself demands rather than merely collects. The
+               hint says so, because a Director who reads "your faculty agreed
+               this" might reasonably think it is hers to drop. */
+            hint="ACEN requires a target on this one. Your faculty has set it at 80% for all first-time test takers — change it here if that has moved."
           />
 
           <Verdict
@@ -985,25 +1094,42 @@ export default function AcenWorksheetPage({ year, programme }) {
         </Card>
 
         <Card index="4" title="Job placement">
-          {/* ── 🔴 THE ONE THING ON THIS PAGE THAT IS NOT A MISSING NUMBER ──
-              `acen.md` §4: this is not a figure nobody has entered, it is a
-              JOB NOBODY DOES. The college does not contact its graduates, and
-              Betty's own workbook has no column for it — so two empty boxes
-              with no explanation would send her looking for a spreadsheet
-              that has never existed.
+          {/* ── 🔴 WHICH SURVEY — REWRITTEN 2026-09-22, AND THE TONE CHANGED
+              WITH IT. This band was `bg-warn-50` and said the college does not
+              contact its graduates, so there was nowhere for these two figures
+              to come from. Betty's answer to question 8 says otherwise: the
+              Director of Nursing Programs emails every graduate six months
+              after they leave, using the personal address collected at
+              graduation. The process exists.
 
-              ⚠️ Said once, at the top of the card, rather than as a hint
-              under each box. It is a fact about the outcome, not about the
-              fields. */}
-          <div className="flex items-start gap-2.5 bg-warn-50 px-5 py-4">
-            <span aria-hidden="true" className="mt-0.5 shrink-0 text-warn-600">
+              🔑 NOTHING IS WRONG, SO THE WARN GROUND HAD TO GO. Warn is for a
+              state somebody has to act on, and `index.css` is firm that it is
+              spent carelessly at exactly this kind of moment — a permanent
+              yellow band under a healthy card teaches a reader to stop seeing
+              yellow. The same correction Dinesh made on 09-21 turning the
+              worksheet's yellow panel into one plain line.
+
+              🔴 BUT THE LINE STAYS, BECAUSE THE TRAP IS REAL AND IT IS NEW.
+              There are TWO surveys. The pre-employment one at graduation is
+              the one everybody remembers — Betty's own figure for it is 98% —
+              and it measures job OFFERS, not employment. It is the closest
+              number to hand and the wrong one, and once it is typed here
+              nothing downstream can tell. Naming the right survey is the only
+              place this page can stop that.
+
+              ⚠️ Still said ONCE, at the top of the card. It is a fact about
+              the outcome, not about either field, and the two questions below
+              name the six-month survey themselves so the band is not load-
+              bearing on its own. */}
+          <div className="flex items-start gap-2.5 bg-surface-sunk px-5 py-4">
+            <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
               <AlertIcon size={15} />
             </span>
-            <p className="text-sm text-warn-600">
-              These two figures come from contacting graduates after they
-              leave. That is not something the college does today, so there is
-              nowhere in this app — or in your workbook — for them to come
-              from yet.
+            <p className="text-sm text-ink-2">
+              Both figures come from the survey the Director of Nursing
+              Programs emails graduates six months after they leave — not the
+              pre-employment survey they fill in on graduation day, which
+              records job offers rather than employment.
             </p>
           </div>
 
@@ -1039,7 +1165,11 @@ export default function AcenWorksheetPage({ year, programme }) {
 
           <TypedField
             id="survey-replies"
-            question="How many of them replied when you contacted them?"
+            /* 🔑 "the six-month survey", not "when you contacted them". The
+               old wording was ACEN's, and ACEN does not know this college has
+               two surveys — the question has to be answerable without reading
+               the band above it. */
+            question="How many replied to the six-month survey?"
             source="graduates"
             value={text.surveyReplies}
             onChange={(v) => write("surveyReplies", v, { max: 9999, integer: true })}
@@ -1048,7 +1178,7 @@ export default function AcenWorksheetPage({ year, programme }) {
 
           <TypedField
             id="survey-employed"
-            question="How many of those replied that they are working in nursing?"
+            question="How many of those said they are working in nursing?"
             source="graduates"
             value={text.surveyEmployed}
             onChange={(v) => write("surveyEmployed", v, { max: 9999, integer: true })}
@@ -1077,13 +1207,14 @@ export default function AcenWorksheetPage({ year, programme }) {
 
           <TypedField
             id="ela-placement"
+            reason={reasonFor("placement")}
             question="Your expected level of achievement"
             source="faculty"
             value={text.elaPlacement}
             unit="%"
             onChange={(v) => writeEla("placement", "elaPlacement", v)}
             error={rateError(text.elaPlacement)}
-            hint="The level your faculty agreed for this outcome — it is in their own evaluation plan, not something ACEN sets."
+            hint="Filled in from your faculty's evaluation plan, not set by ACEN. Change it here if the faculty has moved it."
           />
 
           <Verdict

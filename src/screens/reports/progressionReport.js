@@ -39,7 +39,22 @@ export const PROGRESSION_COLUMNS = [
   { key: "cohort", label: "Cohort", align: "left" },
   { key: "semester", label: "Semester", align: "left" },
   { key: "started", label: "Started", align: "right" },
-  { key: "joined", label: "Joined", align: "right" },
+  /* ── 🔴 "JOINED" UNTIL 2026-09-21, AND IT CONFUSED THE DEV TEAM ───────
+     Dinesh, relaying them: "started and joined have the same meaning so dev
+     team has got confused". They are right — "Started" and "Joined" are two
+     past-tense verbs for arriving, sitting side by side, and nothing in
+     either word says one is part of the other.
+
+     🔑 The fix is not a cleverer word, it is THE WORD THIS PRODUCT ALREADY
+     USES. #10's roster, #14's second door and #13's on-time defaults all call
+     these students REINSTATED JOINERS — a student who left an earlier cohort
+     and has come back with this one. A third name for one thing is how a dev
+     team ends up believing there are two things.
+
+     ⚠️ AND THE COLUMN IS A BREAKDOWN OF THE ONE BESIDE IT, not an addition.
+     `started` already contains them; this says how many of it they are. The
+     note under the table says so in words, because a header cannot. */
+  { key: "joined", label: "Reinstated", align: "right" },
   { key: "exits", label: "Exits", align: "right" },
   { key: "held", label: "Held", align: "right" },
   { key: "ended", label: "Ended", align: "right" },
@@ -139,10 +154,27 @@ export function progressionScope(values) {
         : `${cohorts} cohort${cohorts === 1 ? "" : "s"} · ${rows.length} term${rows.length === 1 ? "" : "s"}`,
     /* This report's own limit, in its own words — Client Q8 means the cohorts
        that began before go-live carry no term rows at all. */
-    note:
+    /* ── 🆕 THE COLUMNS THAT NEED A SENTENCE — 2026-09-21 ───────────────
+       Three of these six figures are read wrongly without one, and all three
+       misreadings produce a number a Director would act on:
+
+         Reinstated is INSIDE Started, so adding them double-counts
+         Started − Ended is exits AND held, not exits alone
+         a failed nursing course is a REPEAT, so it is in Ended, never Exits
+
+       🔑 It rides with the report rather than living on the screen, because a
+       saved report is opened a year later by somebody who was not here for
+       this conversation — `reportStore.js` freezes `note` with the rows for
+       exactly that reason. */
+    note: [
+      "Reinstated is part of Started, not added to it — it is how many of that term's students came back from an earlier cohort.",
+      "Started minus Ended is Exits plus Held. A failed nursing course is a repeat, not an exit, so those students stay in Ended.",
       omitted.length > 0
         ? `${omitted.length} cohort${omitted.length === 1 ? " started" : "s started"} before go-live and ${omitted.length === 1 ? "carries" : "carry"} no term history — not included.`
         : null,
+    ]
+      .filter(Boolean)
+      .join(" "),
   };
 }
 

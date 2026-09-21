@@ -69,12 +69,20 @@ export function acenPeriods(year) {
        quietly labelled with a date it was not taken on is the worst thing
        this screen could produce, and it would be the easiest to miss.
 
-       🟢 October 13 is the date ACEN's own example gives. Whether it is fixed
-       each year or moves is question 7 to Betty, so it is one constant to
-       change rather than arithmetic pretending to know the rule. */
+       🔴 AND THE DAY IS NOT OURS TO PRINT — Betty, 2026-09-22. This label read
+       "as of October 13, {year}" until now, because October 13 is the date
+       ACEN's own worked example carries. Asked whether that day is fixed, she
+       answered "No, it is every October for ACEN" — so the MONTH is the rule
+       and the day is not.
+
+       ⚠️ A screen printing "October 13" would be asserting a census date the
+       college has never confirmed, beside a figure that was not taken on it
+       either. So the label names the month and stops. A follow-up question
+       asks her for the exact day; when it arrives this is the one constant
+       that changes. */
     enrolment: {
       kind: "Census date",
-      label: `as of October 13, ${year}`,
+      label: `October ${year}`,
       countedToday: true,
     },
 
