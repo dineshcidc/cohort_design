@@ -162,6 +162,16 @@ export function programmeRows() {
 
    If this returns it belongs in a data-health view, not under a list. */
 
+/* 🆕 2026-09-21, for ACEN. The same `FAMILY` map `programmeRows` already
+   applies, exposed so a COHORT can be asked the question too — ACEN reports
+   "by overall program type only", so every cohort has to land in ADN or PN.
+
+   🔑 Exported rather than copied into the ACEN module, because the mapping
+   has one tricky entry in each direction: Transition and Paramedic are ADN
+   routes whose programme name says otherwise, and getting either wrong moves
+   students between two figures a regulator reads. One map, two callers. */
+export const familyOf = (programme) => FAMILY[programme] ?? programme;
+
 export const programmeName = (row) =>
   row.track ? `${row.family} ${row.track}` : `${row.family} ${row.programme}`;
 

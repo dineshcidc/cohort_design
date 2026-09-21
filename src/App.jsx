@@ -28,6 +28,10 @@ import CohortOutcomesPage from "./screens/reports/CohortOutcomesPage";
 import AttritionPage from "./screens/reports/AttritionPage";
 import EnrolmentPage from "./screens/reports/EnrolmentPage";
 import ReportResultPage from "./screens/reports/ReportResultPage";
+import AcenListPage from "./screens/reports/acen/AcenListPage";
+import AcenWorksheetPage from "./screens/reports/acen/AcenWorksheetPage";
+import AcenSheetPage from "./screens/reports/acen/AcenSheetPage";
+import AcenArchivePage from "./screens/reports/acen/AcenArchivePage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
@@ -303,6 +307,45 @@ const ROUTES = [
     path: "/reports/enrolment/:savedId",
     shell: "reports",
     render: (p) => <ReportResultPage reportId="enrolment" savedId={p.savedId} />,
+  },
+
+  /* ── 🆕 ACEN SCREEN 1 — THE YEAR LIST — 2026-09-21 ────────────────────
+     Step 1 of the six in `acen.md` §7.1, and the only one built. Until today
+     `/reports/acen` fell through to `EMPTY_SECTIONS` — rail and header, no
+     content sheet — which is what an undesigned section is supposed to look
+     like. It now has a screen.
+
+     ── 🆕 THE WORKSHEET ARRIVED 2026-09-21 — STEP A ─────────────────────
+     `/:year/:programme` rendered `null` for about an hour, which was the
+     scaffolding that kept a reviewer clicking a list row from being thrown
+     out to `LoginPage`. It is a real screen now, carrying the three figures
+     this app can count; steps B and C fill the same page.
+
+     🆕 AND THE SHEET ARRIVED WITH STEP 5. `/:year/preview` carries three
+     literal segments against the worksheet's two, so `router.js` sorts it
+     ahead without this table having to be read as a puzzle about precedence —
+     which is the whole reason that sort exists.
+
+     ✅ AND THE ARCHIVE ARRIVED WITH STEP 6, which was the last of the six.
+     Every ACEN address is now a real screen and none of this table renders
+     `null` any more. */
+  { path: "/reports/acen", shell: "reports", render: () => <AcenListPage /> },
+  {
+    path: "/reports/acen/:year/preview",
+    shell: "reports",
+    render: (p) => <AcenSheetPage year={p.year} />,
+  },
+  {
+    path: "/reports/acen/:year/:programme",
+    shell: "reports",
+    render: (p) => (
+      <AcenWorksheetPage year={p.year} programme={p.programme} />
+    ),
+  },
+  {
+    path: "/reports/acen/archive/:year",
+    shell: "reports",
+    render: (p) => <AcenArchivePage year={p.year} />,
   },
 
   {

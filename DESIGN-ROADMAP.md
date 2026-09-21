@@ -12,16 +12,16 @@
 | | |
 |---|---|
 | **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
-| **Phase 1 scope** | **59 screens** — 9 deferred to Phase 2, see below |
-| **Screens designed** | **22 / 59** — 🔐 Authentication · 🧱 App Shell · 1️⃣ Dashboard · 2️⃣ Progression Tracker · 3️⃣ Cohorts · 4️⃣ Students · 7️⃣ Setup *(5 of 8)* · 8️⃣ #57 My Profile |
-| **Currently on** | ⏭️ **Reports · Setup · Administration — the next block, and it starts with a DISCUSSION, not a design.** Same way #8 was done: talk the screen through first. ABN alone is 19 pages; Reports is ~35 screens and Setup + Admin ~13.<br><br>✅ **Everything scheduled before it is built.** Auth #1–3 · App Shell #6 · #7 Dashboard *(signed off 2026-09-07)* · **#8 Progression Tracker** 2026-09-09 · **Cohorts #9–14** complete 2026-09-08, #14 rebuilt as a page 2026-09-10 · **Students #15–18** complete 2026-09-08. **16 of 59.**<br><br>✅ **Numbers pass done 2026-09-11** — every figure in the demo re-derived from the data. Six defects fixed, the worst being the Incompletes queue row: it said *"earliest Oct 2"* and named three students, when the real earliest was **Sep 18** and that student was not among the three named. See the day's entry in `status.md`.<br><br>🎉 **Nothing is blocked.** One question sits with Betty (Q22, the ACEN threshold) and it blocks nothing. |
-| **Next up** | **Reports**, after the discussion. Then Setup and Administration. 🆕 Outside the product, `#/dev` carries a **developer guide** — four drawn maps, reached from the profile dropdown. |
+| **Phase 1 scope** | **48 screens** — 9 deferred to Phase 2 (below), and **11 more removed during the work**: Analytics 8 → 5, ACEN 5 → 3, and the six Settings screens cut outright on 2026-09-15 |
+| **Screens designed** | **37 / 48** — 🔐 Authentication · 🧱 App Shell · 1️⃣ Dashboard · 2️⃣ Progression Tracker · 3️⃣ Cohorts · 4️⃣ Students · 📈 Analytics · 🎓 **ACEN** · 7️⃣ Setup *(8 of 8)* · 👤 Users & Access · #57 My Profile |
+| **Currently on** | 🏛️ **Reports — ABN, the last module.** Nothing else in Phase 1 is undesigned except the two scope questions below.<br><br>✅ **ACEN COMPLETE 2026-09-21** — four screens, built one step at a time over six reviews. The five screens this roadmap scoped became **three**: the field-trace drawer folded into the worksheet, and the two archive screens became one frozen state of the sheet. [`acen.md`](docs/05-pages-explanation/Reports/acen.md) carries the purpose doc, [`06-Dinesh-Explantion/Reports/acen.md`](docs/06-Dinesh-Explantion/Reports/acen.md) the plain-language walkthrough for the dev team.<br><br>🔴 **ONE THING BLOCKS ABN: the NCLEX program code `US78…`.** It is not in `institution.js` and the value has to come from Betty. Everything else about ABN is understood.<br><br>📤 **Fourteen ACEN questions are with Betty** and **none of them block anything** — every answer lands as a value, a constant or a line of copy. The one exception is question 12 (ADN Traditional and Mobility reported separately or together); *separately* would change how many sections the worksheet and sheet carry, and even that moves through one function. |
+| **Next up** | 🏛️ **ABN**, once the programme code arrives. Then the two open scope questions: **Data Import & First-Run (6)** and **Global Search (1)** — neither has been discussed, and whether they are Phase 1 at all is undecided. 🆕 Outside the product, `#/dev` carries a **developer guide** — eight drawn maps, reached from the profile dropdown. ⚠️ **ACEN has no map yet.** |
 | ~~*Previously*~~ | ~~🔥 **#8 Progression Tracker — discussion first, then design.**~~ ✅ **Nothing blocks it.** The course list arrived 2026-09-08 (14 columns, not 40+) and the last six client questions were answered 2026-09-09 — including the two that shape the grid: **Q19 = B**, so a cell holds a letter grade with no dosage marker beside it, and **Q20 = A**, so a row carries a non-progression flag. The four grid questions (one cohort vs many · all semesters vs one · inline vs bulk edit · what prints) were settled on 2026-09-09 against the page list's own locked constraints. |
 | ~~*Previously*~~ | 🗣️ ~~**#9 Cohorts List — discussion first, then design.**~~ Dinesh's call at the close of Day 4: **#8 is skipped**, not delayed by choice — client **Q1–Q4** define what a single grade cell holds, and that cell is the atom the whole 40+ column grid is built from. Answers were expected 2026-09-04 and did not arrive. Cohorts is safe to design: every structural fact #9–14 needs is settled, and the one open content item (**Q13**, NCLEX figures) gets a gated placeholder exactly as the Dashboard already does. |
 
 ```
 Design system  ████████████████████  done
-Screens        ███████░░░░░░░░░░░░  22/59
+Screens        ███████████████░░░░  37/48
 ```
 
 | Section | Screens | Done |
@@ -33,14 +33,28 @@ Screens        ███████░░░░░░░░░░░░  22/59
 | 3️⃣ Cohorts | 6 | **6** ✅ |
 | 4️⃣ Students | 4 | **4** ✅ |
 | ~~5️⃣ Graduates & Outcomes~~ | ⏸️ 6 | — |
-| 6️⃣ Reports — Analytics | 8 | 0 |
-| 6️⃣ Reports — ACEN | 5 | 0 |
-| 6️⃣ Reports — ABN | 4 | 0 |
-| 7️⃣ Setup | 8 *(2 deferred)* | **5** 🔄 |
-| 8️⃣ Administration | 11 *(1 deferred)* | **1** 🔄 |
-| 9️⃣ Data Import & First-Run | 6 | 0 |
-| 🔍 Global | 1 | 0 |
-| **Total — Phase 1** | **59** | **22** |
+| 6️⃣ Reports — Analytics | 5 *(was 8)* | **5** ✅ |
+| 🎓 Reports — ACEN | 3 *(was 5)* | **3** ✅ |
+| 🏛️ Reports — ABN | 4 | 0 ⬜ |
+| 7️⃣ Setup | 8 | **8** ✅ |
+| 👤 Users & Access | 4 | **4** ✅ |
+| 👤 My Profile | 1 | **1** ✅ |
+| ~~⚙️ Settings~~ | 🗑️ 6 | **cut 2026-09-15** |
+| 9️⃣ Data Import & First-Run | 6 | 0 ❓ |
+| 🔍 Global Search | 1 | 0 ❓ |
+| **Total — Phase 1** | **48** | **37** |
+
+> 🔴 **This counter read 22/59 until 2026-09-21 — fifteen screens and ten days
+> behind.** A dev team reading it as the scope list would have been wrong
+> twice over: about what is BUILT, and about what is IN SCOPE, since eleven
+> screens left the plan during the work and the file never said so.
+>
+> The arithmetic is the whole of it — built `3+1+1+1+6+4+5+3+8+4+1 = 37`,
+> remaining `4+6+1 = 11`.
+>
+> ⚠️ `status.md` said **40 / 50** on the same morning, and neither figure
+> reconciled against the modules. This table is the one that was actually
+> counted; `status.md` has been corrected to agree with it.
 
 ---
 
@@ -275,14 +289,14 @@ Everything else in this order is sound. Auth first is a good warm-up: low risk, 
 
 | # | Screen | Type | Status | Note |
 |---|---|---|---|---|
-| 26 | **Reports Home** | Page | ⬜ | |
-| 27 | **Term Progression Report** | Page | ⬜ | Structured reason breakdown replacing free-text notes. |
-| 28 | **Cohort Completion Report** | Page | ⬜ | ACEN's definition — **on-time**, against census-date intake. |
-| 29 | **Graduation Rates Report** | Page | ⬜ | Disaggregated and aggregated. |
-| 30 | **Retention & Progression Report** | Page | ⬜ | |
-| 31 | **Attrition & Exit Reasons Report** | Page | ⬜ | |
-| 32 | **Enrolment As-At-Date Report** | Page | ⬜ | 🔥 Headcount on **any** past date — the two regulators count at three different moments. |
-| 33 | **Report Filters & Export** | Panel + modal | ⬜ | ↩️ **Return to #7 here** for the Dashboard numbers pass. |
+| 26 | **Reports Home** | Page | ✅ | **Built 2026-09-16.** `#/reports`. Four cards, a title and one sentence each, and nothing else — no summary figures, because **#7 already prints them** and two screens showing one number is two screens that will disagree. A scope foot and a "Regulatory reports" section were both cut on Dinesh's call: each was true and each answered a question the reader had not asked yet. |
+| 27 | **Term Progression** | Page | ✅ | **Built 2026-09-16.** How many carried on from one term to the next. |
+| 28 | **Cohort Outcomes** | Page | ✅ | **Built 2026-09-16.** ACEN's definition — **on-time**, against census-date intake — and the NCLEX result beside it. ⚠️ The two denominators differ: the pass rate counts everyone who walked, completion counts the original intake only. |
+| 31 | **Attrition & Exits** | Page | ✅ | **Built 2026-09-16.** How many left, when, and by what route. |
+| 32 | **Enrolment Snapshot** | Page | ✅ | **Built 2026-09-16.** 🔴 **NOT the as-at-date report this roadmap scoped.** The app stores a semester as "Summer 2026", not as a span of days, so a headcount on a past date cannot be computed — a date picker here would invite a question the data cannot answer and return a guess with a regulator's name on it. This is the honest version: a count as at now, labelled as such. The as-at-date report becomes possible the day term dates land. |
+| ~~29~~ | ~~**Graduation Rates**~~ | — | 🗑️ | Cut 2026-09-16 — #28 answers it. |
+| ~~30~~ | ~~**Retention & Progression**~~ | — | 🗑️ | Cut 2026-09-16 — #27 answers it. |
+| ~~33~~ | ~~**Report Filters & Export**~~ | — | 🗑️ | Cut 2026-09-16 — not a screen. Filters, Generate and the saved-report list are `ReportWorkspace`, shared by all four. |
 
 ---
 
@@ -290,11 +304,11 @@ Everything else in this order is sound. Auth first is a good warm-up: low risk, 
 
 | # | Screen | Type | Status | Note |
 |---|---|---|---|---|
-| 34 | **ACEN Reports List** | Page | ⬜ | |
-| 35 | **ACEN Report Builder** | Page | ⬜ | Every field labelled with **its own period** and **its source** — computed / configured / external / entered. |
-| 36 | **Field Source & Trace** | Drawer | ⬜ | Click a figure, see the students behind it. This is what makes the report defensible. |
-| 37 | **ACEN Preview & Print** | Page | ⬜ | |
-| 38 | **ACEN Submitted Archive** | Page | ⬜ | Immutable record of exactly what was submitted. |
+| 34 | **ACEN — Year list** | Page | ✅ | **Built 2026-09-21.** `#/reports/acen`. One card per report YEAR, each holding its two programme types — because ACEN asks a college for ONE annual report, so "is 2026 done?" has to be answerable by a row that exists. **This is also the archive:** a sent year stays on this page and its card foot opens the frozen sheet. The separate archive list the scope named was cut — a second list is a second door into one room, the mistake `reportsIndex.js` already records. Older years sit inside their own card with a search and a year filter, because this is the one list in the product with no ceiling. |
+| 35 | **ACEN — Worksheet** | Page | ✅ | 🔥 **Built 2026-09-21, in three reviewed steps.** `#/reports/acen/:year/:programme`. **Four cards, one per thing ACEN asks about**, each carrying ACEN's own shape: *target → what happened → did we meet it → if not, why*. Grouping by SOURCE was tried first and was the wrong axis — the completion rate is counted, its target is set by faculty, and the verdict is neither, so splitting them means the reader cannot answer "did we hit 70%?" without reading two panels. 🔑 **Every figure carries a tag naming WHERE IT CAME FROM** — `Counted here` · `From the Board` · `From your faculty` · `From your graduates`. Two of those read "You enter" and "Set by faculty" until Dinesh pointed out that Betty types all of them; the tag answers which drawer to open, never who types. 🔴 **No date picker, and that is the structural finding:** the three figures come from three different periods (an academic year, one day, the previous calendar year), so one period control would answer for at most one of them. **Job placement is not a blank field, it is a job nobody does** — the college does not survey graduates, and the card says so rather than sending Betty after a spreadsheet that has never existed. ⚠️ **The ELA targets ship EMPTY** — questions 3, 4 and 5 ask Betty what they are, and three invented numbers on a regulator's form is a fabrication, not a placeholder. |
+| 36 | ~~**Field Source & Trace**~~ | ~~Drawer~~ | ✅ | 🗑️ **Not a screen.** Folded into #35 as a disclosure: click a counted figure and the working opens underneath it — the cohorts, the totals, and the arithmetic written out (`25 ÷ 28 = 89.29%`). Betty checks fourteen figures on one page and opens the working three or four times on the way; a drawer, or a screen, costs her her place each time. It opens from a labelled **"Show working"** badge with an eye on it — a bare chevron was the first pass and Dinesh's call was that it would be missed, which would cost the whole feature. |
+| 37 | **ACEN — Sheet to send** | Page | ✅ | **Built 2026-09-21.** `#/reports/acen/:year/preview`. 🔑 **A COPY SHEET, NOT A PDF.** Betty puts this beside ACEN's portal and copies one figure at a time; a PDF would be printed and typed from paper, which is the transcription this menu exists to remove. 🟢 ACEN's own material says `box`, `field`, `enter`, `input` and never `download` or `file`. **Every figure ACEN asks for, in ACEN's order** — the mirror of #35, which is arranged for Betty. 🔴 **No per cent signs**: ACEN says "Do NOT try and ENTER the % symbol", so a value is exactly the characters that belong in their box. One **tab per programme type**, matching the way their form takes one at a time. A **Copy button per row**, never one "copy all", because the target is a single box in somebody else's form. The app **sends nothing** — the verb is "mark as sent", and the panel says why before the press. |
+| 38 | **ACEN — What was sent** | Page | ✅ | **Built 2026-09-21.** `#/reports/acen/archive/:year`. The same design as #37, reading the **stored** sheet — never recomputing. Betty sent 71.43%; somebody later corrects a graduation date; the same sum today gives something else. **Both are right, and only the first is what she sent.** 🔑 It also shows where today disagrees, underneath the frozen figure, which is the one thing no other screen can do. **No edit and no delete** — a wrong figure is corrected by sending again, which is a second record; removing the first would leave "what did we say?" with no answer. The scope's two archive screens are this one page in two states. |
 
 ---
 
@@ -320,32 +334,28 @@ Everything else in this order is sound. Auth first is a good warm-up: low risk, 
 | 43 | **Programs List** | Page | ✅ | **Built 2026-09-11.** `#/setup`. FIVE rows, not the three the page list named — PN Embedded and Transition were left out of its example and both are real. Each row draws its **semester strip**: one block per semester labelled with its course count, so `ADN ③④③②②` and `Mobility ⟨6 pre⟩·①②②` are distinguishable at a glance where "3 semesters" against three programmes is not. 🔴 **Found what nothing else could:** ADN Mobility and Transition resolve to the same curriculum and the same length — Q2 says they are one thing under two names. #9 had been listing both for weeks; a cohort list shows cohorts, so only a screen where a PROGRAMME is the row could show it. |
 | 44 | **Program Detail** | Page + tabs | ✅ | 🔥 **Built 2026-09-11 — the heart of the module.** `#/setup/:id`. Their own curriculum tables redrawn, one accordion per semester, totals **computed** so a table cannot print a total its rows do not add up to. 🔑 **The PN exit point is DERIVED, not hard-coded** — `exitPoint()` asks whether this programme's first N semesters ARE, course for course, the whole of another; ADN's first three are the entire PN curriculum, so the marker appears because the curriculum says so and will move on its own when #46 edits one. **Prerequisites are drawn outside the numbered run** — their document puts them before the programme, and that length is what ACEN measures on-time against. Version-history tab is empty and says why. |
 | 45 | **Add / Edit Program** | Modal | ✅ | **Built 2026-09-11.** 🔑 **The page list's five fields are four.** "Number of semesters" and "advertised length in terms" are the SAME number, and asking twice is how they come to differ — one figure builds the cohort code (#11), sets expected graduation, decides on-time (#13) and draws the Tracker's columns. The **name is derived** from type + track rather than typed, and **tracks come from `PROGRAMME_TRACKS`** rather than free text: "Stand Alone" and "Stand-Alone" typed freely become two programmes with one curriculum, which is the exact fault #43 found in the data. Creating a programme warns that it makes N EMPTY semesters. |
-| 46 | **Semester Requirements Editor** | ⚠️ **type open** | ⬜ | 🔴 **The screen the module turns on, and the next thing to build.** It does two jobs: says which courses a semester requires — **#8's grid columns come from here** — and carries #52's two deferred fields, **first day of classes and the census date**, which is where **both regulators' numbers start**. Wrong here means the Tracker's grid is wrong AND ACEN's completion rate is wrong. ⚠️ The page list says *drawer*; `Drawer.jsx` was deleted 2026-09-11, so the container is an open decision — inline on #44 is the current thinking, since choosing courses while reading the semester is the whole task. |
+| 46 | **Semester Requirements Editor** | Page | ✅ | **Built 2026-09-15** as a PAGE, not the drawer the page list named — `Drawer.jsx` was deleted on 2026-09-11 and choosing courses while reading the semester is the whole task. `#/setup/:id/semester/:n`. It does two jobs: says which courses a semester requires — **#8's grid columns come from here** — and carries #52's two deferred fields, **first day of classes and the census date**, which is where **both regulators' numbers start**. |
 | 47 | **Course Catalogue** | Page | ✅ | **Built 2026-09-11.** `#/setup/courses`, its **own rail item**. The only screen in the app whose rows were never invented — fifteen real courses, and the header is **their document redrawn**: a spanning `Contact hours per week` over theory / lab / clinical / weekly, the shape every curriculum table in their PDF uses. **"Used in" is derived** from `CURRICULUM`, so it cannot disagree with #8. Two lenses, no All *(the deletion #15 made first)* — and the empty state pays for it by naming the other lens when a search finds nothing on this side. |
 | 48 | **Add / Edit Course** | Modal | ✅ | **Built 2026-09-11.** 🔑 **The type is never asked for** — `NUR` is the rule, so the form DERIVES nursing-vs-academic and says what it derived while you type; a dropdown would let the prefix and the choice disagree, and #8's grid would have two sources for a cell's colour. Three steps: form → **confirm** → done, where confirm shows what was **worked out** rather than echoing what was typed. ✅ ABN's six fields verified against `abn.md` itself, including the description. 🆕 Same paragraph gives the electives row: `ELEC` · `Humanities` · `Miscellaneous Electives` — **not** our `HUM ELE`, which is the curriculum-side placeholder. |
-| 49 | **Sites List** | Page | ⬜ | Martin · Bibb. Student count per site is computed. |
-| 50 | **Add / Edit Site** | Modal | ⬜ | |
+| 49 | **Sites List** | Page | ✅ | **Built 2026-09-15.** `#/setup/sites`. Martin · Bibb, with the student count per site **computed**. 🔑 It made sites real data — `terms.js` had `["Martin", "Bibb"]` declared as a second list of the same two strings, which is how a college adds a third campus and finds it missing from the cohort form. |
+| 50 | **Add / Edit Site** | Modal | ✅ | **Built 2026-09-15.** A site with students on its roster cannot be removed, and the dialog says why rather than hiding the control. |
 | ~~51~~ | ~~**Academic Terms List**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** Folded into Cohorts — the PM's schema has no institution-wide terms table. |
 | ~~52~~ | ~~**Add / Edit Term**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** 🔴 **But its two fields must not be lost:** first day of classes and the **census date** move onto the cohort semester at **#46**. Without them stored as real data, neither regulator's number is defensible. |
 
 ---
 
-# 8️⃣ ADMINISTRATION
+# 👤 USERS & ACCESS  ·  MY PROFILE
+
+*🔄 Was **Administration**. The section left the rail on 2026-09-15: Users & Access moved into **Setup**, Settings was cut outright, and My Profile is reached from the account menu rather than from navigation.*
 
 | # | Screen | Type | Status | Note |
 |---|---|---|---|---|
-| 53 | **Users List** | Page | ⬜ | |
-| 54 | **Invite / Add User** | Modal | ⬜ | Creates the account and assigns a role. ~~Triggers #4~~ — #4 was removed, so the invitee reaches a password through **#2 Forgot Password → #3**. |
-| 55 | **Edit User & Role** | Modal | ⬜ | ⏳ Permission model depends on client Q9. |
-| 56 | **Deactivate User** | Modal | ⬜ | Revokes access, keeps their history in the audit trail. |
+| 53 | **Users List** | Page | ✅ | **Built 2026-09-15**, and it lives under **Setup**, not Administration — `#/setup/users`. Administration left the rail the same day; a section holding one screen is a section explaining itself. |
+| 54 | **Invite / Add User** | Modal | ✅ | **Built 2026-09-15.** Creates the account and assigns a role. ~~Triggers #4~~ — #4 was removed, so the invitee reaches a password through **#2 Forgot Password → #3**. |
+| 55 | **Edit User & Role** | Modal | ✅ | **Built 2026-09-15.** 🔑 **A role is a JOB NAME here, not a permission set.** Client Q9 never defined a permission model, and inventing one would have put a security boundary in a design prototype that the build would then have to honour or contradict. |
+| 56 | **Deactivate User** | Modal | ✅ | **Built 2026-09-15.** Revokes access, keeps their history. |
 | 57 | **My Profile** | Page | ✅ | **Built 2026-09-11, four versions.** `#/admin/profile`, reached from the account menu. Identity card left *(gradient header, the draft previewed live)*, record right, **Change password in a dialog** — the second thing in the app to actually pass `Dialog.jsx`'s "short and consequential" test. 🔴 Fixed two real defects: the menu's **Change password pointed at Forgot Password**, sending a signed-in person down the lost-key path; and the profile was a module constant, so a saved photo never reached the header. Role is read-only and says where it comes from — #66 seeds the first account, #54 assigns the rest. |
-| 58 | **Settings Home** | Page | ⬜ | |
-| 59 | **Institution Profile** | Page | ⬜ | Includes NCLEX program codes — the ABN portal identifier. |
-| 60 | **Statuses & Colours** | Page | ⬜ | 🔥 Editing here propagates through the whole app, **including the Tracker grid**. Also the white-label lever. |
-| 61 | **ELA Targets** | Page | ⬜ | Configured once, not retyped each year. |
-| 62 | **Completion Rules** | Page | ⬜ | Advertised length + census rule. ⏳ Values from client Q12–13. |
-| ~~63~~ | ~~Branding~~ | — | ⏸️ | Deferred post-v1. |
-| 64 | **Data Export** | Page | ⬜ | So records are never trapped in the system. |
+| ~~58–62, 64~~ | ~~**Settings**~~ | — | 🗑️ | 🔴 **CUT 2026-09-15**, Dinesh's proposal, and the check held: every one of the six was either **already somewhere better** or **not a screen**.<br><br>**Institution Profile** → `config/institution.js`, which is where the ABN portal identifier belongs. 🔴 **The NCLEX program code `US78…` is still missing from it, and it is the one thing blocking ABN.**<br><br>**Statuses & Colours** → `index.css` design tokens. Editing them is a build-time decision, not a Director's Tuesday.<br><br>**ELA Targets** → 🎓 **#35, the ACEN worksheet.** ACEN says the levels are "identified by the **faculty**", and faculty change them at a meeting — in config, every change is developer work. They are now typed on the worksheet, per year and per programme.<br><br>**Completion Rules** → `termBoundary.js` and #46's census date. One rule with one reader beats a settings page that can disagree with the arithmetic.<br><br>**Data Export** → a report concern, and the four Analytics reports carry their own.<br><br>⚠️ Recorded rather than deleted, because "why is there no Settings?" is a question somebody will ask. |
 | ~~65~~ | ~~**Audit Log**~~ | — | ⏸️ | ⏸️ **Phase 2 — deferred 2026-09-03.** Never a client requirement — our understanding doc says *"we assume yes"*. The visible history users need is **#16**'s timeline. 🔴 **The trail must still be written**, specifically *"a corrected grade without erasing the original."* |
 
 ---
