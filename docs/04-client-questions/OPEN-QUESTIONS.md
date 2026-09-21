@@ -1,14 +1,18 @@
 # Easy Cohort — Questions still open
 
-> **One question for Betty, and it blocks nothing.**
+> **Fourteen questions for Betty, and none of them blocks the design.**
 > Answers, once they come back, go in [`CLIENT-ANSWERS.md`](CLIENT-ANSWERS.md)
 > — never here. A question lives in one file at a time.
 
 | | |
 |---|---|
-| **Open** | **1** — and it did not exist yesterday. It came out of answering Q13 |
-| **Blocking** | ❌ **Nothing.** #8 Progression Tracker is clear to design |
+| **Open** | **14** — Q22, plus 🆕 **thirteen ACEN questions** added 2026-09-17 |
+| **Blocking** | ❌ **Nothing.** The ACEN screens can be designed without them |
 | **Last batch** | ✅ **All six answered 2026-09-09** — Q9b, Q13, Q18, Q19, Q20, Q21 |
+
+🆕 **Q22 is no longer on its own.** It said *"not on its own — batch it with
+whatever the next discussion turns up"*, and the ACEN discussion has turned up
+thirteen. **That batch is now ready to send.**
 
 ---
 
@@ -68,6 +72,47 @@ percentage ACEN sets, or one your programme sets for itself?
 If you tell us the number, Easy Cohort can show at a glance whether a
 cohort met it, rather than leaving you to remember the threshold.
 ```
+
+---
+
+# 🎓 ACEN QUESTIONS
+
+> **Where these came from.** Reading ACEN's own Annual Report guidance
+> (`docs/03-client-docs/ACEN Annual Report Information/`) against what Easy
+> Cohort actually holds, 2026-09-17. Everything ACEN states plainly is already
+> settled and is **not** on this list — these are only the things the document
+> does not answer and we cannot work out for ourselves.
+>
+> ⚠️ **None of them blocks the design.** They change what the ACEN screens can
+> show, not whether we can build them.
+
+📤 **The version to send is
+[`ACEN-QUESTIONS-FOR-BETTY.md`](ACEN-QUESTIONS-FOR-BETTY.md)** — the same
+questions written for her, in her order, ready to copy and paste. This table
+is ours: it keeps the `Q` numbers the rest of the repo refers to, and maps
+them onto the numbers she will see.
+
+| # | Sent as | Question |
+|---|---|---|
+| **Q23** | **1** | When you file the ACEN report, do you log in to their website and type the numbers in, or do you send them a file? |
+| **Q35** | **2** | Can you send us **Section 1: General Information** from the ACEN report? We only have the Program Outcomes part. |
+| **Q24** | **3** | What is your expected level of achievement (ELA) for the program completion rate? |
+| **Q22** | **4** | What is your ELA for the NCLEX first-time pass rate? *(the question already open above)* |
+| **Q25** | **5** | What is your ELA for the job placement rate? |
+| **Q26** | **6** | Does ACEN ask for an ELA on the licensure pass rate too, or only on completion and job placement? |
+| **Q30** | **7** | When a rate comes in below your ELA, what does ACEN ask you next? |
+| **Q27** | **8** | Do you contact graduates after they leave to ask whether they found a nursing job? If you do, who does it and how? |
+| **Q28** | **9** | For the job placement numbers, which period does ACEN want — the same July to June year as completion? |
+| **Q29** | **10** | How do you get the official NCLEX pass rate from the Alabama Board of Nursing — is it on their website, or do you have to ask them for it? |
+| **Q31** | **11** | A student in the Embedded PN programme — do you count them under ADN or under PN for ACEN? |
+| **Q32** | **12** | Does ACEN want ADN Traditional and ADN Mobility reported separately, or added together as one Associate figure? |
+| **Q33** | **13** | Do you keep records for pre-nursing students? ACEN says to leave them out of the enrolment count. |
+| **Q34** | **14** | Is 13 October the enrolment census date every year, or does ACEN change it? |
+
+> 🔑 **Q22 is sent as number 4**, not repeated as a new question. It has been
+> open since 2026-09-09 saying *"not on its own — batch it with whatever the
+> next discussion turns up"*, and this is that batch. When her answer comes
+> back it retires under its own number, `Q22`.
 
 ---
 
