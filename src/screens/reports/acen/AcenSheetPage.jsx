@@ -84,7 +84,7 @@ function SheetRow({ row, copied, onCopy }) {
         {/* 🟢 ACEN asks for the explanation in the same breath as the "No",
             so it travels with it rather than waiting in a box further down. */}
         {row.note && (
-          <span className="mt-1.5 block max-w-xl text-sm text-ink-2">
+          <span className="mt-1.5 block max-w-xl text-sm leading-[1.65] text-ink-2">
             “{row.note}”
           </span>
         )}
@@ -96,7 +96,7 @@ function SheetRow({ row, copied, onCopy }) {
             itself here instead. Without the line, a dash on a regulator's
             sheet reads as a missing answer. */}
         {missing && row.blankNote && (
-          <span className="mt-1.5 block max-w-xl text-sm text-ink-muted">
+          <span className="mt-1.5 block max-w-xl text-sm leading-[1.65] text-ink-muted">
             {row.blankNote}
           </span>
         )}
@@ -233,11 +233,7 @@ export default function AcenSheetPage({ year }) {
   }
 
   function send() {
-    sendReport(
-      reportYear,
-      sections,
-      getProfile().name,
-    );
+    sendReport(reportYear, sections, getProfile().name);
     setConfirming(false);
   }
 
@@ -289,11 +285,16 @@ export default function AcenSheetPage({ year }) {
               })}
               .
             </p>
-            <p className="mt-1 text-sm text-ink-2">
-              What went is held exactly as it was. These figures are today’s —
-              if something has been corrected since, sending again records a
-              second submission rather than changing the first.
-            </p>
+            {/* ── 🔴 THE SECOND LINE WAS CUT — Dinesh, 2026-09-23 ─────────
+                It read: "What went is held exactly as it was. These figures
+                are today's — if something has been corrected since, sending
+                again records a second submission rather than changing the
+                first."
+
+                It was explaining a difference between two screens to somebody
+                looking at one of them, and it explained it before they had
+                any reason to wonder. The date above is the whole message this
+                band owes a reader: this year has gone. */}
           </div>
         </div>
       )}
@@ -324,7 +325,18 @@ export default function AcenSheetPage({ year }) {
           introduction, which is exactly what it must not be: it is a state,
           and a state needs a surface to sit on. Light, one line, and the same
           warn ground the product uses everywhere else. */}
-      {gaps.length > 0 ? (
+      {/* ── 🔴 AND NOTHING AT ALL WHEN THERE ARE NO GAPS — Dinesh, 09-23 ──
+          The other half of this used to be a card reading "Every figure is
+          filled in." It was a ✅ announcing the absence of a problem, on a
+          page where the absence is already visible: the sheet below has a
+          value on every line.
+
+          🔑 A STATE BOX EARNS ITS PLACE BY SAYING SOMETHING THE PAGE CANNOT.
+          The warn line does — the blanks are fixed on a different screen, and
+          it links there. "Everything is fine" says nothing the reader cannot
+          see, and a box that appears on the good day as well as the bad one
+          stops being read on either. */}
+      {gaps.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-warn-500/20 bg-warn-50 px-4 py-3 text-sm text-warn-600">
           <span aria-hidden="true" className="shrink-0">
             <AlertIcon size={15} />
@@ -338,13 +350,6 @@ export default function AcenSheetPage({ year }) {
           >
             Open the {activeSection.name} worksheet
           </a>
-        </div>
-      ) : (
-        <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-2">
-          <span aria-hidden="true" className="shrink-0 text-action">
-            <CheckCircleIcon size={15} />
-          </span>
-          Every figure is filled in.
         </div>
       )}
 
@@ -368,45 +373,57 @@ export default function AcenSheetPage({ year }) {
         </TabPanel>
       </section>
 
-      {/* ── SENDING ────────────────────────────────────────────────────────
+      {/* ── SENDING — AND ONLY ON A YEAR THAT HAS NOT GONE ────────────────
           🔑 THIS APP DOES NOT SEND ANYTHING, AND THE BUTTON SAYS SO. Betty
           types into ACEN's portal; what happens here is that the college
           records what it told them, on the day it told them. A button reading
           "Submit to ACEN" would be claiming an integration that does not
           exist — and the first time a Director believed it, a report would go
-          unfiled.
+          unfiled. So the verb is "mark as sent", and the panel states the
+          order of events before the press rather than after it.
 
-          ⚠️ So the verb is "mark as sent", and the panel explains the trade
-          before the press rather than after it. */}
-      <section className="rounded-lg border border-line bg-surface p-5">
-        {/* ── 🔴 THE TITLE NAMES THE ORDER OF EVENTS — Dinesh, 2026-09-21 ──
-            It read "Once you have typed these in", which says what to do
-            without saying WHERE, on the one panel where that distinction is
-            the whole point. Betty does not submit from this app; she submits
-            on ACEN's site, and only then does anything happen here.
+          ── 🔴 IT WENT AND CAME BACK THE SAME DAY — 2026-09-23 ────────────
+          Cut in the morning on *"remove this card … button no need"*, and
+          asked for again in the afternoon with the condition that makes it
+          right: *"only in 2026 — not need 2025 inside"*.
 
-            🔑 So the title states the precondition — you have submitted to
-            ACEN — and the first line of the subtext says plainly that this
-            app sends nothing. Somebody who reads only the heading and presses
-            the button is still doing the right thing in the right order. */}
-        <h2 className="text-h3 text-ink">
-          After you have submitted this year to ACEN
-        </h2>
-        <p className="mt-1.5 text-sm text-ink-2">
-          This app does not send anything to ACEN — you type these figures into
-          their own form. Once you have done that, mark {reportYear} as sent
-          here. The figures are frozen exactly as they are now, so the college
-          always has an answer to “what did we tell ACEN?” — even years later,
-          after a cohort record has been corrected and the same sum gives
-          something else.
-        </p>
+          🔑 `{!sent && …}` IS THE WHOLE CORRECTION, and it is a better screen
+          than either version. The panel is an INSTRUCTION — go to ACEN's site,
+          then come back and press this. On a year that has already gone, that
+          instruction is describing something the reader finished weeks ago,
+          and the band at the top of this page has already told them so. One
+          screen was carrying a "sent on 14 November" band and a "once you have
+          submitted, press this" panel at the same time.
 
-        <div className="mt-4">
-          <Button variant="primary" onClick={() => setConfirming(true)}>
-            {sent ? `Record a new ${reportYear} submission` : `Mark ${reportYear} as sent`}
-          </Button>
-        </div>
-      </section>
+          ⚠️ SO THERE IS NO RESEND FROM THIS SCREEN ANY MORE. The button used
+          to change its own label to "Record a new submission" on a sent year,
+          which is how a corrected figure was filed again. `sendReport` still
+          takes a second submission and the archive still shows one — nothing
+          downstream changed — but nothing in the UI reaches it. Worth knowing
+          before somebody looks for it.
+
+          ⚠️ AND THE COPY IS SHORTER THAN IT WAS. The old paragraph ran four
+          lines and explained the freeze as well; the freeze now lives in the
+          confirm dialog, which is where somebody is actually weighing it. The
+          panel answers WHERE and WHEN, the dialog answers WHAT IT COSTS. */}
+      {!sent && (
+        <section className="rounded-lg border border-line bg-surface p-5">
+          <h2 className="text-h3 text-ink">
+            After you have submitted this year to ACEN
+          </h2>
+          <p className="mt-1.5 max-w-[42rem] text-sm leading-[1.65] text-ink-2">
+            This app does not send anything to ACEN — you type these figures
+            into their own form. Once you have done that, come back and mark{" "}
+            {reportYear} as sent here.
+          </p>
+
+          <div className="mt-4">
+            <Button variant="primary" onClick={() => setConfirming(true)}>
+              Mark {reportYear} as sent
+            </Button>
+          </div>
+        </section>
+      )}
 
       {/* ── THE CONFIRM ────────────────────────────────────────────────────
           A dialog rather than a straight press, because this is the one
@@ -416,7 +433,11 @@ export default function AcenSheetPage({ year }) {
 
           🟢 `acen.md`: a wrong figure is corrected by sending again, which is
           a second record. There is no delete, so the dialog does not offer
-          one as a way out. */}
+          one as a way out.
+
+          It sits outside the `!sent` block on purpose. Pressing the button
+          files the report, which flips `sent` — and a dialog mounted inside
+          that block would be torn out from under its own confirm press. */}
       <Dialog
         open={confirming}
         onClose={() => setConfirming(false)}
@@ -435,7 +456,7 @@ export default function AcenSheetPage({ year }) {
           </>
         }
       >
-        <div className="flex flex-col gap-3 text-sm text-ink-2">
+        <div className="flex flex-col gap-3 text-sm leading-[1.65] text-ink-2">
           <p>
             The figures on this page are frozen as they stand. Correcting one
             later means sending again, which is recorded as a second

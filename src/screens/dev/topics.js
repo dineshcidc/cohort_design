@@ -4,6 +4,8 @@ import {
   CohortsIcon,
   StudentsIcon,
   SetupIcon,
+  ReportsIcon,
+  GraduatesIcon,
   TermIcon,
   EditIcon,
   AdminIcon,
@@ -17,6 +19,7 @@ import SetupProgramsGuide from "./SetupProgramsGuide";
 import SetupCatalogueGuide from "./SetupCatalogueGuide";
 import SetupSitesGuide from "./SetupSitesGuide";
 import SetupUsersGuide from "./SetupUsersGuide";
+import ReportsAcenGuide from "./ReportsAcenGuide";
 
 /* ============================================================================
    DEVELOPER GUIDE — the topics
@@ -53,6 +56,26 @@ import SetupUsersGuide from "./SetupUsersGuide";
    ⚠️ ALL FOUR ARE DRAWN as of 2026-09-16. Reports is the only menu left, and
    it stays out until it is designed — a map of an undesigned screen is
    fiction.
+
+   ── 🆕 REPORTS OPENED ON 2026-09-23, WITH ONE CHILD ─────────────────────
+   The rule above is intact: ACEN was designed on 2026-09-21 and corrected
+   against the client's answers on 09-22, so it is no longer fiction. Analytics
+   and ABN stay out — ABN is not designed yet, and Analytics is five screens
+   that report figures the other menus already explain.
+
+   🔑 IT IS A GROUP FROM DAY ONE, HOLDING A SINGLE CHILD. A flat "ACEN" item
+   promoted to the top level would have to be demoted the week ABN lands, and
+   the guide's own URLs would change under anybody who bookmarked one. The
+   group also mirrors the product's rail, which is the same argument Setup was
+   given: a developer with the app open in the next tab should not have to
+   work out that "ACEN" here is "Reports › ACEN" there.
+
+   ⚠️ AND IT IS DRAWN IN A DIFFERENT VOCABULARY FROM THE OTHER EIGHT. Dinesh's
+   call, and the reasoning is in `mapPieces.jsx`: the other menus explain a
+   screen somebody is about to build, and ACEN has to explain a PURPOSE before
+   anybody is allowed near the screen. Wireframes for those; maps and a spoken
+   script for this one. If a second Reports child arrives, judge it on the same
+   question rather than defaulting to either style.
 
    ── DASHBOARD IS FIRST, AND THAT WAS A CORRECTION ───────────────────────
    It was left out on the first pass, on the argument that it "has no rules of
@@ -163,6 +186,31 @@ export const TOPICS = [
       },
     ],
   },
+
+  /* ── 🆕 REPORTS — 2026-09-23 ──────────────────────────────────────────
+     Last in the rail, and last is right: every figure ACEN asks for is counted
+     by one of the menus above it. A developer who opens this first meets four
+     cards full of numbers whose provenance is explained somewhere they have
+     not been yet.
+
+     Analytics and ABN are deliberately absent rather than listed as greyed-out
+     names. A rail that advertises what does not exist is a rail people learn
+     to distrust. */
+  {
+    id: "reports",
+    label: "Reports",
+    icon: ReportsIcon,
+    children: [
+      {
+        id: "reports-acen",
+        label: "ACEN",
+        icon: GraduatesIcon,
+        app: "#/reports/acen",
+        line: "Fourteen figures a year, from four places. Only three of them are ours.",
+        guide: ReportsAcenGuide,
+      },
+    ],
+  },
 ];
 
 /* Flat list of everything that can be OPENED — every topic and every child,
@@ -175,6 +223,12 @@ export const OPENABLE = TOPICS.flatMap((t) =>
 export const topicById = (id) => OPENABLE.find((t) => t.id === id) ?? null;
 
 /* ── THE SHAPE EVERY TOPIC FOLLOWS ───────────────────────────────────────
+   ⚠️ EVERY TOPIC EXCEPT `reports-acen`, since 2026-09-23. That one answers a
+   different question — not "what does this screen look like" but "why does
+   this module exist and where does each figure come from" — and it is drawn
+   with its own vocabulary in `mapPieces.jsx`. The shape below is still the
+   default and still right for anything screen-shaped.
+
    Not a data structure any more — a habit, and it is short enough to hold:
 
      1  ONE SENTENCE          what this screen is

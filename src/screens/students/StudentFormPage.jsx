@@ -295,16 +295,8 @@ export default function StudentFormPage({ studentId }) {
               label="Student number"
               htmlFor="f-number"
               required
-              hint={
-                clash || badShape ? undefined : "Six digits, as on their record."
-              }
-              error={
-                clash
-                  ? `Already used by ${clash.name}.`
-                  : badShape
-                    ? "Six digits, no letters."
-                    : undefined
-              }
+              hint={clash ? undefined : "Six digits, as on their record."}
+              error={clash ? `Already used by ${clash.name}.` : undefined}
             >
               <input
                 id="f-number"
@@ -320,6 +312,44 @@ export default function StudentFormPage({ studentId }) {
                 onChange={(e) => set("studentNumber", e.target.value)}
               />
             </Field>
+
+            {/* ── 🔴 THE SHAPE IS GUIDANCE, SO IT NOW LOOKS LIKE GUIDANCE ───
+                Found in the QA pass, 2026-09-22. `NUMBER_SHAPE` is
+                deliberately not enforced — the note on it says so, and the
+                reason is the white-label one: a college that renumbers its
+                students should not need a developer.
+
+                But the message was a `danger` field error sitting above an
+                ENABLED save button. Red is this form's word for "cannot be
+                saved" — it is what the duplicate-number check uses — so the
+                field said refused and the button said fine. The input's own
+                `aria-invalid` was already `Boolean(clash)` alone, which is
+                the honest reading; only the colour disagreed.
+
+                It now takes the shape the course catalogue already uses for
+                exactly this case (`oddShape` at #45): an info Alert naming
+                what is unusual and why it is kept anyway. Red is left to the
+                one rule that IS enforced — two students cannot share a
+                number, and that is the thing that cannot be untangled
+                afterwards.
+
+                ⚠️ If the college ever DOES want the shape enforced, the change
+                is one clause in `valid` plus a line in the panel note below
+                the save button — not this Alert. */}
+            {badShape && !clash && (
+              <Alert
+                tone="info"
+                title="Not the college's usual student number"
+                live={false}
+                className="mt-4"
+              >
+                Theirs read like <span className="font-mono">274378</span> —
+                six digits, no letters. This one is kept as typed: how the
+                college numbers its students is theirs to change, and it should
+                not need a developer. Worth a second look before saving, since
+                a number is typed once and lived with.
+              </Alert>
+            )}
           </Card>
 
           <Card

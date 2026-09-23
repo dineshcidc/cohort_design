@@ -81,13 +81,13 @@ function ArchiveRow({ row, today }) {
         )}
 
         {row.note && (
-          <span className="mt-1.5 block max-w-xl text-sm text-ink-2">
+          <span className="mt-1.5 block max-w-xl text-sm leading-[1.65] text-ink-2">
             “{row.note}”
           </span>
         )}
 
         {missing && row.blankNote && (
-          <span className="mt-1.5 block max-w-xl text-sm text-ink-muted">
+          <span className="mt-1.5 block max-w-xl text-sm leading-[1.65] text-ink-muted">
             {row.blankNote}
           </span>
         )}
@@ -215,17 +215,30 @@ export default function AcenArchivePage({ year }) {
             Sent {longDate(submission.sentOn)}
             {submission.by ? ` by ${submission.by}` : ""}.
           </p>
-          {/* 🆕 FULL WIDTH — Dinesh, 2026-09-21. `max-w-2xl` is the measure
-              for prose a reader settles into; this is one sentence read once
-              on arrival, and a short column inside a full-width band made the
-              band look half-filled. */}
-          <p className="mt-1 text-sm text-ink-2">
-            These are the figures as they went. They do not change, even if the
-            records behind them are corrected later — which is what makes them
-            an answer to “what did we tell ACEN?”.
-          </p>
+          {/* ── 🔴 THE EXPLANATORY SENTENCE WAS CUT — Dinesh, 2026-09-23 ──
+              It read: "These are the figures as they went. They do not change,
+              even if the records behind them are corrected later — which is
+              what makes them an answer to 'what did we tell ACEN?'."
 
-          {/* A resend leaves the earlier date behind rather than losing it.
+              It was written on the argument that somebody arriving from a
+              bookmark needs telling that this screen is history rather than
+              today. That argument is answered ABOVE IT, twice already: the
+              page title ends "— what was sent", and this band's own first line
+              gives the date it was sent and the person who sent it.
+
+              🔑 A BAND THAT STATES A FACT AND THEN EXPLAINS WHY THE FACT
+              MATTERS IS TWO BANDS. The date is the fact, and it is the one
+              thing anybody landing here is looking for; the paragraph under it
+              pushed that date up into a heading for itself and turned a
+              one-glance band into something to read.
+
+              ⚠️ WHAT THE SENTENCE SAID IS STILL TRUE AND STILL MATTERS — a
+              frozen submission is the point of the whole screen. It belongs
+              where somebody is asking the question, which is the developer
+              guide at `#/dev/reports-acen` and `acenfull.md` §🅓, not on the
+              page they already opened knowing the answer.
+
+              A resend leaves the earlier date behind rather than losing it.
               Two submissions for one year is a real thing to be able to see,
               and silently overwriting the first would be this screen doing
               exactly what it exists to prevent. */}

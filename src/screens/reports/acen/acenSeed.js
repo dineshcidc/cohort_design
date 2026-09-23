@@ -73,10 +73,16 @@ const DEMO_BY = "Betty Coleman";
    AND the explanation ACEN demands beside it, and a seed where everything
    passed would never show either.
 
-   🔴 PN gets targets but no survey figures, and that is not an oversight — no
-   PN cohort finished inside the 2025 window, so there were no graduates to
-   survey. The section shows its own `blankNote` saying so, which is a state
-   worth being able to look at too. */
+   🔴 PN WAS MOSTLY BLANK UNTIL 2026-09-23. It had targets and nothing else,
+   on the reasoning that no PN cohort finished inside the 2025 window so there
+   were no graduates to survey. True about the cohorts, and the wrong thing to
+   show: a filed report with one full section and one empty one reads as a
+   product that half works, not as a year that half happened.
+
+   🟢 So PN now carries the Board's pass rate and both survey counts here, and
+   `acenDemoHistory.js` supplies the two figures the app COUNTS. Both halves
+   of the 2025 report are complete, and they are complete on the worksheet and
+   in the archive alike, because they come from the same place. */
 const DEMO_WORKSHEETS = [
   {
     programme: "adn",
@@ -96,9 +102,27 @@ const DEMO_WORKSHEETS = [
   },
   {
     programme: "pn",
-    nclexRate: null,
-    surveyReplies: null,
-    surveyEmployed: null,
+    /* ── 🆕 PN'S PASS RATE IS FILLED IN NOW — Dinesh, 2026-09-23 ─────────
+       *"this page tab 2 la i see some lines as empty … all we need to show
+       as dummy number thana bro"*.
+
+       🔑 RIGHT FOR THIS ROW, AND THE REASON IS THE PERIOD. The licensure rate
+       is the Board's, drawn from CALENDAR YEAR 2024 — it has nothing to do
+       with whether a cohort of ours finished in the academic year. This
+       college has taught PN for years; people sat the PN paper in 2024. A
+       blank here was the seed being incomplete, not the year being empty.
+
+       It clears its target of 80, deliberately: ADN's licensure MISSES and
+       carries a plan, so a PN row that passes gives the archive both verdicts
+       to look at on one screen.
+
+       The survey counts below are the same demo history — 18 replied, 4 of
+       them working in nursing. 4 of 18 clears PN's target of 20 and barely,
+       which is the point of that target: most embedded PN graduates carry on
+       into ADN rather than take a job. */
+    nclexRate: 84.62,
+    surveyReplies: 18,
+    surveyEmployed: 4,
     /* 🔴 AND PN'S PLACEMENT TARGET IS 20, NOT 85. Betty's own reason: most
        embedded PN graduates carry on into the ADN programme rather than take
        a job. Reading it from config is what keeps the two sections of the
@@ -107,6 +131,21 @@ const DEMO_WORKSHEETS = [
     shortfall: { completion: "", licensure: "", placement: "" },
   },
 ];
+
+/* ── 🔴 THE TWO COUNTED ROWS PN LACKED — MOVED OUT, 2026-09-23 ─────────
+   This file briefly wrote a completion rate and a graduate count straight
+   onto the frozen 2025 sheet, because `acenFigures` counts none for PN in
+   that window — the demo PN cohorts graduate in August, the far side of the
+   July boundary.
+
+   🔑 IT FIXED THE ARCHIVE AND LEFT THE WORKSHEET BROKEN. Dinesh opened the
+   2025 PN worksheet next and found the same two rows still blank, which is
+   what a patch applied at the last step always does: the sheet is built FROM
+   the figures, so anything corrected after the build corrects one reader and
+   none of the others.
+
+   The fixture now lives in `acenDemoHistory.js`, consulted by `acenFigures`
+   itself. One source, every screen agrees, and one file to delete. */
 
 let done = false;
 

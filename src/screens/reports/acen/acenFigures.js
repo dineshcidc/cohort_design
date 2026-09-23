@@ -1,6 +1,10 @@
 import { ALL_COHORTS, COHORT_DETAIL } from "../../cohorts/demoData";
 import { ALL_STUDENTS, matchesLens } from "../../students/demoData";
 import { familyOf } from "../../setup/programmes";
+/* ⚠️ DEMO FIXTURE — delete this import with the file it names. It supplies
+   completion and graduate rows for a year that closed before the demo's own
+   cohorts start, and only where the real count came back empty. */
+import { acenDemoHistory } from "./acenDemoHistory";
 
 /* ============================================================================
    ACEN — THE FIGURES THIS APP CAN COUNT
@@ -247,6 +251,40 @@ export function acenFigures(year, typeCode) {
   /* The students who make the two figures differ, counted once so the two
      cards can say the same thing about them without either recomputing it. */
   const joiners = graduateRows.reduce((a, r) => a + r.joined, 0);
+
+  /* ── ⚠️ DEMO FIXTURE, AND ONLY WHERE THE COUNT FOUND NOTHING ───────────
+     The demo's PN cohorts graduate in August, which puts them the far side of
+     the July boundary from the 2025 report — so that report had a full ADN
+     half and an empty PN one. `acenDemoHistory` stands in for the records a
+     college would already have held for a year that closed before this
+     product existed.
+
+     🔑 THE GUARD IS THE WHOLE SAFETY OF IT: `inWindow.length === 0`. A
+     fixture that could overwrite a counted figure would be a fixture nobody
+     could trust a number on this page against. The moment a real cohort lands
+     in the window, this goes quiet without anybody remembering to remove it.
+
+     Delete `acenDemoHistory.js` and these lines together. */
+  const demo = inWindow.length === 0 ? acenDemoHistory(year, typeCode) : null;
+
+  if (demo) {
+    return {
+      year,
+      typeCode,
+      completion: { ...demo.completion, period: periods.completion },
+      graduates: { ...demo.graduates, period: periods.completion },
+      enrolment: {
+        count: studying,
+        cohorts: running.size,
+        period: periods.enrolment,
+        rows: enrolmentRows,
+      },
+      /* Nothing fell outside: the fixture IS this year's cohorts, so there is
+         no neighbouring report to send the reader to. */
+      elsewhere: [],
+      unplaced,
+    };
+  }
 
   return {
     year,

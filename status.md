@@ -54,25 +54,66 @@ One entry per working day. Newest day at the top.
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — in progress** |
 | **Phase 1 scope** | 🔴 **48 screens · 37 done** — recounted 2026-09-21 against the modules, because `40/50` here and `22/59` in the roadmap **both** disagreed with what is on disk. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · **ACEN 3** · Setup 8 · Users & Access 4 · My Profile 1 = **37**. Left: ABN 4 · Data Import 6 · Global search 1 = **11** |
 | **App state** | 🎓 **ACEN MUDINJADHU — 2026-09-21, and 2026-09-22-la Betty-oda badhil padi SARI PANNAACHU.** Naalu screen: `#/reports/acen` varusha list · `/2026/adn` worksheet · `/2026/preview` sheet · `/archive/2025` uraindha sheet. **Aaru padi, aaru review, oru badhil pass.** Meedhi ellaam adhe: Dashboard · Tracker · Cohorts · Students · **Setup (8-la 8)** · **Users & Access (4)** · My Profile · **Analytics anju**. Rail **aaru item**. `#/dev` **ettu map** — ⚠️ **ACEN-ku map illa**. 🏛️ **ABN mattum bakki.** |
+| 🧪 **QA** | 🆕 **2026-09-22 — test case sheet thayaar.** [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) — **299 case** *(204 positive · 95 negative)*, padhinoru module, **ABN illa**. QA ketta **ezhu column adhe varisaila** + oru extra `Scenario` column (vendaamna delete pannalaam). Oru `Read Me` sheet-um irukku — 🔴 **prototype limit aaru** *(DB illa · login eppovum pass · session-only · ABN illa · global search illa · rendu placeholder menu item)*. Adhu illaati QA **anju pathu thappaana bug** raise pannuvaaru |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** Neutrals went cool and `sand-*` was renamed `slate-*` in the same pass. |
 | **Blocked on** | 🔴 **Ore oru vishayam: NCLEX program code `US78…`.** `institution.js`-la illa, **ABN adhu illaama katta mudiyaadhu**, and value **Betty-kitta irundhu thaan** varum. ✅ **ACEN-a onnum block pannala.** Padhinaalu kelvi-la **padhimoonu-ku badhil vandhaachu** *(2026-09-22)*, and ellaam UI-la serthaachu. **Anju pudhu kelvi** poirukku — naalu-um **oru value / oru vari**, onnu mattum vera: **kelvi 18, Section 1 General Information**, adhu badhil illa, **oru pudhu pagudhi** — Betty anuppina appuram **katta vendiyadhu irukkum**. [`OPEN-QUESTIONS.md`](docs/04-client-questions/OPEN-QUESTIONS.md) |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-09-23 — 🏛️ **ABN, kadaisi module**
+> ### ⏭️ 2026-09-23 — **RENDU VELAI, INDHA VARISAILA**
 >
-> ACEN mudinjadhu *(and Betty-oda badhil padi sari pannaachu)*. Meedhi
-> **ABN mattum** — #39–42, 17 module.
+> 🔴 **Dinesh sonna varisai. Maathaadhe.**
 >
-> 🔴 **Aana adhukku munnadi oru vishayam:** NCLEX program code `US78…`.
-> `institution.js`-la illa. **Adhu illaama ABN katta mudiyaadhu.** Oru
-> thadava poattaa poadhum — aana **value Betty-kitta irundhu thaan**.
+> ```
+> 1   🎓 ACEN — Dinesh 100% purinjukkanum      <- MUDHALLA IDHU
+> 2   🏛️ ABN — pesi mudikkanum, design illa     <- APPURAM IDHU
+> ```
+>
+> ---
+>
+> #### 1️⃣ 🎓 **ACEN — mudhalla idhu pesi mudikkanum**
+>
+> Dinesh 09-22 raathiri [`acenfull.md`](docs/06-Dinesh-Explantion/Reports/acenfull.md)
+> padikka edutthuttaar. **Naalaikku kaalaila adha pathi pesi, avarukku
+> sandheham onnum illaama aakkanum.**
+>
+> 🔑 **Avaroda sondha vaarthai:** *"acen flow epdi work aakuthu apdinu
+> confident team ku solura alavuku enaku therinchu irukanum."*
+>
+> Ⓐ Avar kelvi kekkuvaar → badhil sollanum
+> Ⓑ Sandheham irukkura pagudhi-ya **thirumba, vera maadhiri** solli
+>   tharanum
+> Ⓒ Doc-la kuraiya irundhaa **`acenfull.md`-a update pannanum**
+> Ⓓ App thoranthu (`npm run dev` → `#/reports/acen`) **click pannikitte**
+>   poanaa vegam purium — 09-22-la naan idha thaan pariyandhirunthen
+>
+> ⚠️ **Idhu mudiyaama ABN-ku poagakoodaadhu.** Adhu thaan plan.
+>
+> ---
+>
+> #### 2️⃣ 🏛️ **ABN — PESURADHU mattum, innaikku design illa**
+>
+> Meedhi module idhu onnu thaan — #39–42, **17 module**.
+>
+> 🟢 **Scope kelvi already mudinjadhu:** Betty Q11 — *"Support the **full**
+> report."* So **17 module-um namma-dhu**, carry-forward field-oda.
 >
 > ACEN-a epdi panninom-o **adhe vazhi**: mudhalla **pesi mudikkanum**, appuram
 > **oru padi oru padiyaa** kattanum. 09-17-la anju screen sernthu kattina
 > thappu-ku thirumba poagakoodaadhu.
 >
+> **Padi 0 — oru page plan:** `UNDERSTANDING.md` + `abn.md` padichu,
+> *"17 module-a evvalavu screen-la epdi vekkardhu"* nu kondu vandhu
+> **Dinesh paakkanum**. Code onnum thoda koodaadhu.
+>
+> 🔴 **`US78…` NCLEX program code** — `institution.js`-la illa, value
+> Betty-kitta irundhu thaan. **Naan sonnadhu:** adhu verum portal login
+> identifier, college peru maadhiri-ye **placeholder vechu ABN muzhusum
+> kattalaam** — Betty value anuppina **oru vari maatram**. ⚠️ **Dinesh
+> idhukku innum badhil sollala** — naalaikku kekkanum.
+>
 > 📄 [`Alabama Board of Nursing/UNDERSTANDING.md`](docs/03-client-docs/Alabama%20Board%20of%20Nursing/UNDERSTANDING.md)
+> · [`abn.md`](docs/03-client-docs/Alabama%20Board%20of%20Nursing/abn.md)
 
 > ### ⚠️ Rendu scope kelvi — **Dinesh mudivu pannanum**
 >
@@ -114,11 +155,13 @@ One entry per working day. Newest day at the top.
 | 🔴 **Naalu edathula semester number thappu** | **2026-09-16-la sari pannaachu.** `usedIn()` · picker reason · `#16` header · `#16` journey. `semesterAt()` nu pudhu helper |
 | 🔬 **Test** | **Padhinondru suite, Reports mattum.** Scratchpad-la — repo-la vekkalaamaa nu **Dinesh mudivu** |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11 *(aaru thappu)*. 🔴 **Innum odaikkala** |
-| 🔴 **Commit** | 🆕 **2026-09-22 — anju code file + oru pudhu file (`src/config/acen.js`) + moonu doc, onnum commit pannala.** `progressionReport.js` and `reportStore.js` rendu **palaya** uncommitted file-um anga-ye irukku |
+| ✅ **Commit** | **ACEN badhil pass ellaam poirukku** — `72f2f5a`, 09-21 22:17 *(padhimoonu file, palaya `progressionReport.js` / `reportStore.js` rendum sernthu)*. 🔴 **09-22-oda velai mattum bakki:** `StudentFormPage.jsx` + `docs/08-QA/` + `acenfull.md`. **Dinesh commit panraar** |
+| 🧪 **QA sheet** | 🆕 **299 case**, `docs/08-QA/Easy-Cohort-Test-Cases.xlsx`. ABN illa — **ABN mudinja appuram serkkanum** |
+| 🎓 **ACEN kathukkuradhu** | 🆕 [`acenfull.md`](docs/06-Dinesh-Explantion/Reports/acenfull.md) — **Dinesh padikkiraar**. 🔴 **Naalaikku kaalaila mudhal velai idhu** |
 | ✅ **Roadmap sari pannaachu** | **2026-09-21.** `22/59` → **`37/48`**, and antha padhinondru screen scope-la irundhu poanadhu-um ippo ezhudhi irukku |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
 | 📤 **Betty-kku** | ✅ Padhinaalu-la **padhimoonu badhil vandhaachu**. 🆕 **Anju pudhu kelvi** (15–19) thayaar. `designreview.md` **Section 4** innum anuppala |
-| ⏭️ **Adutha** | 🏛️ **ABN** — pesi mudichu, appuram oru padi oru padiyaa. 🔴 `US78…` block |
+| ⏭️ **Adutha** | **1️⃣ ACEN Dinesh purinjukkanum · 2️⃣ ABN pesi mudikkanum.** Indha varisai — Dinesh sonnadhu |
 | 🎓 **ACEN 95%** | Anju kelvi-la **naalu** = oru value / oru vari. **Kelvi 18 Section 1** mattum vera — **pudhu pagudhi, katta vendiyadhu** |
 
 **Ellaa module-um oru glance-la**
@@ -149,7 +192,9 @@ One entry per working day. Newest day at the top.
 | Document | What it is |
 |---|---|
 | [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ The design progress map. ⚠️ **Padhimoonu screen pinnadi irukku** — update pannanum |
-| [`docs/06-Dinesh-Explantion/Reports/acen.md`](docs/06-Dinesh-Explantion/Reports/acen.md) | 🆕 🎓 **ACEN — sulabamaana vilakkam.** Faculty yaaru, Board yaaru, and **Betty ovvoru number-aiyum enga irundhu edupaanga**. Dev team-kku mudhalla idhu |
+| [`docs/06-Dinesh-Explantion/Reports/acenfull.md`](docs/06-Dinesh-Explantion/Reports/acenfull.md) | 🆕 🎓 **ACEN MUZHUSUM, SULABAMAA — mudhalla idhu.** Padhinoru pagudhi, ~15 nimisham. Naalu peru · moonu kelvi · ELA · padhinaalu number enga irundhu · moonu kaalam · naalu screen · anju mudivu · naan senja rendu thappu. 🎤 **Pagudhi 10 = team-kku sollra rendu nimisha script** · ✅ **Pagudhi 11 = pathu kelvi self-test**. Ellaa number-um app-la irundhu nejamaa run panni eduthadhu |
+| [`docs/06-Dinesh-Explantion/Reports/acen.md`](docs/06-Dinesh-Explantion/Reports/acen.md) | 🎓 **ACEN — vivaramaana vilakkam.** `acenfull.md` padicha appuram idhu. Betty-oda padhimoonu badhil enna maathichu nu table-um inga |
+| [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) | 🆕 🧪 **QA test case sheet — 299 case.** `Read Me` sheet-la **prototype limit aaru** irukku. QA-kku kudukkura munnadi adha padikka sollanum |
 | [`docs/05-pages-explanation/Reports/acen.md`](docs/05-pages-explanation/Reports/acen.md) | 🎓 **ACEN purpose doc** — moonu screen, anju mudivu, and yen. Design-ku munnadi ezhudhinadhu |
 | [`docs/05-pages-explanation/Reports/REPORTS.md`](docs/05-pages-explanation/Reports/REPORTS.md) | 🆕 📊 **REPORTS — idhu enna, yen, moonu submenu yen.** Design-ku munnadi ezhudhinadhu |
 | [`docs/05-pages-explanation/Reports/ANALYTICS-PAGES.md`](docs/05-pages-explanation/Reports/ANALYTICS-PAGES.md) | 🆕 📈 **Analytics anju page** — enna kattinom, **enna katta mudiyaadhu, yen** |
@@ -178,7 +223,204 @@ One entry per working day. Newest day at the top.
 
 ---
 
-# 📅 2026-09-22 (Day 16)
+# 📅 2026-09-22 (Day 17) — 🧪 **QA sheet · 🎓 ACEN kathukka aarambam**
+
+> ⚠️ **Rendu entry-um `2026-09-22`.** Keezhe irukkura **Day 16** nejamaa
+> **09-21 raathiri** ezhudhi commit pannadhu *(`72f2f5a`, 22:17)* — aduthanaaL
+> thedhi poattirundhadhu. Varalaaru-a thirumba ezhudhala; **Day 17 thaan
+> innaikku**.
+
+---
+
+## PAGUDHI 1 — 🧪 **QA test case sheet — QA kettaar, katti kudutthom**
+
+QA-kkaarar Dinesh-kitta kettaar: *"ABN thavira mudinja ellaa page-kkum
+test case Excel venum."*
+
+📗 **[`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx)**
+
+```
+299 case      204 positive  ·  95 negative
+padhinoru module     ABN illa (innum kattala)
+```
+
+**Column — QA ketta ezhu, adhe varisaila:**
+
+```
+S.No | Login | Module | Sub Modules (if there) | Steps |
+Expected Result | Actual Result
+```
+
+➕ Kadaisila **oru extra column — `Scenario`** *(Positive / Negative)*,
+filter panradhukku. **QA vendaamna delete pannalaam** — vera edhuvum
+odaiyaadhu.
+
+| Module | P / N | | Module | P / N |
+|---|---|---|---|---|
+| Login | 17 / 14 | | Setup | 24 / 17 |
+| App Shell | 16 / 2 | | Reports — Analytics | 13 / 5 |
+| Dashboard | 11 / 1 | | Reports — ACEN | 22 / 7 |
+| Progression Tracker | 31 / 6 | | My Profile | 7 / 8 |
+| Cohorts | 37 / 20 | | Navigation & Routing | 3 / 3 |
+| Students | 23 / 12 | | | |
+
+🔑 **Ovvoru case-um code-la irundhu ezhudhinadhu**, ninaivu-la irundhu illa.
+Error message-ellaam `"quote"`-la **app-oda nejamaana vaarthai**. QA
+screen-la vera vaarthai paathaa — **adhu oru finding**.
+
+### 🔴 `Read Me` sheet — **idhu thaan antha sheet-oda mikka mukkiyamaana pagudhi**
+
+Prototype-a **QA arindhu** sodhikkanum, illaataa thappaana bug varum. Aaru
+vishayam ezhudhirukken:
+
+```
+1  DB illa               save pannaa thirumba load-la palaya data
+2  Login eppovum pass    DEMO_ALWAYS_SUCCEEDS ON
+                         -> ellaa negative login case-um
+                            "PROTOTYPE: ... / FULL BUILD: ..." nu rendu vari
+3  Session-only          tracker draft · report · ACEN worksheet · add students
+4  ABN illa              #/reports/abn kaali — vendumendre
+5  Global search illa    Ctrl+K focus aagum, result varaadhu
+6  Rendu placeholder     cohort "…" menu-la rendu item velai seiyaadhu
+```
+
+---
+
+## PAGUDHI 2 — 🔧 **Oru vishayam kandupudichen, and adhu defect illa**
+
+QA sheet ezhudhum bodhu `StudentFormPage`-la idhu theriyudhu:
+
+```
+student number "1234" -> 🔴 "Six digits, no letters."  (sivappu error)
+                      -> aana SAVE BUTTON ENABLE-aa irukku
+```
+
+Dinesh: *"if required that do that work."*
+
+🔑 **Naan block panna villai — and adhukku oru karanam irukku.**
+`NUMBER_SHAPE`-ku mela-ye oru comment irukku:
+
+> *"Stated as guidance rather than **enforced as a mask**, because a college
+> that changes its numbering should not need a developer."*
+
+**Adhu vendumendre eduttha mudivu** — `institution.js` · `acen.js` maadhiri
+**adhe white-label karanam**. Naan adha thirumba poada koodaadhu.
+
+### Nejamaana thappu **vera**
+
+```
+form-la sivappu = "save aagaadhu"        <- duplicate number check adhe sollum
+aana shape message-um sivappu-la irundhudhu
+-> field "mudiyaadhu" nu sonnudhu
+-> button "mudiyum" nu sonnudhu
+```
+
+🔑 Input-oda `aria-invalid` ekkachakkam-aa **`Boolean(clash)` mattum** thaan
+irundhudhu — **code unmai sollirundhudhu, colour mattum poi sonnudhu**.
+
+**Enna panninen:** `#45 Course catalogue`-la **idhe kelvikku** already oru
+pattern irukku — `oddShape` → `Alert tone="info"`. Adhe vazhiye:
+
+```
+munnadi   🔴 "Six digits, no letters."          field error, sivappu
+ippo      🔵 "Not the college's usual student number"
+             + yen adhe maadhiri vekkapadudhu
+             + "a number is typed once and lived with"
+```
+
+Sivappu ippo **oru vishayathukku mattum** — *"Already used by &lt;name&gt;."*
+Adhu thaan nejamaave block panradhu, and adhu thaan **thirumba sari panna
+mudiyaadhadhu**.
+
+📄 `src/screens/students/StudentFormPage.jsx` · build pass ✅
+
+---
+
+## PAGUDHI 3 — 🎓 **ACEN — Dinesh purinjukkura velai aarambam**
+
+Maalaila Dinesh sonnadhu — **and idhu naalaikku-ndha plan-a mudivu
+pannichu**:
+
+> *"ABN before, today main focus enaku ne acen flow full enaku soli
+> kututhutu then than abn namba move akanaum."*
+>
+> *"acen flow epdi work aakuthu apdinu **confident team ku solura
+> alavuku** enaku fisrt therinchu irukanum."*
+
+📄 **[`docs/06-Dinesh-Explantion/Reports/acenfull.md`](docs/06-Dinesh-Explantion/Reports/acenfull.md)** — pudhu file, padhinoru pagudhi
+
+```
+0   Ore vari-la          submission tool illa, THAYAARIPPU tool
+1   Naalu peru           ACEN · Board · Faculty · Betty
+2   Moonu kelvi          completion · licensure · placement
+3   ELA                  yaaru vaikkiraanga, kadhai-yaa
+4   Padhinaalu number    edhu enga irundhu — badge system
+5   Moonu kaalam         yen date picker MUDIYAADHU
+6   Naalu screen         Betty-oda oru naaL
+7   Anju mudivu          yen ippadi kattinom
+8   Rendu thappu         naan senjadhu, and adhu solra paadam
+9   Bakki                anju kelvi
+10  🎤 TEAM SCRIPT        rendu nimisham, appadiye padikkalaam
+11  ✅ Pathu kelvi        self-test + badhil
+```
+
+🔑 **Ellaa number-um `acenFigures()`-a nejamaa run panni eduthadhu**
+*(esbuild bundle → node)*. Udhaaranathukku vecha worksheet **2025 ADN** —
+anuppi mudicha adhu:
+
+```
+enrolment    118
+completion   50 / 70  =  71.43%
+NCLEX        78.26     (ELA 80 -> Not met -> plan box)
+graduates    52         <- completion 50-ku VERA, vendumendre
+survey       31 replied, 27 working  ->  87.10%
+```
+
+`#/reports/acen/archive/2025`-la **adhe number** irukku. Katti-vidala.
+
+🎤 **Pagudhi 10 thaan avar ketta vishayam** — team-kku sollra script,
+appadiye padikkalaam, padam varaiya vendaam.
+
+---
+
+## PAGUDHI 4 — 🔑 Innaikku kathukittadhu
+
+**Oru documented mudivai "defect" nu ninaikkura aabathu.**
+
+Student number shape-a paathappo, mudhal ennam *"idhu bug, block pannanum"*.
+Aana code-la **mela-ye** karanam ezhudhi irundhudhu — and antha karanam
+**sari**.
+
+```
+ezhudhi vekkaama irundhaa  ->  naan adha "sari pannirupen"
+                           ->  white-label rule odainjirukkum
+ezhudhi vechadhaala        ->  nejamaana thappu edhu nu theriyudhu
+                               (colour, validation illa)
+```
+
+🔑 **09-21-la ACEN-la kathukitta adhe paadam, vera vadivathula:** oru mudiva
+ezhudhi vekkuradhu, **adhu maarra vendiya naaL** vela pakkudhu.
+
+---
+
+## ⏭️ Naalaikku *(2026-09-23)*
+
+```
+1   🎓 ACEN — Dinesh 100% purinjukkanum      <- MUDHALLA
+2   🏛️ ABN — pesi mudikkanum, design illa
+```
+
+🔴 **Indha varisai Dinesh sonnadhu. ACEN mudiyaama ABN-ku poagakoodaadhu.**
+
+⚠️ **Dinesh commit pannuvaar** — `StudentFormPage.jsx` · `docs/08-QA/` ·
+`acenfull.md` · `status.md`.
+
+📤 Betty-kku innum: **anju kelvi (15–19)** + `designreview.md` **Section 4**
+*(09-15-la irundhu bakki)*.
+
+---
+
+# 📅 2026-09-22 (Day 16) — *(nejamaa 09-21 raathiri)*
 
 > ### 📬 **Betty badhil sonnaanga — padhinaalu-la padhimoonu.**
 > ### ACEN adhukku eththa maadhiri maarichu. **Naalu periya velai, moonu wording.**

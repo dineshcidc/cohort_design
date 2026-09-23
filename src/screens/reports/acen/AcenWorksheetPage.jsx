@@ -176,6 +176,34 @@ const VALUE_COL = "w-36 shrink-0";
    line on this page is `text-sm`. */
 const NOTE = "text-sm text-ink-2";
 
+/* ── 🆕 TWO MEASURES IN THE LEFT COLUMN, NOT ONE — 2026-09-23 ────────────
+   Everything in the left block used to share one 30rem cap, and the Board's
+   hint landed on three lines inside it. Dinesh: *"this text comes 3 lines so
+   add max-width little big"*.
+
+   🔑 THE FIX IS TWO MEASURES, BECAUSE THERE ARE TWO KINDS OF TEXT HERE.
+
+     ASK_W   the question. Prose, read straight through, and 30rem is the
+             measure that keeps it comfortable. Unchanged.
+
+     SAY_W   the supporting lines — hint, note, reason. These are CHECKED,
+             not read through: Betty is confirming one fact, usually "whose
+             figure is this". A wider line costs her nothing, and the third
+             line it removes costs her a whole extra sweep of the eye.
+
+   ⚠️ NOT "JUST MAKE EVERYTHING WIDER". Widening the question too would make
+   the card read as a wall of full-width sentences, and the question is the
+   one line on the row that is genuinely prose.
+
+   ⚠️ 42rem IS SIZED AGAINST THE ROW, NOT PICKED FOR LOOKS. 42rem of text plus
+   the row's 40px gap plus the 144px value column has to fit inside the card
+   on the narrowest desktop this is used on. Widen it further and the value
+   column starts wrapping underneath on smaller laptops, which breaks the
+   single strongest thing about this page — every figure hanging from one
+   column. */
+const ASK_W = "max-w-[30rem]";
+const SAY_W = "max-w-[42rem]";
+
 function Row({ children, className = "" }) {
   return (
     <div
@@ -295,7 +323,7 @@ function Working({ columns, rows, totals, equation, note }) {
       )}
 
       {note && (
-        <p className="mt-3 flex items-start gap-2 text-sm text-ink-2">
+        <p className="mt-3 flex items-start gap-2 text-sm leading-[1.65] text-ink-2">
           <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
             <AlertIcon size={14} />
           </span>
@@ -319,10 +347,14 @@ function CountedFigure({ question, period, source = "counted", value, unit, work
   return (
     <div>
     <Row>
-      <div className="min-w-0 max-w-[30rem]">
-        <p className="text-body font-medium text-ink">{question}</p>
+      {/* The cap moved off this wrapper and onto its parts on 2026-09-23 —
+          `ASK_W` for the question, `SAY_W` for the note. `min-w-0` went with
+          it, so a `noteNoWrap` line makes the row wrap rather than sliding
+          out of the card. `TypedField` carries the full reasoning. */}
+      <div>
+        <p className={[ASK_W, "text-body font-medium text-ink"].join(" ")}>{question}</p>
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className={["mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2", ASK_W].join(" ")}>
           <p className="text-sm text-ink-muted">
             <span className="font-medium text-ink-2">{period.kind}</span>
             {" · "}
@@ -334,7 +366,10 @@ function CountedFigure({ question, period, source = "counted", value, unit, work
         {note && (
           <p
             className={[
-              "mt-2.5 flex items-start gap-2 text-sm",
+              /* 🆕 `leading-[1.65]` — Dinesh, 2026-09-23. See `TypedField`
+                 for the reasoning; the two have to match or one card's notes
+                 sit tighter than the next card's. */
+              "mt-2.5 flex items-start gap-2 text-sm leading-[1.65]",
               /* ── 🆕 ONE LINE — Dinesh, 2026-09-21 ────────────────────────
                  Opt-in, and only the census warning uses it. That note sits
                  under a figure rather than beside prose, and broken across
@@ -344,7 +379,7 @@ function CountedFigure({ question, period, source = "counted", value, unit, work
                  ⚠️ The copy was SHORTENED to fit before the class was added.
                  `whitespace-nowrap` on a sentence that does not fit does not
                  make it fit — it makes it leave the card. */
-              noteNoWrap ? "whitespace-nowrap" : "",
+              noteNoWrap ? "whitespace-nowrap" : SAY_W,
               tone === "warn" ? "text-warn-600" : "text-ink-2",
             ].join(" ")}
           >
@@ -471,15 +506,32 @@ function CountedFigure({ question, period, source = "counted", value, unit, work
    unit sits outside the box, and a pasted "89%" has the sign stripped rather
    than rejected — refusing a paste that is obviously correct teaches people
    the field is fussy, not that it is careful. */
-function TypedField({ question, period, source, value, unit, onChange, hint, reason, error, max, id }) {
+/* ── 🆕 THE MEASURE CAP MOVED OFF THE BLOCK AND ONTO ITS PARTS — 09-23 ───
+   It used to sit on the wrapper, so every line in the left column was capped
+   at the same 30rem. That is right for the QUESTION, which is prose somebody
+   reads, and it is what forced the target hint onto two lines with a stub on
+   the second.
+
+   🔑 A HINT IS A REFERENCE LINE, NOT PROSE. Betty is not reading it through —
+   she is checking one fact: whose figure is this, and may I change it. Broken
+   across two lines that check costs a second glance, and the orphan reads as
+   a separate remark. So the question keeps its measure and a hint that is
+   asked to stay on one line is allowed to be wider than it.
+
+   ⚠️ NO `min-w-0` ON THE WRAPPER ANY MORE, and that is what keeps a nowrap
+   hint safe. `min-w-0` lets a flex item shrink below its content, so on a
+   narrow card the line would have slid out of the card instead of wrapping.
+   Left at `auto`, the row wraps the value column underneath instead — which
+   is what `Row`'s `flex-wrap` is already there for. */
+function TypedField({ question, period, source, value, unit, onChange, hint, hintNoWrap, reason, error, max, id }) {
   return (
     <Row>
-      <div className="min-w-0 max-w-[30rem]">
-        <label htmlFor={id} className="text-body font-medium text-ink">
+      <div>
+        <label htmlFor={id} className={["block text-body font-medium text-ink", ASK_W].join(" ")}>
           {question}
         </label>
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className={["mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2", ASK_W].join(" ")}>
           {period && (
             <p className="text-sm text-ink-muted">
               <span className="font-medium text-ink-2">{period.kind}</span>
@@ -493,7 +545,16 @@ function TypedField({ question, period, source, value, unit, onChange, hint, rea
         {(error || hint) && (
           <p
             className={[
-              "mt-2.5 flex items-start gap-2 text-sm",
+              /* 🆕 `leading-[1.65]`, not the 1.5 of `text-sm` — Dinesh,
+                 2026-09-23. The Board's hint runs to three lines inside the
+                 measure, and three lines at 1.5 is the same congestion the
+                 09-21 pass fixed one size up. Every supporting line on this
+                 page got it, not only the long one: two paragraphs set at
+                 different line-heights in one card is worse than either. */
+              "mt-2.5 flex items-start gap-2 text-sm leading-[1.65]",
+              /* An error always wraps. It is written to be read, and an error
+                 that leaves the card is an error nobody can read at all. */
+              hintNoWrap && !error ? "whitespace-nowrap" : SAY_W,
               error ? "text-danger-500" : "text-ink-2",
             ].join(" ")}
           >
@@ -532,7 +593,7 @@ function TypedField({ question, period, source, value, unit, onChange, hint, rea
             the number is UNDERSTOOD, which is here; on the sheet it is already
             settled. */}
         {reason && !error && (
-          <p className="mt-2 flex items-start gap-2 text-sm text-ink-2">
+          <p className={["mt-2 flex items-start gap-2 text-sm leading-[1.65] text-ink-2", SAY_W].join(" ")}>
             <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
               <AlertIcon size={14} />
             </span>
@@ -1012,7 +1073,8 @@ export default function AcenWorksheetPage({ year, programme }) {
             unit="%"
             onChange={(v) => writeEla("completion", "elaCompletion", v)}
             error={rateError(text.elaCompletion)}
-            hint="Filled in from your faculty's evaluation plan, not set by ACEN. Change it here if the faculty has moved it."
+            hintNoWrap
+            hint="From your faculty's evaluation plan, not set by ACEN. Change it here if it has moved."
           />
 
           <Verdict
@@ -1125,7 +1187,11 @@ export default function AcenWorksheetPage({ year, programme }) {
             <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
               <AlertIcon size={15} />
             </span>
-            <p className="text-sm text-ink-2">
+            {/* 🆕 `leading-[1.65]` — 2026-09-23. The longest paragraph on the
+                worksheet, and it was the one place still set at 1.5 after the
+                hints and notes moved. A card whose opening band sits tighter
+                than every line under it reads as a different kind of text. */}
+            <p className="text-sm leading-[1.65] text-ink-2">
               Both figures come from the survey the Director of Nursing
               Programs emails graduates six months after they leave — not the
               pre-employment survey they fill in on graduation day, which
@@ -1214,7 +1280,8 @@ export default function AcenWorksheetPage({ year, programme }) {
             unit="%"
             onChange={(v) => writeEla("placement", "elaPlacement", v)}
             error={rateError(text.elaPlacement)}
-            hint="Filled in from your faculty's evaluation plan, not set by ACEN. Change it here if the faculty has moved it."
+            hintNoWrap
+            hint="From your faculty's evaluation plan, not set by ACEN. Change it here if it has moved."
           />
 
           <Verdict
