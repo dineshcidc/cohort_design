@@ -129,3 +129,26 @@ export const ACEN_SUBMISSION_WINDOWS = {
 
 export const acenSubmissionWindow = (year) =>
   ACEN_SUBMISSION_WINDOWS[year] ?? null;
+
+/* ============================================================================
+   SECTION 1: GENERAL INFORMATION — THE THREE ANSWERS BETTY GAVE
+   ----------------------------------------------------------------------------
+   Betty sent the list of what ACEN's Section 1 asks (2026-09-25,
+   `docs/06-Dinesh-Explantion/Reports/acengenerelinfo.md`) with three answers
+   filled in:
+
+       #8   institutional accreditor   "Southern Association of Colleges and
+                                         Schools Commission on Colleges"
+       #9   state regulatory agency    "Alabama Board of Nursing"
+       #13  programmes at the
+            additional location        "Practical"
+
+   🔴 NOT PREFILLED — Dinesh, 2026-09-25: a fresh year opens empty. These
+   are shown as hints under their fields ("Betty's answer: …") and Betty
+   picks them herself. Kept here as the record of what she said; the hints in
+   `acenGeneral.js` spell them out. */
+export const ACEN_GENERAL_DEFAULTS = {
+  accreditor: "sacscoc",
+  stateAgency: "abn",
+  locationPrograms: ["practical"],
+};

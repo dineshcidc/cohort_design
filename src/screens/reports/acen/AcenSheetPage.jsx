@@ -413,7 +413,10 @@ export default function AcenSheetPage({ year }) {
           <h2 className="text-h3 text-ink">
             After you have submitted this year to ACEN
           </h2>
-          <p className="mt-1.5 max-w-[42rem] text-sm leading-[1.65] text-ink-2">
+          {/* Full width — Dinesh, 2026-09-25. Capped at 42rem it broke onto
+              three short lines inside a full-width panel, and the panel read
+              as mostly empty. Two sentences of instruction, read once. */}
+          <p className="mt-1.5 text-sm leading-[1.65] text-ink-2">
             This app does not send anything to ACEN — you type these figures
             into their own form. Once you have done that, come back and mark{" "}
             {reportYear} as sent here.

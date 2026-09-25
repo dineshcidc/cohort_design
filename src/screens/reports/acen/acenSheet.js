@@ -1,6 +1,7 @@
 import { acenProgrammeTypes } from "./acenYears";
 import { acenFigures, acenPeriods } from "./acenFigures";
 import { worksheetFor } from "./acenStore";
+import { generalSheetSection } from "./acenGeneral";
 
 /* ============================================================================
    THE SHEET — every figure ACEN asks for, in ACEN's order
@@ -47,7 +48,14 @@ const count = (value) => (value == null ? null : String(value));
 const met = (actual, target) =>
   actual == null || target == null ? null : actual >= target ? "Yes" : "No";
 
+/* 🆕 SECTION 1 FIRST — 2026-09-25. ACEN's form opens with General
+   Information, so the sheet does too: one section for the college, then one
+   per programme type. `acenGeneral.js` builds it in the same shape. */
 export function acenSheet(year, state) {
+  return [generalSheetSection(state, year), ...programmeSections(year, state)];
+}
+
+function programmeSections(year, state) {
   const periods = acenPeriods(year);
 
   return acenProgrammeTypes().map((type) => {

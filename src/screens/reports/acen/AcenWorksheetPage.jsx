@@ -9,6 +9,7 @@ import {
 import { expectedLevelReason } from "../../../config/acen";
 import { acenProgrammeTypes, acenYearRows } from "./acenYears";
 import { acenFigures, acenPeriods } from "./acenFigures";
+import AcenGeneralPage from "./AcenGeneralPage";
 import {
   useAcenState,
   worksheetFor,
@@ -813,6 +814,12 @@ function parse(text, { max = 100, integer = false } = {}) {
 const show = (value) => (value == null ? "" : String(value));
 
 export default function AcenWorksheetPage({ year, programme }) {
+  /* 🆕 Belt and braces for Section 1 — 2026-09-25. `App.jsx` routes
+     `/:year/general` to its own page first; if a stale route table ever sends
+     it here instead, "general" is still not a programme type, so hand over
+     rather than print "no worksheet at this address". */
+  if (programme === "general") return <AcenGeneralPage year={year} />;
+
   const reportYear = Number(year);
   const type = acenProgrammeTypes().find((t) => t.id === programme);
   const known = acenYearRows().some((row) => row.year === reportYear);

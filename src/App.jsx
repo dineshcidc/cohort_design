@@ -29,6 +29,7 @@ import AttritionPage from "./screens/reports/AttritionPage";
 import EnrolmentPage from "./screens/reports/EnrolmentPage";
 import ReportResultPage from "./screens/reports/ReportResultPage";
 import AcenListPage from "./screens/reports/acen/AcenListPage";
+import AcenGeneralPage from "./screens/reports/acen/AcenGeneralPage";
 import AcenWorksheetPage from "./screens/reports/acen/AcenWorksheetPage";
 import AcenSheetPage from "./screens/reports/acen/AcenSheetPage";
 import AcenArchivePage from "./screens/reports/acen/AcenArchivePage";
@@ -39,6 +40,15 @@ import DevGuidePage from "./screens/dev/DevGuidePage";
 import SurveyTimelinePage from "./screens/guides/SurveyTimelinePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
+/* ⚠️ DEMO DATA, SEEDED ONCE AT START — 2026-09-25. The ACEN 2025 archive
+   used to exist only after somebody had opened Reports → ACEN, because the
+   list page was the one caller. A link shared straight to
+   `#/reports/acen/archive/2025`, or a refresh on it, said "Nothing has been
+   sent". Seeding here, before the first render, makes every ACEN address
+   work on its own. Delete with `acenSeed.js`. */
+import { seedAcen } from "./screens/reports/acen/acenSeed";
+
+seedAcen();
 
 /* ============================================================================
    ROUTING — a table, matched by specificity
@@ -338,6 +348,14 @@ const ROUTES = [
     path: "/reports/acen/:year/preview",
     shell: "reports",
     render: (p) => <AcenSheetPage year={p.year} />,
+  },
+  /* 🆕 SECTION 1: GENERAL INFORMATION — 2026-09-25. Two segments like the
+     worksheet, but "general" is literal, so `router.js` tries this first and
+     it is never read as a programme type. */
+  {
+    path: "/reports/acen/:year/general",
+    shell: "reports",
+    render: (p) => <AcenGeneralPage year={p.year} />,
   },
   {
     path: "/reports/acen/:year/:programme",

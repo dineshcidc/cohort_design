@@ -92,7 +92,7 @@ import { expectedLevelsFor } from "../../../config/acen";
    archive is the same on every refresh. The seed is still removed by deleting
    one file and one import. */
 
-let state = { worksheets: [], submissions: [] };
+let state = { worksheets: [], submissions: [], general: [], isolated: [] };
 
 const listeners = new Set();
 
@@ -249,4 +249,64 @@ export function sendReport(year, sheet, by, sentOn) {
     ],
   });
   return record;
+}
+
+/* ============================================================================
+   🆕 SECTION 1: GENERAL INFORMATION — ONE RECORD PER YEAR, 2026-09-25
+   ----------------------------------------------------------------------------
+   The college's facts — who runs it, where it is, who accredits it, how many
+   faculty. ONE per year, never per programme type: ACEN asks it once, before
+   the ADN and PN sections.
+
+       values      what has been typed, by field id
+       confirmed   { [sectionId]: ISO date } — "I have checked this card"
+
+   🔑 CONFIRM IS NOT SAVE, the ABN rule. Every keystroke is kept; Confirm means
+   somebody has looked at the whole card. Editing a field takes its card's
+   tick away, because a checked card that has since changed has not been
+   checked.
+
+   🔑 LAST YEAR IS READ, NOT COPIED (`acenGeneral.js`). A fresh year shows the
+   year before's answers as a draft, and only an edit writes them into this
+   year's record — so a report nobody has opened never claims to hold figures.
+
+   ⚠️ `isolated` — a year whose answers must not carry into the next. The 2025
+   demo is one: a prototype's first screen is read as the product's first
+   day, so 2026 has to open the way a real first year would (Dinesh's rule
+   from ABN, 2026-09-24). */
+export const generalRecord = (s, year) =>
+  (s.general ?? []).find((r) => r.year === year) ?? null;
+
+export const isIsolated = (s, year) => (s.isolated ?? []).includes(year);
+
+function putGeneral(year, next) {
+  commit({
+    ...state,
+    general: [...(state.general ?? []).filter((r) => r.year !== year), next],
+  });
+}
+
+/* `carried` is the full set of values on screen — last year's draft plus
+   anything typed — so the first edit to a fresh year writes the draft in with
+   it. Without that, one typed field would leave every carried field empty. */
+export function setGeneralField(year, sectionId, fieldId, value, carried = {}) {
+  const existing = generalRecord(state, year);
+  const values = { ...(existing?.values ?? carried), [fieldId]: value };
+  const confirmed = { ...(existing?.confirmed ?? {}) };
+  delete confirmed[sectionId];
+  putGeneral(year, { year, values, confirmed });
+}
+
+export function confirmGeneral(year, sectionId, carried = {}, on = new Date().toISOString()) {
+  const existing = generalRecord(state, year);
+  putGeneral(year, {
+    year,
+    values: existing?.values ?? carried,
+    confirmed: { ...(existing?.confirmed ?? {}), [sectionId]: on },
+  });
+}
+
+export function isolateYear(year) {
+  if (isIsolated(state, year)) return;
+  commit({ ...state, isolated: [...(state.isolated ?? []), year] });
 }

@@ -1,5 +1,6 @@
 import { programmeRows, programmeName } from "../../setup/programmes";
 import { peekAcenState, submissionFor } from "./acenStore";
+import { generalStatus } from "./acenGeneral";
 
 /* ============================================================================
    ACEN — WHICH YEARS EXIST, AND WHICH TWO COLUMNS EACH ONE HAS
@@ -164,6 +165,7 @@ export function acenYearRows() {
       CURRENT_REPORT_YEAR,
       ...state.worksheets.map((r) => r.year),
       ...state.submissions.map((s) => s.year),
+      ...(state.general ?? []).map((r) => r.year),
     ]),
   ].sort((a, b) => b - a);
 
@@ -187,9 +189,12 @@ export function acenYearRows() {
     /* ⚠️ `yearState`, not `state` — the outer `state` is the store, and naming
        this one the same shadowed it for the whole callback. The read above it
        then hit the temporal dead zone and the list page crashed on open. */
+    /* 🆕 Section 1 — the college's own facts, once a year (2026-09-25). */
+    const general = generalStatus(state, year, Boolean(submission));
+
     const yearState = submission
       ? "sent"
-      : programmes.some((p) => p.status !== "none")
+      : general.status !== "none" || programmes.some((p) => p.status !== "none")
         ? "progress"
         : "none";
 
@@ -199,6 +204,7 @@ export function acenYearRows() {
       /* Back on the year, where it was always a fact about. */
       sentOn: submission?.sentOn ?? null,
       programmes,
+      general,
       isOpen: year === CURRENT_REPORT_YEAR,
     };
   });

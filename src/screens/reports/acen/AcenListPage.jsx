@@ -218,6 +218,66 @@ function statusLabel(programme) {
   return programme.status === "progress" ? "In progress" : "Not started";
 }
 
+/* ── 🆕 SECTION 1: GENERAL INFORMATION — 2026-09-25 ──────────────────────
+   The college's facts, asked once a year before the programme sections. The
+   same row shape as a programme type, so the card reads as the form reads:
+   Section 1, then ADN, then PN. "S1" in the code box because that is what it
+   is on ACEN's form — the one label a reader can match to their screen. */
+function GeneralRow({ year, general }) {
+  const status =
+    general.status === "sent"
+      ? "Sent"
+      : general.status === "progress"
+        ? `${general.done} of ${general.total} checked`
+        : "Not started";
+
+  return (
+    <li className="border-b border-line-soft">
+      <a
+        href={`#/reports/acen/${year}/general`}
+        aria-label={`Section 1, General information, ${status}`}
+        className={[
+          "group flex items-center gap-4 px-5 py-4",
+          "transition-colors duration-quick ease-out-soft hover:bg-surface-sunk",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+        ].join(" ")}
+      >
+        <span
+          aria-hidden="true"
+          className="inline-flex h-8 min-w-11 shrink-0 items-center justify-center rounded-[6px] bg-action-wash px-2 font-mono text-sm text-action ring-1 ring-action-edge ring-inset"
+        >
+          S1
+        </span>
+
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-ink">
+            General information
+          </span>
+          <span className="mt-0.5 block text-data text-ink-muted">
+            The college — once for both programme types
+          </span>
+        </span>
+
+        <span
+          className={[
+            "shrink-0 text-sm",
+            general.status === "none" ? "text-ink-faint" : "text-ink-2",
+          ].join(" ")}
+        >
+          {status}
+        </span>
+
+        <span
+          aria-hidden="true"
+          className="shrink-0 text-ink-faint transition-[color,transform] duration-quick ease-out-soft group-hover:translate-x-0.5 group-hover:text-action"
+        >
+          <ChevronRightIcon size={16} />
+        </span>
+      </a>
+    </li>
+  );
+}
+
 function YearCard({ row }) {
   const { submission } = acenPeriods(row.year);
 
@@ -275,6 +335,7 @@ function YearCard({ row }) {
           `title` prop bent into that shape would be the component pretending
           to fit. */}
       <ul>
+        {row.general && <GeneralRow year={row.year} general={row.general} />}
         {row.programmes.map((programme) => (
           <ProgrammeRow
             key={programme.id}
@@ -582,8 +643,9 @@ export default function AcenListPage() {
             file the app produces. Somebody who knows those three things is not
             surprised by any of the screens behind it. */}
         <p className="mt-1.5 text-sm text-ink-muted">
-          One report a year. It is filled in separately for each programme
-          type, and the finished figures are entered on ACEN’s own form.
+          One report a year: general information about the college once, then
+          each programme type. The finished answers are entered on ACEN’s own
+          form.
         </p>
       </header>
 

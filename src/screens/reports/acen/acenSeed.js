@@ -5,6 +5,9 @@ import {
   sendReport,
   submissionFor,
   updateWorksheet,
+  setGeneralField,
+  confirmGeneral,
+  isolateYear,
 } from "./acenStore";
 
 /* ============================================================================
@@ -151,6 +154,46 @@ const DEMO_WORKSHEETS = [
    The fixture now lives in `acenDemoHistory.js`, consulted by `acenFigures`
    itself. One source, every screen agrees, and one file to delete. */
 
+const DEMO_GENERAL = {
+  institution: {
+    governingName: "Example Community College System",
+    governingAddress: "135 South Union Street\nMontgomery, AL 36104",
+    institutionType: "two-year",
+    control: "public",
+    singlePurpose: "no",
+    specialFocus: "none",
+    accreditor: "sacscoc",
+    stateAgency: "abn",
+  },
+  people: {
+    ceoFirst: "Marcus",
+    ceoLast: "Holloway",
+    ceoTitle: "EdD, President",
+    ceoPhone: "(205) 555-0101",
+    ceoEmail: "president@example.edu",
+    ceoCorrect: "yes",
+    adminFirst: "Yolanda",
+    adminLast: "Prewitt",
+    adminTitle: "DNP, RN, Director of Nursing Programs",
+    adminPhone: "(205) 555-0148",
+    adminEmail: "nursing.admin@example.edu",
+    adminCorrect: "yes",
+  },
+  locations: {
+    neuAddress: "1801 Campus Drive\nMartin, AL 35045",
+    loc_bibb_name: "Bibb",
+    loc_bibb_status: "active",
+    loc_bibb_programs: ["practical"],
+    loc_bibb_since: "2012",
+    loc_bibb_address: "410 Cahaba Street\nCentreville, AL 35042",
+    loc_bibb_distance: "38",
+  },
+  faculty: {
+    facultyFullTime: "14",
+    facultyPartTime: "6",
+  },
+};
+
 let done = false;
 
 export function seedAcen() {
@@ -169,6 +212,24 @@ export function seedAcen() {
   /* Frozen at the moment the app starts, and never again — which is exactly
      what a submission is. If somebody corrects a cohort record later, this
      sheet keeps saying what was sent and the live figures move without it. */
+  /* 🆕 SECTION 1 FOR 2025 — every card answered and checked, so the frozen
+     sheet has a complete General information tab. Invented, like the rest of
+     this file: names, phones and counts a real college replaces.
+
+     ⚠️ ISOLATED, so 2026 does NOT open with these as its draft. A prototype's
+     first screen is read as the product's first day (Dinesh's rule from ABN,
+     2026-09-24); a 2026 page already full of somebody's CEO would read as the
+     app knowing things it cannot. */
+  for (const [sectionId, fields] of Object.entries(DEMO_GENERAL)) {
+    for (const [fieldId, value] of Object.entries(fields)) {
+      setGeneralField(DEMO_YEAR, sectionId, fieldId, value);
+    }
+  }
+  for (const sectionId of Object.keys(DEMO_GENERAL)) {
+    confirmGeneral(DEMO_YEAR, sectionId, {}, DEMO_SENT_ON);
+  }
+  isolateYear(DEMO_YEAR);
+
   sendReport(
     DEMO_YEAR,
     acenSheet(DEMO_YEAR, peekAcenState()),
