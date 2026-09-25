@@ -32,6 +32,9 @@ import AcenListPage from "./screens/reports/acen/AcenListPage";
 import AcenWorksheetPage from "./screens/reports/acen/AcenWorksheetPage";
 import AcenSheetPage from "./screens/reports/acen/AcenSheetPage";
 import AcenArchivePage from "./screens/reports/acen/AcenArchivePage";
+import AbnListPage from "./screens/reports/abn/AbnListPage";
+import AbnWorksheetPage from "./screens/reports/abn/AbnWorksheetPage";
+import AbnSheetPage from "./screens/reports/abn/AbnSheetPage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
@@ -346,6 +349,36 @@ const ROUTES = [
     path: "/reports/acen/archive/:year",
     shell: "reports",
     render: (p) => <AcenArchivePage year={p.year} />,
+  },
+
+  /* ── 🆕 ABN — 2026-09-24 ─────────────────────────────────────────────
+     Built one screen at a time, the way ACEN was: list, worksheet, sheet,
+     archive — the same four addresses ACEN uses, so the two reports read as
+     one product. `docs/06-Dinesh-Explantion/Reports/abn.md` is the plain
+     walkthrough. */
+  { path: "/reports/abn", shell: "reports", render: () => <AbnListPage /> },
+  {
+    /* 🆕 THE ARCHIVE — the sheet page in its frozen state, reading the
+       stored submission. Three literal segments, so it is tried before
+       `/:year/:module` and "archive" is never read as a year. */
+    path: "/reports/abn/archive/:year",
+    bare: true,
+    render: (p) => <AbnSheetPage year={p.year} archive />,
+  },
+  {
+    /* More literal segments than `/:year/:module`, so `router.js` tries it
+       first — "preview" is never read as a module id. Bare for the same
+       reason as the worksheet: it sits beside ABN's portal. */
+    path: "/reports/abn/:year/preview",
+    bare: true,
+    render: (p) => <AbnSheetPage year={p.year} />,
+  },
+  {
+    path: "/reports/abn/:year/:module",
+    /* 🆕 `bare` — Dinesh, 2026-09-24: the worksheet opens as a page of its
+       own, without the rail and header. It draws its own way back. */
+    bare: true,
+    render: (p) => <AbnWorksheetPage year={p.year} moduleId={p.module} />,
   },
 
   {

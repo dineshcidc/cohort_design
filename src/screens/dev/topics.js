@@ -20,6 +20,7 @@ import SetupCatalogueGuide from "./SetupCatalogueGuide";
 import SetupSitesGuide from "./SetupSitesGuide";
 import SetupUsersGuide from "./SetupUsersGuide";
 import ReportsAcenGuide from "./ReportsAcenGuide";
+import ReportsAbnGuide from "./ReportsAbnGuide";
 
 /* ============================================================================
    DEVELOPER GUIDE — the topics
@@ -193,9 +194,9 @@ export const TOPICS = [
      cards full of numbers whose provenance is explained somewhere they have
      not been yet.
 
-     Analytics and ABN are deliberately absent rather than listed as greyed-out
-     names. A rail that advertises what does not exist is a rail people learn
-     to distrust. */
+     Analytics is deliberately absent rather than listed as a greyed-out name.
+     A rail that advertises what does not exist is a rail people learn to
+     distrust. ABN joined on 2026-09-24, once it was designed. */
   {
     id: "reports",
     label: "Reports",
@@ -208,6 +209,18 @@ export const TOPICS = [
         app: "#/reports/acen",
         line: "Fourteen figures a year, from four places. Only three of them are ours.",
         guide: ReportsAcenGuide,
+      },
+      /* 🆕 2026-09-24. Designed and reviewed the same day, so the rule at the
+         top of this file lets it in. Same map vocabulary as ACEN, for the
+         same reason: the thing to get right is where each answer comes from
+         and what carries forward, not what the form looks like. */
+      {
+        id: "reports-abn",
+        label: "ABN",
+        icon: EditIcon,
+        app: "#/reports/abn",
+        line: "Seventeen modules a year, typed into the Board's own site. Three are counted here; the rest carry forward.",
+        guide: ReportsAbnGuide,
       },
     ],
   },

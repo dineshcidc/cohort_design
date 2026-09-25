@@ -46,17 +46,18 @@ import { TOPICS, topicById } from "./topics";
 
    ── WHAT IS BUILT SO FAR ────────────────────────────────────────────────
    All four original menus are drawn, and so are all four of Setup, finished
-   2026-09-16. 🆕 Reports opened on 2026-09-23 with ACEN under it — nine maps.
+   2026-09-16. 🆕 Reports opened on 2026-09-23 with ACEN under it, and ABN
+   joined on 2026-09-24 — ten maps.
 
-   ⚠️ ACEN IS DRAWN IN A SECOND VOCABULARY. Eight of the nine are wireframes
+   ⚠️ ACEN AND ABN ARE DRAWN IN A SECOND VOCABULARY. Eight of the ten are wireframes
    with numbered parts (`pieces.jsx`); ACEN is maps and a spoken script
-   (`mapPieces.jsx`). This shell does not care and must not start caring: it
+   (`mapPieces.jsx`), and so is ABN. This shell does not care and must not start caring: it
    renders whatever `guide` a topic hands it, inside the same title row and the
    same canvas. That is what lets a menu be explained in whatever way it
    actually needs without a second shell.
 
-   Nothing renders the EMPTY CANVAS today — it stays in the build because ABN
-   and Analytics are still to come, and a half-filled map gets reviewed as
+   Nothing renders the EMPTY CANVAS today — it stays in the build because
+   Analytics is still to come, and a half-filled map gets reviewed as
    though it were finished while an obviously empty one does not. `topics.js`
    decides which is which by whether a topic has a `guide`.
    ========================================================================= */

@@ -12,16 +12,16 @@
 | | |
 |---|---|
 | **Stage 0 — Design system** | ✅ **Complete** — [spec](docs/02-planning/02-design-system/DESIGN-SYSTEM.md) · [`src/index.css`](src/index.css) |
-| **Phase 1 scope** | **48 screens** — 9 deferred to Phase 2 (below), and **11 more removed during the work**: Analytics 8 → 5, ACEN 5 → 3, and the six Settings screens cut outright on 2026-09-15 |
-| **Screens designed** | **37 / 48** — 🔐 Authentication · 🧱 App Shell · 1️⃣ Dashboard · 2️⃣ Progression Tracker · 3️⃣ Cohorts · 4️⃣ Students · 📈 Analytics · 🎓 **ACEN** · 7️⃣ Setup *(8 of 8)* · 👤 Users & Access · #57 My Profile |
-| **Currently on** | 🏛️ **Reports — ABN, the last module.** Nothing else in Phase 1 is undesigned except the two scope questions below.<br><br>✅ **ACEN COMPLETE 2026-09-21** — four screens, built one step at a time over six reviews. The five screens this roadmap scoped became **three**: the field-trace drawer folded into the worksheet, and the two archive screens became one frozen state of the sheet. [`acen.md`](docs/05-pages-explanation/Reports/acen.md) carries the purpose doc, [`06-Dinesh-Explantion/Reports/acen.md`](docs/06-Dinesh-Explantion/Reports/acen.md) the plain-language walkthrough for the dev team.<br><br>🔴 **ONE THING BLOCKS ABN: the NCLEX program code `US78…`.** It is not in `institution.js` and the value has to come from Betty. Everything else about ABN is understood.<br><br>📤 **Fourteen ACEN questions are with Betty** and **none of them block anything** — every answer lands as a value, a constant or a line of copy. The one exception is question 12 (ADN Traditional and Mobility reported separately or together); *separately* would change how many sections the worksheet and sheet carry, and even that moves through one function. |
-| **Next up** | 🏛️ **ABN**, once the programme code arrives. Then the two open scope questions: **Data Import & First-Run (6)** and **Global Search (1)** — neither has been discussed, and whether they are Phase 1 at all is undecided. 🆕 Outside the product, `#/dev` carries a **developer guide** — eight drawn maps, reached from the profile dropdown. ⚠️ **ACEN has no map yet.** |
+| **Phase 1 scope** | **47 screens** — 9 deferred to Phase 2 (below), and **12 more removed during the work**: Analytics 8 → 5, ACEN 5 → 3, ABN 4 → 3, and the six Settings screens cut outright on 2026-09-15 |
+| **Screens designed** | **40 / 47** — 🔐 Authentication · 🧱 App Shell · 1️⃣ Dashboard · 2️⃣ Progression Tracker · 3️⃣ Cohorts · 4️⃣ Students · 📈 Analytics · 🎓 **ACEN** · 🏛️ **ABN** · 7️⃣ Setup *(8 of 8)* · 👤 Users & Access · #57 My Profile |
+| **Currently on** | ✅ **Every Phase 1 module is designed** — except the two whose scope is still undecided (below). The last one, 🏛️ **ABN**, was built on 2026-09-24 — three screens, seven steps, each reviewed by Dinesh before the next.<br><br>🏛️ **ABN COMPLETE 2026-09-24.** The four screens this roadmap scoped became **three**: #40's navigator became the worksheet's left column, and #42's submission record is the sheet's frozen state (`#/reports/abn/archive/:year`). #41's "Pages ×17" is **one data-driven form**: seventeen definitions in `abnModules.js`, four kinds of module. [`06-Dinesh-Explantion/Reports/abn.md`](docs/06-Dinesh-Explantion/Reports/abn.md) is the plain-language walkthrough; `#/dev/reports-abn` is the developer map.<br><br>✅ **The NCLEX code no longer blocks anything** — Betty types it herself in a login dialog on the list page.<br><br>📤 **ABN questions to Betty: three questions and seven Yes / No checks**, one message ([`ABN-QUESTIONS-FOR-BETTY.md`](docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md)). None blocks anything. |
+| **Next up** | The two open scope questions: **Data Import & First-Run (6)** and **Global Search (1)** — neither has been discussed, and whether they are Phase 1 at all is undecided. Then the overdue **numbers pass** and the **QA sheet** update for ACEN and ABN. `#/dev` carries **ten** drawn maps, ACEN and ABN included. |
 | ~~*Previously*~~ | ~~🔥 **#8 Progression Tracker — discussion first, then design.**~~ ✅ **Nothing blocks it.** The course list arrived 2026-09-08 (14 columns, not 40+) and the last six client questions were answered 2026-09-09 — including the two that shape the grid: **Q19 = B**, so a cell holds a letter grade with no dosage marker beside it, and **Q20 = A**, so a row carries a non-progression flag. The four grid questions (one cohort vs many · all semesters vs one · inline vs bulk edit · what prints) were settled on 2026-09-09 against the page list's own locked constraints. |
 | ~~*Previously*~~ | 🗣️ ~~**#9 Cohorts List — discussion first, then design.**~~ Dinesh's call at the close of Day 4: **#8 is skipped**, not delayed by choice — client **Q1–Q4** define what a single grade cell holds, and that cell is the atom the whole 40+ column grid is built from. Answers were expected 2026-09-04 and did not arrive. Cohorts is safe to design: every structural fact #9–14 needs is settled, and the one open content item (**Q13**, NCLEX figures) gets a gated placeholder exactly as the Dashboard already does. |
 
 ```
 Design system  ████████████████████  done
-Screens        ███████████████░░░░  37/48
+Screens        █████████████████░░  40/47
 ```
 
 | Section | Screens | Done |
@@ -35,14 +35,14 @@ Screens        ███████████████░░░░  37/48
 | ~~5️⃣ Graduates & Outcomes~~ | ⏸️ 6 | — |
 | 6️⃣ Reports — Analytics | 5 *(was 8)* | **5** ✅ |
 | 🎓 Reports — ACEN | 3 *(was 5)* | **3** ✅ |
-| 🏛️ Reports — ABN | 4 | 0 ⬜ |
+| 🏛️ Reports — ABN | 3 *(was 4)* | **3** ✅ |
 | 7️⃣ Setup | 8 | **8** ✅ |
 | 👤 Users & Access | 4 | **4** ✅ |
 | 👤 My Profile | 1 | **1** ✅ |
 | ~~⚙️ Settings~~ | 🗑️ 6 | **cut 2026-09-15** |
 | 9️⃣ Data Import & First-Run | 6 | 0 ❓ |
 | 🔍 Global Search | 1 | 0 ❓ |
-| **Total — Phase 1** | **48** | **37** |
+| **Total — Phase 1** | **47** | **40** |
 
 > 🔴 **This counter read 22/59 until 2026-09-21 — fifteen screens and ten days
 > behind.** A dev team reading it as the scope list would have been wrong
@@ -318,10 +318,10 @@ Everything else in this order is sound. Auth first is a good warm-up: low risk, 
 
 | # | Screen | Type | Status | Note |
 |---|---|---|---|---|
-| 39 | **ABN Reports List** | Page | ⬜ | |
-| 40 | **ABN Module Navigator** | Page | ⬜ | The 17 modules in portal order. The spine of this flow. |
-| 41 | **ABN Module Screens** | Pages ×17 | ⬜ | 🔑 **Design ONE pattern, instantiate 17 times.** The *Carry-Forward Annual Form*: pre-fill last year → confirm or amend → report completeness. 8 of these are 🔵 conditional on the client's scope answer. |
-| 42 | **ABN Preview & Submission Record** | Page | ⬜ | |
+| 39 | **ABN Reports List** | Page | ✅ | **Built 2026-09-24.** `#/reports/abn`. ACEN's list, twin on purpose — one year card, **one row of progress** (ABN takes ADN and PN in one report). "Add your ABN login" beside the title: **the NCLEX code only** — the password is the code plus the fiscal year, worked out, never stored. |
+| 40 | ~~**ABN Module Navigator**~~ | ~~Page~~ | ✅ | 🗑️ **Not a screen.** The worksheet's left column — seventeen modules, their state, the current one marked. A page of its own meant sixteen round trips. |
+| 41 | **ABN Worksheet** *(was "Module Screens ×17")* | Page | ✅ | **Built 2026-09-24.** `#/reports/abn/:year/:module`, **full page, no rail**. 🔑 **One data-driven form**, four kinds: counted (3, 9, 13, 14) · setup (10) · facts · written. "Confirm and continue" mirrors ABN's SAVE & CONTINUE; confirm is not save. Carry-forward reads last year's answers as a draft; `carry: false` fields never come forward. |
+| 42 | **ABN Sheet + What was sent** | Page | ✅ | **Built 2026-09-24.** `#/reports/abn/:year/preview` — one module at a time, portal order, Copy per line, sites and courses as entries. Module 17 = readiness tiles + three steps + **Mark as sent**. `#/reports/abn/archive/:year` is the same page frozen: stored sheet, no copy, no edit. |
 
 ---
 
