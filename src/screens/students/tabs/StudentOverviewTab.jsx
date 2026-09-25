@@ -494,6 +494,28 @@ export default function StudentOverviewTab({ student }) {
           {student.track && <Row label="Track" value={student.track} />}
           <Row label="Site" value={student.site ?? "—"} />
           {cohort?.sitting && <Row label="Sitting" value={cohort.sitting} />}
+          {/* 🆕 ACEN question 17, 2026-09-25. Always shown, filled or not: an
+              absent row on a graduate's profile hides the one gap the
+              six-month survey cannot work around, and the hint says what the
+              address is for so an empty row reads as "still to ask" rather
+              than as a broken record. */}
+          <Row
+            label="Personal email"
+            value={
+              student.personalEmail ? (
+                <span className="break-all">{student.personalEmail}</span>
+              ) : (
+                <span className="text-ink-muted">Not on record</span>
+              )
+            }
+            hint={
+              student.personalEmail
+                ? "for the six-month employment survey"
+                : graduated
+                  ? "needed for the six-month employment survey"
+                  : "add it before they graduate"
+            }
+          />
         </Card>
 
         <Card icon={CohortsIcon} title="Cohort placement">

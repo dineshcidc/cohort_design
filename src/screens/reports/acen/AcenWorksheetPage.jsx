@@ -883,6 +883,11 @@ export default function AcenWorksheetPage({ year, programme }) {
      simply offers the slot. */
   const reasonFor = (outcome) => expectedLevelReason(programme, outcome);
 
+  /* "Summer 2025, Fall 2025 and Spring 2026" — Betty's own phrasing of the
+     window, question 19. */
+  const terms = periods.completion.terms;
+  const termList = `${terms.slice(0, -1).join(", ")} and ${terms.at(-1)}`;
+
   const rateError = (value) =>
     parse(value) === undefined
       ? "Enter a number between 0 and 100. Leave the % sign out."
@@ -919,7 +924,12 @@ export default function AcenWorksheetPage({ year, programme }) {
      numbers, and question 8 to Betty states them in that order: how many
      graduated, how many of them replied, how many of those are working in
      nursing. A rate over all graduates would count everybody who never
-     answered the phone as unemployed. */
+     answered the phone as unemployed.
+
+     ✅ AND THE TARGET IS MEASURED THE SAME WAY — Betty, question 16,
+     2026-09-25: the faculty's 85% is "85% of the graduates who replied". So
+     the verdict below compares like with like, and no screen change came of
+     it. */
   const placementRate =
     employed != null && replies != null && replies > 0
       ? Number(((employed / replies) * 100).toFixed(2))
@@ -1237,6 +1247,22 @@ export default function AcenWorksheetPage({ year, programme }) {
                the band above it. */
             question="How many replied to the six-month survey?"
             source="graduates"
+            /* ── 🆕 WHO IS IN IT, AND WHO CANNOT BE YET — questions 15 + 19,
+               2026-09-25. Betty names the window by semester, so the hint
+               does too. And the two answers together leave a gap nobody
+               asked about: Spring graduates leave in May, the six-month email
+               goes in November, and ACEN's form closed in October.
+
+               🔑 SAID, NOT FIXED. The rate is replied-based (question 16), so
+               a graduate not surveyed yet does not drag it down — Betty types
+               the replies she has. What goes wrong is somebody waiting for
+               replies that cannot arrive in time; the line stops that, with
+               the date worked out from the deadline rather than guessed. */
+            hint={
+              periods.submission
+                ? `Graduates of ${termList}. Anyone who graduated after ${periods.submission.surveyCutoff} is not six months out by ${periods.submission.dueShort} — count the replies you have when you file.`
+                : `Graduates of ${termList}.`
+            }
             value={text.surveyReplies}
             onChange={(v) => write("surveyReplies", v, { max: 9999, integer: true })}
             error={repliesError}

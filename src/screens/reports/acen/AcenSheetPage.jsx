@@ -10,6 +10,7 @@ import {
 } from "../../../components/icons";
 import { acenYearRows } from "./acenYears";
 import { acenSheet, sheetGaps } from "./acenSheet";
+import { acenPeriods } from "./acenFigures";
 import { useAcenState, submissionFor, sendReport } from "./acenStore";
 import { getProfile } from "../../../config/profile";
 
@@ -184,6 +185,7 @@ function SheetTable({ section, copiedKey, onCopy }) {
 export default function AcenSheetPage({ year }) {
   const reportYear = Number(year);
   const known = acenYearRows().some((row) => row.year === reportYear);
+  const { submission } = acenPeriods(reportYear);
 
   const state = useAcenState();
   const [copiedKey, setCopiedKey] = useState(null);
@@ -392,7 +394,7 @@ export default function AcenSheetPage({ year }) {
           then come back and press this. On a year that has already gone, that
           instruction is describing something the reader finished weeks ago,
           and the band at the top of this page has already told them so. One
-          screen was carrying a "sent on 14 November" band and a "once you have
+          screen was carrying a "sent on 20 October" band and a "once you have
           submitted, press this" panel at the same time.
 
           ⚠️ SO THERE IS NO RESEND FROM THIS SCREEN ANY MORE. The button used
@@ -416,6 +418,19 @@ export default function AcenSheetPage({ year }) {
             into their own form. Once you have done that, come back and mark{" "}
             {reportYear} as sent here.
           </p>
+
+          {/* 🆕 THE "WHEN" — question 15, 2026-09-25. This panel answers WHERE
+              and WHEN, and until today it could only answer where. Its own
+              line, so the date is the thing the eye lands on. */}
+          {submission && (
+            <p className="mt-2 text-sm text-ink-2">
+              ACEN’s form closes at{" "}
+              <span className="font-medium text-ink">
+                {submission.dueTime} on {submission.due}
+              </span>
+              .
+            </p>
+          )}
 
           <div className="mt-4">
             <Button variant="primary" onClick={() => setConfirming(true)}>

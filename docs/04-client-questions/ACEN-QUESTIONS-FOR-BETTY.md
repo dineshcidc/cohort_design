@@ -148,7 +148,7 @@ asks for that year?
 *Why we ask:* the screen prints the date beside the enrolment number, and we
 do not want to print a day you have never used.
 
-Answer:
+Answer: This year, the report will launch October 12, 2026. We have two weeks to complete the report. The report must be completed and submitted by 11:59 EST on October 23, 2026.
 
 
 **16.** Your job placement target is **85%**. Is that 85% of **everyone who
@@ -158,7 +158,7 @@ graduated**, or 85% of **the graduates who replied to your survey**?
 85% means all graduates, the two are different numbers and the app would tell
 you that you missed a target you actually met.
 
-Answer:
+Answer: 85% of the graduates who replied
 
 
 **17.** Should Easy Cohort store each student's **personal email address**,
@@ -168,7 +168,7 @@ the one they give on the pre-employment survey?
 If the app holds those addresses, it can give you the list when the time
 comes. If you would rather keep them in your own file, we will leave them out.
 
-Answer:
+Answer:Yes, let’s store the student’s personal email addresse
 
 
 **18.** Section 1: General Information — you said you would type it out and
@@ -190,8 +190,20 @@ the time you file?
 counts everyone and you only surveyed some of them, the rate it works out will
 be lower than the one you actually report.
 
-Answer:
+Answer: The reporting timeframe will cover July 1, 2025 – June 30, 2026. Therefore, I will report data for the Summer 2025, Fall 2025, and Spring 2026 semesters.
 
 ---
 
 Thank you again — these five are the last of it.
+
+---
+
+## ✅ 2026-09-25 — what the four answers changed *(internal, not for Betty)*
+
+| Q | Answer | Change |
+|---|---|---|
+| **15** | Form open **Oct 12**, due **Oct 23, 2026, 11:59 pm ET** | 🔴 Our "November" was wrong. `config/acen.js` → `ACEN_SUBMISSION_WINDOWS` (one entry a year). Deadline shown on the list card + sheet panel. Demo 2025 sent date **Nov 14 → Oct 20**. No census **day** given, so enrolment still says "October 2026" |
+| **16** | 85% **of the graduates who replied** | ✅ Already built that way. Comment only |
+| **17** | **Yes**, store personal email | ✅ Built. `personalEmail` on the student, **asked at Add student** (optional, shape-checked), corrected in Edit if it changes. Profile Overview **Student** card row. 🔴 **Survey list is on the graduated cohort's Overview** (`cohorts/survey.js`): due date = graduation + 6 months, count with / without email, **Copy emails** (`; `-separated, nothing sent from the app), list with an **Add** link per missing one. **Not in ACEN** — first build put it in card 4; moved because the email goes out in February and ACEN is October. Demo: every cohort student, ~1 in 12 blank |
+| **18** | *(General Information — separate document)* | Next |
+| **19** | Report covers **Summer 2025 · Fall 2025 · Spring 2026** | Card 4 hint names the three semesters. 🟡 Gap not asked again (Spring grads are not six months out by Oct 23): the hint gives the cutoff date (**April 23**) and tells her to count the replies she has |

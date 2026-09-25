@@ -101,3 +101,31 @@ export const EXPECTED_LEVEL_REASONS = {
 
 export const expectedLevelReason = (programme, outcome) =>
   EXPECTED_LEVEL_REASONS[programme]?.[outcome] ?? null;
+
+/* ============================================================================
+   WHEN ACEN'S FORM IS OPEN — ONE ENTRY A YEAR, FROM ACEN'S EMAIL
+   ----------------------------------------------------------------------------
+   🟢 Betty, 2026-09-25, question 15: "This year, the report will launch
+   October 12, 2026. We have two weeks to complete the report. The report must
+   be completed and submitted by 11:59 EST on October 23, 2026."
+
+   🔴 IT REPLACES AN ASSUMPTION THAT WAS WRONG. The module was built believing
+   the report went in NOVEMBER — Betty had said of the last one "pona
+   November-la anuppinom". ACEN's deadline is in October, so the demo's sent
+   date moved with this answer (`acenSeed.js`).
+
+   🔑 KEYED BY YEAR, NEVER WORKED OUT. ACEN sets the window in the email that
+   opens the report, and the days move from year to year. A rule such as "the
+   second Monday of October" would be the app asserting a deadline ACEN has not
+   announced — the same reason `acenYears.js` refuses to invent a report year
+   from the calendar. A year with no entry simply shows no deadline.
+
+   ⚠️ `dueTime` is the words Betty used, kept as words. The form closes on
+   ACEN's clock, not the browser's, and turning it into a timestamp would let a
+   laptop in another time zone print a different day. */
+export const ACEN_SUBMISSION_WINDOWS = {
+  2026: { opens: "2026-10-12", due: "2026-10-23", dueTime: "11:59 pm ET" },
+};
+
+export const acenSubmissionWindow = (year) =>
+  ACEN_SUBMISSION_WINDOWS[year] ?? null;

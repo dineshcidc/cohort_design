@@ -1,7 +1,11 @@
+import { useState } from "react";
 import Alert from "../../../components/ui/Alert";
+import Button from "../../../components/ui/Button";
+import { CheckIcon, MailIcon } from "../../../components/icons";
 import { STATUS_TOKENS } from "../../dashboard/demoData";
 import { formatDate } from "../terms";
 import { licensureFor } from "../licensure";
+import { surveyFor } from "../survey";
 
 /* ============================================================================
    OVERVIEW TAB — what the header's four figures are made of
@@ -126,6 +130,133 @@ function Figure({ label, value, note }) {
   );
 }
 
+/* ── 🆕 THE SIX-MONTH EMPLOYMENT SURVEY — ACEN question 17, 2026-09-25 ──
+   Under NCLEX, because it is the next thing that happens to a graduated
+   class: graduation → licensure → six months on, "are you working in
+   nursing?". The Director comes HERE in February for the addresses, and Betty
+   types the replies into ACEN card 4 in October. See `survey.js` for why it is
+   on this page and not in ACEN.
+
+   ⚠️ ONE BUTTON COPIES, AND NOTHING IS SENT FROM HERE. The Director sends from
+   her own mailbox; an app that emailed graduates would be a mail system with a
+   college's name on it. Semicolons, because that is what Outlook's To and Bcc
+   boxes take.
+
+   ⚠️ A MISSING ADDRESS IS NAMED, NOT SKIPPED. A graduate left off the copied
+   list is a graduate who is never asked, and nothing downstream would show it.
+   So the line counts them and the list puts an Add link on each. */
+function SurveyCard({ survey, cohortId }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const total = survey.list.length;
+  const have = survey.withEmail.length;
+  const missing = total - have;
+
+  function copy() {
+    /* Wrapped: the clipboard API rejects on an insecure origin and in a window
+       that has lost focus. The addresses are readable in the list, so a
+       failure here stays silent rather than putting up a banner. */
+    try {
+      navigator.clipboard?.writeText(survey.withEmail.map((s) => s.email).join("; "));
+    } catch {
+      /* ignored */
+    }
+    setCopied(true);
+  }
+
+  return (
+    <Card title="Six-month employment survey">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+        <div className="min-w-0">
+          <p className="text-sm text-ink-2">
+            <span className="font-medium text-ink">Due {survey.due}</span>
+          </p>
+          <p className="mt-1 text-sm text-ink-muted">
+            {have} of {total} graduates have a personal email on record
+            {missing > 0 ? `. ${missing} ${missing === 1 ? "does" : "do"} not.` : "."}
+          </p>
+          {/* The whole flow — intake to ACEN — lives on its own page under
+              Guides. One quiet link, not the timeline again. */}
+          <a
+            href={`#/guides/survey-timeline?cohort=${cohortId}`}
+            className="mt-1.5 inline-block rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            How the survey works, step by step
+          </a>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            variant="outline"
+            icon={null}
+            onClick={() => setOpen((was) => !was)}
+            aria-expanded={open}
+            aria-controls="survey-list"
+          >
+            {open ? "Hide list" : "See list"}
+          </Button>
+          <Button
+            variant="create"
+            icon={copied ? CheckIcon : MailIcon}
+            disabled={have === 0}
+            onClick={copy}
+          >
+            {copied ? "Copied" : "Copy emails"}
+          </Button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="survey-list" className="overflow-x-auto border-t border-line-soft">
+          <table className="w-full min-w-[30rem] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line bg-surface-sunk">
+                <th scope="col" className="px-5 py-2 text-micro font-medium uppercase text-ink-muted">
+                  Graduate
+                </th>
+                <th scope="col" className="px-5 py-2 text-micro font-medium uppercase text-ink-muted">
+                  Personal email
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line-soft">
+              {survey.list.map((s) => (
+                <tr key={s.id}>
+                  <td className="px-5 py-2.5 align-top">
+                    <a
+                      href={`#/students/${s.id}`}
+                      className="text-sm font-medium text-ink underline-offset-2 hover:text-action hover:underline"
+                    >
+                      {s.name}
+                    </a>
+                    <span className="ml-2 font-mono text-data text-ink-muted">{s.id}</span>
+                  </td>
+                  <td className="px-5 py-2.5 align-top">
+                    {s.email ? (
+                      <span className="break-all text-sm text-ink-2">{s.email}</span>
+                    ) : (
+                      <span className="text-sm text-ink-muted">
+                        Not on record ·{" "}
+                        <a
+                          href={`#/students/${s.id}/edit`}
+                          className="font-medium text-action underline-offset-2 hover:underline"
+                        >
+                          Add
+                        </a>
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 export default function OverviewTab({
   cohort,
   detail,
@@ -141,6 +272,7 @@ export default function OverviewTab({
      and a joiner who graduates sits NCLEX like anyone else — using it here
      would shrink the denominator of a figure that goes to ACEN. */
   const licensure = licensureFor(cohort.id, cohort.graduates + detail.reinstated);
+  const survey = surveyFor(cohort);
 
   return (
     <>
@@ -489,6 +621,10 @@ export default function OverviewTab({
             </div>
           )}
         </Card>
+      )}
+
+      {survey && survey.list.length > 0 && (
+        <SurveyCard survey={survey} cohortId={cohort.id} />
       )}
       </div>
 

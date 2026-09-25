@@ -36,6 +36,7 @@ import AbnListPage from "./screens/reports/abn/AbnListPage";
 import AbnWorksheetPage from "./screens/reports/abn/AbnWorksheetPage";
 import AbnSheetPage from "./screens/reports/abn/AbnSheetPage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
+import SurveyTimelinePage from "./screens/guides/SurveyTimelinePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
 
@@ -379,6 +380,15 @@ const ROUTES = [
        own, without the rail and header. It draws its own way back. */
     bare: true,
     render: (p) => <AbnWorksheetPage year={p.year} moduleId={p.module} />,
+  },
+
+  /* ── 🆕 GUIDES → SURVEY TIMELINE — 2026-09-25 ───────────────────────────
+     A cohort's run from intake to the ACEN report, for Betty and the dev
+     team. `?cohort=` picks the worked example, so a link can open on one. */
+  {
+    path: "/guides/survey-timeline",
+    shell: "guides",
+    render: (p, ctx) => <SurveyTimelinePage cohortId={ctx.query.get("cohort")} />,
   },
 
   {

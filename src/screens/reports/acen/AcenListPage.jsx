@@ -12,6 +12,7 @@ import {
   SearchIcon,
 } from "../../../components/icons";
 import { acenYearRows } from "./acenYears";
+import { acenPeriods } from "./acenFigures";
 /* Demo data, and it announces itself: `acenSeed.js` states what it is and how
    it is removed. Called here because screen 1 is the way into the module, so
    the archive exists before anything can link to it. */
@@ -112,7 +113,7 @@ function YearChip({ row }) {
   );
 }
 
-/* Month first — "November 14, 2025". The correction #7 made on 2026-09-04 and
+/* Month first — "October 20, 2025". The correction #7 made on 2026-09-04 and
    the reason it gives is this screen's reason exactly: the college is in
    Alabama and files with ACEN, so a day-first date is the wrong convention on
    the page that records what was filed. */
@@ -218,6 +219,8 @@ function statusLabel(programme) {
 }
 
 function YearCard({ row }) {
+  const { submission } = acenPeriods(row.year);
+
   return (
     <article
       aria-label={`${row.year} annual report`}
@@ -247,6 +250,19 @@ function YearCard({ row }) {
           <span className="mt-0.5 block font-mono text-h1 tabular-nums text-ink">
             {row.year}
           </span>
+          {/* ── 🆕 WHEN ACEN'S FORM CLOSES — question 15, 2026-09-25 ────────
+              "We have two weeks to complete the report." The one date the open
+              year's card could not say, and the one Betty is working against.
+
+              🔑 Only on an unsent year with a window in `config/acen.js`. A
+              sent year already carries its own date on the chip, and a
+              deadline beside "Sent" is a deadline that no longer applies. */}
+          {row.state !== "sent" && submission && (
+            <span className="mt-1 block text-data text-ink-muted">
+              ACEN’s form is open {submission.opens} – {submission.due} · due
+              by {submission.dueTime}
+            </span>
+          )}
         </div>
 
         <span className="ml-auto shrink-0">
@@ -415,7 +431,7 @@ function OlderYears({ rows }) {
 
   /* ── WHAT THE SEARCH READS ──────────────────────────────────────────
      The year, both programme types, and the date each half was sent — so
-     "2025", "practical" and "november" all find the same card. Matching only
+     "2025", "practical" and "october" all find the same card. Matching only
      the year would make the box a slower copy of the select beside it.
 
      Whole cards, never half of one. A year with its PN row hidden because the

@@ -47,10 +47,49 @@ import {
    ⚠️ `graduated` is derived from the COHORT, not stored on the student. A
    student in a graduated cohort has graduated; there is no separate flag to
    fall out of sync. */
+/* ── 🆕 PERSONAL EMAIL — Betty, ACEN question 17, 2026-09-25 ─────────────
+   "Yes, let's store the student's personal email address." Six months after
+   graduation the Director of Nursing Programs emails every graduate there to
+   verify employment — the list is on the graduated cohort's page
+   (`cohorts/survey.js`).
+
+   🔑 PERSONAL, NOT COLLEGE. A college address stops working when the student
+   leaves, which is exactly when this one is needed. So it is one field with
+   one purpose, named for it.
+
+   🔴 ASKED AT ADMISSION, NOT AT GRADUATION — Dinesh, 2026-09-25. The first
+   version filled it only for graduates, on the idea that the pre-employment
+   survey is where it comes from. That makes Betty type a whole class's
+   addresses off paper on graduation week. Taken when the student is added,
+   graduation only means correcting the one or two that changed.
+
+   ⚠️ DEMO: every student in a cohort has one, and about one in twelve is left
+   blank on purpose so the "not on record" state is something a reviewer can
+   see. Built from the name so it reads as a real address and never changes
+   between reloads. */
+const EMAIL_DOMAINS = ["gmail.com", "yahoo.com", "outlook.com", "icloud.com"];
+
+function demoPersonalEmail(student) {
+  const n = Number(student.id);
+  /* Mixed before testing — the demo's ids are issued in strides, so a plain
+     `n % 7` skipped nobody in 79 graduates. */
+  if (Number.isNaN(n) || Math.imul(n, 2654435761) >>> 0 < 0xffffffff / 12)
+    return null;
+  const local = student.name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[^a-z\s]/g, "")
+    .trim()
+    .split(/\s+/)
+    .join(".");
+  return `${local}${n % 3 === 0 ? n % 100 : ""}@${EMAIL_DOMAINS[n % EMAIL_DOMAINS.length]}`;
+}
+
 function studentsFromRosters() {
   return allRosterStudents().map((s) => ({
     id: s.id,
     name: s.name,
+    personalEmail: demoPersonalEmail(s),
     membership: s.membership,
     entrySemester: s.entrySemester,
     originalCohort: s.originalCohort,
@@ -68,6 +107,8 @@ function unassignedStudents() {
   return UNASSIGNED_STUDENTS.map((s) => ({
     id: s.id,
     name: s.name,
+    /* Admitted, so asked for it — the same as anyone in a cohort. */
+    personalEmail: demoPersonalEmail(s),
     membership: "original",
     entrySemester: null,
     note: `Admitted ${s.enteredTerm}`,
@@ -88,6 +129,7 @@ function exitedElsewhere() {
   return EXITED_STUDENTS.filter((e) => !known.has(e.id)).map((e) => ({
     id: e.id,
     name: e.name,
+    personalEmail: null,
     membership: "original",
     entrySemester: null,
     note: `Left ${e.originalCohort} · Semester ${e.exitedFrom}`,

@@ -34,12 +34,16 @@ import {
    leaking into a screen. Seeding through the real `sendReport` instead means
    the archive has one kind of record to draw and no special case.
 
-   🟢 November is the client's own timing — `acen.md` §6 has Betty saying of
-   the previous report, "pona November-la anuppinom".
+   🔴 OCTOBER, NOT NOVEMBER — 2026-09-25. This date was November 14 because
+   Betty had said of the previous report "pona November-la anuppinom". Her
+   answer to question 15 puts ACEN's deadline in October (open the 12th, due
+   the 23rd, for 2026), so a demo filed in November would be a demo filed
+   after the form had closed. October 20 sits inside a window of the same
+   shape, a few days before the deadline.
    ========================================================================= */
 
 const DEMO_YEAR = 2025;
-const DEMO_SENT_ON = "2025-11-14T15:20:00.000Z";
+const DEMO_SENT_ON = "2025-10-20T15:20:00.000Z";
 const DEMO_BY = "Betty Coleman";
 
 /* ── 🆕 WHAT BETTY TYPED IN 2025 — Dinesh, 2026-09-21 ────────────────────

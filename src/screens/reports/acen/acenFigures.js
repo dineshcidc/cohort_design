@@ -5,6 +5,7 @@ import { familyOf } from "../../setup/programmes";
    completion and graduate rows for a year that closed before the demo's own
    cohorts start, and only where the real count came back empty. */
 import { acenDemoHistory } from "./acenDemoHistory";
+import { acenSubmissionWindow } from "../../../config/acen";
 
 /* ============================================================================
    ACEN — THE FIGURES THIS APP CAN COUNT
@@ -62,6 +63,12 @@ export function acenPeriods(year) {
       label: `July 1, ${year - 1} – June 30, ${year}`,
       from: `${year - 1}-07-01`,
       to: `${year}-06-30`,
+      /* 🟢 Betty's own words for the same window — question 19, 2026-09-25:
+         "I will report data for the Summer 2025, Fall 2025, and Spring 2026
+         semesters." She thinks in semesters, the app stores semesters, and
+         the July boundary puts an August graduation in Summer of the year
+         before — so the two descriptions agree. */
+      terms: [`Summer ${year - 1}`, `Fall ${year - 1}`, `Spring ${year}`],
     },
 
     /* 🔴 ONE DAY, AND WE CANNOT STAND ON IT. #32 found this first: the app
@@ -81,9 +88,12 @@ export function acenPeriods(year) {
 
        ⚠️ A screen printing "October 13" would be asserting a census date the
        college has never confirmed, beside a figure that was not taken on it
-       either. So the label names the month and stops. A follow-up question
-       asks her for the exact day; when it arrives this is the one constant
-       that changes. */
+       either. So the label names the month and stops.
+
+       🟡 The follow-up (question 15, 2026-09-25) came back with ACEN's
+       SUBMISSION window — open October 12, due October 23 — not a census
+       day. That window is `submission` below; this label still names the
+       month, because no census day has been given. */
     enrolment: {
       kind: "Census date",
       label: `October ${year}`,
@@ -107,6 +117,45 @@ export function acenPeriods(year) {
       from: `${year - 1}-01-01`,
       to: `${year - 1}-12-31`,
     },
+
+    /* 🆕 WHEN ACEN'S FORM IS OPEN — question 15, 2026-09-25. Not a figure's
+       period: it is the two weeks Betty has to type all of them in. `null`
+       for a year `config/acen.js` has no entry for, and a screen then prints
+       no deadline rather than a guessed one. */
+    submission: submissionWindow(year),
+  };
+}
+
+/* "October 12, 2026" — month first, the list page's convention. Read in UTC
+   because a bare "2026-10-23" parses as UTC midnight, and a browser west of
+   Greenwich would otherwise print the 22nd. */
+const longDate = (iso, withYear = true) =>
+  new Date(Date.parse(iso)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  });
+
+function submissionWindow(year) {
+  const span = acenSubmissionWindow(year);
+  if (!span) return null;
+
+  /* 🔑 SIX MONTHS BEFORE THE DEADLINE — the last graduation day whose
+     six-month survey can be back before the form closes. Question 19's gap,
+     worked out rather than asked again: Spring graduates leave in May, the
+     Director emails them in November, and ACEN's form shut in October. */
+  const due = new Date(Date.parse(span.due));
+  const cutoff = new Date(
+    Date.UTC(due.getUTCFullYear(), due.getUTCMonth() - 6, due.getUTCDate()),
+  );
+
+  return {
+    opens: longDate(span.opens, false),
+    due: longDate(span.due),
+    dueShort: longDate(span.due, false),
+    dueTime: span.dueTime,
+    surveyCutoff: longDate(cutoff.toISOString()),
   };
 }
 

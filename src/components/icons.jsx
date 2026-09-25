@@ -207,6 +207,28 @@ export const EyeIcon = (p) => (
   </Icon>
 );
 
+/* Guides → Survey timeline (2026-09-25). A rail with three stops and a line
+   to each — the page it opens is exactly that, drawn large. */
+export const TimelineIcon = (p) => (
+  <Icon {...p}>
+    <path d="M5.5 3.5v13" />
+    <circle cx="5.5" cy="4.5" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="5.5" cy="10" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="5.5" cy="15.5" r="1.6" fill="currentColor" stroke="none" />
+    <path d="M9.5 4.5h7M9.5 10h5M9.5 15.5h6" />
+  </Icon>
+);
+
+/* The six-month survey list, on the graduated cohort (2026-09-25). An envelope: the
+   body, and the flap as one stroke — the family's 2px inset kept at 3.5/16.5
+   so it sits level with the eye and the tick beside it. */
+export const MailIcon = (p) => (
+  <Icon {...p}>
+    <rect x="3" y="5" width="14" height="10" rx="1.5" />
+    <path d="m3.5 6 6.5 5 6.5-5" />
+  </Icon>
+);
+
 /* Delete, at #49's action column. A bin: lid, body, and the two lines that
    stop it reading as a plain bucket at 16px.
 

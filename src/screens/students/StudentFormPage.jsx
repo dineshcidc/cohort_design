@@ -74,7 +74,20 @@ const BLANK = {
   studentNumber: "",
   cohortId: "",
   program: "",
+  personalEmail: "",
 };
+
+/* ── 🆕 PERSONAL EMAIL — ACEN question 17, 2026-09-25 ────────────────────
+   Asked for HERE, when the student is added — not typed off the graduation
+   survey a whole class at a time. At graduation Betty only corrects the one or
+   two that changed. Optional, because a record must never be held up for it.
+
+   🔴 ENFORCED, UNLIKE THE STUDENT NUMBER'S SHAPE. That one is guidance
+   because a college may renumber. An address with no "@" is not a different
+   convention — it is an address the six-month survey cannot reach, and the
+   Director only finds out when it bounces half a year later. So a typed-but-
+   broken address blocks the save; an empty one never does. */
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* The client's own format: six digits, no prefix — every id in the demo set,
    and in their worksheets, looks like `274378`. Stated as guidance rather than
@@ -121,6 +134,7 @@ export default function StudentFormPage({ studentId }) {
       studentNumber: student.id,
       cohortId: student.cohort?.id ?? "",
       program: student.program ?? "",
+      personalEmail: student.personalEmail ?? "",
     };
   });
   const [saving, setSaving] = useState(false);
@@ -151,8 +165,14 @@ export default function StudentFormPage({ studentId }) {
     .filter(Boolean)
     .join(" ");
 
+  const email = form.personalEmail.trim();
+  const badEmail = email !== "" && !EMAIL_SHAPE.test(email);
+
   const valid =
-    form.lastName.trim() !== "" && form.studentNumber.trim() !== "" && !clash;
+    form.lastName.trim() !== "" &&
+    form.studentNumber.trim() !== "" &&
+    !clash &&
+    !badEmail;
 
   const back = editing ? `#/students/${studentId}` : "#/students";
 
@@ -179,6 +199,7 @@ export default function StudentFormPage({ studentId }) {
       number: form.studentNumber.trim(),
       cohort,
       program: cohort?.program || form.program,
+      email,
     });
   }
 
@@ -350,6 +371,49 @@ export default function StudentFormPage({ studentId }) {
                 a number is typed once and lived with.
               </Alert>
             )}
+          </Card>
+
+          {/* ── 🆕 CONTACT — ACEN question 17, 2026-09-25 ────────────────────
+              Its own card, and the note says WHY in one line — "personal
+              email" on a student form is otherwise a field nobody knows the
+              reason for, and the reason (after they leave) is exactly what
+              makes the college address the wrong one to type.
+
+              🔴 The first copy — "Not a college address — the Director of
+              Nursing Programs uses it for the six-month employment survey,
+              after they have left." — was one sentence doing three jobs, and
+              Dinesh could not read it. Card note = why; hint = which address. */}
+          <Card
+            title="Contact"
+            note="Optional. Used to reach them after they graduate, for the six-month employment survey."
+          >
+            <Field
+              label="Personal email"
+              htmlFor="f-email"
+              hint={
+                badEmail
+                  ? undefined
+                  : "Their own email, not the college one — that stops working when they leave."
+              }
+              error={
+                badEmail
+                  ? "This does not look like an email address, so the survey could not reach it."
+                  : undefined
+              }
+            >
+              <input
+                id="f-email"
+                type="email"
+                inputMode="email"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="name@example.com"
+                aria-invalid={badEmail}
+                className={fieldClass({ filled: !!form.personalEmail })}
+                value={form.personalEmail}
+                onChange={(e) => set("personalEmail", e.target.value)}
+              />
+            </Field>
           </Card>
 
           <Card
@@ -541,7 +605,11 @@ export default function StudentFormPage({ studentId }) {
 
               {!valid && !clash && (
                 <p className="border-t border-line-soft px-5 py-2.5 text-data text-ink-muted">
-                  A surname and a student number are needed.
+                  {badEmail &&
+                  form.lastName.trim() !== "" &&
+                  form.studentNumber.trim() !== ""
+                    ? "Fix the personal email, or leave it empty."
+                    : "A surname and a student number are needed."}
                 </p>
               )}
             </section>
@@ -659,6 +727,15 @@ export default function StudentFormPage({ studentId }) {
               </>
             )}
           </p>
+
+          {/* The address, when there is one — it is the other thing on this
+              record typed once and relied on months later. */}
+          {pending?.email && (
+            <p className="mt-2 text-data text-ink-2">
+              Personal email{" "}
+              <span className="font-medium text-ink break-all">{pending.email}</span>
+            </p>
+          )}
         </div>
       </Dialog>
     </>
