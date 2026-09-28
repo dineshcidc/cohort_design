@@ -224,7 +224,10 @@ export default function CohortFormPage({ cohortId }) {
                        for the new one. */
                     setForm((f) => ({ ...f, program: v, track: "" }))
                   }
-                  options={Object.keys(PROGRAMME_SEMESTERS).map((p) => ({
+                  options={Object.keys(PROGRAMME_SEMESTERS)
+                    /* Not the demo program with no courses (Betty, Q6). */
+                    .filter((p) => p !== "Example")
+                    .map((p) => ({
                     value: p,
                     label: p,
                     hint: `${PROGRAMME_SEMESTERS[p]} semesters`,

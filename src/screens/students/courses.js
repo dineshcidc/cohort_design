@@ -173,10 +173,18 @@ export const CURRICULUM = {
      clicks.
 
      ⚠️ DEMO DATA. The college does not run this program. It is here to
-     show an empty program, it is named so that the all-dashes row cannot be
-     mistaken for something they teach, and the developer building against
-     real data deletes these four lines. */
-  Paramedic: [[], [], []],
+     show an empty program, and the developer building against real data
+     deletes these lines.
+
+     🔴 RENAMED "ADN Paramedic" → "Example program" — Betty, design review
+     Q6, 2026-09-28: "Under 'Programs', why is ADN Paramedic listed?" A
+     plausible program name is exactly what made her ask: it read as ours
+     having got her programs wrong. Dinesh kept the empty state (the dev
+     team needs to see it) and asked for a name that cannot be mistaken for
+     one they teach. A REAL name was the other option and is worse — "PN
+     Embedded, 0 courses" beside the real one reads as her data lost. So it
+     says what it is, and #43 and #44 say it is not a real program. */
+  Example: [[], [], []],
 
   /* 🔴 NUR 209 LEFT THIS ARRAY on 2026-09-15 — it is `TRANSITION_BRIDGE`
      above. What remains is ADN's semesters four and five, which is what a

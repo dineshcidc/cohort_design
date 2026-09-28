@@ -2,7 +2,7 @@ import { useState } from "react";
 import Button from "../../components/ui/Button";
 import { ChevronRightIcon } from "../../components/icons";
 import ProgramFormDialog from "./ProgramFormDialog";
-import { programmeRows, programmeName } from "./programmes";
+import { isExampleProgram, programmeRows, programmeName } from "./programmes";
 
 /* ============================================================================
    SCREEN #43 — PROGRAMS LIST
@@ -214,9 +214,10 @@ export default function ProgramsListPage() {
                       <span className="block text-sm font-medium text-ink">
                         {programmeName(row)}
                       </span>
-                      <span className="mt-0.5 block font-mono text-data text-ink-muted">
-                        {row.programme}
-                        {row.track ? ` · ${row.track}` : ""}
+                      <span className={isExampleProgram(row) ? "mt-0.5 block max-w-[26ch] text-data leading-snug text-ink-muted" : "mt-0.5 block font-mono text-data text-ink-muted"}>
+                        {isExampleProgram(row)
+                          ? "Not a real program — shows a new one before courses are added"
+                          : `${row.programme}${row.track ? ` · ${row.track}` : ""}`}
                       </span>
                     </a>
                   </td>

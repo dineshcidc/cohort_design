@@ -67,9 +67,9 @@ export const PROGRAMME_SEMESTERS = {
   RN: 5,
   PN: 3,
   Transition: 3,
-  /* 🆕 The empty demo program — see `CURRICULUM.Paramedic`. Three
+  /* 🆕 The empty demo program — see `CURRICULUM.Example`. Three
      semesters, none of them taught yet. */
-  Paramedic: 3,
+  Example: 3,
 };
 
 /* ⚠️ LENGTH IS NOT A PROPERTY OF THE PROGRAM ALONE. The TRACK overrides it,
@@ -110,8 +110,8 @@ export const PROGRAMME_TRACKS = {
   RN: ["Traditional", "Mobility"],
   PN: ["Embedded", "Stand-Alone"],
   Transition: [],
-  /* No track, like Transition — a bridge is one route, not two. */
-  Paramedic: [],
+  /* No track — it is one example, not two. */
+  Example: [],
 };
 
 /* 🔴 WAS `["Martin", "Bibb"]`, DECLARED HERE — until #49 landed on

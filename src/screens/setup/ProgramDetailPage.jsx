@@ -12,6 +12,7 @@ import {
 import {
   programmeById,
   programmeName,
+  isExampleProgram,
   semesterBlocks,
   prereqBlock,
   bridgeBlock,
@@ -507,9 +508,10 @@ export default function ProgramDetailPage({ programmeId, tab }) {
         <div className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
             <h1 className="text-h1 font-bold text-ink">{programmeName(row)}</h1>
-            <p className="mt-1 font-mono text-sm text-ink-muted">
-              {row.programme}
-              {row.track ? ` · ${row.track}` : ""}
+            <p className={isExampleProgram(row) ? "mt-1 text-sm text-ink-muted" : "mt-1 font-mono text-sm text-ink-muted"}>
+              {isExampleProgram(row)
+                ? "Not a real program — shows a new one before courses are added"
+                : `${row.programme}${row.track ? ` · ${row.track}` : ""}`}
               {edited && (
                 <span className="text-ink-faint">
                   {" "}

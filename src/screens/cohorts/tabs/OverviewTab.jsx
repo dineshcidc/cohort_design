@@ -145,7 +145,7 @@ function Figure({ label, value, note }) {
    ⚠️ A MISSING ADDRESS IS NAMED, NOT SKIPPED. A graduate left off the copied
    list is a graduate who is never asked, and nothing downstream would show it.
    So the line counts them and the list puts an Add link on each. */
-function SurveyCard({ survey, cohortId }) {
+function SurveyCard({ survey }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -176,14 +176,9 @@ function SurveyCard({ survey, cohortId }) {
             {have} of {total} graduates have a personal email on record
             {missing > 0 ? `. ${missing} ${missing === 1 ? "does" : "do"} not.` : "."}
           </p>
-          {/* The whole flow — intake to ACEN — lives on its own page under
-              Guides. One quiet link, not the timeline again. */}
-          <a
-            href={`#/guides/survey-timeline?cohort=${cohortId}`}
-            className="mt-1.5 inline-block rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-          >
-            How the survey works, step by step
-          </a>
+          {/* 🗑️ "How the survey works, step by step" linked the Survey
+              timeline page here until 2026-09-28. That page left the
+              product (Betty, design review Q5) — it is the dev team's. */}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -615,7 +610,7 @@ export default function OverviewTab({
       )}
 
       {survey && survey.list.length > 0 && (
-        <SurveyCard survey={survey} cohortId={cohort.id} />
+        <SurveyCard survey={survey} />
       )}
       </div>
 

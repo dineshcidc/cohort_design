@@ -1,7 +1,7 @@
 import { ALL_COHORTS, COHORT_DETAIL } from "../cohorts/demoData";
 import { SEASONS, parseTerm } from "../cohorts/terms";
 import { SITE_NAMES } from "../setup/sites";
-import { programmeName, programmeRows } from "../setup/programmes";
+import { isExampleProgram, programmeName, programmeRows } from "../setup/programmes";
 
 /* ============================================================================
    REPORTS — THE FILTERS, AND THEY ARE THE SAME ON EVERY REPORT
@@ -86,7 +86,7 @@ export function filterCatalogue() {
       all: "All programs",
       /* 🔴 `programmeName`, NOT `family + track` — fixed the first time this
          list was printed. Two of the six programs have no track, so joining
-         the family and the track gave ADN Transition and ADN Paramedic the
+         the family and the track gave ADN Transition and the example program the
          same label: "ADN", twice, with different values behind them. A filter
          with two identical options is a filter nobody can use, and it would
          have looked like a duplicate row rather than a naming bug.
@@ -94,7 +94,10 @@ export function filterCatalogue() {
          🔑 It is also the rule this file already claims to follow: #43 names
          a program, and every other screen asks it rather than re-deriving
          the name from its parts. */
-      options: programmeRows().map((p) => ({
+      /* Not the example program — no cohort can be on it (Betty, Q6). */
+      options: programmeRows()
+        .filter((p) => !isExampleProgram(p))
+        .map((p) => ({
         value: programmeKey(p.programme, p.track),
         label: programmeName(p),
       })),

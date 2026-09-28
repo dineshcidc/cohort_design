@@ -5,7 +5,6 @@ import {
   StudentsIcon,
   ReportsIcon,
   SetupIcon,
-  TimelineIcon,
 } from "../components/icons";
 
 /* ============================================================================
@@ -179,22 +178,15 @@ export const NAV = [
       { id: "reports-abn", label: "ABN Annual Report", href: "#/reports/abn" },
     ],
   },
-  /* ── 🆕 GUIDES — Dinesh, 2026-09-25 ────────────────────────────────────
-     "Sidebar bottom-la oru new menu add panu … dev team and Betty ku
-     puriyanum." One page today: how a cohort's run ends in the six-month
-     employment survey and the ACEN report — a flow that crosses Cohorts,
-     Students and Reports, so it cannot live inside any one of them.
+  /* ── 🗑️ GUIDES → SURVEY TIMELINE STOOD HERE, 2026-09-25 → 09-28 ─────────
+     Added so the dev team and Betty could see how a cohort's run ends in
+     the six-month survey and the ACEN report. Betty, design review Q5:
+     "Under 'Survey Timeline' what is 'From intake to the ACEN report'
+     referring to?" — a menu item in the product read as a feature of it.
 
-     ⚠️ LAST, UNDER ITS OWN EYEBROW. It is reading, not work: nothing is
-     entered here. Below Reporting it sits past everything a secretary does,
-     where a daily user never has to step over it. */
-  {
-    id: "guides",
-    label: "Survey timeline",
-    href: "#/guides/survey-timeline",
-    icon: TimelineIcon,
-    section: "Guides",
-  },
+     🔑 Dinesh: it is an explanation, not part of the app, so it leaves the
+     sidebar. The page itself stays at `#/guides/survey-timeline` for the
+     development team; nothing in the product links to it. */
 ];
 
 /* ── 🗑️ ADMINISTRATION STOOD HERE UNTIL 2026-09-15 ──────────────────────

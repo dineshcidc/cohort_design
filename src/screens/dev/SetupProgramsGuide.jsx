@@ -45,7 +45,7 @@ function ListSketch() {
       <Zone n={2} label="ADN Traditional" sub="[3][4][3][2][2] · 14 · 72 · 94" />
       <Zone label="ADN Mobility" sub="(6 pre) (bridge) [2][2] · 4 · 20 · 11" />
       <Zone label="PN Embedded · PN Stand-Alone · ADN Transition" lines={2} />
-      <Zone n={3} label="ADN Paramedic" sub="[0][0][0] · — · — · —" />
+      <Zone n={3} label="Example program" sub="[0][0][0] · — · — · —" />
     </Wire>
   );
 }
@@ -169,7 +169,7 @@ export default function SetupProgramsGuide() {
               <Part
                 n={3}
                 title="A program with nothing in it"
-                sub="ADN Paramedic — three semesters, numbered, empty. Every figure is a dash."
+                sub="Example program — three semesters, numbered, empty. Every figure is a dash. Not a real program (Betty, Q6)."
                 data="Empty arrays. This is the state a new installation starts in, so it has to render."
                 careful="Demo data. Delete it when you wire real data."
               />

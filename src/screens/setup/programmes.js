@@ -60,7 +60,10 @@ export function curriculumKey(programme, track) {
 /* Their own shorthand. `ADN` and `PN` are what the client writes on every
    worksheet; `RN` is what the data carries, and the two have to be shown
    together or the screen and the record stop matching. */
-const FAMILY = { RN: "ADN", PN: "PN", Transition: "ADN", Paramedic: "ADN" };
+const FAMILY = { RN: "ADN", PN: "PN", Transition: "ADN", Example: "Example" };
+
+/* The demo program with no courses — see `CURRICULUM.Example`. */
+export const isExampleProgram = (row) => row?.programme === "Example";
 
 export function programmeRows() {
   const out = [];
@@ -167,13 +170,17 @@ export function programmeRows() {
    "by overall program type only", so every cohort has to land in ADN or PN.
 
    🔑 Exported rather than copied into the ACEN module, because the mapping
-   has one tricky entry in each direction: Transition and Paramedic are ADN
+   has one tricky entry in each direction: Transition is ADN
    routes whose program name says otherwise, and getting either wrong moves
    students between two figures a regulator reads. One map, two callers. */
 export const familyOf = (programme) => FAMILY[programme] ?? programme;
 
 export const programmeName = (row) =>
-  row.track ? `${row.family} ${row.track}` : `${row.family} ${row.programme}`;
+  isExampleProgram(row)
+    ? "Example program"
+    : row.track
+      ? `${row.family} ${row.track}`
+      : `${row.family} ${row.programme}`;
 
 export const programmeById = (id) =>
   programmeRows().find((r) => r.id === id) ?? null;
