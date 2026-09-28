@@ -602,7 +602,7 @@ export default function StatusChangePage({ studentId }) {
                     student={student}
                     note={
                       student.cohort
-                        ? `${student.cohort.code} ${student.cohort.program}`
+                        ? `${student.cohort.code} ${student.cohort.program}${student.cohort.track ? ` · ${student.cohort.track}` : ""}`
                         : "No cohort"
                     }
                   />

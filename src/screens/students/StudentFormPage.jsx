@@ -625,7 +625,7 @@ export default function StudentFormPage({ studentId }) {
                     {clash.name}
                   </a>{" "}
                   already has {clash.id}
-                  {clash.cohort ? ` in ${clash.cohort.code} ${clash.cohort.program}` : ""}.
+                  {clash.cohort ? ` in ${clash.cohort.code} ${clash.cohort.program}${clash.cohort.track ? ` ${clash.cohort.track}` : ""}` : ""}.
                   Two students sharing a number is the one thing that cannot be
                   untangled afterwards.
                 </span>
