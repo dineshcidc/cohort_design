@@ -49,7 +49,7 @@ export const SEASONS = ["Spring", "Summer", "Fall"];
 /* Graduation month per season, as the client's codes encode it. */
 const SEASON_MONTH = { Spring: "05", Summer: "08", Fall: "12" };
 
-/* Programme length in SEMESTERS, which is the same as length in terms.
+/* Program length in SEMESTERS, which is the same as length in terms.
 
    ⚠️ Transition is 3 here and Client Q12 is why it cannot simply be 3:
 
@@ -67,14 +67,14 @@ export const PROGRAMME_SEMESTERS = {
   RN: 5,
   PN: 3,
   Transition: 3,
-  /* 🆕 The empty demo programme — see `CURRICULUM.Paramedic`. Three
+  /* 🆕 The empty demo program — see `CURRICULUM.Paramedic`. Three
      semesters, none of them taught yet. */
   Paramedic: 3,
 };
 
-/* ⚠️ LENGTH IS NOT A PROPERTY OF THE PROGRAMME ALONE. The TRACK overrides it,
+/* ⚠️ LENGTH IS NOT A PROPERTY OF THE PROGRAM ALONE. The TRACK overrides it,
    and missing this produced a wrong cohort code on the first pass: 0525 RN
-   Mobility came out as 1225, because the RN programme's five semesters were
+   Mobility came out as 1225, because the RN program's five semesters were
    applied to a Mobility cohort that runs three.
 
    Client Q2 and Q12 together are why. A Mobility student already holds a
@@ -82,13 +82,13 @@ export const PROGRAMME_SEMESTERS = {
    of nursing courses — that is what the asterisk in their tracker means — and
    instead take NUR 209, then join the fourth-semester class (NUR 211) and
    finish with the fifth (NUR 221). Three terms, inside a five-semester
-   programme.
+   program.
 
    It is the same reason the two cohorts sit as separate rows on #9: they share
    a classroom in semesters 4 and 5 and they do NOT share a length, an intake
    or a denominator.
 
-     Traditional  5    the full programme
+     Traditional  5    the full program
      Mobility     3    NUR 209 → NUR 211 → NUR 221   (Q12 route A)
 
    Q12 route B — an LPN with the ACCS concept-based curriculum who passed
@@ -102,10 +102,10 @@ export function semestersFor(programme, track) {
   return TRACK_SEMESTERS[track] ?? PROGRAMME_SEMESTERS[programme] ?? null;
 }
 
-/* Tracks per programme, from the client's own taxonomy: ADN splits Traditional
+/* Tracks per program, from the client's own taxonomy: ADN splits Traditional
    and Mobility, PN splits Embedded and Stand-Alone. Transition has none —
    Client Q2 says Transition and Mobility are the same thing, "the terms are
-   used interchangeably", so a track on it would be the programme repeated. */
+   used interchangeably", so a track on it would be the program repeated. */
 export const PROGRAMME_TRACKS = {
   RN: ["Traditional", "Mobility"],
   PN: ["Embedded", "Stand-Alone"],
@@ -162,7 +162,7 @@ export function codeForTerm(term) {
   return `${SEASON_MONTH[term.season]}${String(term.year).slice(-2)}`;
 }
 
-/* The graduation term a programme of this length reaches from this intake.
+/* The graduation term a program of this length reaches from this intake.
    Offered as a SUGGESTION in #11, not a constraint: a cohort held back a term
    is a real thing, and Transition's length genuinely varies per student. */
 export function suggestGraduation(intake, programme, track) {

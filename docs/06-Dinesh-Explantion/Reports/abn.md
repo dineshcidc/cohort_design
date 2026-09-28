@@ -324,6 +324,27 @@ adhu already mudiyum, ACEN-ku panninom.
 ---
 ---
 
+## 🆕 8️⃣➕ Betty badhil — **2026-09-28**
+
+> Pathu kelvi-la **onbadhu-kku badhil** vandhudhu. Q3 mattum blank.
+
+| # | Betty | UI-la enna maarichu |
+|---|---|---|
+| 1 | Copy anuppala. *"Course descriptions poana varushathulirundhu apdiye irukkum"* | Module 10 warning soft aachu. `assumed: true` list **namma-dhu thaan** |
+| 2 | 🔴 **3 report** — ADN (1plus1, Embedded PN ulla) · PN Martin · PN Bibb | **Periya maatram.** List-la FY card-kulla **3 row**, ovvoru report-kkum thani worksheet, sheet, archive, **thani login**. Address-la report: `#/reports/abn/2026/pn-bibb/sites`. Module 4 ADN-la mattum. `config/abn.js` → `ABN_REPORTS` |
+| 3 | ⚪ Badhil illa | Namma method *(on-time ÷ census)* apdiye. Dinesh: *"ini kekka mudiyaadhu"* |
+| 4 | Yes | — |
+| 5 | 🔴 **April-la due, 2 vaaram** | "October + 30 naal" → **"Due in April 2027 · two weeks"**. Period mudinja **adutha April**. Date theriyaadhu, adhanaala date podala |
+| 6, 7, 8 | Yes | — |
+| 9 | 🟡 Mostly **graduation-day survey** — 6-maasa survey ~5% thaan | Module 14 label + band → graduation-day survey. ⚠️ ACEN six-month survey card **touch pannala** |
+| 10 | Yes — portal-um copy save/print pannum | — |
+
+🔑 **Number check:** ADN 140 + PN Martin 0 + PN Bibb 18 = **158** = `#7` active
+students. Site: Bibb 42 (ADN) + 18 (PN) = 60 = `#49`. Orey student rendu
+report-la varaadhu.
+
+---
+
 ## 8️⃣ Betty-kitta kekka vendiyadhu — **final: 3 kelvi**
 
 Unga plan: **ellaa ABN kelvi-um ORE thadava.** Design mudinja appuram

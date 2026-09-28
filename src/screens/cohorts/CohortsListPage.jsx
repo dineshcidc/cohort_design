@@ -80,10 +80,10 @@ export default function CohortsListPage() {
 
       if (q) {
         /* Code first and deliberately: the client names cohorts by code out
-           loud, so `1226` is the query they will actually type. Programme,
+           loud, so `1226` is the query they will actually type. Program,
            track and site are matched too so that "martin" or "rn" narrows the
            list the way a person expects — but sitting is NOT, because "pm"
-           would also match "programme" and a filter that matches the wrong
+           would also match "program" and a filter that matches the wrong
            thing is worse than one that matches nothing. Sitting has its own
            chip. */
         const haystack = [cohort.code, cohort.program, cohort.track, cohort.site]

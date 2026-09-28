@@ -19,7 +19,7 @@ import { FILTERS, STATUS_LENSES } from "./demoData";
    cannot, because this number responds to the filters.
 
    ── STATUS IS A LENS, NOT A DROPDOWN ────────────────────────────────────
-   The page list names five filters — programme, track, site, sitting, status —
+   The page list names five filters — program, track, site, sitting, status —
    and status is deliberately not built like the other four. Two reasons:
 
      · It has a DEFAULT THAT MATTERS. "In flight" is the answer to the question
@@ -113,8 +113,8 @@ function FilterChip({ filter, value, onChange }) {
           </span>
           {active && (
             <>
-              {/* The colon does the work a second line would. "Programme: RN"
-                  is one token the eye reads as a set filter; "Programme RN"
+              {/* The colon does the work a second line would. "Program: RN"
+                  is one token the eye reads as a set filter; "Program RN"
                   reads as two words and invites a second look. */}
               <span aria-hidden="true" className="-ml-1 text-action">
                 :
@@ -282,7 +282,7 @@ export default function CohortFilters({
             type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            aria-label="Find a cohort by code, programme or site"
+            aria-label="Find a cohort by code, program or site"
             placeholder="Find a cohort…"
             className={[
               CONTROL,

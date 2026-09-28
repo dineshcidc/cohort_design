@@ -14,7 +14,7 @@
        Achebe, Ferdinand          ← the name
        264014                     ← the student ID
 
-   Programme, cohort and semester are CONTEXT, not identity. They get their own
+   Program, cohort and semester are CONTEXT, not identity. They get their own
    columns on #15 and their own strip on #16. Folding them in here would repeat
    on every row what the row already says in its other cells.
 
@@ -73,7 +73,7 @@ export default function StudentIdentity({
      `lead`  natural order, 19px — #16's page title and #18's drawer subject */
   variant = "list",
   /* A second line under the name. #15 uses it for nothing; #18 uses it for the
-     event being recorded, #16 for the programme. Passing it here rather than
+     event being recorded, #16 for the program. Passing it here rather than
      rendering it outside keeps the two lines optically locked together. */
   note,
   className = "",

@@ -268,7 +268,7 @@ const uniq = (key) =>
   [...new Set(ALL_STUDENTS.map((s) => s[key]).filter(Boolean))].sort();
 
 export const STUDENT_FILTERS = [
-  { key: "program", label: "Programme", options: uniq("program") },
+  { key: "program", label: "Program", options: uniq("program") },
   { key: "track", label: "Track", options: uniq("track") },
   { key: "site", label: "Site", options: uniq("site") },
 ];

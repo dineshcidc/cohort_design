@@ -246,11 +246,11 @@ export default function AdvanceCohortPage({ cohortId }) {
     [cohort, detail],
   );
 
-  /* Clamped at the programme's own length. A cohort in its FINAL semester
+  /* Clamped at the program's own length. A cohort in its FINAL semester
      graduates rather than advancing, and `CohortDetailHeader` hides the
      Advance action for exactly that reason — but the route is still typeable,
      and unclamped this page offered "Advance to Semester 6" of a five-semester
-     programme. A semester that does not exist is not a state to render. */
+     program. A semester that does not exist is not a state to render. */
   const nextSemester = Math.min(
     (cohort?.semester ?? 0) + 1,
     cohort?.of ?? Infinity,
@@ -266,7 +266,7 @@ export default function AdvanceCohortPage({ cohortId }) {
 
      `null` would mean advancing INTO the bridge, which cannot happen — the
      bridge is a cohort's first term — so the fallback is only ever reached if
-     a programme is reshaped to start with one. */
+     a program is reshaped to start with one. */
   const nextShown =
     currentSemester({ ...cohort, semester: nextSemester }) ?? nextSemester;
 
@@ -726,7 +726,7 @@ export default function AdvanceCohortPage({ cohortId }) {
 
                   <dd className="mt-1.5 text-data text-ink-muted">
                     Recorded permanently. This is the term progression rate —
-                    not the programme completion rate, which is measured
+                    not the program completion rate, which is measured
                     against the census intake of{" "}
                     <span className="font-mono">{cohort.census}</span> and only
                     settles at graduation.

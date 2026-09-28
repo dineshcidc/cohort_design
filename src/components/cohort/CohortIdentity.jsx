@@ -18,7 +18,7 @@
      1226 RN  graduating December 2026
      1226 PN  graduating December 2026    ← same code, different cohort
 
-   Both are 1226. So programme can never be dropped to save a column. That much
+   Both are 1226. So program can never be dropped to save a column. That much
    was already known. Client Q5 (2026-09-07) settled how much further it goes:
 
      Q:  Do "PN a" and "PN b" mean your Martin and Bibb sites?
@@ -37,12 +37,12 @@
 
    Final shape, decision D3:
 
-     code · programme │ track · site · sitting
+     code · program │ track · site · sitting
      ─────────────────┘ └──────────────────────
      the NAME            the QUALIFIERS
 
    ── WHY THE SPLIT FALLS THERE ───────────────────────────────────────────
-   Code and programme are the name because together they are the minimum that
+   Code and program are the name because together they are the minimum that
    is ever unique enough to say out loud — "the 1226 RN cohort" is how staff
    refer to it. Track, site and sitting are qualifiers: they disambiguate when
    two cohorts collide, and most of the time they are simply context. So the
@@ -57,7 +57,7 @@
    Any qualifier that is `null` is dropped, not rendered as an em dash or a
    blank. A Transition cohort has no track; printing "— · Martin" would state
    that something is missing when nothing is. This matters most for `sitting`:
-   if a programme runs only one sitting at a site, showing "a.m." on every row
+   if a program runs only one sitting at a site, showing "a.m." on every row
    is noise that means nothing, so the data carries `null` and the chip stays
    short. The LAYOUT still reserves the room, which is the point of designing
    for four parts before the fourth one appears.
@@ -138,7 +138,7 @@ export default function CohortIdentity({
         <span className={["font-mono font-medium text-ink", codeSize].join(" ")}>
           {cohort.code}
         </span>
-        {/* Programme is on the NAME line, not with the qualifiers. It is the
+        {/* Program is on the NAME line, not with the qualifiers. It is the
             part that makes the code unique, so it cannot be demoted to
             context — that is the 1226-RN-vs-1226-PN collision restated as
             typography. */}

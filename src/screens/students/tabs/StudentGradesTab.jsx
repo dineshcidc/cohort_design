@@ -467,7 +467,7 @@ export default function StudentGradesTab({ student, recorded }) {
           <p className="mt-1.5 text-sm text-ink-muted">
             {student.program
               ? `No course list is held for ${student.program}.`
-              : "This student has no programme yet, so there is no set of courses to measure them against. It appears once they are placed in a cohort."}
+              : "This student has no program yet, so there is no set of courses to measure them against. It appears once they are placed in a cohort."}
           </p>
         </section>
       </div>

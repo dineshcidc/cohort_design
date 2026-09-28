@@ -26,7 +26,7 @@ import { institution } from "../../config/institution";
    gave the top the weight it was missing.
 
    ── the rest of the panel ─────────────────────────────────────────────────
-   The statistics are product-true, not filler: three programmes, two
+   The statistics are product-true, not filler: three programs, two
    regulators with genuinely different definitions, one record that never
    drops history, and the client's own eight status colours carried over
    untouched. Set in DM Mono because the design system reserves mono for

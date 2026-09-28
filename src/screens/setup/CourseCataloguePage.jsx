@@ -41,7 +41,7 @@ import {
 
    ── ITS OWN RAIL ITEM, NOT A PAGE UNDER PROGRAMS ────────────────────────
    `Setup → Course catalogue`, beside Programs rather than inside it. The
-   catalogue is one college-wide list; a programme POINTS AT courses and does
+   catalogue is one college-wide list; a program POINTS AT courses and does
    not own them, which is what the "Used in" column says from the other side.
    No breadcrumb for the same reason — there is no parent page to return to.
 
@@ -109,7 +109,7 @@ export default function CourseCataloguePage() {
           "Programs › Course catalogue", which was the same mistake the
           catalogue button on #44 was: it said the catalogue lives under
           Programs. It does not — it is its own rail item and its own subject,
-          one college-wide list of fifteen courses that all five programmes
+          one college-wide list of fifteen courses that all five programs
           point at. A trail to a page that is not its parent is worse than
           none. See `navigation.js`. */}
       <div>
@@ -125,7 +125,7 @@ export default function CourseCataloguePage() {
               invented 14. */}
           <p className="mt-1 text-sm text-ink-muted">
             Every course the college teaches. A semester can only require a
-            course that exists here, so this is where a new programme starts.
+            course that exists here, so this is where a new program starts.
           </p>
         </div>
 

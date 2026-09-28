@@ -14,7 +14,7 @@ import { ChevronRightIcon } from "../../components/icons";
 
    Equal columns are the wrong answer HERE, and the reason is decision D3. The
    identity cell now carries four parts over two lines — the code and
-   programme, then track, site and sitting. It is the widest thing in the row
+   program, then track, site and sitting. It is the widest thing in the row
    and the only thing a person is actually looking for. Six equal columns give
    it exactly as much room as `Exceptions`, whose every value is one digit.
    Squeezing the one column that matters to buy symmetry with a column of

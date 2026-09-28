@@ -234,7 +234,7 @@ export default function TrackerGrid({
 
   /* 🔴 WHICH NUMBERED SEMESTER THIS COHORT IS IN — and NOT `cohort.semester`,
      which is its position in the run. The two were the same number for every
-     programme until 2026-09-15, when Betty's answer put NUR 209 outside the
+     program until 2026-09-15, when Betty's answer put NUR 209 outside the
      numbering and a Transition cohort in its second term became semester
      FOUR. `null` while it is still on the bridge. See `trackerData`. */
   const at = currentSemester(cohort);
@@ -274,7 +274,7 @@ export default function TrackerGrid({
       <table className="w-full table-fixed border-separate border-spacing-0 text-left">
         <caption className="sr-only">
           Every student in {cohort.code} {cohort.program} down the side, every
-          course in the programme across the top. Arrow keys move between
+          course in the program across the top. Arrow keys move between
           cells; typing a letter records a grade.
         </caption>
 

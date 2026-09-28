@@ -8,14 +8,14 @@ import { curriculumLabel } from "./curriculumEdit";
    than a form.
 
    ── WHY IT EXISTS ───────────────────────────────────────────────────────
-   Every other Setup form edits a RECORD: #45 a programme's name, #48 a
+   Every other Setup form edits a RECORD: #45 a program's name, #48 a
    course's credit hours, #50 a site's address. Get one wrong and you fix the
    record.
 
    A curriculum is not a record. It is the input four screens and two
    regulators compute FROM, so a wrong one is not a wrong field — it is a
    Tracker grid with a missing column, a completion rate answered against a
-   programme nobody took, and an ABN submission that does not match what was
+   program nobody took, and an ABN submission that does not match what was
    taught. None of that is visible from a table of four rows, and all of it is
    visible the moment somebody asks.
 
@@ -43,7 +43,7 @@ import { curriculumLabel } from "./curriculumEdit";
    So there are exactly two registers:
 
      a LIST     the findings somebody has to DECIDE about — an exit point that
-                disappears, a course left in no programme, an empty semester.
+                disappears, a course left in no program, an empty semester.
                 One warn-toned block, however many lines.
 
      a SENTENCE everything that simply FOLLOWS — grid columns, the credit
@@ -62,10 +62,10 @@ function exitSentence(e) {
   const where = e.mine ? "" : `${e.label}, which you are not editing: `;
 
   if (e.was && !e.now) {
-    return `${where}students can no longer stop after semester ${e.was.afterSemester} and leave qualified — those semesters are no longer the whole ${curriculumLabel(e.was.programme)} programme.`;
+    return `${where}students can no longer stop after semester ${e.was.afterSemester} and leave qualified — those semesters are no longer the whole ${curriculumLabel(e.was.programme)} program.`;
   }
   if (!e.was && e.now) {
-    return `${where}students can now stop after semester ${e.now.afterSemester} and leave qualified — those semesters become the whole ${curriculumLabel(e.now.programme)} programme.`;
+    return `${where}students can now stop after semester ${e.now.afterSemester} and leave qualified — those semesters become the whole ${curriculumLabel(e.now.programme)} program.`;
   }
   return `${where}the exit point moves from semester ${e.was.afterSemester} to semester ${e.now.afterSemester}.`;
 }
@@ -74,7 +74,7 @@ export function findingsOf(impact) {
   const out = [];
 
   /* Exit points first, and every one of them, including the ones on other
-     programmes — that is the finding this panel was built for. */
+     programs — that is the finding this panel was built for. */
   for (const e of impact.exits) {
     out.push({
       key: `exit-${e.key}`,
@@ -90,7 +90,7 @@ export function findingsOf(impact) {
   if (impact.orphans.length > 0) {
     out.push({
       key: "orphans",
-      text: `${impact.orphans.join(", ")} would be left in no programme — still in the catalogue, taught by nobody.`,
+      text: `${impact.orphans.join(", ")} would be left in no program — still in the catalogue, taught by nobody.`,
       note: null,
     });
   }

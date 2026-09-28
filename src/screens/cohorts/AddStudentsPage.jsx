@@ -57,7 +57,7 @@ import { readAdds, commitAdds } from "./cohortAdds";
 
      ORIGINAL INTAKE    joins the census headcount, so joins the DENOMINATOR
                         of this cohort's completion rate
-     REINSTATED JOINER  entered mid-programme and is EXCLUDED from that
+     REINSTATED JOINER  entered mid-program and is EXCLUDED from that
                         denominator forever — they count toward the cohort
                         they originally started in
 
@@ -70,7 +70,7 @@ import { readAdds, commitAdds } from "./cohortAdds";
    So the door is chosen FIRST and IN WORDS — two panels, each stating its own
    consequence and each naming the pool it draws from, because the pools are
    disjoint and that is what makes the choice real rather than a label. You
-   cannot be reinstated into a programme you were never in.
+   cannot be reinstated into a program you were never in.
 
    ── THREE NUMBERED STEPS, AND THE NUMBERS ARE NOT DECORATION ────────────
    The drawer was one continuous scroll, which is fine for a form where every
@@ -145,7 +145,7 @@ const DOORS = [
   {
     key: "reinstated",
     label: "Reinstated joiner",
-    summary: "Returning mid-programme from another cohort.",
+    summary: "Returning mid-program from another cohort.",
     consequence:
       "Excluded from this cohort's completion rate, permanently. Counts toward the cohort they originally started in.",
     census: "unchanged",

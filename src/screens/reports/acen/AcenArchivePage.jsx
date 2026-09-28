@@ -34,7 +34,7 @@ import { useAcenState, submissionFor } from "./acenStore";
    buttons, no send panel, and a band across the top saying what this is.
 
    ⚠️ WHICH IS WHY THE TABS CAME HERE TOO — Dinesh, 2026-09-21. The live sheet
-   got one tab per programme type and this page kept its two stacked sections,
+   got one tab per program type and this page kept its two stacked sections,
    so the pair immediately stopped matching. On any other two screens that is
    a tidiness problem; on these two it undermines the claim the whole page
    rests on, which is that this IS the sheet that went.
@@ -178,7 +178,7 @@ export default function AcenArchivePage({ year }) {
   const live = acenSheet(reportYear, state);
 
   /* ⚠️ THE TABS COME FROM THE STORED SHEET, NOT FROM `acenProgrammeTypes()`.
-     They are the sections that were SENT. If the college adds a programme
+     They are the sections that were SENT. If the college adds a program
      type next year, a filed report must not grow a tab for something it never
      reported on — the tab strip is part of the record, like everything else
      on this page. */
@@ -283,7 +283,7 @@ export default function AcenArchivePage({ year }) {
 
           ⚠️ THE RULE IT DESCRIBED IS UNCHANGED — there is still no edit and no
           delete, and `acenStore.js` records why at length. And nothing is
-          stranded: the route to a resend is screen 1 → the programme's
+          stranded: the route to a resend is screen 1 → the program's
           worksheet → the sheet, which is the same way anybody reaches it for
           a year that has not gone yet. */}
     </div>

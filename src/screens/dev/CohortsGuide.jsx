@@ -134,7 +134,7 @@ function Journey() {
           pct={100}
         />
 
-        <Between>13 finish the programme</Between>
+        <Between>13 finish the program</Between>
 
         <div className="rounded-md border border-action-edge bg-action-wash px-4 py-3.5">
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -200,7 +200,7 @@ function TwoRates() {
       <div className={box}>
         <p className="text-body font-medium text-ink">Completion rate</p>
         <p className="font-mono text-sm text-ink-2">
-          original graduates ÷ census &nbsp;— the WHOLE programme
+          original graduates ÷ census &nbsp;— the WHOLE program
         </p>
         <p className="text-sm text-ink-2">
           Written once, when the cohort graduates. This is the number the
@@ -229,7 +229,7 @@ function TwoRates() {
 const ListSketch = () => (
   <Wire label="#/cohorts">
     <Zone n={1} label="Still running  |  Graduated" sub="two lenses" />
-    <Zone n={2} label="Programme ▾  Track ▾  Site ▾  Search" sub="filters" />
+    <Zone n={2} label="Program ▾  Track ▾  Site ▾  Search" sub="filters" />
     <Zone n={3} label="Cohort table" sub="one row per cohort" lines={5} />
   </Wire>
 );
@@ -260,7 +260,7 @@ const FormSketch = () => (
   <Wire label="#/cohorts/new">
     <Zone
       n={1}
-      label="Programme ▾  Track ▾  Site ▾  Sitting ▾"
+      label="Program ▾  Track ▾  Site ▾  Sitting ▾"
       sub="identity"
     />
     <Zone n={2} label="Intake term ▾   Census date" sub="when" />
@@ -333,7 +333,7 @@ export default function CohortsGuide() {
       <div>
         <Headline>
           A cohort is a group of students who start together and move through
-          the programme together. This menu is that group&rsquo;s whole life —
+          the program together. This menu is that group&rsquo;s whole life —
           created, filled, moved forward one semester at a time, and finally
           graduated.
         </Headline>
@@ -394,15 +394,15 @@ export default function CohortsGuide() {
               <Part
                 n={2}
                 title="Filters and search"
-                sub="Programme, track, site, plus a search box."
+                sub="Program, track, site, plus a search box."
                 data="Options are built from the cohorts that exist, never a hard-coded list."
               />
               <Part
                 n={3}
                 title="The table"
-                sub="Code, programme, track, site, sitting, semester, headcount, exceptions, what happens next."
+                sub="Code, program, track, site, sitting, semester, headcount, exceptions, what happens next."
                 click="A row opens that cohort."
-                careful="A cohort code alone is not an identifier. Two cohorts can share 1226 — an RN and a PN both graduating that December. Programme is part of the name, not decoration."
+                careful="A cohort code alone is not an identifier. Two cohorts can share 1226 — an RN and a PN both graduating that December. Program is part of the name, not decoration."
               />
             </Annotated>
           </Fold>
@@ -451,7 +451,7 @@ export default function CohortsGuide() {
               <Part
                 n={1}
                 title="Identity — four parts"
-                sub="Programme, track, site, sitting. All four are needed: two cohorts can differ only by a.m. against p.m."
+                sub="Program, track, site, sitting. All four are needed: two cohorts can differ only by a.m. against p.m."
               />
               <Part
                 n={2}
@@ -482,14 +482,14 @@ export default function CohortsGuide() {
               <Part
                 n={1}
                 title="Choose the door FIRST"
-                sub="Original intake — part of the group from the start. Reinstated joiner — arriving mid-programme from another cohort."
+                sub="Original intake — part of the group from the start. Reinstated joiner — arriving mid-program from another cohort."
                 careful="Original intake joins the census headcount. A reinstated joiner never does, permanently. This choice is the 11 against the 13 in the example — get it wrong and a regulatory number is wrong years later, with nothing on screen to show why."
               />
               <Part
                 n={2}
                 title="The candidate list changes with the door"
                 sub="Original intake offers students not yet in any cohort. Reinstated offers students who have exited one."
-                data="You cannot be reinstated into a programme you were never in — so the two lists never overlap."
+                data="You cannot be reinstated into a program you were never in — so the two lists never overlap."
               />
               <Part
                 n={3}
@@ -541,7 +541,7 @@ export default function CohortsGuide() {
                 n={3}
                 title="Everyone else is grouped and collapsed"
                 sub="Not advancing — already left, reported not chosen. Joining — reinstatements starting next term. Advancing — everyone with no exception."
-                careful="Leaving the programme is never a choice on this screen. It already happened somewhere else, with a date and a reason. Offering it here would create a withdrawal nobody can audit."
+                careful="Leaving the program is never a choice on this screen. It already happened somewhere else, with a date and a reason. Offering it here would create a withdrawal nobody can audit."
               />
               <Part
                 n={4}
@@ -567,7 +567,7 @@ export default function CohortsGuide() {
               <Part
                 n={2}
                 title="On time, or late — per student"
-                sub="Did this student finish in the programme's advertised length?"
+                sub="Did this student finish in the program's advertised length?"
                 careful="On-time is about the STUDENT. The completion rate is about the COHORT. A reinstated joiner is late AND excluded from the rate — two different exclusions for two different reasons, and they must not be collapsed into one flag."
               />
               <Part

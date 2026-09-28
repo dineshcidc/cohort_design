@@ -33,7 +33,7 @@ import { nonProgressionStudents } from "../students/courses";
    sat under a stat card claiming 172, and nothing on #7 showed the arithmetic —
    #10 does, on every cohort. Corrected 2026-09-07.
 
-   Names, cohort codes (1226 = expected graduation Dec 2026), programmes
+   Names, cohort codes (1226 = expected graduation Dec 2026), programs
    (RN · PN · Transition) and sites (Martin · Bibb) follow the client's own
    vocabulary, per Betty's answers of 2026-09-02.
    ========================================================================= */
@@ -52,7 +52,7 @@ import { nonProgressionStudents } from "../students/courses";
    from. These four are the only ones that survive the question "what does the
    Director do differently depending on this number?"
 
-     Active students      the size of the programme right now
+     Active students      the size of the program right now
      Cohorts in progress  how many groups are moving, and what is imminent
      In exception         the count that IS the client's daily problem
      On-time completion   the single figure both regulators actually judge
@@ -136,7 +136,7 @@ export const STATS = [
 
        ⚠️ WEIGHTED, not the average of the four percentages. Averaging
        88 · 92 · 67 · 88 gives 84%, and it is the wrong answer: it lets a
-       cohort of twelve pull the programme figure as hard as a cohort of
+       cohort of twelve pull the program figure as hard as a cohort of
        fifty-four. The one number ACEN judges is not an average of rates.
 
        And each numerator is the CENSUS INTAKE that finished, never the count
@@ -334,7 +334,7 @@ export function openAttentionItems() {
 
    Two rows share the code 1226 — an RN and a PN cohort both graduating in
    December. That is how their codes really work, and it is exactly why
-   Programme cannot be dropped from the table to save a column. */
+   Program cannot be dropped from the table to save a column. */
 /* ── EXTENDED 2026-09-07 for #9 Cohorts List (decision D2) ───────────────
    Four fields were added rather than a second cohort dataset being written
    beside this one. #9's filters ask for track, sitting and status, and #10's
@@ -343,7 +343,7 @@ export function openAttentionItems() {
    rows. So this stays the single source and #9 imports it.
 
      track    ADN splits Traditional / Mobility, PN splits Embedded /
-              Stand-Alone. `null` where the programme has no tracks.
+              Stand-Alone. `null` where the program has no tracks.
      sitting  a.m. / p.m. — SEPARATE from site. Client Q5 confirmed
               "PN A"/"PN B" are the Martin and Bibb campuses, so the A/B
               suffix was never a sitting; their own tab name
@@ -362,7 +362,7 @@ export function openAttentionItems() {
    ⚠️ `program: "Transition"` is left alone deliberately. Client Q2 and Q12
    establish that Transition, Mobility and Health Transition are one thing —
    "the terms are used interchangeably", their words — and that it is a track
-   of the RN programme rather than a programme of its own. Reconciling that
+   of the RN program rather than a program of its own. Reconciling that
    vocabulary changes a label on #7, which is still awaiting sign-off, so it
    waits. Recorded in COHORTS.md D2. */
 export const COHORTS_IN_FLIGHT = [

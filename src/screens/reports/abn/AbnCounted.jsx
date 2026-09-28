@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { AlertIcon, EyeIcon } from "../../../components/icons";
-import { courseRows } from "../../setup/courseCatalogue";
-import { abnFigures, placementRate } from "./abnFigures";
+import { abnCourses, abnFigures, placementRate } from "./abnFigures";
 import AbnFields from "./AbnFields";
 
 /* ============================================================================
@@ -182,7 +181,7 @@ function Sites({ figures }) {
           value={site.students}
           sub="nursing students"
           working={
-            <Working
+            site.rows.length > 0 && <Working
               rows={site.rows}
               columns={[{ key: "value", label: "Students" }]}
               totals={{ value: site.students }}
@@ -200,6 +199,12 @@ function Sites({ figures }) {
               <span className="text-danger-500">No coordinator yet</span>
             )}
           </p>
+          {/* 🆕 An honest zero — a report whose program has no class running
+              at this site today, as the Martin Stand-Alone PN does in the
+              demo. Said, so 0 does not read as a counting fault. */}
+          {site.rows.length === 0 && (
+            <Muted>No {figures.report.name} cohort is running here right now.</Muted>
+          )}
         </Figure>
       ))}
       <SetupLink href="#/setup/sites">A site, address or coordinator wrong?</SetupLink>
@@ -241,10 +246,8 @@ function Students({ module, figures, values, onChange, readOnly }) {
 }
 
 /* ── 10 · CURRICULUM ─────────────────────────────────────────────────── */
-function Curriculum() {
-  const courses = courseRows();
-  const taught = courses.filter((c) => c.code !== "HUM ELE");
-  const elective = courses.find((c) => c.code === "HUM ELE");
+function Curriculum({ figures }) {
+  const { taught, elective } = abnCourses(figures.report.id);
   const noDescriptions = taught.every((c) => !c.description);
 
   /* 🟢 ABN: every course except electives, then ONE last row — `ELEC`,
@@ -292,10 +295,15 @@ function Curriculum() {
 
         {/* The one gap in Setup that ABN will notice. Said once, under the
             table, rather than as a dash nobody explains. */}
+        {/* 🔴 Softened — Betty, question 1, 2026-09-28: "The course
+            descriptions all remain from the previous year's report. So, I
+            just make sure everything is correct." ABN's own form keeps them,
+            so a blank here is not a blank on ABN's form — it is a
+            description Setup does not hold yet. */}
         {noDescriptions && (
-          <p className="mt-4 flex items-start gap-2 text-sm leading-[1.65] text-warn-600">
-            <span aria-hidden="true" className="mt-0.5 shrink-0"><AlertIcon size={14} /></span>
-            <span>No course has a description yet. ABN asks for one for every course.</span>
+          <p className="mt-4 flex items-start gap-2 text-sm leading-[1.65] text-ink-2">
+            <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint"><AlertIcon size={14} /></span>
+            <span>No course has a description in Setup yet. ABN’s form keeps last year’s — check each one there.</span>
           </p>
         )}
       </div>
@@ -353,13 +361,18 @@ function Placement({ module, figures, values, onChange, readOnly }) {
 
   return (
     <div className="divide-y divide-line-soft">
-      {/* Which survey — the trap the ACEN worksheet names too. There are two,
-          and only the six-month one measures employment. */}
+      {/* ── 🔴 WHICH SURVEY — Betty, question 9, 2026-09-28 ──────────────
+          This band said the opposite until her answer: "six months after,
+          not the one on graduation day". Betty: "For the most part, it has
+          come from the graduation day survey … around a 5% response rate to
+          job surveys … every nursing student who graduates is always offered
+          a job." The six-month survey stays ACEN's (the graduated cohort's
+          card); ABN's rate is graduation day. */}
       <div className="flex items-start gap-2.5 bg-surface-sunk px-5 py-4">
         <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint"><AlertIcon size={15} /></span>
         <p className="text-sm leading-[1.65] text-ink-2">
-          From the survey the Director emails graduates six months after they
-          leave — not the one on graduation day, which records job offers.
+          From the survey graduates fill in on graduation day. The six-month
+          email survey gets too few replies to give ABN a rate.
         </p>
       </div>
 
@@ -394,13 +407,13 @@ function Placement({ module, figures, values, onChange, readOnly }) {
   );
 }
 
-export default function AbnCounted({ module, year, values, onChange, readOnly = false }) {
-  const figures = abnFigures(year);
+export default function AbnCounted({ module, year, reportId, values, onChange, readOnly = false }) {
+  const figures = abnFigures(year, reportId);
   const props = { module, figures, values, onChange, readOnly };
 
   if (module.id === "sites") return <Sites {...props} />;
   if (module.id === "students") return <Students {...props} />;
-  if (module.id === "curriculum") return <Curriculum />;
+  if (module.id === "curriculum") return <Curriculum {...props} />;
   if (module.id === "graduation") return <Graduation {...props} />;
   if (module.id === "placement") return <Placement {...props} />;
   return null;

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import Button from "../../../components/ui/Button";
 import {
   CheckCircleIcon,
   ChevronRightIcon,
   ClockIcon,
   KeyIcon,
 } from "../../../components/icons";
-import { CURRENT_ABN_YEAR, abnYearRows } from "./abnYears";
+import { ABN_DUE } from "../../../config/abn";
+import { abnYearRows } from "./abnYears";
 import { WORK_MODULES } from "./abnModules";
 import { loginFor, moduleState, peekAbnState, useAbnState } from "./abnStore";
 import AbnLoginDialog from "./AbnLoginDialog";
@@ -20,28 +20,31 @@ import { seedAbn } from "./abnSeed";
    learned that screen, so this one asks her to learn nothing new. Same year
    card, same chip, same "open report" eyebrow, same older-years section.
 
-   ── WHAT IS DIFFERENT, AND WHY ──────────────────────────────────────────
-     ONE ROW OF PROGRESS, NOT TWO WORKSHEETS
-       ABN takes one report for ADN and PN together (`config/abn.js`). ACEN's
-       card lists a worksheet per programme type; this card has a single
-       "how far along" — sixteen modules, and how many are checked.
+   ── 🔴 THREE REPORT ROWS PER YEAR — Betty, 2026-09-28, question 2 ───────
+   "The Martin and Bibb PN Stand-alone programs require separate reports for
+   a total of three reports." Until her answer this card held ONE progress
+   bar for "ADN and PN together". It now holds a row per report — the ACEN
+   card's shape, where a year holds a worksheet per program type:
 
-     THE PORTAL LOGIN IS ONE BUTTON AWAY
-       🟢 ABN: log in with the NCLEX program code; the password is the code
-       followed by the fiscal year. It is the first thing Betty needs on the
-       morning ABN's email arrives, and the thing she is least likely to
-       remember from a year ago.
+     ADN   ADN, with the Embedded PN      the 1plus1 report
+     PN    PN Stand-Alone, Martin
+     PN    PN Stand-Alone, Bibb
 
-       🔴 It was printed on the year card as a placeholder until Dinesh's
-       review, 2026-09-24: nobody could tell who puts it there. It is now a
-       button beside the page title — "Add your ABN login" until she has,
-       "ABN login" after — opening `AbnLoginDialog`. It belongs to the page,
-       not to a year: the code is the college's and outlives every report.
+   Each row says how far that report has got and opens its own worksheet. A
+   sent report's row opens what was sent instead — its worksheet is only a
+   record by then.
 
-     THE DEADLINE IS SAID ONCE
-       🟢 "You will have 30 days to submit the report." The period closing
-       and the 30 days are the two dates that decide when the work happens,
-       so the open card says both.
+   ── THE PORTAL LOGIN, ON EACH ROW ───────────────────────────────────────
+   🟢 ABN: log in with the NCLEX program code; the password is the code
+   followed by the fiscal year. Three reports are three codes, so the one
+   button that sat beside the page title (Dinesh, 2026-09-24) moved onto each
+   row: "Add login" until she has typed that report's code, "Login" after.
+
+   ── 🔴 THE DEADLINE, SAID ONCE — Betty, question 5 ──────────────────────
+   "The ABN report is due in April with a two-week time frame." The card
+   said "ABN emails in October, due 30 days after" until her answer. It now
+   says the April after the year closes, and the two weeks — no day, because
+   nobody has given one (`config/abn.js`).
 
    ── NO FIGURE ON THIS PAGE ──────────────────────────────────────────────
    The ACEN list's rule, kept: a rate printed on a menu is a rate with no
@@ -54,6 +57,9 @@ const longDate = (iso) =>
     day: "numeric",
     year: "numeric",
   });
+
+const shortDate = (iso) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 function YearChip({ row }) {
   if (row.state === "sent") {
@@ -78,82 +84,114 @@ function YearChip({ row }) {
   );
 }
 
-/* ── HOW FAR ALONG ───────────────────────────────────────────────────────
-   A bar AND the words. The bar is what reads across a desk; the words are
-   what a screen reader and a printout keep. Colour alone never carries it. */
-function Progress({ done, total }) {
-  const share = total > 0 ? Math.round((done / total) * 100) : 0;
-  return (
-    <div>
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="text-sm text-ink-2">
-          <span className="font-mono font-medium tabular-nums text-ink">
-            {done}
-          </span>{" "}
-          of{" "}
-          <span className="font-mono tabular-nums">{total}</span> modules
-          checked
-        </p>
-        <p className="font-mono text-sm tabular-nums text-ink-muted">
-          {share}%
-        </p>
-      </div>
-      <div
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={done}
-        aria-label="Modules checked"
-        className="mt-2 h-2 overflow-hidden rounded-full bg-surface-alt"
-      >
-        <div
-          className="h-full rounded-full bg-action transition-[width] duration-quick ease-out-soft"
-          style={{ width: `${share}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
-/* The first module still to check — where "Continue" takes her. */
-function nextModule(year) {
+/* The first module still to check — where the row takes her. */
+function nextModule(year, reportId) {
   const s = peekAbnState();
   return (
     WORK_MODULES.find((m) => {
-      const st = moduleState(s, year, m);
+      const st = moduleState(s, year, reportId, m);
       return st !== "done" && st !== "skip";
     }) ?? WORK_MODULES[0]
+  );
+}
+
+/* Written words, not a colour — the ACEN row's rule. */
+function statusLabel(report) {
+  if (report.state === "sent") return `Sent ${shortDate(report.sentOn)}`;
+  if (report.state === "none") return "Not started";
+  return `${report.progress.done} of ${report.progress.total} checked`;
+}
+
+/* ── ONE REPORT ──────────────────────────────────────────────────────────
+   The ACEN program row: a code box, the name and what it covers, where it
+   stands, a chevron. The login button sits OUTSIDE the link, beside it — a
+   button inside a link is two targets in one, and the key opens a dialog
+   rather than going anywhere. */
+function ReportRow({ year, report, isOpen, onLogin, hasLogin }) {
+  const sent = report.state === "sent";
+  const next = nextModule(year, report.id);
+  const href = sent
+    ? `#/reports/abn/archive/${year}/${report.id}`
+    : `#/reports/abn/${year}/${report.id}/${next.id}`;
+
+  return (
+    <li className="flex items-center border-b border-line-soft last:border-b-0">
+      <a
+        href={href}
+        aria-label={`${report.name}, ${statusLabel(report)}`}
+        className={[
+          "group flex min-w-0 flex-1 items-center gap-4 px-5 py-4",
+          "transition-colors duration-quick ease-out-soft hover:bg-surface-sunk",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+        ].join(" ")}
+      >
+        <span
+          aria-hidden="true"
+          className="inline-flex h-8 min-w-11 shrink-0 items-center justify-center rounded-[6px] bg-action-wash px-2 font-mono text-sm text-action ring-1 ring-action-edge ring-inset"
+        >
+          {report.code}
+        </span>
+
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-ink">{report.name}</span>
+          <span className="mt-0.5 block text-data text-ink-muted">{report.detail}</span>
+        </span>
+
+        <span
+          className={[
+            "shrink-0 text-sm",
+            sent ? "text-action" : report.state === "none" ? "text-ink-faint" : "text-ink-2",
+          ].join(" ")}
+        >
+          {statusLabel(report)}
+        </span>
+
+        <span
+          aria-hidden="true"
+          className="shrink-0 text-ink-faint transition-[color,transform] duration-quick ease-out-soft group-hover:translate-x-0.5 group-hover:text-action"
+        >
+          <ChevronRightIcon size={16} />
+        </span>
+      </a>
+
+      {/* Only where there is still work — a sent report needs no login. */}
+      {isOpen && !sent && (
+        <span className="shrink-0 pr-5">
+          <button
+            type="button"
+            onClick={onLogin}
+            className={[
+              "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-field border px-2.5 text-label font-medium",
+              "transition-colors duration-quick ease-out-soft",
+              "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            ].join(" ")}
+          >
+            <KeyIcon size={13} />
+            {hasLogin ? "Login" : "Add login"}
+          </button>
+        </span>
+      )}
+    </li>
   );
 }
 
 const LINK =
   "group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-function Arrow() {
-  return (
-    <span
-      aria-hidden="true"
-      className="transition-transform duration-quick ease-out-soft group-hover:translate-x-0.5"
-    >
-      <ChevronRightIcon size={14} />
-    </span>
-  );
-}
-
-function YearCard({ row }) {
+function YearCard({ row, store, onLogin }) {
   const sent = row.state === "sent";
-  const next = nextModule(row.year);
-  const allDone = row.progress.done === row.progress.total;
+  const unsent = row.reports.filter((r) => r.state !== "sent");
 
   return (
     <article
-      aria-label={`FY ${row.year} annual report`}
+      aria-label={`FY ${row.year} annual reports`}
       className="overflow-hidden rounded-lg border border-line bg-surface"
     >
       <header className="flex items-center gap-4 border-b border-line bg-surface-sunk px-5 py-4">
         <div className="min-w-0">
           <span className="block text-micro font-medium uppercase text-ink-muted">
-            {row.isOpen ? "Open report" : "Report year"}
+            {row.isOpen ? "Open report year" : "Report year"}
           </span>
           <span className="mt-0.5 block font-mono text-h1 tabular-nums text-ink">
             FY {row.year}
@@ -163,76 +201,65 @@ function YearCard({ row }) {
           <span className="mt-0.5 block text-sm text-ink-muted">
             {row.period.label}
           </span>
+          {/* ── WHEN IT IS DUE — only while there is work left ─────────────
+              A sent year's chip already carries its date, and a deadline
+              beside "Sent" is a deadline that no longer applies. */}
+          {!sent && (
+            <span className="mt-1.5 flex items-center gap-1.5 text-data text-ink-2">
+              <span aria-hidden="true" className="shrink-0 text-ink-faint">
+                <ClockIcon size={13} />
+              </span>
+              Due in {row.period.due} · ABN gives {ABN_DUE.window} to complete and submit
+            </span>
+          )}
         </div>
         <span className="ml-auto shrink-0">
           <YearChip row={row} />
         </span>
       </header>
 
-      {!sent && (
-        <div className="flex flex-col gap-5 px-5 py-5">
-          <Progress {...row.progress} />
+      <ul>
+        {row.reports.map((report) => (
+          <ReportRow
+            key={report.id}
+            year={row.year}
+            report={report}
+            isOpen={row.isOpen}
+            hasLogin={loginFor(store, report.id) != null}
+            onLogin={() => onLogin(report)}
+          />
+        ))}
+      </ul>
 
-          {/* ── WHEN THE WORK HAPPENS ─────────────────────────────────────
-              Only on the open year. On a sent year it describes a month
-              that is over. */}
-          {row.isOpen && (
-            <p className="flex items-start gap-2 text-sm leading-[1.65] text-ink-2">
-              <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-faint">
-                <ClockIcon size={14} />
+      {/* ── THE SHEETS — ONE PER REPORT STILL TO SEND ───────────────────────
+          The rows are the worksheets; these are what Betty keeps open beside
+          ABN's portal. A sent report's row already opens what was sent, so
+          it has no link here. */}
+      {unsent.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line-soft bg-surface-sunk px-5 py-3.5">
+          <span className="text-sm text-ink-muted">Sheet to copy into ABN’s form</span>
+          {unsent.map((report) => (
+            <a key={report.id} href={`#/reports/abn/${row.year}/${report.id}/preview`} className={LINK}>
+              {report.short}
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-quick ease-out-soft group-hover:translate-x-0.5"
+              >
+                <ChevronRightIcon size={14} />
               </span>
-              <span>
-                The year closes on September 30, {row.year}. ABN emails in
-                October, and the report is due 30 days after that.
-              </span>
-            </p>
-          )}
+            </a>
+          ))}
         </div>
       )}
-
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line-soft bg-surface-sunk px-5 py-3.5">
-        {sent ? (
-          <>
-            <a href={`#/reports/abn/archive/${row.year}`} className={LINK}>
-              See what was sent for FY {row.year}
-              <Arrow />
-            </a>
-            <a
-              href={`#/reports/abn/${row.year}/${WORK_MODULES[0].id}`}
-              className="rounded-sm text-sm text-ink-2 underline-offset-2 hover:text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              Open the worksheet
-            </a>
-          </>
-        ) : (
-          <>
-            <a href={`#/reports/abn/${row.year}/${next.id}`} className={LINK}>
-              {allDone
-                ? "Open the worksheet"
-                : row.state === "none"
-                  ? "Start with module 1"
-                  : `Continue — module ${next.n}, ${next.title}`}
-              <Arrow />
-            </a>
-            <a
-              href={`#/reports/abn/${row.year}/preview`}
-              className="rounded-sm text-sm text-ink-2 underline-offset-2 hover:text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              Sheet to copy into ABN’s form
-            </a>
-          </>
-        )}
-      </div>
     </article>
   );
 }
 
 export default function AbnListPage() {
   seedAbn();
-  /* Subscribed so the progress bar and the login button follow the store. */
+  /* Subscribed so the rows and the login buttons follow the store. */
   const store = useAbnState();
-  const [loginOpen, setLoginOpen] = useState(false);
-  const hasLogin = loginFor(store) != null;
+  const [loginReport, setLoginReport] = useState(null);
 
   const rows = abnYearRows();
   const open = rows.filter((row) => row.isOpen);
@@ -240,42 +267,25 @@ export default function AbnListPage() {
 
   return (
     <>
-      {/* `items-center` — Dinesh, 2026-09-24. Top-aligned, the button sat
-          level with the title and floated above the two-line block it
-          belongs to; centred, it sits on the header's own axis. */}
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="min-w-0">
-          <h1 className="text-h1 font-bold text-ink">ABN Annual Report</h1>
-          <p className="mt-1.5 text-sm text-ink-muted">
-            One report a year to the Alabama Board of Nursing, for ADN and PN
-            together. The answers are typed into ABN’s own website, module by
-            module.
-          </p>
-        </div>
-
-        {/* ── THE LOGIN, BESIDE THE TITLE ─────────────────────────────────
-            The label changes with the state, so the button says what
-            pressing it does: ADD when there is nothing, and simply the name
-            of the thing once it is there. Outline, not primary — the primary
-            on this page is the work itself, "Continue" on the open year. */}
-        <Button
-          variant="outline"
-          icon={KeyIcon}
-          onClick={() => setLoginOpen(true)}
-        >
-          {hasLogin ? "ABN login" : "Add your ABN login"}
-        </Button>
+      <header className="min-w-0">
+        <h1 className="text-h1 font-bold text-ink">ABN Annual Report</h1>
+        <p className="mt-1.5 text-sm text-ink-muted">
+          Three reports a year to the Alabama Board of Nursing — the ADN, with
+          the Embedded PN inside it, and one for each Stand-Alone PN. The
+          answers are typed into ABN’s own website, module by module.
+        </p>
       </header>
 
       <AbnLoginDialog
-        open={loginOpen}
-        onClose={() => setLoginOpen(false)}
-        year={CURRENT_ABN_YEAR}
+        open={loginReport != null}
+        onClose={() => setLoginReport(null)}
+        year={open[0]?.year}
+        report={loginReport}
       />
 
       <section className="flex flex-col gap-shell">
         {open.map((row) => (
-          <YearCard key={row.year} row={row} />
+          <YearCard key={row.year} row={row} store={store} onLogin={setLoginReport} />
         ))}
       </section>
 
@@ -293,7 +303,7 @@ export default function AbnListPage() {
           </p>
           <div className="mt-5 flex flex-col gap-shell">
             {older.map((row) => (
-              <YearCard key={row.year} row={row} />
+              <YearCard key={row.year} row={row} store={store} onLogin={setLoginReport} />
             ))}
           </div>
         </section>

@@ -190,7 +190,7 @@ const ROUTES = [
   /* #49, built 2026-09-15. This row predates the screen: it existed rendering
      `null` because the wildcard below would otherwise have matched
      `/setup/sites` with `id` = "sites" and landed the rail's own Sites line
-     on "that programme could not be found". A literal row beats the wildcard
+     on "that program could not be found". A literal row beats the wildcard
      on specificity, which is still why it is written out. */
   { path: "/setup/sites", shell: "setup", render: () => <SitesListPage /> },
   /* ⚠️ #53–56 USERS & ACCESS DOES NOT EXIST YET, AND IT STILL NEEDS THIS ROW.
@@ -199,7 +199,7 @@ const ROUTES = [
      that set is only consulted when NOTHING in this table matches, and the
      `/setup/:id/:tab?` wildcard below matches `/setup/users` happily, with
      `id` = "users". The rail's own Users & Access line would have landed on
-     "that programme could not be found" — a routing bug wearing a data bug's
+     "that program could not be found" — a routing bug wearing a data bug's
      clothes, which is the failure the route table was built to end.
 
      A literal row beats the wildcard on specificity, which is still why it
@@ -249,7 +249,7 @@ const ROUTES = [
      🔴 `child: null` HAD TO BECOME EXPLICIT on 2026-09-15. It used to be true
      by accident: the submenu was matched on an EXACT path, `/admin/profile`
      matched nothing, and marking no child was what the bug happened to do.
-     Fixing that bug — so a programme detail page keeps Programs marked — made
+     Fixing that bug — so a program detail page keeps Programs marked — made
      the default a URL prefix, and `/admin` is a prefix of `/admin/profile`,
      so Users & Access would have started claiming this page. The sentence
      above was always the intent; now it is also the code. */
@@ -351,7 +351,7 @@ const ROUTES = [
   },
   /* 🆕 SECTION 1: GENERAL INFORMATION — 2026-09-25. Two segments like the
      worksheet, but "general" is literal, so `router.js` tries this first and
-     it is never read as a programme type. */
+     it is never read as a program type. */
   {
     path: "/reports/acen/:year/general",
     shell: "reports",
@@ -374,30 +374,36 @@ const ROUTES = [
      Built one screen at a time, the way ACEN was: list, worksheet, sheet,
      archive — the same four addresses ACEN uses, so the two reports read as
      one product. `docs/06-Dinesh-Explantion/Reports/abn.md` is the plain
-     walkthrough. */
+     walkthrough.
+
+     🔴 `:report` IN EVERY ADDRESS — 2026-09-28. Betty, question 2: three
+     reports a year (`adn`, `pn-martin`, `pn-bibb`; `config/abn.js`), so the
+     worksheet, the sheet and the archive each open ONE of them. */
   { path: "/reports/abn", shell: "reports", render: () => <AbnListPage /> },
   {
     /* 🆕 THE ARCHIVE — the sheet page in its frozen state, reading the
        stored submission. Three literal segments, so it is tried before
-       `/:year/:module` and "archive" is never read as a year. */
-    path: "/reports/abn/archive/:year",
+       `/:year/:report/:module` and "archive" is never read as a year. */
+    path: "/reports/abn/archive/:year/:report",
     bare: true,
-    render: (p) => <AbnSheetPage year={p.year} archive />,
+    render: (p) => <AbnSheetPage year={p.year} reportId={p.report} archive />,
   },
   {
-    /* More literal segments than `/:year/:module`, so `router.js` tries it
-       first — "preview" is never read as a module id. Bare for the same
-       reason as the worksheet: it sits beside ABN's portal. */
-    path: "/reports/abn/:year/preview",
+    /* More literal segments than `/:year/:report/:module`, so `router.js`
+       tries it first — "preview" is never read as a module id. Bare for the
+       same reason as the worksheet: it sits beside ABN's portal. */
+    path: "/reports/abn/:year/:report/preview",
     bare: true,
-    render: (p) => <AbnSheetPage year={p.year} />,
+    render: (p) => <AbnSheetPage year={p.year} reportId={p.report} />,
   },
   {
-    path: "/reports/abn/:year/:module",
+    path: "/reports/abn/:year/:report/:module",
     /* 🆕 `bare` — Dinesh, 2026-09-24: the worksheet opens as a page of its
        own, without the rail and header. It draws its own way back. */
     bare: true,
-    render: (p) => <AbnWorksheetPage year={p.year} moduleId={p.module} />,
+    render: (p) => (
+      <AbnWorksheetPage year={p.year} reportId={p.report} moduleId={p.module} />
+    ),
   },
 
   /* ── 🆕 GUIDES → SURVEY TIMELINE — 2026-09-25 ───────────────────────────

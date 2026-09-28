@@ -9,6 +9,7 @@ import {
   KeyIcon,
 } from "../../../components/icons";
 import { getProfile } from "../../../config/profile";
+import { abnReportById } from "../../../config/abn";
 import { WORK_MODULES } from "./abnModules";
 import { abnPeriod, abnYearKnown } from "./abnYears";
 import { abnSheet, sheetBlanks } from "./abnSheet";
@@ -26,7 +27,9 @@ import { seedAbn } from "./abnSeed";
 /* ============================================================================
    ABN SCREEN 3 — THE SHEET TO COPY INTO ABN'S FORM
    ----------------------------------------------------------------------------
-   `#/reports/abn/2026/preview`. Roadmap #42, first half. The last thing Betty
+   `#/reports/abn/2026/adn/preview`. Roadmap #42, first half. One sheet per
+   report since Betty's answer to question 2 (2026-09-28) — the ADN and each
+   Stand-Alone PN go into ABN's portal under their own login. The last thing Betty
    opens before she logs in to ABN — and the thing that stays open, on the
    left of her screen, while she types into their portal on the right.
 
@@ -211,7 +214,7 @@ function SectionBody({ section, copiedKey, onCopy, frozen = false }) {
    bar and wash for the selected module — so moving between the two screens
    changes nothing but the right-hand side. Buttons, not links: choosing a
    module here changes what is shown, not where the page is. */
-function ModulePicker({ sections, current, onPick, store, year }) {
+function ModulePicker({ sections, current, onPick, store, year, reportId }) {
   const items = [
     ...sections.map((s) => ({ id: s.id, n: s.n, title: s.title })),
     { id: SEND, n: 17, title: "Preview & submit" },
@@ -226,7 +229,7 @@ function ModulePicker({ sections, current, onPick, store, year }) {
         {items.map((item) => {
           const here = item.id === current;
           const module = WORK_MODULES.find((m) => m.id === item.id);
-          const done = module && moduleState(store, year, module) === "done";
+          const done = module && moduleState(store, year, reportId, module) === "done";
           return (
             <li key={item.id}>
               <button
@@ -329,7 +332,7 @@ function Step({ n, title, children, last = false, state = "todo" }) {
 
    ⚠️ THIS APP SENDS NOTHING, AND STEP 3 SAYS SO. "Mark as sent" records the
    date and freezes this sheet; ABN's own SUBMIT is what files the report. */
-function SubmitCard({ year, progress, blanks, sent, firstOpen, foot, onMark, archive = false }) {
+function SubmitCard({ year, report, progress, blanks, sent, firstOpen, foot, onMark, archive = false }) {
   const allConfirmed = progress.done === progress.total;
 
   return (
@@ -345,7 +348,7 @@ function SubmitCard({ year, progress, blanks, sent, firstOpen, foot, onMark, arc
             link={
               firstOpen && (
                 <a
-                  href={`#/reports/abn/${year}/${firstOpen.id}`}
+                  href={`#/reports/abn/${year}/${report.id}/${firstOpen.id}`}
                   className="mt-1 inline-block text-sm font-medium text-action underline-offset-2 hover:underline"
                 >
                   Continue with module {firstOpen.n}
@@ -378,7 +381,7 @@ function SubmitCard({ year, progress, blanks, sent, firstOpen, foot, onMark, arc
               {/* Not on the archive itself — it would link to this page. */}
               {!archive && (
                 <a
-                  href={`#/reports/abn/archive/${year}`}
+                  href={`#/reports/abn/archive/${year}/${report.id}`}
                   className="font-medium text-action underline-offset-2 hover:underline"
                 >
                   See what was sent
@@ -394,7 +397,7 @@ function SubmitCard({ year, progress, blanks, sent, firstOpen, foot, onMark, arc
               </p>
               <div className="mt-4">
                 <Button variant="action" icon={CheckIcon} onClick={onMark}>
-                  Mark FY {year} as sent
+                  Mark this report as sent
                 </Button>
               </div>
             </>
@@ -405,23 +408,24 @@ function SubmitCard({ year, progress, blanks, sent, firstOpen, foot, onMark, arc
   );
 }
 
-export default function AbnSheetPage({ year, archive = false }) {
+export default function AbnSheetPage({ year, reportId, archive = false }) {
   seedAbn();
   const store = useAbnState();
   const reportYear = Number(year);
+  const report = abnReportById(reportId);
   const [copiedKey, setCopiedKey] = useState(null);
   const [confirming, setConfirming] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [picked, setPicked] = useState(null);
 
-  const sent = Number.isNaN(reportYear) ? null : submissionFor(store, reportYear);
+  const sent = Number.isNaN(reportYear) ? null : submissionFor(store, reportYear, reportId);
 
-  if (Number.isNaN(reportYear) || !abnYearKnown(reportYear) || (archive && !sent)) {
+  if (!report || Number.isNaN(reportYear) || !abnYearKnown(reportYear) || (archive && !sent)) {
     return (
       <Page>
         <div className="rounded-lg border border-line bg-surface px-5 py-8">
           <p className="text-sm text-ink-2">
-            {archive ? `Nothing has been sent to ABN for FY ${year}.` : "There is no ABN sheet at this address."}
+            {archive && report ? `Nothing has been sent to ABN for FY ${year}, ${report.name}.` : "There is no ABN sheet at this address."}
           </p>
           <a href="#/reports/abn" className="mt-2 inline-block text-sm text-action underline-offset-2 hover:underline">
             Back to the ABN report list
@@ -433,9 +437,9 @@ export default function AbnSheetPage({ year, archive = false }) {
 
   /* 🔑 The archive draws the STORED sheet — the rows exactly as they were
      sent — and never recomputes. `acenStore.js` has the whole argument. */
-  const sections = archive ? sent.sheet : abnSheet(reportYear, store);
+  const sections = archive ? sent.sheet : abnSheet(reportYear, reportId, store);
   const blanks = sheetBlanks(sections);
-  const progress = progressFor(store, reportYear);
+  const progress = progressFor(store, reportYear, reportId);
   const unconfirmed = progress.total - progress.done;
   const period = abnPeriod(reportYear);
 
@@ -450,7 +454,7 @@ export default function AbnSheetPage({ year, archive = false }) {
   const nameOf = (id) => (id === SEND ? "Preview & submit" : `Module ${sections.find((s) => s.id === id)?.n}`);
 
   const firstOpen = WORK_MODULES.find((m) => {
-    const st = moduleState(store, reportYear, m);
+    const st = moduleState(store, reportYear, reportId, m);
     return st !== "done" && st !== "skip";
   });
 
@@ -472,7 +476,7 @@ export default function AbnSheetPage({ year, archive = false }) {
   }
 
   function send() {
-    sendReport(reportYear, sections, getProfile().name);
+    sendReport(reportYear, reportId, sections, getProfile().name);
     setConfirming(false);
   }
 
@@ -496,7 +500,7 @@ export default function AbnSheetPage({ year, archive = false }) {
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <div className="min-w-0">
           <h1 className="text-h2 font-bold text-ink">
-            {archive ? `FY ${reportYear} — what was sent` : `FY ${reportYear} — the sheet to copy into ABN’s form`}
+            {archive ? `FY ${reportYear} · ${report.name} — what was sent` : `FY ${reportYear} · ${report.name} — the sheet to copy`}
           </h1>
           <p className="mt-0.5 text-sm text-ink-2">
             <span className="font-medium text-ink">{period.label}</span>
@@ -512,7 +516,7 @@ export default function AbnSheetPage({ year, archive = false }) {
             </Button>
           )}
           <a
-            href={archive ? "#/reports/abn" : `#/reports/abn/${reportYear}/${firstOpen?.id ?? WORK_MODULES[0].id}`}
+            href={archive ? "#/reports/abn" : `#/reports/abn/${reportYear}/${reportId}/${firstOpen?.id ?? WORK_MODULES[0].id}`}
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-field border border-line-strong bg-surface px-3.5 text-sm font-medium text-ink-2 transition-colors duration-quick ease-out-soft hover:border-ink-faint hover:bg-surface-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <ChevronRightIcon size={14} className="rotate-180" />
@@ -521,7 +525,7 @@ export default function AbnSheetPage({ year, archive = false }) {
         </div>
       </div>
 
-      <AbnLoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} year={reportYear} />
+      <AbnLoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} year={reportYear} report={report} />
 
       {/* ── THE ARCHIVE SAYS WHAT IT IS, ONCE ────────────────────────────
           The ACEN archive's band: the date and who sent it, and nothing
@@ -544,8 +548,8 @@ export default function AbnSheetPage({ year, archive = false }) {
             <CheckCircleIcon size={16} />
           </span>
           <p className="text-sm font-medium text-action">
-            FY {reportYear} was marked as sent on {longDate(sent.sentOn)}.{" "}
-            <a href={`#/reports/abn/archive/${reportYear}`} className="underline underline-offset-2">
+            This report was marked as sent on {longDate(sent.sentOn)}.{" "}
+            <a href={`#/reports/abn/archive/${reportYear}/${reportId}`} className="underline underline-offset-2">
               See what was sent
             </a>
           </p>
@@ -564,7 +568,7 @@ export default function AbnSheetPage({ year, archive = false }) {
             {blanks > 0 ? `, and ${blanks} answer${blanks === 1 ? " is" : "s are"} blank.` : "."}
           </span>
           {firstOpen && (
-            <a href={`#/reports/abn/${reportYear}/${firstOpen.id}`} className="font-medium text-action underline-offset-2 hover:underline">
+            <a href={`#/reports/abn/${reportYear}/${reportId}/${firstOpen.id}`} className="font-medium text-action underline-offset-2 hover:underline">
               Continue with module {firstOpen.n}
             </a>
           )}
@@ -573,12 +577,13 @@ export default function AbnSheetPage({ year, archive = false }) {
 
       <div className="grid items-start gap-shell lg:grid-cols-[18rem_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-6">
-          <ModulePicker sections={sections} current={current} onPick={pick} store={store} year={reportYear} />
+          <ModulePicker sections={sections} current={current} onPick={pick} store={store} year={reportYear} reportId={reportId} />
         </div>
 
         {current === SEND ? (
           <SubmitCard
             year={reportYear}
+            report={report}
             progress={progress}
             blanks={blanks}
             sent={sent}
@@ -596,7 +601,7 @@ export default function AbnSheetPage({ year, archive = false }) {
               /* Nothing to edit once the year has gone. */
               !sent && (
                 <a
-                  href={`#/reports/abn/${reportYear}/${section.id}`}
+                  href={`#/reports/abn/${reportYear}/${reportId}/${section.id}`}
                   className="whitespace-nowrap rounded-sm text-sm text-ink-2 underline-offset-2 hover:text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   Edit in the worksheet
@@ -612,7 +617,7 @@ export default function AbnSheetPage({ year, archive = false }) {
       <Dialog
         open={confirming}
         onClose={() => setConfirming(false)}
-        title={`Mark FY ${reportYear} as sent?`}
+        title={`Mark FY ${reportYear} ${report.name} as sent?`}
         subtitle="This records what the college told ABN, on today’s date."
         icon={CheckCircleIcon}
         showClose={false}

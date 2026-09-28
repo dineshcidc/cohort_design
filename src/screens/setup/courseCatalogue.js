@@ -19,7 +19,7 @@ import { courseSortKey } from "../../components/course/CourseIdentity";
    one is the first that does not.
 
    ── "USED IN" IS DERIVED, NEVER TYPED ───────────────────────────────────
-   The column that makes this screen more than a spreadsheet: which programme
+   The column that makes this screen more than a spreadsheet: which program
    and which semester each course belongs to. It is read straight out of
    `CURRICULUM`, so it cannot disagree with #8's grid — the same array decides
    both. Type it in by hand and the catalogue would eventually claim a course
@@ -33,7 +33,7 @@ import { courseSortKey } from "../../components/course/CourseIdentity";
 
 /* Mobility is filed under `Transition` in `CURRICULUM`, and the label follows
    the client's own shorthand on their worksheets. `pre` rather than a number
-   because the six prerequisites are taken BEFORE the programme starts — they
+   because the six prerequisites are taken BEFORE the program starts — they
    are not its first semester, and calling them semester 1 would put them
    inside a length they are not part of. */
 const PROGRAMME_LABEL = { RN: "RN", PN: "PN", Transition: "TR" };
@@ -46,7 +46,7 @@ export function usedIn(code, curriculum = CURRICULUM) {
        `FIRST_SEMESTER` arrived with Betty's bridge answer on 2026-09-15 and
        every OTHER reader of a curriculum array was taught to offset by it:
        #44's blocks, #43's strip, #46's index, #8's columns. This one was
-       missed, so `NUR 211` read `RN 4 · TR 1` while the programme page two
+       missed, so `NUR 211` read `RN 4 · TR 1` while the program page two
        clicks away titled the same semester "Semester 4".
 
        🔑 The lesson is not "remember the offset". It is that a curriculum

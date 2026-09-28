@@ -26,7 +26,7 @@ import { programmeRows, programmeName } from "./programmes";
    🔑 "Number of semesters" and "advertised length in terms" are the same
    number, and asking twice is how they end up different.
 
-   The client's own document states every programme in semesters; `terms.js`
+   The client's own document states every program in semesters; `terms.js`
    derives a cohort's expected graduation from that number (`semestersFor`);
    #11 builds the cohort CODE out of it; #13 decides on-time against it. One
    number, four screens. A second field called "advertised length" would give
@@ -39,13 +39,13 @@ import { programmeRows, programmeName } from "./programmes";
    Tracks come from `PROGRAMME_TRACKS`, which is the client's own taxonomy —
    ADN splits Traditional and Mobility, PN splits Embedded and Stand-Alone,
    Transition has none. Typed freely, "Stand Alone" and "Stand-Alone" become
-   two programmes with one curriculum, which is the exact failure #43 already
+   two programs with one curriculum, which is the exact failure #43 already
    found once in the data.
 
    ── WHAT THIS DOES NOT DO ───────────────────────────────────────────────
    It does not save, for the reason `CohortFormPage` stated first: "no
    persistence layer yet — the flow, the derivation and the validation are the
-   deliverable at this stage." It does not delete either. A programme with
+   deliverable at this stage." It does not delete either. A program with
    cohorts in progress cannot be removed without deciding what happens to those
    students, and that question belongs to a screen that can show them.
    ========================================================================= */
@@ -96,7 +96,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
   const needsTrack = tracks.length > 0;
 
   /* The name is DERIVED from the type and the track, exactly as #43 renders
-     it — so a programme cannot be called one thing on this form and another
+     it — so a program cannot be called one thing on this form and another
      on the list. The page list says "name" is a field; it is a fact. */
   const family = form.type === "PN" ? "PN" : "ADN";
   const name = form.type
@@ -107,7 +107,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
 
   const length = form.length.trim() === "" ? null : Number(form.length);
 
-  /* A pair that already exists is the same programme again — the thing #43
+  /* A pair that already exists is the same program again — the thing #43
      found in the data and flagged. Blocking it here is cheaper than a warning
      on a list afterwards. */
   const clash =
@@ -118,10 +118,10 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
       : null;
 
   const errors = {
-    type: !form.type ? "Choose which programme this is." : null,
+    type: !form.type ? "Choose which program this is." : null,
     track:
       needsTrack && !form.track
-        ? "This programme has tracks — choose one."
+        ? "This program has tracks — choose one."
         : clash
           ? `${programmeName(clash)} already exists.`
           : null,
@@ -164,7 +164,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         title={`${name} ${editing ? "updated" : "created"}`}
         subtitle={
           editing
-            ? "The length is what every cohort on this programme is measured against."
+            ? "The length is what every cohort on this program is measured against."
             : `${length} empty semesters, waiting for their courses.`
         }
         showClose={false}
@@ -176,7 +176,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
       >
         {!editing && (
           <p className="text-sm text-ink-muted">
-            A programme with no courses in it teaches nobody. Open it and fill
+            A program with no courses in it teaches nobody. Open it and fill
             each semester from the course catalogue — until then it has a
             length and a name and nothing else.
           </p>
@@ -191,7 +191,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
       onClose={onClose}
       size="lg"
       showClose={false}
-      title={editing ? `Edit ${programmeName(existing ?? {})}` : "New programme"}
+      title={editing ? `Edit ${programmeName(existing ?? {})}` : "New program"}
       subtitle={
         editing
           ? "Changing the length changes what on-time graduation means for every cohort on it."
@@ -210,7 +210,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
             disabled={!dirty}
             onClick={handleSubmit}
           >
-            {editing ? "Update programme" : "Create programme"}
+            {editing ? "Update program" : "Create program"}
           </Button>
         </>
       }
@@ -223,7 +223,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field label="Programme" htmlFor="programme-type" required error={show("type")}>
+          <Field label="Program" htmlFor="programme-type" required error={show("type")}>
             <Select
               id="programme-type"
               value={form.type}
@@ -231,8 +231,8 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
               options={TYPES}
               invalid={Boolean(show("type"))}
               onChange={(v) => {
-                /* Changing the programme clears the track, because a track
-                   belongs to exactly one programme — leaving "Embedded"
+                /* Changing the program clears the track, because a track
+                   belongs to exactly one program — leaving "Embedded"
                    selected under ADN would file a cohort nobody can teach. */
                 setForm((f) => ({ ...f, type: v, track: "" }));
               }}
@@ -245,7 +245,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
             required={needsTrack}
             hint={
               form.type && !needsTrack
-                ? "This programme has no tracks."
+                ? "This program has no tracks."
                 : undefined
             }
             error={show("track")}
@@ -263,13 +263,13 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         </div>
 
         {/* The name, shown rather than typed. Quiet until there is something
-            to show, so an empty form is not naming a programme that does not
+            to show, so an empty form is not naming a program that does not
             exist yet. */}
         {name && (
           <div className="-mt-2 text-data text-ink-muted">
             It will be listed as{" "}
             <span className="font-medium text-ink">{name}</span> — the name is
-            the programme and the track, never typed separately.
+            the program and the track, never typed separately.
           </div>
         )}
 
@@ -327,7 +327,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         ) : null}
 
         {editing && existing?.inFlight > 0 && (
-          <Alert tone="warn" title="Cohorts are running on this programme">
+          <Alert tone="warn" title="Cohorts are running on this program">
             {existing.inFlight} cohort
             {existing.inFlight === 1 ? " is" : "s are"} in progress with{" "}
             {existing.students} students. Changing the length moves what
@@ -337,7 +337,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         )}
 
         <button type="submit" className="sr-only" tabIndex={-1} aria-hidden="true">
-          {editing ? "Update programme" : "Create programme"}
+          {editing ? "Update program" : "Create program"}
         </button>
       </form>
     </Dialog>

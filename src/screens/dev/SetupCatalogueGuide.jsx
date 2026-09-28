@@ -98,10 +98,10 @@ export default function SetupCatalogueGuide() {
           One thing to know before you start
         </p>
         <p className="mt-2 max-w-3xl text-body text-ink">
-          A course does not belong to a programme.{" "}
+          A course does not belong to a program.{" "}
           <span className="font-mono text-data">BIO 201</span> is in ADN, in PN,
           and in Mobility’s prerequisites — <strong>one course, three
-          programmes</strong>.
+          programs</strong>.
         </p>
         <p className="mt-2 max-w-3xl text-sm text-ink-2">
           So there is no{" "}
@@ -109,7 +109,7 @@ export default function SetupCatalogueGuide() {
           Put one there and the catalogue becomes thirty rows instead of
           fifteen, the “Used in” column is impossible to build, and ABN’s course
           table counts the same credits three times. The link lives in the
-          curriculum — a programme <em>points at</em> courses.
+          curriculum — a program <em>points at</em> courses.
         </p>
       </div>
 
@@ -151,7 +151,7 @@ export default function SetupCatalogueGuide() {
               <Part
                 n={4}
                 title="Used in"
-                sub="Which programme and which semester need this course."
+                sub="Which program and which semester need this course."
                 data="Read out of the curriculum — never typed. Three places count: the semesters, Transition's prerequisites, and the bridge course."
                 careful="Rows are sorted nursing first, then alphabetically. Plain alphabetical puts BIO, ENG, HUM and MTH above NUR, which pushes the seven courses that matter most below the eight that do not."
               />
@@ -210,7 +210,7 @@ export default function SetupCatalogueGuide() {
           <p className="mt-3 max-w-3xl text-sm text-ink-2">
             Add a course here and never put it in a semester and that is exactly
             what you have. No other screen can show it: you cannot look at a
-            programme and see a course that is <em>not</em> in it. Today none of
+            program and see a course that is <em>not</em> in it. Today none of
             the fifteen is an orphan — and being able to see that is worth the
             column on its own.
           </p>

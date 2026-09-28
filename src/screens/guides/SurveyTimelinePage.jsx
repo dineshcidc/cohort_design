@@ -218,7 +218,7 @@ export default function SurveyTimelinePage({ cohortId }) {
           who={<Who>Faculty</Who>}
         >
           <p>
-            The programme&rsquo;s advertised length is {survey.semesters}{" "}
+            The program&rsquo;s advertised length is {survey.semesters}{" "}
             semesters. Students who finish here finish{" "}
             <span className="font-medium text-ink">on time</span>, which is what
             ACEN&rsquo;s completion rate counts.
@@ -347,7 +347,7 @@ export default function SurveyTimelinePage({ cohortId }) {
         <dl className="mt-5 divide-y divide-line-soft border-t border-line-soft">
           {[
             ["Census date", "The cohort record (set when the cohort is created)."],
-            ["Last semester", "Intake term + the programme's length, from Setup."],
+            ["Last semester", "Intake term + the program's length, from Setup."],
             ["Graduation", "The cohort record (set at Graduate cohort)."],
             ["Survey due", "Graduation + 6 months — Betty's answer to question 8."],
             ["Replies", "Survey due + about 3 months. A working allowance: nobody has set a reply deadline."],

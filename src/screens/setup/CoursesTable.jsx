@@ -58,7 +58,7 @@ function Hours({ value, strong = false }) {
 }
 
 /* Where the course is taught. Quiet on purpose — fifteen rows carrying up to
-   three of these each would shout if they were coloured, and the programme a
+   three of these each would shout if they were coloured, and the program a
    course belongs to is context, not a status. */
 function UsedIn({ rows }) {
   if (rows.length === 0) {

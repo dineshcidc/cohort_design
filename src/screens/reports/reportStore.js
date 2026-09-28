@@ -151,14 +151,14 @@ export function saveReport({ reportId, title, label, detail, filters, summary, n
     reportId,
     title,
     /* The filter set in words, frozen with everything else. ⚠️ NOT re-derived
-       when the list draws it: if a programme is renamed at #45 tomorrow, a
+       when the list draws it: if a program is renamed at #45 tomorrow, a
        report taken today must still say what it said today. Deriving the label
        on read would silently relabel a record that was already filed. */
     label,
     /* The four filter lines in full, frozen for the same reason `columns` is:
        a report opened next year must print the filters it was taken with, in
        the words they had then. Re-deriving on read would relabel a filed
-       record the day a programme is renamed. */
+       record the day a program is renamed. */
     detail,
     filters,
     summary,

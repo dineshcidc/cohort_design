@@ -50,7 +50,7 @@ const PLACEABLE = ALL_COHORTS.filter((c) => c.status === "flight");
       would be a data-ENTRY bug, and the only place to stop it is the moment
       it is typed. The check runs live against every existing student.
 
-   2  CONTRADICT THE COHORT. Programme, track, site and sitting are FACTS OF
+   2  CONTRADICT THE COHORT. Program, track, site and sitting are FACTS OF
       THE COHORT, not opinions about the student — `studentsFromRosters()`
       already derives them that way. So choosing a cohort fills them in and
       locks them. A form that lets you file an RN student into a PN cohort is
@@ -420,13 +420,13 @@ export default function StudentFormPage({ studentId }) {
             title="Placement"
             note="Optional. Place them in a cohort now, or leave it and do it later."
           >
-            {/* ── TWO CONTROLS, ONE ROW, AND PROGRAMME NEVER DISAPPEARS ──
-                Dinesh asked why "Intended programme" vanishes the moment a
+            {/* ── TWO CONTROLS, ONE ROW, AND PROGRAM NEVER DISAPPEARS ──
+                Dinesh asked why "Intended program" vanishes the moment a
                 cohort is chosen, and the honest answer was: because the cohort
                 already answers it. But a field that disappears reads as a bug,
                 and asking the reader to notice an absence is asking too much.
 
-                So programme is ALWAYS here, in the same place, and only its
+                So program is ALWAYS here, in the same place, and only its
                 nature changes: pick it when there is no cohort, read it when
                 there is. Same question, same spot, answered by whoever is in a
                 position to answer it.
@@ -465,12 +465,12 @@ export default function StudentFormPage({ studentId }) {
               </Field>
 
               {cohort ? (
-                /* ⚠️ A VALUE, NOT A DISABLED CONTROL. Programme is a fact of
+                /* ⚠️ A VALUE, NOT A DISABLED CONTROL. Program is a fact of
                    the cohort — `studentsFromRosters()` reads it from there —
                    so there is nothing to choose. A greyed `<select>` would say
                    "you may not pick this"; the truth is the question is
                    already answered. */
-                <Field label="Programme" hint="Set by the cohort.">
+                <Field label="Program" hint="Set by the cohort.">
                   {/* ── BORDERED, AT THE SAME 44px AS THE SELECT BESIDE IT ──
                       It was bare text, and beside a bordered control on the
                       same row that read as a field that had failed to render
@@ -494,7 +494,7 @@ export default function StudentFormPage({ studentId }) {
                 </Field>
               ) : (
                 <Field
-                  label="Programme"
+                  label="Program"
                   htmlFor="f-program"
                   hint="What they were admitted to."
                 >
@@ -518,8 +518,8 @@ export default function StudentFormPage({ studentId }) {
               )}
             </div>
 
-            {/* Site and sitting only. Programme moved up into the row above,
-                and track travels with it — a track with no programme beside it
+            {/* Site and sitting only. Program moved up into the row above,
+                and track travels with it — a track with no program beside it
                 is a word with no subject. */}
             {cohort && (
               <div className="mt-5 grid grid-cols-2 gap-4 border-t border-line-soft pt-4 sm:grid-cols-4">
@@ -560,7 +560,7 @@ export default function StudentFormPage({ studentId }) {
                           .join(" · ")
                       : form.program
                         ? `${form.program} · not placed`
-                        : "No programme yet"
+                        : "No program yet"
                   }
                 />
 
@@ -705,7 +705,7 @@ export default function StudentFormPage({ studentId }) {
                     .join(" · ")
                 : pending?.program
                   ? `${pending.program} · not placed`
-                  : "No programme yet"
+                  : "No program yet"
             }
           />
 

@@ -131,7 +131,7 @@ const DEMO_WORKSHEETS = [
     surveyReplies: 18,
     surveyEmployed: 4,
     /* 🔴 AND PN'S PLACEMENT TARGET IS 20, NOT 85. Betty's own reason: most
-       embedded PN graduates carry on into the ADN programme rather than take
+       embedded PN graduates carry on into the ADN program rather than take
        a job. Reading it from config is what keeps the two sections of the
        archive honestly different instead of accidentally identical. */
     ela: { ...EXPECTED_LEVELS.pn },

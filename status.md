@@ -51,61 +51,52 @@ One entry per working day. Newest day at the top.
 | **Dinesh's role** | UI/UX Designer |
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
-| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — ellaa module-um mudinjadhu, scope kelvi rendu mattum bakki** |
-| **Phase 1 scope** | 🟢 **47 screens · 40 done** — 2026-09-24. ABN **4 → 3** aachu *(navigator worksheet-kulla, archive = sheet-oda frozen state)*, so 48 → 47. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · ACEN 3 · **ABN 3** · Setup 8 · Users & Access 4 · My Profile 1 = **40**. Left: Data Import 6 · Global search 1 = **7** — ❓ **Phase 1-aa nu innum mudivu illa** |
-| **App state** | 🏛️ **ABN MUDINJADHU — 2026-09-24, orey naal-la, ezhu padi, ovvoru padi-um Dinesh review.** `#/reports/abn` list · `/2026/:module` worksheet *(full page, rail illa)* · `/2026/preview` sheet · `/archive/2025` uraindha sheet. 🎓 ACEN-um mudinjadhu. Meedhi ellaam adhe. `#/dev` 🆕 **pathu map** — ABN sernthadhu |
-| 🧪 **QA** | ⚠️ **Sheet pinnadi.** 299 case-la **ABN illa**, and ACEN-la 09-23 UI maatram-um serkala. **Ippo orey thadavaiyaa update pannalaam** — ellaa module-um mudinjadhu |
+| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🎨 **Step 3 Design — ellaa module-um mudinjadhu. ACEN Betty answers ellaam UI-la serndhaachu (09-25). ABN Betty badhil-ku wait** |
+| **Phase 1 scope** | 🟢 **48 screens · 41 done** — 2026-09-25. ACEN **3 → 4** *(🆕 Section 1 General information page)*. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · **ACEN 4** · ABN 3 · Setup 8 · Users & Access 4 · My Profile 1 = **41**. Left: Data Import 6 · Global search 1 = **7** — ❓ **Phase 1-aa nu innum mudivu illa**. ➕ `#/guides/survey-timeline` explanation page *(count-la illa, dev guide maadhiri)* |
+| **App state** | 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
+| 🧪 **QA** | ⚠️ **Sheet pinnadi.** 299 case-la **ABN illa**, ACEN 09-23 + **09-25 maatram illa** *(General info, deadline, personal email, survey card, Survey timeline page)*. ABN Betty badhil vandha appuram **orey thadavaiyaa** update |
 | 🧪 **QA sheet** | **2026-09-22.** [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) — **299 case**, padhinoru module, **ABN illa**. `Read Me` sheet-la **prototype limit aaru** |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** |
-| **Blocked on** | 🟢 **Onnum illa.** `US78…` NCLEX code ippo blocker illa — **Betty avangale login popup-la type pannuvaanga**. 📤 ABN-ku **3 kelvi + 7 Yes/No check** Betty-kku pogudhu, **edhuvum block pannala** |
+| **Blocked on** | 🟢 **Onnum illa.** 📤 ABN-ku **3 kelvi + 7 Yes/No** Betty-kitta — badhil vandhaa ABN UI update. 📤 ACEN UI link Betty-kku 09-25 anuppiyaachu — **comments-ku wait** |
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-09-25 — **ABN review + commit + scope kelvi**
+> ### ⏭️ 2026-09-28 (Monday) — **ABN: Betty badhil → UI update**
 >
-> 🟢 **ABN MUDINJADHU.** 09-24-la ezhu padi, ellaam Dinesh paathu sari
-> pannaachu. Dev team-um Betty-um **naalaikku ABN UI kekkuraanga** — adhu
-> ready.
+> 🟢 **ACEN 100% mudinjadhu (09-25).** Betty-oda Q15–Q19 + Section 1
+> General Information ellaam UI-la. Commit aachu (`235bffe`, `1506624`),
+> working tree clean. Dev team-ku msg + Betty-kku Vercel link anuppiyaachu.
 >
 > ```
-> 1   🔴 COMMIT — 09-24 velai muzhusum commit aagala
-> 2   👀 ABN-a oru thadava muzhusaa click panni paaru (list → 16 module → sheet → mark as sent → archive)
-> 3   📤 Betty ABN badhil vandhaa — UI update (oru value / oru vari)
+> 1   📤 ABN — Betty 3 kelvi + 7 Yes/No badhil vandhaa → UI update
+> 2   📤 ACEN — Betty / dev team comment vandhaa → fix
+> 3   🧪 QA sheet — ABN + ACEN 09-23 / 09-25 maatram, orey thadavaiyaa
 > 4   ❓ Data Import (6) + Global search (1) — Phase 1-aa?
 > ```
 >
 > ---
 >
-> #### 1️⃣ 🔴 **Commit** — Dinesh panraar
->
-> Kadaisi commit `ec05035` (09-23 22:14). **09-24 muzhusum bakki:**
-> `src/screens/reports/abn/` 🆕 *(padhimoonu file)* · `src/config/abn.js` 🆕 ·
-> `src/screens/dev/ReportsAbnGuide.jsx` 🆕 · `topics.js` · `DevGuidePage.jsx` ·
-> `App.jsx` · `docs/06-Dinesh-Explantion/Reports/abn.md` 🆕 ·
-> `docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md` 🆕 ·
-> `DESIGN-ROADMAP.md` · `status.md`
->
-> #### 2️⃣ 👀 **Muzhu flow-a oru thadava click panni paaru**
->
-> Ovvoru padi-um thani-thaniyaa review aachu. **Mudhal-la irundhu kadaisi
-> varaikkum orey oattamaa** yaarum paakkala. Idhu thaan dev team-ku kaattura
-> order:
->
-> ```
-> #/reports/abn → Add your ABN login → Start with module 1 → 16 module confirm
->   → Preview → Module 17 → Mark FY 2026 as sent → What was sent
-> Older year: FY 2025 → Open the worksheet (read-only) → See what was sent
-> ```
->
-> #### 3️⃣ 📤 **Betty badhil vandhaa**
+> #### 1️⃣ 📤 **ABN Betty badhil**
 >
 > [`ABN-QUESTIONS-FOR-BETTY.md`](docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md)
 > — 3 kelvi + 7 Yes/No. Ovvoru badhilum **enga maarum** nu
-> [`abn.md`](docs/06-Dinesh-Explantion/Reports/abn.md) §8-la irukku. Periya
-> redesign edhukkum varaadhu.
+> [`abn.md`](docs/06-Dinesh-Explantion/Reports/abn.md) §8-la irukku. ACEN
+> maadhiri **mudhalla "right track-aa, enna maarum" nu Dinesh-kitta solli**,
+> appuram thaan design.
 >
 > ⚠️ **Kelvi 1 (last year report) vandhaa:** `abnModules.js`-la `assumed: true`
-> irukkura option list ellaam ABN-oda nejamaana wording-ku maathanum.
+> option list ellaam ABN-oda nejamaana wording-ku maathanum.
+>
+> #### 2️⃣ 🎓 **ACEN — innum assumption-aa irukkuradhu** *(blocker illa)*
+>
+> | Enna | Enga |
+> |---|---|
+> | Section 1 dropdown options — items 2, 3, 4, 6, location status | `acenGeneral.js` → `assumed: true` |
+> | Census **day** — Betty submission window mattum sonnaanga | enrolment label "October 2026"-aave |
+> | Replies "+ about 3 months" | `cohorts/survey.js` · Survey timeline page |
+> | Survey anuppuradhu "Director of Nursing Programs" — Betty thaan Director-aa? | guide page + survey card copy |
+> | Dev guide `#/dev/reports-acen`-la Section 1 + personal email **innum serkala** | `ReportsAcenGuide.jsx` |
+
 
 > ### ⚠️ Scope kelvi — **Dinesh mudivu pannanum**
 >
@@ -133,16 +124,17 @@ One entry per working day. Newest day at the top.
 | 👤 ✅ **Users & Access #53–56** | 2026-09-15. Role = velai peru, permission illa |
 | ✅ **#57 My Profile** | 2026-09-11 |
 | 📈 ✅ **Reports → Analytics** | 2026-09-16. Anju-la anju |
-| 🎓 ✅ **Reports → ACEN** | 2026-09-23-la muzhu review. Naalu address, moonu screen |
+| 🎓 ✅ **Reports → ACEN** | 🆕 **2026-09-25 — 100%.** Betty Q15–Q19 + **Section 1 General information** (`/:year/general`, 4 card accordion). **Anju address, naalu screen** · Sheet + archive-la General tab first |
+| ✉️ 🆕 **Personal email + survey** | 2026-09-25. Student form **Contact** card · profile row · **graduated cohort → Six-month employment survey** card (Copy emails) · sidebar **Guides → Survey timeline** |
 | 🏛️ ✅ **Reports → ABN** | 🆕 **2026-09-24. Moonu screen, naalu address, ezhu padi.** List *(login popup)* · worksheet *(full page, 17 module left-la, data-driven form)* · sheet *(oru module oru thadava, Copy)* · archive. 🆕 FY 2025 demo — **isolated**, 2026-ku carry aagaadhu |
 | 🎤 ✅ **Developer guide** | 🆕 **Pathu map** — 09-24-la **Reports › ABN**. ACEN maadhiri **map + script**, plus 🆕 **Map 5: "How is a module built?"** |
-| 🔬 **Test** | Reports suite scratchpad-la. 09-24-la ABN-ku **flow test 12 / 12** + render test — scratchpad-la, repo-la illa |
+| 🔬 **Test** | Scratchpad-la, repo-la illa. 09-24 ABN **12 / 12**. 🆕 09-25 ACEN **36 check** + **headless Chrome screenshots** 9 page |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11. 🔴 **Innum odaikkala** |
-| 🔴 **Commit** | Kadaisi `ec05035` (09-23). **09-24 muzhusum bakki** — mela NEXT ACTION-la list |
-| 🧪 **QA sheet** | **299 case, ABN illa.** Ippo ellaa module-um mudinjadhu — **orey thadavaiyaa update** |
-| 📤 **Betty-kku** | ✅ ACEN 5 kelvi anuppiyaachu (Dinesh, 09-24). 🆕 **ABN: 3 kelvi + 7 Yes/No** — thani message |
+| ✅ **Commit** | `1506624` (09-25 16:44). **Working tree clean** |
+| 🧪 **QA sheet** | **299 case, ABN illa, ACEN 09-25 illa.** ABN badhil vandha appuram **orey thadavaiyaa** |
+| 📤 **Betty-kku** | ✅ ACEN Q15–19 badhil vandhu UI-la (09-25). ✅ **ACEN UI Vercel link anuppiyaachu** — comment-ku wait. ⏳ **ABN: 3 kelvi + 7 Yes/No** — badhil-ku wait |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
-| ⏭️ **Adutha** | Commit · muzhu flow click-through · scope kelvi |
+| ⏭️ **Adutha** | ABN Betty badhil → UI · ACEN comments · QA sheet · scope kelvi |
 
 **Ellaa module-um oru glance-la**
 
@@ -159,7 +151,7 @@ One entry per working day. Newest day at the top.
 | 👤 **My Profile** | #57 | ✅ 2026-09-11 |
 | 🗑️ ~~**Settings**~~ | ~~#58–62 · #64~~ | 🔴 **RATTHU 2026-09-15** |
 | 📈 **Reports — Analytics** | #26–33 → **anju** | ✅ **Complete — 2026-09-16** |
-| 🎓 **Reports — ACEN** | #34–38 → **moonu** | ✅ **Complete — 2026-09-21** · review 09-23 |
+| 🎓 **Reports — ACEN** | #34–38 → **naalu** | ✅ **Complete — 2026-09-21** · review 09-23 · 🆕 **Section 1 + Betty Q15–19 — 09-25** |
 | 🏛️ **Reports — ABN** | #39–42 → **moonu** | ✅ **Complete — 2026-09-24** |
 | ❓ **Data Import & First-Run** | #66–71 | ⬜ **Scope mudivu vendum** |
 | ❓ **Global Search** | — | ⬜ **Scope mudivu vendum** |
@@ -171,7 +163,11 @@ One entry per working day. Newest day at the top.
 
 | Document | What it is |
 |---|---|
-| [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ The design progress map. ✅ **2026-09-24-la update aachu — 40 / 47**, ABN #39–42 ✅ |
+| [`DESIGN-ROADMAP.md`](DESIGN-ROADMAP.md) | 🗺️ The design progress map. ⚠️ **Kadaisi 2026-09-24 — 40 / 47.** 09-25 ACEN Section 1 (+1 → 41 / 48) **innum serkala** |
+| 🆕 [`src/screens/reports/acen/acenGeneral.js`](src/screens/reports/acen/acenGeneral.js) | 🎓 **ACEN Section 1 — 17 item definition**, 4 card. ACEN kelvi maarinaa **inga mattum**. `assumed: true` = namma option list |
+| 🆕 [`src/screens/cohorts/survey.js`](src/screens/cohorts/survey.js) | ✉️ **Six-month survey** — due date, email list, ACEN report year. Cohort card + Survey timeline page rendum idha padikkudhu |
+| 🆕 [`src/screens/guides/SurveyTimelinePage.jsx`](src/screens/guides/SurveyTimelinePage.jsx) → **`#/guides/survey-timeline`** | 📖 **Intake → ACEN full flow**, Betty + dev team-ku. Explanation mattum |
+| [`docs/06-Dinesh-Explantion/Reports/acengenerelinfo.md`](docs/06-Dinesh-Explantion/Reports/acengenerelinfo.md) | 📬 **Betty-oda Section 1 list** (09-25) — 17 item, 3 answer |
 | 🆕 [`docs/06-Dinesh-Explantion/Reports/abn.md`](docs/06-Dinesh-Explantion/Reports/abn.md) | 🏛️ **ABN MUZHUSUM, SULABAMAA — mudhalla idhu.** Pathu pagudhi, ~10 nimisham. Portal epdi · 17 pagudhi naalu koottam · carry-forward · moonu trap · §8 Betty kelvi yen 3 + 7 · 🎤 team script · self-test |
 | 🆕 [`src/screens/dev/ReportsAbnGuide.jsx`](src/screens/dev/ReportsAbnGuide.jsx) → **`#/dev/reports-abn`** | 🏛️ **ABN-a dev team-kku.** Anju map *(yaaru · answer enga irundhu · adutha October · route · **module epdi build**)* + watch + waiting + 🎤 script |
 | 🆕 [`src/screens/reports/abn/abnModules.js`](src/screens/reports/abn/abnModules.js) | 🔑 **17 module definition, portal order.** ABN kelvi maarinaa **inga mattum** maathanum. `assumed: true` = guess panna option list |
@@ -209,6 +205,99 @@ One entry per working day. Newest day at the top.
 | [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | `exitPoint()` — **set, sequence illa** |
 | [`src/config/navigation.js`](src/config/navigation.js) | 🔴 Setup-ku yen naalu child — muzhu vaadham inga |
 | [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Section 4 **anuppala** |
+
+---
+
+# 📅 2026-09-25 (Day 20) — 🎓 **ACEN: Betty badhil ellaam UI-la. 100%.**
+
+> Kaalaila ABN commit (`7453211`). Appuram Betty-oda **ACEN Q15–Q19 badhil**
+> + **Section 1 General Information list** — rendaiyum UI-la pottom. EOD-la
+> dev team-ku msg, Betty-kku Vercel link.
+>
+> 🔑 **Dinesh-oda vazhi, ovvoru answer-kkum:** mudhalla *"right track-aa,
+> enna maarum"* nu chat-la sollu → Dinesh OK → appuram thaan design.
+
+---
+
+## PAGUDHI 1 — 📬 **Betty Q15–Q19 — enna vandhudhu, enna maarichu**
+
+| Q | Betty | UI-la |
+|---|---|---|
+| **15** | Form **Oct 12** open, **Oct 23, 11:59 pm ET** deadline | 🔴 Namma "November" thappu. `config/acen.js` → `ACEN_SUBMISSION_WINDOWS` *(varushathukku oru entry)*. List card + sheet panel-la deadline. Demo 2025 sent **Nov 14 → Oct 20**. Census **day** sollala → "October 2026"-aave |
+| **16** | 85% = **replied** graduates-la | ✅ Already appadi thaan. Comment mattum |
+| **17** | Personal email **store pannalaam** | 🆕 Keezhe Pagudhi 2 |
+| **18** | Section 1 list (17 items, 3 answer) | 🆕 Keezhe Pagudhi 3 |
+| **19** | Summer 2025 · Fall 2025 · Spring 2026 | Card 4 hint-la semesters + **April 23 cutoff** *(Spring grads Oct 23-kulla 6 maasam aagaadhu)*. Betty-kitta thirumba kekkala — Dinesh: *"time illa"* |
+
+---
+
+## PAGUDHI 2 — ✉️ **Personal email — moonu thadava idam maarichu**
+
+```
+1  ACEN card 4-la list + Copy          → Dinesh: "suthma purila"
+2  dummy timeline pottu paathom         → email Feb-la, ACEN Oct-la — 8 maasam gap
+3  graduated COHORT page-ku move        ✅ Director Feb-la yosikkiradhu "Aug PN batch"
+```
+
+**Ippo:**
+- **Add / Edit student → Contact card** — optional, **admission-la-ye kekkanum** *(graduation-la 27 per type panna vendaam, maariyavanga mattum Edit)*. `@` illaati red, Save block
+- **Student profile → Overview** — row, 3 state
+- **Graduated cohort → Overview → Six-month employment survey** — due date *(graduation + 6)*, email count, **Copy emails** (`; `), See list + Add link
+- 🆕 **Sidebar → Guides → Survey timeline** (`#/guides/survey-timeline`) — intake → last sem → graduation → +6 → survey → +3 → replies → ACEN. **Accordion illa, link illa, dropdown illa** — explanation mattum *(anju design pass — strip, full width, rail, accordion, page)*
+
+⚠️ `personalEmail` → **student table-la pudhu column** — dev team-ku sonnom
+
+---
+
+## PAGUDHI 3 — 🎓 **Section 1: General Information**
+
+- List-la **S1** row, ADN / PN-ku mela — *"The college — once for both programme types"*
+- 🆕 `#/reports/acen/:year/general` — **4 card accordion** *(Institution 1–9 · CEO & nurse admin 10, 15–16 · Locations 11–14 · Faculty 17)*. Mudhal card open, **Confirm** → adutha card open. Edit → tick pogum *(ABN rule)*. Header right-la **progress ring**
+- 🔴 **First time EMPTY** — Dinesh: *"all first time empty-aa thaan irukkanum"*. Betty-oda 3 answer + Setup address **hint-aa mattum**
+- Sheet + archive-la **General tab first**
+- 2025 demo **isolated** — 2026-ku carry aagaadhu
+- `AbnFields` renderer reuse — rendu report orey look
+- ⚠️ Dropdown options (items 2, 3, 4, 6, location status) **namma assumption** → `assumed: true`
+
+---
+
+## PAGUDHI 4 — 🔧 **Final check-la kandupudichadhu**
+
+| Bug | Fix |
+|---|---|
+| 🔴 `#/reports/acen/archive/2025` direct link / refresh → *"Nothing has been sent"* *(palaya bug — seed list page-la mattum)* | `App.jsx`-la start-le `seedAcen()` — endha link-um thaniyaa work |
+| `#/reports/acen/2026/general` → "no worksheet" | Stale dev server. Safety: worksheet `general` vandhaa General page |
+| "0 of 4" ring-la blue dot | 0-la progress stroke draw pannala |
+| Label "ceo / president" | "CEO / President" |
+| PowerShell / heredoc edits-la `\n`, backtick escape udanjadhu *(moonu thadava)* | Edit tool / node script-la sari. Control-char scan clean |
+
+---
+
+## 🔑 Innaikku kathukittadhu
+
+**Oru feature-a "enga" vekkuradhu, "eppo" use aagudhu nu paathu thaan.**
+
+```
+email copy  →  February   (Director, cohort-a ninaikkiraanga)
+ACEN report →  October    (Betty, report-a ninaikkiraanga)
+```
+
+Orey data, rendu vera velai, rendu vera maasam. **Dummy timeline pottu
+paatha udane thappu theriyudhu** — adhu thaan Dinesh-kku purinjadhu-um.
+
+🔑 **Prototype-la first time = empty** — ABN-la kathukitta adhe paadam,
+ACEN-la thirumba: auto-fill pannaa *"idhu enga irundhu vandhudhu?"*.
+
+---
+
+## ⏭️ Monday *(2026-09-28)*
+
+```
+📤 ABN — Betty badhil → "right track-aa" solli → UI update
+📤 ACEN — Betty / dev team comment → fix
+🧪 QA sheet — ABN + ACEN 09-23 / 09-25
+❓ Data Import (6) + Global search (1) — Phase 1-aa?
+```
 
 ---
 

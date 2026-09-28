@@ -80,7 +80,7 @@ export default function ReportsAcenGuide() {
         <Paper>
           <Band label="Outside the college" tone="away">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Node tone="away" name="ACEN" line="Accredits the programme" />
+              <Node tone="away" name="ACEN" line="Accredits the program" />
               <Node tone="away" name="Alabama Board of Nursing" line="Runs the licence exam" />
             </div>
           </Band>
@@ -180,7 +180,7 @@ export default function ReportsAcenGuide() {
             n={1}
             route="#/reports/acen"
             title="Year list"
-            points={["One row per YEAR, not per programme.", "Has this year gone yet?"]}
+            points={["One row per YEAR, not per program.", "Has this year gone yet?"]}
           />
           <div className="flex items-center justify-center">
             <Arrow dir="right" />
@@ -190,7 +190,7 @@ export default function ReportsAcenGuide() {
             route="#/reports/acen/2026/adn"
             title="Worksheet"
             points={[
-              "One per programme. Four cards, ACEN's four questions.",
+              "One per program. Four cards, ACEN's four questions.",
               "Click a counted figure — the working opens underneath.",
             ]}
           />
@@ -249,7 +249,7 @@ export default function ReportsAcenGuide() {
         <Points
           tone="watch"
           items={[
-            "The exam name changes with the programme. It was hardcoded to one — a wrong label over a right box.",
+            "The exam name changes with the program. It was hardcoded to one — a wrong label over a right box.",
             "Two graduate surveys exist. Graduation day records job offers; six months later records employment. Only the second counts.",
             "Finishers and graduates are different counts. Keep them on one card so the gap reads as a fact, not a bug.",
           ]}
@@ -264,7 +264,7 @@ export default function ReportsAcenGuide() {
           minutes="≈ 2 min"
         >
           <Beat cue="What it is">
-            ACEN accredits this nursing programme. Once a year the college types
+            ACEN accredits this nursing program. Once a year the college types
             about fourteen figures into their web form. We do not send it — we
             stop Betty hunting for the figures.
           </Beat>

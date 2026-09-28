@@ -166,10 +166,10 @@ export default function TrackerGuide() {
           <Part
             n={4}
             title="Course columns — the grid itself"
-            sub="One column per course in that programme, grouped under the semester they belong to."
+            sub="One column per course in that program, grouped under the semester they belong to."
             data={
               <>
-                The columns come from the <strong>programme</strong>, not from
+                The columns come from the <strong>program</strong>, not from
                 the student. RN has 14, PN has 10, the transition route has 11.
                 A cell holds a letter grade, or I for Incomplete, or W for
                 withdrew-from-this-course, or a tick.
@@ -238,7 +238,7 @@ export default function TrackerGuide() {
           items={[
             "The grades table holds one attempt and overwrites it. The college needs a repeat attempt to sit beside the original, and a corrected grade must not erase what it replaced. This needs an attempt number before the screen can be built for real.",
             "An Incomplete has no deadline field, so nothing can say when one is running out.",
-            "Which programme a cohort follows cannot be read from its programme name alone — a 'Mobility' cohort is on the transition curriculum, not the full one. Get this wrong and the grid shows nine courses those students never take.",
+            "Which program a cohort follows cannot be read from its program name alone — a 'Mobility' cohort is on the transition curriculum, not the full one. Get this wrong and the grid shows nine courses those students never take.",
           ]}
         />
       </div>

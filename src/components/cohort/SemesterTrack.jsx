@@ -1,5 +1,5 @@
 /* ============================================================================
-   SEMESTER TRACK — where a cohort is in its programme
+   SEMESTER TRACK — where a cohort is in its program
 
    Lifted out of the Dashboard's CohortsInFlight on 2026-09-07 when #9 needed
    the same thing. It was already the right design there; copying it would have
@@ -18,7 +18,7 @@
 
    ⚠️ Segment count comes from `of`, per cohort, never from a constant. RN runs
    5, PN runs 3, and Client Q12 (2026-09-07) confirmed Mobility runs 2 OR 3
-   depending on the individual student's route — so even one programme cannot
+   depending on the individual student's route — so even one program cannot
    be assumed to have one length. A hard-coded five would have been wrong for
    half the rows on #9.
    ========================================================================= */
@@ -29,15 +29,15 @@ export default function SemesterTrack({ semester, of, shown, className = "" }) {
      semester four", and it read "2 of 3".
 
      The PIPS are how far through the run a cohort is — three terms, second
-     one lit — and that is still exactly right for every programme. The WORDS
+     one lit — and that is still exactly right for every program. The WORDS
      were the same two numbers written out, which was fine only while every
-     programme's numbering started at one. Transition's no longer does: its
+     program's numbering started at one. Transition's no longer does: its
      second term is semester FOUR, because a Mobility student sits in the ADN
      classroom for NUR 211.
 
      `shown` is that number, or `null` while the cohort is still on the bridge.
      Left out, the label behaves exactly as it always did — which is what the
-     other three programmes want. */
+     other three programs want. */
   const label =
     shown === undefined
       ? `${semester} of ${of}`

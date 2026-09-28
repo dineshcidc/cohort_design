@@ -8,8 +8,8 @@ import { COHORTS_IN_FLIGHT } from "./demoData";
    COHORTS IN FLIGHT
 
    This table, not the stat row, is the Dashboard's real answer to "how is the
-   programme doing". The client's entire workbook is one worksheet per cohort —
-   that IS their mental model of the programme — so this section is that
+   program doing". The client's entire workbook is one worksheet per cohort —
+   that IS their mental model of the program — so this section is that
    workbook's index page, and it earns the full width because tables want width
    and six rows with subjects beat four counts without them.
 
@@ -147,7 +147,7 @@ export default function CohortsInFlight() {
                       THE FOCUS RING GOES ON THE PSEUDO-ELEMENT, corrected
                       2026-09-04. The base `:focus-visible` rule outlines the
                       element itself, and this element is an inline box holding
-                      the code and the programme — about 180px. So a keyboard
+                      the code and the program — about 180px. So a keyboard
                       user got a ring around a sixth of the thing that
                       activates, while a mouse user's hover lit the whole row.
                       The `after` layer already spans the row exactly, so it is
@@ -168,7 +168,7 @@ export default function CohortsInFlight() {
                     <span className="font-mono text-body font-medium text-ink">
                       {cohort.code}
                     </span>{" "}
-                    {/* Programme cannot be dropped to save a column: two
+                    {/* Program cannot be dropped to save a column: two
                         cohorts can share a code — an RN and a PN both
                         graduating in December are both 1226. The code alone is
                         not an identifier. */}

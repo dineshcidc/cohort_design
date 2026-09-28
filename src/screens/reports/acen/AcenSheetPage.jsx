@@ -146,19 +146,19 @@ function SheetRow({ row, copied, onCopy }) {
   );
 }
 
-/* ── 🆕 ONE PROGRAMME TYPE AT A TIME — Dinesh, 2026-09-21 ────────────────
+/* ── 🆕 ONE PROGRAM TYPE AT A TIME — Dinesh, 2026-09-21 ────────────────
    The two sections were stacked, which made this the longest page in the
    product: twenty-six rows, and the PN heading somewhere past the fold.
 
    🔑 TABS ARE RIGHT HERE BECAUSE THEY MATCH WHAT IS HAPPENING IN THE OTHER
    WINDOW. Betty is not reading this sheet, she is working through ACEN's form
-   — and their form takes one programme type at a time. She fills in ADN, then
-   PN. A tab per programme puts the app in step with the thing she is actually
+   — and their form takes one program type at a time. She fills in ADN, then
+   PN. A tab per program puts the app in step with the thing she is actually
    looking at, and the twenty-six rows she has to keep her place in become
    thirteen.
 
    ⚠️ AND NOTHING IS HIDDEN BY IT. The list of what is still blank stays ABOVE
-   the tabs, covering both programme types, because a gap on the tab you are
+   the tabs, covering both program types, because a gap on the tab you are
    not looking at is exactly the gap that gets filed empty. The tab is a place
    to work; the summary is about the whole submission.
 
@@ -212,8 +212,8 @@ export default function AcenSheetPage({ year }) {
   const gaps = sheetGaps(sections);
   const sent = submissionFor(state, reportYear);
 
-  /* Defaulted rather than initialised, because the programme types are read
-     from Setup — a college with no PN programme gets one tab, and hard-coding
+  /* Defaulted rather than initialised, because the program types are read
+     from Setup — a college with no PN program gets one tab, and hard-coding
      "adn" as the opening state would have picked a section that may not
      exist. */
   const activeSection =
@@ -303,7 +303,7 @@ export default function AcenSheetPage({ year }) {
 
       {/* ── 🔴 WHAT IS STILL BLANK — ONE LINE — Dinesh, 2026-09-21 ────────
           This was a warn panel listing every blank field by name, grouped by
-          programme. Dinesh: "no need this section… ivlo periya yellow big
+          program. Dinesh: "no need this section… ivlo periya yellow big
           info venam — just oru small one line text… all field name one by one
           list pana venam."
 

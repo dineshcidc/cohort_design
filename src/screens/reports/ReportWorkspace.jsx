@@ -495,7 +495,7 @@ export default function ReportWorkspace({
                         setValues((v) => ({ ...v, [filter.key]: next }))
                       }
                       /* The empty value is a real option with a real name —
-                         "All programmes", not a blank first row. A select
+                         "All programs", not a blank first row. A select
                          whose unset state is empty reads as a question nobody
                          answered. */
                       options={[

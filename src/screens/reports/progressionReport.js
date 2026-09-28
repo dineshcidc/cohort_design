@@ -29,7 +29,7 @@ import { cohortsMatching } from "./reportFilters";
 
    ── AND A FAILED NURSING COURSE IS NOT AN EXIT ──────────────────────────
    The single rule most likely to be got wrong here. A student who fails a
-   nursing course REPEATS the semester — they are still in the programme, so
+   nursing course REPEATS the semester — they are still in the program, so
    they are counted in `ended`, not in `exits`. `termBoundary.js` settled this
    for #12 and #10; this report reads the same stored rows rather than
    re-deriving it, which is how it cannot drift.
@@ -61,8 +61,8 @@ export const PROGRESSION_COLUMNS = [
   { key: "rate", label: "Progression", align: "right", percent: true },
 ];
 
-/* How a cohort reads in the first column. Code, programme and the two things
-   that tell two cohorts of one programme apart — site and sitting. The same
+/* How a cohort reads in the first column. Code, program and the two things
+   that tell two cohorts of one program apart — site and sitting. The same
    four-part identity #9 settled on, written flat because a report row cannot
    carry a component. */
 function cohortLabel(cohort) {

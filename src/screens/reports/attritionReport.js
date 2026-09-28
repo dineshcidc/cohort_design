@@ -4,7 +4,7 @@ import { semesterAt } from "../tracker/trackerData";
 import { cohortsMatching } from "./reportFilters";
 
 /* ============================================================================
-   #31 ATTRITION & EXITS — who left, when in the programme, and by what route
+   #31 ATTRITION & EXITS — who left, when in the program, and by what route
    ----------------------------------------------------------------------------
    ── 🔑 WHY THIS IS NOT TERM PROGRESSION AGAIN ───────────────────────────
    #27 has an "Exits" column, so the obvious objection is that this report is
@@ -16,7 +16,7 @@ import { cohortsMatching } from "./reportFilters";
 
    #27 answers "how is 0527 RN doing". #31 answers "we lose more students in
    semester two than anywhere else, and most of them withdraw rather than opt
-   out" — which is a question about the PROGRAMME, not about a cohort, and
+   out" — which is a question about the PROGRAM, not about a cohort, and
    cannot be seen by reading eight cohort rows one at a time.
 
    So the rows are semesters, aggregated across every cohort the filters
@@ -27,7 +27,7 @@ import { cohortsMatching } from "./reportFilters";
    The rule most likely to be misread on this page. A student who fails a
    nursing course REPEATS the semester; one who fails an academic course
    carries on, because academic courses are taken out of sequence. Neither has
-   left the programme, so neither is here.
+   left the program, so neither is here.
 
    That is not a gap to apologise for — it is the college's own definition,
    settled at #12 and drawn at #10.
@@ -177,7 +177,7 @@ export function attritionScope(values) {
 
   /* ── 🗑️ THE FAILURE RULE CAME OUT OF THIS NOTE — Dinesh, 2026-09-16 ──
      It read "Not counted: … course failures are not exits — a failed nursing
-     course repeats the semester and the student stays in the programme."
+     course repeats the semester and the student stays in the program."
 
      🔑 The rule is true and it is in the header above, where a developer
      needs it. It was in the wrong place on the screen because it is not a

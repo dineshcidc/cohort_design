@@ -15,22 +15,22 @@ import {
 /* ============================================================================
    #43 PROGRAMS LIST — the rows, all of them derived
    ----------------------------------------------------------------------------
-   Nothing here is typed. A programme's shape comes from `CURRICULUM`, its
+   Nothing here is typed. A program's shape comes from `CURRICULUM`, its
    length from `terms.js`, and its cohorts and students from the modules that
    already hold them. The same rule #47 follows, for the same reason: a list
    that restates facts held elsewhere is a list that will one day disagree
    with them.
 
    ── WHAT A ROW IS ───────────────────────────────────────────────────────
-   A programme AND a track, not a programme. The page list says so in its own
+   A program AND a track, not a program. The page list says so in its own
    example — "ADN Traditional, ADN Mobility, PN Stand-Alone" — and the client's
    taxonomy is why: ADN Mobility runs THREE semesters inside a five-semester
-   programme, so "RN" on its own has no length, no curriculum and no denominator.
+   program, so "RN" on its own has no length, no curriculum and no denominator.
 
    ⚠️ The page list's example names three. There are FIVE, and the two it left
    out are real: PN Embedded (three cohorts) and Transition (one in progress).
 
-   ── 🔴 AND FIVE ROWS CARRY FOUR PROGRAMMES ──────────────────────────────
+   ── 🔴 AND FIVE ROWS CARRY FOUR PROGRAMS ──────────────────────────────
    The finding this screen exists to make visible, and it could not be seen
    anywhere else in the product:
 
@@ -44,7 +44,7 @@ import {
 
    That is not a bug to fix quietly. It is the client's own vocabulary, and
    #9's cohort list has been showing both for weeks without anywhere to notice
-   it — a cohort list shows cohorts, not programmes. The row says so on screen
+   it — a cohort list shows cohorts, not programs. The row says so on screen
    instead, because the person who can decide which name wins is the Director,
    and this is the screen she opens.
    ========================================================================= */
@@ -67,7 +67,7 @@ export function programmeRows() {
 
   for (const [programme, tracks] of Object.entries(PROGRAMME_TRACKS)) {
     /* Transition has no tracks — Q2 again, since a track on it would be the
-       programme repeated. It is still a row. */
+       program repeated. It is still a row. */
     for (const track of tracks.length ? tracks : [null]) {
       const key = curriculumKey(programme, track);
       const semesters = CURRICULUM[key] ?? [];
@@ -78,7 +78,7 @@ export function programmeRows() {
       );
 
       /* Only Transition has them, and they are NOT a semester — the client's
-         document puts them before the programme starts, which is why the
+         document puts them before the program starts, which is why the
          Tracker draws them as a prefix block rather than as semester one. */
       const prereq = key === "Transition" ? TRANSITION_PREREQ : [];
       const prereqCredits = prereq.reduce(
@@ -108,7 +108,7 @@ export function programmeRows() {
         curriculumKey: key,
 
         /* `semestersFor` is the same function #11 derives a cohort code from,
-           so a programme's length here and a cohort's expected graduation
+           so a program's length here and a cohort's expected graduation
            term there can never drift apart. */
         length: semestersFor(programme, track),
         semesters: semesters.map((codes) => codes.length),
@@ -119,7 +119,7 @@ export function programmeRows() {
         bridge: bridge.length,
         bridgeCredits,
         bridgeCodes: bridge,
-        /* Where this programme's numbering starts — 1 everywhere but
+        /* Where this program's numbering starts — 1 everywhere but
            Transition, which begins at ADN's fourth. */
         firstSemester: firstSemester(key),
 
@@ -136,7 +136,7 @@ export function programmeRows() {
     }
   }
 
-  /* Longest first, which puts ADN Traditional at the top — the programme with
+  /* Longest first, which puts ADN Traditional at the top — the program with
      three quarters of the students, and the one every other row is described
      against ("PN is ADN semesters 1–3, course for course"). */
   return out.sort(
@@ -146,7 +146,7 @@ export function programmeRows() {
 
 /* ⚠️ `sameCurriculum()` STOOD HERE UNTIL 2026-09-15, and the finding it
    computed is the one the header above sets out at length: ADN Mobility and
-   Transition are one programme filed under two names. It powered a warn Alert
+   Transition are one program filed under two names. It powered a warn Alert
    at the foot of #43, and that Alert is gone — Dinesh's call, because Q2 has
    already answered the question and a permanent warning under a working table
    makes a healthy screen look broken on every visit.
@@ -154,10 +154,10 @@ export function programmeRows() {
    🔑 The test it applied is worth keeping written down, because the first
    version of it was WRONG in an instructive way. Sharing a curriculum is not
    enough: PN Embedded and PN Stand-Alone share the PN curriculum exactly, and
-   that is their DEFINITION rather than a duplicate — one programme delivered
+   that is their DEFINITION rather than a duplicate — one program delivered
    two ways. Flagging them would have told the Director to fix something
-   correct. The real test is the PROGRAMME NAME: same curriculum, same length,
-   and two different programme names means the college has filed one thing
+   correct. The real test is the PROGRAM NAME: same curriculum, same length,
+   and two different program names means the college has filed one thing
    twice.
 
    If this returns it belongs in a data-health view, not under a list. */
@@ -168,7 +168,7 @@ export function programmeRows() {
 
    🔑 Exported rather than copied into the ACEN module, because the mapping
    has one tricky entry in each direction: Transition and Paramedic are ADN
-   routes whose programme name says otherwise, and getting either wrong moves
+   routes whose program name says otherwise, and getting either wrong moves
    students between two figures a regulator reads. One map, two callers. */
 export const familyOf = (programme) => FAMILY[programme] ?? programme;
 
@@ -231,7 +231,7 @@ export function semesterBlocks(row, curriculum = CURRICULUM) {
 }
 
 /* Only Transition and Mobility have them, and they are NOT semester zero —
-   their document puts them before the programme starts. */
+   their document puts them before the program starts. */
 export function prereqBlock(row) {
   if (row.curriculumKey !== "Transition") return null;
   const courses = TRANSITION_PREREQ.map(course);
@@ -259,18 +259,18 @@ export const programmeTotals = (row, curriculum = CURRICULUM) =>
   totalsOf(semesterBlocks(row, curriculum).flatMap((b) => b.courses));
 
 /* ── THE PN EXIT POINT, DERIVED ──────────────────────────────────────────
-   🔑 The page list asks for a "PN exit point marker for 1plus1 programmes",
+   🔑 The page list asks for a "PN exit point marker for 1plus1 programs",
    and the temptation is to hard-code "after semester 3 of ADN". It does not
    need to be hard-coded, and deriving it is what makes it TRUE rather than
    remembered:
 
-     a programme has an exit point at semester N when its first N semesters
-     ARE, course for course, the whole of some other programme
+     a program has an exit point at semester N when its first N semesters
+     ARE, course for course, the whole of some other program
 
    ADN semesters 1–3 are the entire PN curriculum — identical, not similar,
    which is what "Embedded" means and why an embedded PN cohort sits in the
    same room. So an ADN student who stops after semester three has finished a
-   whole PN programme, and Q12 says they may sit NCLEX-PN and leave as an LPN.
+   whole PN program, and Q12 says they may sit NCLEX-PN and leave as an LPN.
 
    Derived, it survives a curriculum edit at #46. Hard-coded, it would keep
    claiming semester three long after somebody moved a course. */
@@ -299,7 +299,7 @@ export function exitPointFor(key, curriculum = CURRICULUM) {
        deleted the ADN exit point, while the courses taught were identical.
 
        The question this function asks is "does a student who stops after
-       semester three leave having completed the whole PN programme". A
+       semester three leave having completed the whole PN program". A
        student takes every course in a semester AT THE SAME TIME, so the
        order two courses appear in a table cannot be part of that answer.
 

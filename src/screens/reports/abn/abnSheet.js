@@ -1,6 +1,6 @@
-import { courseRows } from "../../setup/courseCatalogue";
+import { abnReportById } from "../../../config/abn";
 import { MODULES, fieldShown, moduleApplies } from "./abnModules";
-import { abnFigures, placementRate } from "./abnFigures";
+import { abnCourses, abnFigures, placementRate } from "./abnFigures";
 import { moduleValues } from "./abnStore";
 
 /* ============================================================================
@@ -75,14 +75,15 @@ function fieldRows(module, values) {
   return rows;
 }
 
-export function abnSheet(year, state) {
-  const figures = abnFigures(year);
-  const programType = moduleValues(state, year, "program").values.programType;
+/* One of the three reports (`config/abn.js`) — each has its own sheet. */
+export function abnSheet(year, reportId, state) {
+  const figures = abnFigures(year, reportId);
+  const report = abnReportById(reportId);
 
   return MODULES.filter(
-    (m) => m.kind !== "submit" && moduleApplies(m, programType),
+    (m) => m.kind !== "submit" && moduleApplies(m, report),
   ).map((module) => {
-    const { values } = moduleValues(state, year, module.id);
+    const { values } = moduleValues(state, year, reportId, module.id);
     let groups;
 
     if (module.id === "sites") {
@@ -100,9 +101,7 @@ export function abnSheet(year, state) {
       /* 🟢 ABN: every course except electives, then ONE electives row —
          `ELEC` · `Humanities` · `Miscellaneous Electives`. Our `HUM ELE`
          is the elective, so it becomes that row rather than a course. */
-      const courses = courseRows();
-      const taught = courses.filter((c) => c.code !== "HUM ELE");
-      const elective = courses.find((c) => c.code === "HUM ELE");
+      const { taught, elective } = abnCourses(reportId);
       groups = [
         ...taught.map((c) => ({
           key: c.code,

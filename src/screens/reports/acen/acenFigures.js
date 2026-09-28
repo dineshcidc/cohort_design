@@ -196,10 +196,10 @@ const shortLabel = (cohort) =>
 export function acenFigures(year, typeCode) {
   const periods = acenPeriods(year);
 
-  /* ⚠️ THE COHORT DECIDES THE PROGRAMME TYPE, NOT THE STUDENT. #32 found the
+  /* ⚠️ THE COHORT DECIDES THE PROGRAM TYPE, NOT THE STUDENT. #32 found the
      trap: a Mobility student carries `program: "RN"` and only `track` says
      otherwise, so any grouping that reads one without the other files them
-     under ADN Traditional. The cohort is the thing that HAS a programme. */
+     under ADN Traditional. The cohort is the thing that HAS a program. */
   const mine = ALL_COHORTS.filter((c) => familyOf(c.program) === typeCode);
 
   const graduated = mine.filter((c) => c.status === "graduated");
@@ -374,7 +374,7 @@ export function acenFigures(year, typeCode) {
        ⚠️ This is also the demo's own quirk, recorded so nobody reads it as an
        ACEN rule: the seeded ADN cohorts graduated in May 2025 and the PN ones
        in August 2025, which puts them either side of the July boundary. In an
-       ordinary year both programme types fall in the SAME report. */
+       ordinary year both program types fall in the SAME report. */
     elsewhere: graduated
       .filter((c) => !inWindow.includes(c))
       .map((c) => ({

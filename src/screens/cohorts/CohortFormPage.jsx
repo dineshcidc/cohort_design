@@ -113,7 +113,7 @@ export default function CohortFormPage({ cohortId }) {
 
   const suggested = suggestGraduation(intake, form.program, form.track || null);
   /* Track-aware: Mobility runs three semesters inside a five-semester
-     programme, so length cannot be read from the programme alone. */
+     program, so length cannot be read from the program alone. */
   const length = semestersFor(form.program, form.track || null);
   const graduation = parseTerm(form.graduation) ?? suggested;
   const code = codeForTerm(graduation);
@@ -213,14 +213,14 @@ export default function CohortFormPage({ cohortId }) {
             note="Four parts, because a code alone is not unique — an RN and a PN cohort can both graduate in December."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Programme" htmlFor="f-program" required>
+              <Field label="Program" htmlFor="f-program" required>
                 <Select
                   id="f-program"
                   value={form.program}
                   showHint
                   onChange={(v) =>
-                    /* Track is programme-specific, so one left over from the
-                       previous programme would be a value that does not exist
+                    /* Track is program-specific, so one left over from the
+                       previous program would be a value that does not exist
                        for the new one. */
                     setForm((f) => ({ ...f, program: v, track: "" }))
                   }
@@ -232,7 +232,7 @@ export default function CohortFormPage({ cohortId }) {
                 />
               </Field>
 
-              {/* Absent, not disabled, when the programme has no tracks. A
+              {/* Absent, not disabled, when the program has no tracks. A
                   greyed control is one the reader has to work out is
                   inapplicable — and Transition has none because Client Q2 says
                   Transition and Mobility are the same thing. */}
@@ -277,7 +277,7 @@ export default function CohortFormPage({ cohortId }) {
               <Field
                 label="Sitting"
                 htmlFor="f-sitting"
-                hint="Leave blank if this programme runs one sitting here."
+                hint="Leave blank if this program runs one sitting here."
               >
                 <Select
                   id="f-sitting"
@@ -491,7 +491,7 @@ export default function CohortFormPage({ cohortId }) {
 
               {!valid && collision?.kind !== "exact" && (
                 <p className="border-t border-line-soft px-5 py-2.5 text-data text-ink-muted">
-                  Programme, site and both terms are needed.
+                  Program, site and both terms are needed.
                 </p>
               )}
             </section>

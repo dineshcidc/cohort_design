@@ -26,7 +26,7 @@ import {
    are the college's facts — who runs it, where it is, who accredits it, how
    many faculty — asked once a year, before the ADN and PN sections.
 
-   🔑 ONE PAGE FOR THE COLLEGE, NOT ONE PER PROGRAMME TYPE. Putting these
+   🔑 ONE PAGE FOR THE COLLEGE, NOT ONE PER PROGRAM TYPE. Putting these
    inside the ADN worksheet would ask for the CEO twice, and the two answers
    would one day disagree on a regulator's form.
 
@@ -36,7 +36,7 @@ import {
    nurse administrator — the same idea, and why the cards are checked rather
    than merely filled.
 
-   🔑 NOTHING HERE IS COUNTED. Unlike the programme worksheets, the app cannot
+   🔑 NOTHING HERE IS COUNTED. Unlike the program worksheets, the app cannot
    work any of this out. A card starts from what the app already knows —
    Betty's three answers and Setup → Sites — and a blank is a question the
    college has not answered yet.
@@ -277,7 +277,7 @@ export default function AcenGeneralPage({ year }) {
           <span className="font-medium text-ink">General information</span>
           <span className="text-ink-muted">
             {" — "}Section 1 of ACEN&rsquo;s form. About the college, filled in
-            once for both programme types.
+            once for both program types.
           </span>
         </p>
         {fromLastYear && !sent && (
@@ -321,7 +321,7 @@ export default function AcenGeneralPage({ year }) {
         ))}
       </div>
 
-      {/* The next step, as on the programme worksheets: a link at the foot,
+      {/* The next step, as on the program worksheets: a link at the foot,
           because nothing on this page is submitted. */}
       <div className="rounded-lg border border-line bg-surface px-5 py-4">
         <a

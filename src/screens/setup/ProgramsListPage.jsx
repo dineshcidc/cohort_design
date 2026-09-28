@@ -12,13 +12,13 @@ import { programmeRows, programmeName } from "./programmes";
 
    ── WHY IT IS NOT A LIST OF THREE THINGS ────────────────────────────────
    The page list's example says "ADN Traditional, ADN Mobility, PN Stand-Alone".
-   The data has FIVE programme-and-track pairs, and the two missing ones are
+   The data has FIVE program-and-track pairs, and the two missing ones are
    not edge cases: PN Embedded carries three cohorts, Transition carries one
    in progress right now.
 
    ── THE SEMESTER STRIP IS THE ROW ───────────────────────────────────────
-   🔑 The decision worth keeping. A programme is not usefully described by a
-   number of semesters — it is described by its SHAPE, and three programmes
+   🔑 The decision worth keeping. A program is not usefully described by a
+   number of semesters — it is described by its SHAPE, and three programs
    with "3 semesters" against them look identical in a table while being
    nothing alike.
 
@@ -31,9 +31,9 @@ import { programmeRows, programmeName } from "./programmes";
 
    That last one is the shape nothing else in the product shows. The six
    prerequisites are drawn OUTSIDE the numbered blocks because the client's
-   document puts them before the programme starts — the same distinction #8's
+   document puts them before the program starts — the same distinction #8's
    grid makes with its prefix columns. A reader sees in one line why Mobility
-   is three semesters inside a five-semester programme.
+   is three semesters inside a five-semester program.
 
    ── NO FILTERS, NO SEARCH, NO SORT ──────────────────────────────────────
    Five rows. #47 has fifteen and skips sorting for the same reason; a control
@@ -66,7 +66,7 @@ function SemesterStrip({ row }) {
         <>
           {/* Rounded, dashed, and OUTSIDE the numbered run — a prerequisite
               block is not semester zero. Their document puts these before the
-              programme begins, and #8 draws them as a prefix for the same
+              program begins, and #8 draws them as a prefix for the same
               reason. */}
           <span
             title={`${row.prereq} prerequisite courses, ${row.prereqCredits} credits`}
@@ -131,7 +131,7 @@ function Figure({ value, muted = false }) {
 
 export default function ProgramsListPage() {
   const rows = programmeRows();
-  /* null closed, "" a new programme, an id an existing one — the same single
+  /* null closed, "" a new program, an id an existing one — the same single
      piece of state #47 uses for its own two doors into a form. */
   const [editing, setEditing] = useState(null);
 
@@ -152,7 +152,7 @@ export default function ProgramsListPage() {
             `navigation.js` — so the link is gone and this header carries only
             what this screen DOES. */}
         <Button variant="create" onClick={() => setEditing("")}>
-          New programme
+          New program
         </Button>
       </div>
 
@@ -162,7 +162,7 @@ export default function ProgramsListPage() {
             <thead>
               <tr className="border-b border-line bg-surface-sunk">
                 <th scope="col" className={HEAD}>
-                  Programme
+                  Program
                 </th>
                 <th scope="col" className={HEAD}>
                   Semesters
@@ -223,9 +223,9 @@ export default function ProgramsListPage() {
 
                   <td className={[CELL, "align-middle"].join(" ")}>
                     <SemesterStrip row={row} />
-                    {/* ── 🆕 A PROGRAMME WITH NO COURSES YET — 2026-09-15 ────
+                    {/* ── 🆕 A PROGRAM WITH NO COURSES YET — 2026-09-15 ────
                         Dinesh: the empty state has to be visible, not
-                        described. A brand-new programme is created with its
+                        described. A brand-new program is created with its
                         semesters NUMBERED and EMPTY, and the row already says
                         so in dashes — but dashes alone read as "no data",
                         which is the same thing a broken row looks like.
@@ -292,7 +292,7 @@ export default function ProgramsListPage() {
           idhellam need aa? if no need kindly remove."
 
           They were a warn `Alert` naming Transition and Mobility as one
-          programme under two names, and a paragraph explaining what Embedded
+          program under two names, and a paragraph explaining what Embedded
           means. Both were TRUE, and neither was this screen's job:
 
             · the Alert asked a question that has already been answered.
@@ -308,7 +308,7 @@ export default function ProgramsListPage() {
 
           The ARGUMENT survives where arguments belong. `programmes.js` carries
           the whole finding in its header ("🔴 AND FIVE ROWS CARRY FOUR
-          PROGRAMMES"), which is why `sameCurriculum()` went with the Alert
+          PROGRAMS"), which is why `sameCurriculum()` went with the Alert
           rather than being left exported with no caller — the same route
           `StatusLegend.jsx` and `Drawer.jsx` took. */}
 

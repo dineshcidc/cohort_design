@@ -18,7 +18,7 @@ import { formatDate } from "./terms";
    The roadmap is explicit about why this screen carries a red flag rather than
    a normal one: screens #19–24 (Graduates & Outcomes) were deferred to Phase
    2, so this is the ONLY place the distinction is recorded — and it cannot be
-   reconstructed afterwards without knowing the programme's advertised length
+   reconstructed afterwards without knowing the program's advertised length
    at the time the student started. ACEN requires the distinction. Miss it here
    and it is gone.
 
@@ -40,7 +40,7 @@ import { formatDate } from "./terms";
    ── ON-TIME IS PER STUDENT, AND THE DATA ALREADY KNOWS WHY ──────────────
    It cannot be read off the cohort, and the reason is structural rather than
    fussy. ACEN asks whether the STUDENT completed within the advertised length
-   of their programme — measured from when THEY started:
+   of their program — measured from when THEY started:
 
      ORIGINAL INTAKE     started with this cohort, finishing in this cohort's
                          expected graduation term → ON TIME
@@ -371,7 +371,7 @@ export default function GraduateCohortPage({ cohortId }) {
               title="Finishing beyond the advertised length"
               count={groups.late.length}
               tone="attention"
-              note="Reinstated joiners started with an earlier cohort, so finishing now puts them past their programme's advertised length. Check each one."
+              note="Reinstated joiners started with an earlier cohort, so finishing now puts them past their program's advertised length. Check each one."
             >
               <ul className="divide-y divide-line-soft">
                 {groups.late.map((s) => (
@@ -631,7 +631,7 @@ export default function GraduateCohortPage({ cohortId }) {
                 licensure card — the UI states the state, not the tracking. */}
             <Alert tone="warn" title="On time versus late is recorded only here">
               Once this cohort is graduated the distinction cannot be worked out
-              again, because it depends on each programme&rsquo;s advertised
+              again, because it depends on each program&rsquo;s advertised
               length when the student started. ACEN asks for it.
             </Alert>
           </div>

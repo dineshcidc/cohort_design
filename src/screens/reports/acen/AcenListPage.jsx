@@ -38,15 +38,15 @@ import { seedAcen } from "./acenSeed";
    drawn from — a rate printed on a menu is a rate with no window attached to
    it, which is exactly the misreading this whole module exists to stop.
 
-   ── 🔑 WHY A YEAR IS THE ROW, AND NOT A PROGRAMME ───────────────────────
+   ── 🔑 WHY A YEAR IS THE ROW, AND NOT A PROGRAM ───────────────────────
    The alternative list is four rows — ADN 2026, PN 2026, ADN 2025, PN 2025 —
    and it is wrong because ACEN asks a college for ONE annual report. "Is 2026
-   done?" is the question Betty actually holds, and in a flat programme list
+   done?" is the question Betty actually holds, and in a flat program list
    there is no row that can answer it: she would have to find two rows and
    compare them herself.
 
    So the year is the container, its state is the weaker of its two halves,
-   and the two programme types are what is inside it.
+   and the two program types are what is inside it.
 
    ── AND THIS IS ALSO THE ARCHIVE ────────────────────────────────────────
    There is no separate "past submissions" list. A sent year stays on this
@@ -127,7 +127,7 @@ function formatDate(iso) {
   });
 }
 
-/* ── ONE PROGRAMME TYPE ──────────────────────────────────────────────────
+/* ── ONE PROGRAM TYPE ──────────────────────────────────────────────────
    A whole-row link taking its own padding, the idiom #26's cards use: the
    target is the row, not a word inside it. Middle-click opens a new tab and
    right-click copies the address, which is what somebody comparing ADN
@@ -135,7 +135,7 @@ function formatDate(iso) {
 
    ── THE SUB-LINE IS NOT DECORATION ──────────────────────────────────────
    🔑 ACEN wants figures "by overall program type only", so five of the
-   college's programmes collapse into two rows here — and a Director looking
+   college's programs collapse into two rows here — and a Director looking
    at a row called "Associate Degree Nursing" has a fair question about what
    went into it. The line names them, read straight out of Setup, so the list
    can never claim a grouping the worksheet will not use.
@@ -143,7 +143,7 @@ function formatDate(iso) {
    ⚠️ It is also the place question 11 to Betty lands. If PN Embedded turns
    out to belong under ADN, it moves here and on the worksheet together. */
 /* ── 🔴 A ROW ALWAYS OPENS ITS WORKSHEET, SENT OR NOT ────────────────────
-   It used to fork: a sent programme went to the archive instead. That made
+   It used to fork: a sent program went to the archive instead. That made
    both rows of a sent year point at ONE address — the two-doors-to-one-room
    mistake `reportsIndex.js` already records, arrived at from the other
    direction.
@@ -219,8 +219,8 @@ function statusLabel(programme) {
 }
 
 /* ── 🆕 SECTION 1: GENERAL INFORMATION — 2026-09-25 ──────────────────────
-   The college's facts, asked once a year before the programme sections. The
-   same row shape as a programme type, so the card reads as the form reads:
+   The college's facts, asked once a year before the program sections. The
+   same row shape as a program type, so the card reads as the form reads:
    Section 1, then ADN, then PN. "S1" in the code box because that is what it
    is on ACEN's form — the one label a reader can match to their screen. */
 function GeneralRow({ year, general }) {
@@ -254,7 +254,7 @@ function GeneralRow({ year, general }) {
             General information
           </span>
           <span className="mt-0.5 block text-data text-ink-muted">
-            The college — once for both programme types
+            The college — once for both program types
           </span>
         </span>
 
@@ -491,13 +491,13 @@ function OlderYears({ rows }) {
   const searching = query.trim().length > 0;
 
   /* ── WHAT THE SEARCH READS ──────────────────────────────────────────
-     The year, both programme types, and the date each half was sent — so
+     The year, both program types, and the date each half was sent — so
      "2025", "practical" and "october" all find the same card. Matching only
      the year would make the box a slower copy of the select beside it.
 
      Whole cards, never half of one. A year with its PN row hidden because the
      query said "ADN" is a 2025 report that appears to have been filed for one
-     programme, which is a different and much worse statement than "no match".
+     program, which is a different and much worse statement than "no match".
      🔑 The card is the unit because the SUBMISSION is the unit. */
   const filtered = rows.filter((row) => {
     if (year && String(row.year) !== year) return false;
@@ -557,7 +557,7 @@ function OlderYears({ rows }) {
             /* Names what it reads. "Search…" on its own makes a reader guess
                the field, and guessing wrong once teaches them the box is
                broken. */
-            placeholder="Year, programme or date sent"
+            placeholder="Year, program or date sent"
             className={[
               "h-9 w-full rounded-field border pl-9 pr-3 text-sm",
               "border-line-soft bg-surface text-ink placeholder:text-ink-faint",
@@ -644,7 +644,7 @@ export default function AcenListPage() {
             surprised by any of the screens behind it. */}
         <p className="mt-1.5 text-sm text-ink-muted">
           One report a year: general information about the college once, then
-          each programme type. The finished answers are entered on ACEN’s own
+          each program type. The finished answers are entered on ACEN’s own
           form.
         </p>
       </header>

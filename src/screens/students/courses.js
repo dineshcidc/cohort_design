@@ -9,7 +9,7 @@
    ── FIFTEEN COURSES IN THE WHOLE COLLEGE ────────────────────────────────
    The page list guessed "40+ course columns" for #8. The real number is
    FOURTEEN for ADN, ten for PN, eleven for Mobility — and only fifteen
-   distinct courses exist across all three programmes. That is the single
+   distinct courses exist across all three programs. That is the single
    biggest scope correction the document produced: fourteen columns is a table,
    forty is a problem.
 
@@ -123,7 +123,7 @@ export const weeklyHours = (course) =>
                   NUR 209; a term with the same name is one word meaning two
                   things on one screen
      "TRANS"      is her own word and the closest call — but "Transition" is
-                  already a programme name, and Q2 already has it colliding
+                  already a program name, and Q2 already has it colliding
                   with Mobility. A third use would not survive #43
      "semester 00" numbers a thing whose whole answer is that it is not
                   numbered. She doubted it herself
@@ -156,12 +156,12 @@ export const CURRICULUM = {
     ["NUR 113", "ENG 101", "PSY 210", "BIO 202"],
     ["NUR 114", "NUR 115", "SPH 106"],
   ],
-  /* ── 🆕 A PROGRAMME WITH NO COURSES YET — 2026-09-15, Dinesh ─────────
-     "Admin oru programme create pani save pannum, name and semester all
+  /* ── 🆕 A PROGRAM WITH NO COURSES YET — 2026-09-15, Dinesh ─────────
+     "Admin oru program create pani save pannum, name and semester all
       zero, then view page-la add pannanum — atha live UI-la irundha dev team
       and client-ku puriyum."
 
-     🔑 He is right, and it was a gap. Every programme in this demo arrived
+     🔑 He is right, and it was a gap. Every program in this demo arrived
      fully taught, so the ONE state a new installation actually starts in —
      created, numbered, and empty — existed nowhere anybody could look at it.
      A flow you can only describe is a flow that gets built wrong.
@@ -172,8 +172,8 @@ export const CURRICULUM = {
      on the list behind you — which is the whole flow, visible, in four
      clicks.
 
-     ⚠️ DEMO DATA. The college does not run this programme. It is here to
-     show an empty programme, it is named so that the all-dashes row cannot be
+     ⚠️ DEMO DATA. The college does not run this program. It is here to
+     show an empty program, it is named so that the all-dashes row cannot be
      mistaken for something they teach, and the developer building against
      real data deletes these four lines. */
   Paramedic: [[], [], []],
@@ -281,12 +281,12 @@ export const PRIOR_ATTEMPTS = {
      "Withdrawing from a course in two separate semesters results in
       non-progression."
 
-   ── THIS IS A COURSE WITHDRAWAL, NOT A PROGRAMME ONE ────────────────────
+   ── THIS IS A COURSE WITHDRAWAL, NOT A PROGRAM ONE ────────────────────
    And that distinction is why the answer needed anything built at all. The
    twelve events in events.js model a student LEAVING: Start withdrawal, then
    Complete withdrawal, which is the client's pale-peach → yellow pair off
    their COLOR CODES worksheet. Dropping ONE course while staying in the
-   programme is a different act, it has no event, and until Q20 it had nowhere
+   program is a different act, it has no event, and until Q20 it had nowhere
    in this system to live. It belongs in the grid as a cell value — a `W`
    alongside the letter grades and the `I` that TR3 already accepts — which is
    also where the client records it today.
@@ -323,7 +323,7 @@ export const COURSE_WITHDRAWALS = {
       "PSY 210": { semester: 2, term: "Spring 2026" },
     },
   },
-  /* TRIGGERS — the second programme, so the Dashboard row is never a
+  /* TRIGGERS — the second program, so the Dashboard row is never a
      one-name row that only proves the singular case. */
   264287: {
     name: "Lorne Yates",
@@ -403,7 +403,7 @@ export function nonProgressionStudents() {
    to and including the semester they have reached. Before this the match also
    required `semester === reached`, and a closed-term Incomplete rendered as a
    PASS: a grade the student had not been given.
-     withdrawn   a `W` — dropped the course, stayed in the programme. Two of
+     withdrawn   a `W` — dropped the course, stayed in the program. Two of
                  these in separate semesters is non-progression (Client Q20)
      current     the term is running, no grade yet
      ahead       the cohort has not reached this semester

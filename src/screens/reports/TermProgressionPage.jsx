@@ -16,7 +16,7 @@ import { progressionReport, progressionScope } from "./progressionReport";
    spelling it separately is how they stop matching.
 
    ── ALL FOUR FILTERS ────────────────────────────────────────────────────
-   Programme, site, intake term and cohort status all divide this report
+   Program, site, intake term and cohort status all divide this report
    meaningfully — it is per cohort per term, so every one of them changes which
    rows appear. A report where one of them did nothing would list only the
    three that do; the workspace drops any filter that cannot divide its data.

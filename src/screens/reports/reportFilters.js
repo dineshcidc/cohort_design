@@ -11,13 +11,13 @@ import { programmeName, programmeRows } from "../setup/programmes";
    maarum."
 
    🔑 So the filters are defined ONCE here rather than per report. Four screens
-   each declaring their own Programme select is four places for the programme
+   each declaring their own Program select is four places for the program
    list to fall behind #43, and a report menu whose filters disagree with the
    product is a report menu nobody can defend a number from.
 
    ── EVERY OPTION IS DERIVED, NONE IS TYPED ──────────────────────────────
-   Programmes come from `programmeRows()`, sites from `sites.js`, intake terms
-   from the cohorts that exist. Add a programme at #45 and it appears in every
+   Programs come from `programmeRows()`, sites from `sites.js`, intake terms
+   from the cohorts that exist. Add a program at #45 and it appears in every
    report's filter without anybody remembering to come here.
 
    ⚠️ WHICH ALSO MEANS A FILTER CAN BE EMPTY, and that is honest: a college
@@ -35,19 +35,19 @@ import { programmeName, programmeRows } from "../setup/programmes";
    them exists in the schema, and a greyed-out control is a promise.
    ========================================================================= */
 
-/* A cohort's programme as the filter names it — the same pairing #43 uses for
-   a row id, so the two can never drift into naming programmes differently. */
+/* A cohort's program as the filter names it — the same pairing #43 uses for
+   a row id, so the two can never drift into naming programs differently. */
 const programmeKey = (programme, track) =>
   `${programme}|${track ?? ""}`;
 
 export const cohortProgrammeKey = (cohort) =>
   programmeKey(cohort.program, cohort.track);
 
-/* ⚠️ THE SAME KEY FROM A PROGRAMME ROW, WHICH SPELLS THE FIELD DIFFERENTLY.
-   A cohort has `program`; #43's row has `programme`. Passing a programme row
+/* ⚠️ THE SAME KEY FROM A PROGRAM ROW, WHICH SPELLS THE FIELD DIFFERENTLY.
+   A cohort has `program`; #43's row has `programme`. Passing a program row
    to `cohortProgrammeKey` reads `undefined` for the family and quietly
    produces "|Traditional" — a key that matches nothing, so a lookup returns
-   no row and the screen shows a programme with no name rather than an error.
+   no row and the screen shows a program with no name rather than an error.
 
    Two functions because the two shapes are real, named so a caller cannot
    pick the wrong one by accident. */
@@ -76,23 +76,23 @@ function intakeTerms() {
 
 /* ── THE CATALOGUE ───────────────────────────────────────────────────────
    `all` is the label the empty value takes, and it is written out per filter
-   rather than being a shared "All" — "All programmes" and "Both sites" are
+   rather than being a shared "All" — "All programs" and "Both sites" are
    the sentences a person would say, and one generic "All" on four controls
    reads as a form that could not be bothered. */
 export function filterCatalogue() {
   return {
     programme: {
-      label: "Programme",
-      all: "All programmes",
+      label: "Program",
+      all: "All programs",
       /* 🔴 `programmeName`, NOT `family + track` — fixed the first time this
-         list was printed. Two of the six programmes have no track, so joining
+         list was printed. Two of the six programs have no track, so joining
          the family and the track gave ADN Transition and ADN Paramedic the
          same label: "ADN", twice, with different values behind them. A filter
          with two identical options is a filter nobody can use, and it would
          have looked like a duplicate row rather than a naming bug.
 
          🔑 It is also the rule this file already claims to follow: #43 names
-         a programme, and every other screen asks it rather than re-deriving
+         a program, and every other screen asks it rather than re-deriving
          the name from its parts. */
       options: programmeRows().map((p) => ({
         value: programmeKey(p.programme, p.track),
@@ -185,9 +185,9 @@ export function describeFilters(values) {
    it says what WAS narrowed and nothing about what was not.
 
    🔑 A filed report has to answer both. "Martin" leaves a reader to assume
-   the programme filter — and assuming wrong is how a campus figure gets read
+   the program filter — and assuming wrong is how a campus figure gets read
    as a college figure. So the report prints all four lines, including the
-   ones that say "All programmes", and the CSV carries the same four.
+   ones that say "All programs", and the CSV carries the same four.
 
    Returned in the order the filters are drawn, so the record and the form
    read the same way round. */
@@ -201,7 +201,7 @@ export function filterDetail(values, keys = ["programme", "site", "intake", "sta
       key,
       label: filter.label,
       /* The filter's own "all" wording rather than a shared em dash: "All
-         programmes" is a statement about the report, "—" is a blank. */
+         programs" is a statement about the report, "—" is a blank. */
       value: chosen ? chosen.label : filter.all,
       /* So the report can show at a glance which lines actually narrowed
          anything, without the reader comparing eight strings. */

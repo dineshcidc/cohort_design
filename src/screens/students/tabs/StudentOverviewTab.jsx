@@ -22,7 +22,7 @@ import {
    student is a POSITION IN A SEQUENCE.
 
    ── WHY THIS OPENS WITH A JOURNEY AND NOT A FIELD LIST ──────────────────
-   The obvious build is a grid of labelled values: programme, track, site,
+   The obvious build is a grid of labelled values: program, track, site,
    cohort, semester, status. That is a database row with a stylesheet, and it
    answers the question a form asks rather than the one a director asks.
    Opening a student, they want to know:
@@ -97,7 +97,7 @@ const semesterName = (cohort, position) => {
 function Node({ state, semester, shown, term, entry, exitLabel }) {
   /* `null` is the bridge — a term the college teaches that carries no number.
      The dot holds a dash rather than a digit, which is this product's mark for
-     "there is no number here" (#43 draws an untaught programme the same way),
+     "there is no number here" (#43 draws an untaught program the same way),
      and the chip under it says which term it is in words. */
   const bridge = shown === null;
   const dot = {
@@ -191,8 +191,8 @@ function Journey({ student, cohort, detail }) {
   const shownAt = (position) => semesterAt(cohort, position);
   const nameAt = (position) => semesterName(cohort, position);
   /* True where this cohort's numbering does not start at one — Transition
-     today, and any programme given a `FIRST_SEMESTER` tomorrow. Derived by
-     asking, rather than by naming the programme, so nothing here has to be
+     today, and any program given a `FIRST_SEMESTER` tomorrow. Derived by
+     asking, rather than by naming the program, so nothing here has to be
      touched when the second one arrives. */
   const renumbered = shownAt(cohort.of) !== cohort.of;
 
@@ -235,7 +235,7 @@ function Journey({ student, cohort, detail }) {
             <TrendIcon size={18} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-h3 text-ink">Programme journey</h3>
+            <h3 className="text-h3 text-ink">Program journey</h3>
             <p className="text-label text-ink-muted">
               {[cohort.program, cohort.track].filter(Boolean).join(" · ")} ·{" "}
               {cohort.of} semesters
@@ -245,12 +245,12 @@ function Journey({ student, cohort, detail }) {
 
         <span className="rounded-md bg-surface px-2.5 py-1.5 font-mono text-data text-ink-2 ring-1 ring-action-edge ring-inset">
           {/* ── 🔴 "SEMESTER 4 OF 3" IS WHAT `of cohort.of` PRODUCES ───────
-              once a programme stops numbering from one, and it is the same
+              once a program stops numbering from one, and it is the same
               trap `ProgramDetailPage` fell into with its eyebrow. The two
               numbers answer different questions — one names the semester, the
               other counts the terms — so where they differ the chip says both
               and labels each. Where they do not, it reads exactly as before:
-              every other programme is untouched. */}
+              every other program is untouched. */}
           {graduated
             ? "all terms complete"
             : renumbered
@@ -461,7 +461,7 @@ export default function StudentOverviewTab({ student }) {
             >
               <TermIcon size={18} />
             </span>
-            <h3 className="text-h3 text-ink">Programme journey</h3>
+            <h3 className="text-h3 text-ink">Program journey</h3>
           </div>
           <div className="mt-4 border-t border-line-soft pt-4">
             <p className="text-sm font-medium text-ink">
@@ -490,7 +490,7 @@ export default function StudentOverviewTab({ student }) {
             value={<span className="font-mono">{student.id}</span>}
             strong
           />
-          <Row label="Programme" value={student.program ?? "—"} />
+          <Row label="Program" value={student.program ?? "—"} />
           {student.track && <Row label="Track" value={student.track} />}
           <Row label="Site" value={student.site ?? "—"} />
           {cohort?.sitting && <Row label="Sitting" value={cohort.sitting} />}

@@ -571,7 +571,7 @@ function TypedField({ question, period, source, value, unit, onChange, hint, hin
         {/* ── 🆕 WHY THIS TARGET IS THIS NUMBER — 2026-09-22 ──────────────
             🔴 BUILT FOR ONE FIELD, AND THAT FIELD IS PN'S JOB PLACEMENT. Its
             target is 20 where ADN's is 85, and Betty's reason is a real one:
-            most embedded PN graduates carry on into the ADN programme instead
+            most embedded PN graduates carry on into the ADN program instead
             of taking a job. Without the reason on screen, 20 reads as a typo —
             and the helpful thing to do with a typo is correct it. This line
             exists to stop somebody helpfully putting 85 on a regulator's form.
@@ -816,7 +816,7 @@ const show = (value) => (value == null ? "" : String(value));
 export default function AcenWorksheetPage({ year, programme }) {
   /* 🆕 Belt and braces for Section 1 — 2026-09-25. `App.jsx` routes
      `/:year/general` to its own page first; if a stale route table ever sends
-     it here instead, "general" is still not a programme type, so hand over
+     it here instead, "general" is still not a program type, so hand over
      rather than print "no worksheet at this address". */
   if (programme === "general") return <AcenGeneralPage year={year} />;
 
@@ -989,7 +989,7 @@ export default function AcenWorksheetPage({ year, programme }) {
       <div className="flex flex-col gap-shell">
         <Card index="1" title="Enrolment">
           <CountedFigure
-            question="How many students are enrolled in the programme?"
+            question="How many students are enrolled in the program?"
             period={enrolment.period}
             value={enrolment.count}
             working={
@@ -1032,7 +1032,7 @@ export default function AcenWorksheetPage({ year, programme }) {
 
         <Card index="2" title="Program completion">
           <CountedFigure
-            question="How many students completed the programme on time?"
+            question="How many students completed the program on time?"
             period={completion.period}
             value={completionRate}
             unit={completionRate == null ? null : "%"}
@@ -1105,7 +1105,7 @@ export default function AcenWorksheetPage({ year, programme }) {
           />
         </Card>
 
-        {/* 🔴 THE EXAM NAME IS THE PROGRAMME TYPE'S — 2026-09-22. This title
+        {/* 🔴 THE EXAM NAME IS THE PROGRAM TYPE'S — 2026-09-22. This title
             was hard-coded "NCLEX-RN", so opening the PN worksheet asked Betty
             for a pass rate on a paper her PN students do not sit. A wrong
             label over a right box is worse than an empty card: she would have
@@ -1344,7 +1344,7 @@ export default function AcenWorksheetPage({ year, programme }) {
           href={`#/reports/acen/${reportYear}/preview`}
           className="group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          Both programmes on one sheet, ready to copy into ACEN’s form
+          Both programs on one sheet, ready to copy into ACEN’s form
           <span
             aria-hidden="true"
             className="transition-transform duration-quick ease-out-soft group-hover:translate-x-0.5"

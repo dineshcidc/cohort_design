@@ -248,7 +248,7 @@ export function generalStatus(s, year, sent) {
 }
 
 /* ── THE SHEET SECTION ───────────────────────────────────────────────────
-   The same shape `acenSheet` gives each programme type, so the sheet, its
+   The same shape `acenSheet` gives each program type, so the sheet, its
    gap line and the archive take it with no special case. First, because it
    is Section 1 of ACEN's form.
 

@@ -91,7 +91,7 @@ export default function StudentsListPage() {
       if (q) {
         /* Name AND id, because the client's worksheets open with the ID
            column — looking a student up from a printed sheet means typing the
-           number, not the name. Programme and cohort are deliberately NOT
+           number, not the name. Program and cohort are deliberately NOT
            searched: they have their own chips, and folding them in here would
            make "rn" return 130 people. */
         if (!`${student.name} ${student.id}`.toLowerCase().includes(q)) {

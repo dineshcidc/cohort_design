@@ -16,7 +16,7 @@ import { outcomesReport, outcomesScope } from "./outcomesReport";
    workspace drops any filter that cannot divide its data, and this one is
    simply not offered to it.
 
-   The other three all divide it meaningfully: which programme, which campus,
+   The other three all divide it meaningfully: which program, which campus,
    which intake.
    ========================================================================= */
 

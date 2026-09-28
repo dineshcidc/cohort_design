@@ -25,6 +25,10 @@ import { loginFor, saveLogin, useAbnState } from "./abnStore";
      saved   the code and this year's password, each with a Copy, because
              the next thing she does is paste them into ABN's login page
 
+   🔴 ONE LOGIN PER REPORT — Betty, 2026-09-28, question 2. Three reports
+   are three programs, each with its own NCLEX program code, so the dialog
+   is opened for ONE report and says which in its title.
+
    🟢 ABN's rule, from their instructions: log in with the full NCLEX program
    code including `US78`; the password is that code followed by the fiscal
    year, no space. So there is ONE field, not two — a password box would
@@ -81,9 +85,9 @@ function CopyRow({ label, value }) {
   );
 }
 
-export default function AbnLoginDialog({ open, onClose, year }) {
+export default function AbnLoginDialog({ open, onClose, year, report }) {
   const store = useAbnState();
-  const login = loginFor(store);
+  const login = report ? loginFor(store, report.id) : null;
 
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState("");
@@ -108,7 +112,7 @@ export default function AbnLoginDialog({ open, onClose, year }) {
   function save() {
     setTried(true);
     if (error) return;
-    saveLogin(code);
+    saveLogin(report.id, code);
     setEditing(false);
     setTried(false);
   }
@@ -121,10 +125,10 @@ export default function AbnLoginDialog({ open, onClose, year }) {
       /* The footer always carries the way out — Cancel or Done — so a corner
          ✕ would be a second one (Dialog's own note). Dinesh asked for it gone. */
       showClose={false}
-      title={showForm ? "Your ABN portal login" : "ABN portal login"}
+      title={`ABN login · ${report?.name ?? ""}`}
       subtitle={
         showForm
-          ? "Saved here once, so it is ready every October."
+          ? "Saved here once, so it is ready every year."
           : `For the FY ${year} report.`
       }
       footer={
@@ -165,7 +169,11 @@ export default function AbnLoginDialog({ open, onClose, year }) {
             autoComplete="off"
             spellCheck={false}
             error={tried ? error : null}
-            hint="The full code, including US78. Use the ADN code — ABN puts the PN questions in the same report."
+            hint={
+              report?.programType === "1plus1"
+                ? "The full code, including US78. The ADN (NCLEX-RN) code — the Embedded PN is inside this report."
+                : `The full code, including US78. The NCLEX-PN code for the ${report?.name ?? "PN"} program.`
+            }
           />
 
           {/* ── 🔴 NO PASSWORD BOX, AND IT SAYS SO — Dinesh, 2026-09-24 ────

@@ -9,7 +9,7 @@ import { attritionReport, attritionScope } from "./attritionReport";
    arithmetic is `attritionReport.js`.
 
    ── ALL FOUR FILTERS ────────────────────────────────────────────────────
-   Every one of them divides this report. Programme and site are the two
+   Every one of them divides this report. Program and site are the two
    comparisons a Director actually makes — is Mobility losing more than
    Traditional, is Bibb losing more than Martin — and intake and status narrow
    it to a year or to the cohorts that have finished.

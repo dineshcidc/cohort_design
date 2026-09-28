@@ -12,7 +12,7 @@
 
      ORIGINAL INTAKE     counted in the census headcount, so counted in the
                          DENOMINATOR of this cohort's completion rate
-     REINSTATED JOINER   entered mid-programme, and is EXCLUDED from that
+     REINSTATED JOINER   entered mid-program, and is EXCLUDED from that
                          denominator forever
 
    The proof is in the client's own workbook. `Semester 3 - PN A p.m. (0824)`
@@ -71,7 +71,7 @@ export default function MembershipMarker({ membership, entrySemester }) {
         <span className="text-label font-medium">Reinstated</span>
         {entrySemester != null && (
           /* The entry semester is half the fact. "Reinstated" alone does not
-             say where they re-entered the programme, and that is what decides
+             say where they re-entered the program, and that is what decides
              which requirements they still owe. */
           <span className="font-mono text-data">Sem {entrySemester}</span>
         )}

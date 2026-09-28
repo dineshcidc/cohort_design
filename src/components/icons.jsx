@@ -18,7 +18,7 @@
        would appear to have the app icon twice.
 
      · Setup is sliders, not a gear. A gear at 20px turns to mush, and it says
-       "preferences" when this section is programmes, courses, sites and
+       "preferences" when this section is programs, courses, sites and
        terms — structural data the whole system depends on.
    ========================================================================= */
 
@@ -264,7 +264,7 @@ export const EditIcon = (p) => (
    than the plus it undoes.
 
    ⚠️ NOT A DELETE. It takes a course out of ONE SEMESTER; the course stays in
-   the catalogue and may still be taught by three other programmes. A bin
+   the catalogue and may still be taught by three other programs. A bin
    would promise something #46 deliberately does not do, and #48's note says
    why deletion is nobody's job yet. */
 export const XIcon = (p) => (

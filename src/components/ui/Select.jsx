@@ -10,7 +10,7 @@ import { fieldClass } from "./Field";
    open list is drawn by the OS at the OS's own size, and it can carry neither
    the FILLED/EMPTY distinction the rest of this form uses nor a second line of
    text per option. On a screen whose whole job is choosing among the client's
-   own vocabulary — programme, track, site, sitting, term — that list is
+   own vocabulary — program, track, site, sitting, term — that list is
    content, not chrome.
 
    ── IT IS THE SELECT-ONLY COMBOBOX PATTERN ──────────────────────────────
@@ -56,7 +56,7 @@ export default function Select({
   invalid = false,
   /* Rendered under the chosen value in the closed trigger, in the same muted
      tone the option list uses. For "RN — 5 semesters" the hint is the part
-     that stops a reader having to remember the programme lengths. */
+     that stops a reader having to remember the program lengths. */
   showHint = false,
   "aria-describedby": describedBy,
 }) {

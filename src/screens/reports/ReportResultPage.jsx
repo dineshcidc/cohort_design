@@ -64,7 +64,7 @@ function toCsv(record) {
     [],
     /* 🆕 EVERY FILTER, ONE PER LINE — the same four the page prints, and for
        the same reason: a file that says only "Martin" leaves a reader to
-       assume what happened to the programme filter. Two columns so a
+       assume what happened to the program filter. Two columns so a
        spreadsheet shows them as a small table above the data. */
     ...(record.detail ?? []).map((d) => [cell(d.label), cell(d.value)]),
     /* A blank line between the caption block and the data, so a spreadsheet
@@ -173,7 +173,7 @@ export default function ReportResultPage({ reportId, savedId }) {
     <>
       {/* ── 🆕 ONE CARD FOR THE WHOLE HEADER — 2026-09-16, Dinesh ────────
           "top keep breadcrumb, that below white card inside keep the
-          programme name, all that filter detail with by, generated, covers,
+          program name, all that filter detail with by, generated, covers,
           all as one white card, with print and csv button also."
 
           🔑 It was three things stacked — a title block on open ground, then a
@@ -235,7 +235,7 @@ export default function ReportResultPage({ reportId, savedId }) {
 
         {/* ── 2 · EVERY FILTER, INCLUDING THE ONES THAT DID NOTHING ──────
             🔑 This is the part that makes the report defensible. "Martin"
-            alone leaves a reader to assume what happened to the programme
+            alone leaves a reader to assume what happened to the program
             filter, and assuming wrong is how a campus figure gets read as a
             college figure. All four lines are printed, and the two states are
             told apart by INK rather than by a badge: a filter that narrowed

@@ -91,7 +91,7 @@ const GROUPS = [
     ],
   },
   {
-    title: "Leaving the programme",
+    title: "Leaving the program",
     sub: "Withdrawal is two events, not one.",
     events: [
       {
@@ -132,13 +132,13 @@ const GROUPS = [
       },
       {
         label: "Transfer cohort",
-        line: "Same programme, different group.",
+        line: "Same program, different group.",
         needs: "In a running cohort, no withdrawal in process",
         setsNote: "Status unchanged — only the cohort moves",
       },
       {
         label: "Graduate student",
-        line: "They have finished the programme.",
+        line: "They have finished the program.",
         needs: "In the FINAL semester of their cohort",
         setsNote: "Graduated",
       },
@@ -603,7 +603,7 @@ const ListSketch = () => (
       label="Active | In exception | Graduated | Not studying"
       sub="four lenses, with counts"
     />
-    <Zone n={2} label="Programme ▾ Cohort ▾ Site ▾ Status ▾  ·  Search" />
+    <Zone n={2} label="Program ▾ Cohort ▾ Site ▾ Status ▾  ·  Search" />
     <Zone n={3} label="Student table" sub="surname order" lines={5} />
   </Wire>
 );
@@ -630,7 +630,7 @@ const FormSketch = () => (
     <Zone n={1} label="Name · Student ID · contact" sub="who they are" />
     <Zone
       n={2}
-      label="Programme ▾ Track ▾ Site ▾"
+      label="Program ▾ Track ▾ Site ▾"
       sub="what they are studying"
     />
     <Zone n={3} label="Cohort ▾   Start term ▾" sub="where they are placed" />
@@ -737,7 +737,7 @@ export default function StudentsGuide() {
               <Part
                 n={2}
                 title="Filters and search"
-                sub="Programme, cohort, site, status, plus search by name or ID."
+                sub="Program, cohort, site, status, plus search by name or ID."
                 data="Options are built from the students who exist, never a hard-coded list."
               />
               <Part
@@ -765,7 +765,7 @@ export default function StudentsGuide() {
               <Part
                 n={2}
                 title="The key figures"
-                sub="Where they are in the programme, their status, when they are expected to finish."
+                sub="Where they are in the program, their status, when they are expected to finish."
               />
               <Part
                 n={3}
@@ -798,7 +798,7 @@ export default function StudentsGuide() {
               <Part
                 n={2}
                 title="What they are studying"
-                sub="Programme, track, site."
+                sub="Program, track, site."
               />
               <Part
                 n={3}

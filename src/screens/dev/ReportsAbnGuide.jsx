@@ -48,9 +48,9 @@ export default function ReportsAbnGuide() {
     <div className="flex flex-col gap-9">
       {/* ── THE ONE LINE ─────────────────────────────────────────────── */}
       <Opening>
-        Once a year the state Board opens a seventeen-module web form, and the
-        college has thirty days. Three modules are counted from our records; the
-        rest the app remembers from last year.{" "}
+        Every April the state Board opens a seventeen-module web form, and the
+        college has two weeks — for three reports. Three modules are counted
+        from our records; the rest the app remembers from last year.{" "}
         <strong className="font-medium">A preparation tool with a memory — never a submission tool.</strong>
       </Opening>
 
@@ -65,7 +65,7 @@ export default function ReportsAbnGuide() {
           </Band>
 
           <div className="grid sm:grid-cols-2">
-            <Arrow label="17 modules · 30 days · locked on submit" />
+            <Arrow label="3 reports · 17 modules · 2 weeks in April" />
             <Arrow label="14 figures · once a year" />
           </div>
 
@@ -77,12 +77,16 @@ export default function ReportsAbnGuide() {
         <Points
           items={[
             "ABN is the “Board” on the ACEN map — the body that also sends the NCLEX results.",
-            "One ABN report a year covers ADN and PN together (1plus1). ACEN takes one per programme type.",
+            "Three ABN reports a year: ADN (1plus1, with the Embedded PN inside), PN Stand-Alone Martin, PN Stand-Alone Bibb.",
+            "Each report has its own NCLEX code, its own login, its own sixteen modules. `config/abn.js` → ABN_REPORTS.",
           ]}
         />
         <Points
           tone="watch"
-          items={["ABN runs October to September, not ACEN's July to June. Never share a period helper."]}
+          items={[
+            "ABN runs October to September, not ACEN's July to June. Never share a period helper.",
+            "Due the April AFTER the year closes — FY 2026 is due April 2027. No day is known, so none is shown.",
+          ]}
         />
       </Slab>
 
@@ -106,13 +110,14 @@ export default function ReportsAbnGuide() {
               "15, 16 · Changes, attestation",
             ]}
           />
-          <Lane title="The graduates" badge="From the college" items={["14 · Six-month survey replies"]} />
+          <Lane title="The graduates" badge="From the college" items={["14 · Graduation-day survey replies"]} />
         </div>
 
         <Points
           items={[
             "Nine of seventeen are the college's own facts. That is why Betty asked for the full report (Q11).",
             "The app works out the job placement rate; the two counts under it are typed.",
+            "A cohort counts in exactly one report — `cohorts` in ABN_REPORTS. Site rows across the three add up to #49.",
           ]}
         />
         <Points
@@ -122,7 +127,7 @@ export default function ReportsAbnGuide() {
       </Slab>
 
       {/* ── MAP 3 — CARRY-FORWARD ────────────────────────────────────── */}
-      <Slab step="Map 3" title="What happens next October?">
+      <Slab step="Map 3" title="What happens next April?">
         <Paper>
           <div className="grid gap-3 lg:grid-cols-4">
             <Step n="Year one" title="Betty types every answer" />
@@ -141,6 +146,7 @@ export default function ReportsAbnGuide() {
             "Carry-forward is a READ of the latest earlier year, not a copy made when the year opens.",
             "The copy happens when Betty edits or confirms. From then on the module belongs to this year.",
             "`carry: false` on a field is what keeps it out of the draft.",
+            "A report carries from its OWN last year only. PN Bibb never feeds ADN.",
           ]}
         />
         <Points
@@ -156,14 +162,14 @@ export default function ReportsAbnGuide() {
             n={1}
             route="#/reports/abn"
             title="Year list"
-            points={["One row of progress per year.", "“Add your ABN login” — code only."]}
+            points={["Three report rows per year.", "“Add login” per row — code only."]}
           />
           <div className="flex items-center justify-center">
             <Arrow dir="right" />
           </div>
           <Station
             n={2}
-            route="#/reports/abn/2026/institution"
+            route="#/reports/abn/2026/adn/institution"
             title="Worksheet"
             points={["Full page — no rail, no header.", "Seventeen modules down the left, one on the right."]}
           />
@@ -172,7 +178,7 @@ export default function ReportsAbnGuide() {
           </div>
           <Station
             n={3}
-            route="#/reports/abn/2026/preview"
+            route="#/reports/abn/2026/adn/preview"
             title="Sheet"
             points={["One module at a time, portal order.", "Copy per line. Sites and courses are entries."]}
           />
@@ -181,7 +187,7 @@ export default function ReportsAbnGuide() {
           </div>
           <Station
             n={4}
-            route="#/reports/abn/archive/2025"
+            route="#/reports/abn/archive/2025/adn"
             title="Archive"
             points={["The stored sheet, frozen.", "No copy, no edit, no delete."]}
           />
@@ -194,7 +200,7 @@ export default function ReportsAbnGuide() {
               <Arrow dir="right" label="paste" />
               <Node tone="away" name="ABN's portal" line="Their site · save after every entry" className="lg:flex-1" />
               <Arrow dir="right" label="submit there, then" />
-              <Node tone="focus" name="Mark the year as sent" line="Freezes the sheet" className="lg:flex-1" />
+              <Node tone="focus" name="Mark the report as sent" line="Freezes the sheet" className="lg:flex-1" />
             </div>
           </Paper>
         </div>
@@ -239,36 +245,46 @@ export default function ReportsAbnGuide() {
         />
         <Points
           tone="watch"
-          items={["`assumed: true` marks option lists we guessed. Replace them from last year's submitted report."]}
+          items={["`assumed: true` marks option lists we guessed. No copy of last year's report came — match them to the real portal at build."]}
         />
       </Slab>
 
       {/* ── THE TRAPS ────────────────────────────────────────────────── */}
-      <Slab step="Watch" title="Four that will bite">
+      <Slab step="Watch" title="Five that will bite">
         <Points
           tone="watch"
           items={[
             "ABN's graduation rate is the college's own method. A different figure from ACEN's in the same year is right.",
             "ABN counts enrolment on the first day of Fall. We store terms, not days — so we count today and say so.",
-            "Module 4 is only for a 1plus1 program. An unanswered program type must still show it.",
+            "Module 4 is only for the 1plus1 report — read from ABN_REPORTS, not from module 2's answer.",
+            "Job placement is the GRADUATION-DAY survey for ABN. The six-month survey is ACEN's — ~5% reply.",
             "Only the NCLEX code is stored. The password is the code plus the fiscal year, worked out each time.",
           ]}
         />
       </Slab>
 
       {/* ── WHAT IS STILL MISSING ────────────────────────────────────── */}
-      <Slab step="Waiting" title="What the college still has to send">
+      <Slab step="Answered" title="What Betty told us — 2026-09-28">
         <Points
           items={[
-            "Last year's submitted report — the real dropdown wording, and the course descriptions Setup lacks.",
-            "Whether the Stand-Alone PN is in the same report — one report a year, or two.",
-            "The graduation-rate method the college declares to ABN.",
+            "Three reports, not one — ADN 1plus1, PN Martin, PN Bibb.",
+            "Due in April, two weeks. Not October + 30 days.",
+            "Job placement from the graduation-day survey.",
+            "Course descriptions stay in ABN's form from last year — she only checks them.",
+            "Yes to: typed in by her alone, carry-forward, NUR 100 / 200 bands, keep a sent copy.",
+          ]}
+        />
+        <Points
+          tone="watch"
+          items={[
+            "Not answered: the graduation-rate method. We keep ours (on-time ÷ census) — no second chance to ask.",
+            "Not sent: last year's report. The `assumed: true` lists stay ours.",
           ]}
         />
         <Points
           items={[
-            "Three questions, one message: docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md.",
-            "Not asked, on purpose: the NCLEX code (Betty types it) and site addresses (real data, at build).",
+            "All ten answers: docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md.",
+            "Not asked, on purpose: the NCLEX codes (Betty types them) and site addresses (real data, at build).",
           ]}
         />
       </Slab>
@@ -287,8 +303,9 @@ export default function ReportsAbnGuide() {
           </Beat>
 
           <Beat cue="The pressure">
-            Seventeen modules, thirty days, and once it is submitted nobody can
-            change it. Their site also loses anything not saved before Next.
+            Three reports — the ADN and two Stand-Alone PNs — seventeen modules
+            each, two weeks in April, and once submitted nobody can change
+            them. Their site also loses anything not saved before Next.
           </Beat>
 
           <Beat cue="What we do">
@@ -304,8 +321,8 @@ export default function ReportsAbnGuide() {
           </Beat>
 
           <Beat cue="The memory">
-            Those facts barely change. So next October last year's answers come
-            back as a draft, and thirty days of work becomes a review.
+            Those facts barely change. So next April last year's answers come
+            back as a draft, and two weeks of typing becomes a review.
           </Beat>
 
           <Beat cue="The screens">

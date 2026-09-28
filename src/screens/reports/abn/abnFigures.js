@@ -3,6 +3,8 @@ import { ALL_STUDENTS, matchesLens } from "../../students/demoData";
 import { CURRICULUM, TRANSITION_BRIDGE } from "../../students/courses";
 import { curriculumProgram } from "../../tracker/trackerData";
 import { siteRows } from "../../setup/sites";
+import { courseRows } from "../../setup/courseCatalogue";
+import { abnReportById } from "../../../config/abn";
 import { abnPeriod } from "./abnYears";
 /* ⚠️ DEMO FIXTURE — delete this import with the file it names. */
 import { abnDemoHistory } from "./abnDemoHistory";
@@ -33,8 +35,23 @@ import { abnDemoHistory } from "./abnDemoHistory";
                              term, from the same CURRICULUM the Tracker draws
      graduation              `cohort.graduates` over `cohort.census`, the
                              on-time, original-intake rule #13 and ACEN use.
-                             🔴 ASSUMED for ABN — question 3 asks Betty which
-                             method she declares, and ABN lets her choose.
+                             ⚠️ STILL OURS for ABN. Question 3 asked Betty
+                             for her method and came back blank (2026-09-28);
+                             Dinesh: there is no second chance to ask, so
+                             keep the rule every other screen already uses.
+                             ABN lets the college state its own method, and
+                             module 13's box is where she says this one.
+
+   ── 🔴 EACH FIGURE IS FOR ONE OF THE THREE REPORTS — 2026-09-28 ─────────
+   Betty, question 2: ADN (with the Embedded PN), PN Stand-Alone Martin and
+   PN Stand-Alone Bibb each file their own report. `report.cohorts` in
+   `config/abn.js` decides which cohorts a figure counts, so a student is
+   counted in exactly one of the three.
+
+   ⚠️ SO A SITE'S COUNT HERE IS NO LONGER #49's. #49 counts every nursing
+   student at Bibb; the ADN report's Bibb row counts only the ADN ones, and
+   the Bibb PN report counts the rest. Across the three reports the site
+   rows still add up to #49's figure — that is the check.
    ========================================================================= */
 
 const shortLabel = (cohort) =>
@@ -63,8 +80,8 @@ export function nurBand(cohort) {
 
 export const BANDS = [100, 200, 300, 400];
 
-function studentsCounted() {
-  const running = ALL_COHORTS.filter((c) => c.status === "flight");
+function studentsCounted(report) {
+  const running = ALL_COHORTS.filter((c) => c.status === "flight" && report.cohorts(c));
   return running.map((cohort) => ({
     cohort,
     band: nurBand(cohort),
@@ -81,30 +98,37 @@ function inPeriod(when, period) {
   return day >= period.from && day <= period.to;
 }
 
-export function abnFigures(year) {
+export function abnFigures(year, reportId) {
   const period = abnPeriod(year);
+  const report = abnReportById(reportId);
 
-  const byCohort = studentsCounted();
+  const byCohort = studentsCounted(report);
 
   /* ── 3 · SITES ─────────────────────────────────────────────────────────
-     The count is `siteRows()`'s — the same number #49 prints — and the rows
-     under it are the running cohorts at that site, so "Show working" adds up
-     to the figure it sits under. */
-  const sites = siteRows().map((site) => ({
-    id: site.id,
-    name: site.name,
-    address: site.address,
-    administrator: site.administrator,
-    students: site.students,
-    rows: byCohort
-      .filter((row) => row.cohort.site === site.name)
-      .map((row) => ({
-        key: row.cohort.id,
-        label: shortLabel(row.cohort),
-        detail: `Semester ${row.cohort.semester} of ${row.cohort.of}`,
-        value: row.count,
-      })),
-  }));
+     The sites this report lists — every site for the ADN report, the one
+     campus for a Stand-Alone PN. Name, address and coordinator are #49's;
+     the count is this report's own cohorts at the site, summed from the
+     rows under it, so "Show working" adds up to the figure it sits under. */
+  const sites = siteRows()
+    .filter((site) => !report.sites || report.sites.includes(site.name))
+    .map((site) => {
+      const rows = byCohort
+        .filter((row) => row.cohort.site === site.name)
+        .map((row) => ({
+          key: row.cohort.id,
+          label: shortLabel(row.cohort),
+          detail: `Semester ${row.cohort.semester} of ${row.cohort.of}`,
+          value: row.count,
+        }));
+      return {
+        id: site.id,
+        name: site.name,
+        address: site.address,
+        administrator: site.administrator,
+        students: rows.reduce((a, r) => a + r.value, 0),
+        rows,
+      };
+    });
 
   /* ── 9 · NUR BANDS ─────────────────────────────────────────────────── */
   const bands = BANDS.map((band) => ({
@@ -125,7 +149,7 @@ export function abnFigures(year) {
 
   /* ── 13 · GRADUATION ───────────────────────────────────────────────── */
   const finished = ALL_COHORTS.filter(
-    (c) => c.status === "graduated" && inPeriod(c.when, period),
+    (c) => c.status === "graduated" && report.cohorts(c) && inPeriod(c.when, period),
   );
 
   let gradRows = finished.map((c) => ({
@@ -140,7 +164,7 @@ export function abnFigures(year) {
   /* ⚠️ DEMO FIXTURE, and only when the real count found nothing. */
   let fromFixture = false;
   if (gradRows.length === 0) {
-    const demo = abnDemoHistory(year);
+    const demo = abnDemoHistory(year, reportId);
     if (demo) {
       gradRows = demo;
       fromFixture = true;
@@ -153,6 +177,7 @@ export function abnFigures(year) {
 
   return {
     year,
+    report,
     period,
     sites,
     bands,
@@ -169,6 +194,23 @@ export function abnFigures(year) {
     /* Everybody who graduated in the year, including reinstated joiners the
        rate leaves out. Module 14's "all graduates" basis divides by this. */
     graduates: gradRows.length > 0 ? onTime + joined : null,
+  };
+}
+
+/* ── 10 · CURRICULUM ────────────────────────────────────────────────────
+   The courses a report lists, split the way ABN takes them: every taught
+   course, then electives as ONE row. The ADN report lists the whole
+   catalogue; a Stand-Alone PN lists only the courses in the PN curriculum —
+   the one place the three reports' course tables differ. */
+export function abnCourses(reportId) {
+  const report = abnReportById(reportId);
+  const inProgram = report?.curriculum
+    ? new Set((CURRICULUM[report.curriculum] ?? []).flat())
+    : null;
+  const courses = courseRows().filter((c) => !inProgram || inProgram.has(c.code));
+  return {
+    taught: courses.filter((c) => c.code !== "HUM ELE"),
+    elective: courses.find((c) => c.code === "HUM ELE") ?? null,
   };
 }
 

@@ -364,7 +364,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
             A course exists before it is taught. To put{" "}
             <span className="font-mono text-ink-2">{codeValue}</span> in front
             of students, a semester has to require it — that is the semester
-            requirements editor, under the programme it belongs to.
+            requirements editor, under the program it belongs to.
           </p>
         )}
       </Dialog>

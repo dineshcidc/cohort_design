@@ -27,9 +27,9 @@ import {
    records the swap.
 
    ── A CROSS-TAB, NOT A LIST ─────────────────────────────────────────────
-   🔑 Programme down, site across. The question is "which programme and at
+   🔑 Program down, site across. The question is "which program and at
    which site", and that is two dimensions — flattened into one row per
-   programme-and-site pair it takes eleven rows to say what a grid says in
+   program-and-site pair it takes eleven rows to say what a grid says in
    five, and the comparison a Director actually makes (Martin against Bibb)
    stops being a glance.
 
@@ -45,7 +45,7 @@ import {
    them under ADN Traditional.
 
    Reading the COHORT settles it — the cohort is the thing that has a
-   programme, a site and a sitting, and it is what every other report in this
+   program, a site and a sitting, and it is what every other report in this
    menu starts from. One join, one answer, and the filters apply to the same
    object.
 
@@ -73,7 +73,7 @@ export function enrolmentReport(values) {
   const siteOrder = [...new Set(running.map((c) => c.site))];
   const sites = siteOrder.filter((site) => cohorts.some((c) => c.site === site));
 
-  /* One bucket per programme that has a cohort running. A programme with
+  /* One bucket per program that has a cohort running. A program with
      nobody studying is an absence rather than a row of zeros — and #43 is
      where somebody goes to see that it exists at all. */
   const buckets = new Map();
@@ -98,9 +98,9 @@ export function enrolmentReport(values) {
            could produce, and it must not sit in a grid of decorative zeros
            where nobody would notice it.
 
-           So a site gets a number only once a cohort of this programme runs
+           So a site gets a number only once a cohort of this program runs
            there. `null` everywhere else, which the result view prints as an
-           em dash — the same rule #43 keeps for a programme with no cohorts. */
+           em dash — the same rule #43 keeps for a program with no cohorts. */
         bySite: Object.fromEntries(sites.map((s) => [s, null])),
       });
     }
@@ -126,7 +126,7 @@ export function enrolmentReport(values) {
     bucket.total += 1;
   }
 
-  /* Longest programme first, the order #43 sorts its own list in, so the two
+  /* Longest program first, the order #43 sorts its own list in, so the two
      screens read the same way down the page. */
   const order = programmeRows().map(programmeRowKey);
   const rows = [...buckets.values()]
@@ -141,7 +141,7 @@ export function enrolmentReport(values) {
      the site column and the total are the same number and a "Students, by
      site" heading over a single column would be a label explaining itself. */
   const columns = [
-    { key: "programme", label: "Programme", align: "left" },
+    { key: "programme", label: "Program", align: "left" },
     { key: "cohorts", label: "Cohorts", align: "right" },
     ...sites.map((site) => ({
       key: site,
@@ -157,7 +157,7 @@ export function enrolmentReport(values) {
   const totals =
     rows.length > 0
       ? {
-          programme: `${rows.length} programme${rows.length === 1 ? "" : "s"}`,
+          programme: `${rows.length} program${rows.length === 1 ? "" : "s"}`,
           cohorts: sum("cohorts"),
           ...Object.fromEntries(sites.map((s) => [s, sum(s)])),
           total: sum("total"),
@@ -175,7 +175,7 @@ export function enrolmentScope(values) {
     summary:
       rows.length === 0
         ? "No students match these filters"
-        : `${totals.total} student${totals.total === 1 ? "" : "s"} · ${rows.length} programme${rows.length === 1 ? "" : "s"} · ${sites.length} site${sites.length === 1 ? "" : "s"}`,
+        : `${totals.total} student${totals.total === 1 ? "" : "s"} · ${rows.length} program${rows.length === 1 ? "" : "s"} · ${sites.length} site${sites.length === 1 ? "" : "s"}`,
     /* ── NO NOTE, AND THAT IS CORRECT ─────────────────────────────────────
        Nothing is omitted from this report. It does not read term history, so
        the go-live gap that limits #27 and #31 does not reach it, and every

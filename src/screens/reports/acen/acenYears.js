@@ -6,7 +6,7 @@ import { generalStatus } from "./acenGeneral";
    ACEN — WHICH YEARS EXIST, AND WHICH TWO COLUMNS EACH ONE HAS
    ----------------------------------------------------------------------------
    Everything screen 1 needs, and nothing screen 2 will need. A year, its two
-   programme types, and how far along each one is. No figure is counted in this
+   program types, and how far along each one is. No figure is counted in this
    file.
 
    ── 🔑 A REPORT YEAR IS NOT CREATED BY A CALENDAR ───────────────────────
@@ -44,7 +44,7 @@ import { generalStatus } from "./acenGeneral";
 
 export const CURRENT_REPORT_YEAR = 2026;
 
-/* ── THE TWO PROGRAMME TYPES ACEN COUNTS IN ──────────────────────────────
+/* ── THE TWO PROGRAM TYPES ACEN COUNTS IN ──────────────────────────────
    🟢 From ACEN's own material: data is reported "by overall program type
    only". Not per cohort, not per track — one set of figures for ADN and one
    for PN, which is why a year holds exactly two worksheets.
@@ -55,7 +55,7 @@ export const CURRENT_REPORT_YEAR = 2026;
 
    ── 🔴 `exam` — AND IT IS HERE BECAUSE THE PAGE HAD IT WRONG ────────────
    Both the worksheet card and the sheet row read "NCLEX-RN first-time pass
-   rate", hard-coded, for every programme type. So the PN worksheet asked Betty
+   rate", hard-coded, for every program type. So the PN worksheet asked Betty
    for a rate on an exam her PN students never sit: an ADN graduate sits the
    NCLEX-RN, a PN graduate sits the NCLEX-PN, and they are two different papers
    with two different pass rates published separately by the Board.
@@ -64,7 +64,7 @@ export const CURRENT_REPORT_YEAR = 2026;
    both RN and PN". One target, two exams. The target was the thing we asked
    about; the two exams were sitting underneath the answer.
 
-   ⚠️ The exam name belongs to the PROGRAMME TYPE and nowhere else. Written on
+   ⚠️ The exam name belongs to the PROGRAM TYPE and nowhere else. Written on
    the card it is a label; written here it is the fact that a type is defined
    by the licence it leads to — and the two screens that print it, plus the
    archive that freezes it, all read the one string. */
@@ -78,7 +78,7 @@ const TYPES = [
   { id: "pn", code: "PN", name: "Practical Nursing", exam: "NCLEX-PN" },
 ];
 
-/* ── WHICH OF THE COLLEGE'S PROGRAMMES ROLL UP INTO EACH ─────────────────
+/* ── WHICH OF THE COLLEGE'S PROGRAMS ROLL UP INTO EACH ─────────────────
    Read from `programmes.js` rather than listed here, and the reason is one
    this codebase keeps running into: a second list of the same five things is a
    list that will disagree with the first one. Setup owns what the college
@@ -86,11 +86,11 @@ const TYPES = [
 
    🔑 `row.family` is already that mapping — `RN → ADN`, `Transition → ADN`,
    `PN → PN` — and it was written for #43's table, where the client's own
-   shorthand had to sit beside the programme code the data carries. It is the
+   shorthand had to sit beside the program code the data carries. It is the
    same question ACEN is asking, so it is the same answer.
 
    ⚠️ PN EMBEDDED IS AN ASSUMPTION, NOT A FACT. It is taught inside the ADN
-   programme and exits with a PN licence, and question 11 to Betty asks which
+   program and exits with a PN licence, and question 11 to Betty asks which
    column those students belong in. It sits under PN here because that is what
    they LEAVE with. If the answer comes back the other way this grouping is the
    one place that changes — and because screen 2 will count through this same
@@ -103,7 +103,7 @@ export function acenProgrammeTypes() {
     rolls.set(row.family, list);
   }
 
-  /* Filtered, not padded. A college with no PN programme gets no PN column —
+  /* Filtered, not padded. A college with no PN program gets no PN column —
      an empty worksheet ACEN never asked for is a worksheet somebody will try
      to fill in. */
   return TYPES.filter((t) => rolls.has(t.code)).map((t) => ({
@@ -130,7 +130,7 @@ export function acenProgrammeTypes() {
 /* ── 🔴 SENDING IS A YEAR-LEVEL FACT — CORRECTED 2026-09-21 ──────────────
    A worksheet used to carry its own `sentOn`, so a year could be half-sent.
    It cannot: ACEN takes ONE annual report from a college with a section per
-   programme type, typed into one form at one sitting. The submission belongs
+   program type, typed into one form at one sitting. The submission belongs
    to the year, and a worksheet only ever knows whether somebody has started
    it.
 

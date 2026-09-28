@@ -88,7 +88,7 @@ import { parseTerm, addTerms, termLabel } from "../terms";
 
    ── AND SOME COHORTS HAVE NO HISTORY AT ALL ─────────────────────────────
    Client Q8: "start fresh, nothing historical." A cohort already part-way
-   through its programme at go-live has terms nobody recorded. On day one that
+   through its program at go-live has terms nobody recorded. On day one that
    is EVERY cohort, so the empty state carries the reason rather than an
    apology — "no data" reads as a bug, "it ran before this system existed"
    reads as a fact.

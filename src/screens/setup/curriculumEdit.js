@@ -30,12 +30,12 @@ import { curriculumKey, exitPointFor } from "./programmes";
    on the screen doing the editing:
 
      #44  this page       semester tables, totals, the exit point band
-     #43  programmes      course count, credit total, the semester strip
+     #43  programs      course count, credit total, the semester strip
      #47  catalogue       "Used in", and whether a course becomes an ORPHAN
      #8   tracker         🔴 THE GRID'S COLUMNS. Every cohort on this
                              curriculum, every student in it
-     ACEN completion      a rate is a fraction of a programme; change the
-                          programme and the denominator moves
+     ACEN completion      a rate is a fraction of a program; change the
+                          program and the denominator moves
      ABN  annual report   course number, title, credit and hours, per
                           semester, filed as taught
 
@@ -54,7 +54,7 @@ import { curriculumKey, exitPointFor } from "./programmes";
    at #47, a missing column at #8, and a curriculum that briefly does not add
    up. A curriculum has to be saved whole or not at all.
 
-   So edit mode covers the programme, every semester is editable at once, and
+   So edit mode covers the program, every semester is editable at once, and
    there is ONE Save. A move becomes remove-then-add inside a single draft,
    which never leaves the draft in a state the product would have to explain.
 
@@ -75,7 +75,7 @@ import { curriculumKey, exitPointFor } from "./programmes";
    names the screens it would reach.
    ========================================================================= */
 
-/* A curriculum key is not a programme. `Transition` feeds two rows on #43 —
+/* A curriculum key is not a program. `Transition` feeds two rows on #43 —
    ADN Mobility and Transition — which is the duplicate finding that screen
    exists to show, so naming it after either one here would take a side in a
    question the Director has not answered yet. */
@@ -97,7 +97,7 @@ export function draftFrom(row, curriculum = CURRICULUM) {
 }
 
 /* The draft put back among the other curricula, which is what every
-   derivation actually needs. `exitPointFor` compares programmes against EACH
+   derivation actually needs. `exitPointFor` compares programs against EACH
    OTHER, so a draft on its own cannot answer "is ADN still three semesters of
    PN" — it has to be asked in the company of the PN it is compared to. */
 export function curriculumWith(row, draft, base = CURRICULUM) {
@@ -182,7 +182,7 @@ export const touched = (diff) =>
    state made the same call when a search found nothing on the current lens.
 
    ── THE RULE BEING ENFORCED IS THEIRS, NOT OURS ─────────────────────────
-   No course appears twice within one programme. That is not a policy we
+   No course appears twice within one program. That is not a policy we
    invented: it is true of all five curricula in their own document, and of
    the six Transition prerequisites against the three Transition semesters.
    A curriculum that listed BIO 201 in two semesters would give #8 two columns
@@ -195,7 +195,7 @@ export function pickable(row, draft, index, base = CURRICULUM) {
      The picker's reason line is a SENTENCE A READER CHECKS AGAINST THE PAGE
      BEHIND IT: "Already in semester 4" has to name the semester whose header
      says Semester 4. On Transition it said "semester 1", naming a semester
-     that programme does not have. */
+     that program does not have. */
   const first = firstSemester(row.curriculumKey);
 
   const elsewhere = new Map();
@@ -203,7 +203,7 @@ export function pickable(row, draft, index, base = CURRICULUM) {
     if (i !== index) codes.forEach((code) => elsewhere.set(code, first + i));
   });
 
-  /* Everything this programme already requires OUTSIDE its numbered
+  /* Everything this program already requires OUTSIDE its numbered
      semesters. Both blocks, since 2026-09-15 — without the bridge, #46 would
      happily let somebody add NUR 209 to Transition semester 4 and the grid
      would draw the same course twice, once as a bridge column and once as a
@@ -222,8 +222,8 @@ export function pickable(row, draft, index, base = CURRICULUM) {
         ? `Already in semester ${elsewhere.get(r.code)}`
         : outside.has(r.code)
           ? TRANSITION_BRIDGE.includes(r.code)
-            ? "Already the bridge course for this programme"
-            : "Already a prerequisite for this programme"
+            ? "Already the bridge course for this program"
+            : "Already a prerequisite for this program"
           : null,
   }));
 }
@@ -246,9 +246,9 @@ export function impactOf(row, draft, base = CURRICULUM) {
   const after = curriculumWith(row, draft, base);
 
   /* 🔴 EVERY curriculum, not this one. The finding that justifies this whole
-     panel: `exitPointFor` asks whether a programme's first N semesters are
-     the WHOLE of some other programme, so adding one course to PN semester 3
-     deletes the exit point from ADN's page — a programme the editor never
+     panel: `exitPointFor` asks whether a program's first N semesters are
+     the WHOLE of some other program, so adding one course to PN semester 3
+     deletes the exit point from ADN's page — a program the editor never
      opened, on a screen they are not looking at.
 
      Nothing else in the product would have said so. #44 would simply stop
@@ -275,7 +275,7 @@ export function impactOf(row, draft, base = CURRICULUM) {
          to the exit point, so it stays on screen after the exit point that
          made it true has gone. Worth saying out loud: "eligible to apply to
          sit for the NCLEX-PN and leave as an LPN", printed under a semester
-         that is no longer a whole PN programme, is the kind of sentence a
+         that is no longer a whole PN program, is the kind of sentence a
          student plans a year around. */
       strandedNote:
         was && !now
@@ -284,7 +284,7 @@ export function impactOf(row, draft, base = CURRICULUM) {
     });
   }
 
-  /* An orphan is a course in the catalogue that no programme teaches. #47
+  /* An orphan is a course in the catalogue that no program teaches. #47
      already shows them — this is the moment one is CREATED, which is the only
      moment anybody can still choose not to. */
   const orphans = diff
@@ -327,7 +327,7 @@ export function impactOf(row, draft, base = CURRICULUM) {
     /* Not a warning — a reassurance, and the one the Version history tab
        already promised in its empty state: a cohort that graduated under the
        old curriculum stays measured against the old curriculum, or its
-       completion rate is answered against a programme it never took. */
+       completion rate is answered against a program it never took. */
     graduated: graduated.length,
 
     exits,
@@ -340,7 +340,7 @@ export function impactOf(row, draft, base = CURRICULUM) {
    What the Version history tab has been describing since 2026-09-11 without
    ever having one. It keeps the curriculum ITSELF rather than only the diff,
    because the tab's promise is that a graduated cohort can still be measured
-   against the programme it took — and a list of changes is not a programme. */
+   against the program it took — and a list of changes is not a program. */
 export function versionFrom(row, draft, base, previous) {
   const diff = touched(diffSemesters(row, draft, base));
   return {
@@ -363,12 +363,12 @@ export function versionFrom(row, draft, base, previous) {
 
    ── FIRST: THERE WAS NEVER NOTHING TO SHOW ──────────────────────────────
    The tab rendered an empty state reading "One version, since go-live" — and
-   "one version" is not zero. A programme that has never been edited HAS a
+   "one version" is not zero. A program that has never been edited HAS a
    curriculum, and that curriculum is version 1. Drawing a placeholder in
    front of a real row was the actual mistake; the honest screen shows the
    one version it has and says nothing has replaced it yet.
 
-   So `versionsFor()` never returns an empty list. Every programme opens on at
+   So `versionsFor()` never returns an empty list. Every program opens on at
    least its own version 1, and the intro line carries what the empty state
    used to say about graduated cohorts.
 
@@ -378,7 +378,7 @@ export function versionFrom(row, draft, base, previous) {
    "current" looks like against them. That is the whole argument for designing
    the populated state rather than the empty one, and it is Dinesh's point.
 
-   ⚠️ SEEDED ON ONE PROGRAMME ONLY, ON PURPOSE. ADN Traditional carries two
+   ⚠️ SEEDED ON ONE PROGRAM ONLY, ON PURPOSE. ADN Traditional carries two
    prior versions; the other four carry none. So the product shows BOTH states
    at once — open ADN and the shape is obvious, open PN and the honest
    never-edited state is there too. Seeding all five would have hidden the
@@ -386,7 +386,7 @@ export function versionFrom(row, draft, base, previous) {
 
    ⚠️ AND IT IS DEMO DATA, like every roster and every grade in this build.
    Client Q8 is "start fresh, nothing historical", so at real go-live every
-   programme here begins at version 1 with no history behind it. These two
+   program here begins at version 1 with no history behind it. These two
    entries illustrate the screen; they are not the college's past.
 
    ✅ THE CLIENT SEES THEM — Dinesh, 2026-09-15, asked and answered: "client
@@ -404,14 +404,14 @@ export function versionFrom(row, draft, base, previous) {
    entry below is not a story about the data — it IS the data.
 
    Chosen in semesters four and five deliberately: ADN's first three semesters
-   ARE the whole PN programme, so a seeded edit up there would have to be
+   ARE the whole PN program, so a seeded edit up there would have to be
    mirrored in PN or the history would describe a college where the embedded
    cohort quietly stopped matching. Both of these are believable on their own
    terms — the humanities elective arriving as a requirement, and microbiology
    moving a semester earlier to sit beside NUR 211. */
 const SEED = {
   RN: {
-    /* The versions this programme has already been through, oldest first. The
+    /* The versions this program has already been through, oldest first. The
        CURRENT one is not listed — it is whatever `CURRICULUM` ships today, so
        the newest row on the tab can never drift from the rest of the page. */
     prior: [
@@ -446,7 +446,7 @@ export function versionsFor(row, store = {}) {
      contains the seeded entries it was built from, so rebuilding them here
      would put the pre-edit curriculum back at the top of the list.
 
-     ⚠️ Read by `curriculumKey`, not by programme id, which is the whole point
+     ⚠️ Read by `curriculumKey`, not by program id, which is the whole point
      of how `curriculumStore` is keyed: open PN Embedded after editing PN
      Stand-Alone and the same history is there, because it is the same
      curriculum. */
@@ -457,7 +457,7 @@ export function versionsFor(row, store = {}) {
   const live = CURRICULUM[row.curriculumKey] ?? [];
 
   /* Oldest first, the shipped curriculum last — it is always the current one,
-     whatever came before it. An unseeded programme is a chain of ONE, which
+     whatever came before it. An unseeded program is a chain of ONE, which
      is the never-edited state drawn as the single real row it is rather than
      as a placeholder standing in front of it. */
   const chain = [

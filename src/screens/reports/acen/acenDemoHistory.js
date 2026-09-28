@@ -2,7 +2,7 @@
    THE DEMO'S OLDER PN COHORTS — so the 2025 report has a PN half
    ----------------------------------------------------------------------------
    Dinesh, 2026-09-23, looking at the 2025 PN worksheet: *"How many students
-   completed the programme on time / How many graduates were there in total —
+   completed the program on time / How many graduates were there in total —
    still dash … inagyum namba dummy completed number add panaum thana bro"*.
 
    ── WHY THE FIGURES WERE BLANK, AND IT WAS NOT A BUG ────────────────────
@@ -31,7 +31,7 @@
    product existed — which is exactly what the first filed year always is.
 
    ── THE RULES IT PLAYS BY ───────────────────────────────────────────────
-     · It applies to ONE year and ONE programme type.
+     · It applies to ONE year and ONE program type.
      · It is only consulted when the real count found NOTHING. It can never
        overwrite a figure the app actually worked out, so the day a real PN
        cohort lands in this window the fixture goes quiet on its own.
@@ -51,7 +51,7 @@
    the completion count is 23, the distinction card 4 exists to show.
 
    ⚠️ TWO LABELS PER ROW, BECAUSE `acenFigures` PRINTS TWO. Its working tables
-   use `shortLabel` — code, programme, track — and its `cohorts` list uses
+   use `shortLabel` — code, program, track — and its `cohorts` list uses
    `label`, which adds the site and the sitting with a middot between every
    part. A fixture that carried one of them would be visibly not-the-same-thing
    on whichever screen used the other. */

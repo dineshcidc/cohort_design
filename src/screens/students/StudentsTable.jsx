@@ -90,7 +90,7 @@ export default function StudentsTable({ students }) {
               Student
             </th>
             <th scope="col" className={[HEAD, "text-left"].join(" ")}>
-              Programme
+              Program
             </th>
             <th scope="col" className={[HEAD, "text-left"].join(" ")}>
               Cohort

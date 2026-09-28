@@ -120,7 +120,7 @@ export default function SetupSitesGuide() {
                 n={3}
                 title="The student count"
                 sub="Students on the roster of a cohort still running at that site, who have not exited."
-                data="Same reading of 'active' the programmes list and the students list use."
+                data="Same reading of 'active' the programs list and the students list use."
                 careful="Do not count graduates or unplaced students. That inflates the figure a regulator reads, which is the one direction this error must not go."
               />
               <Part

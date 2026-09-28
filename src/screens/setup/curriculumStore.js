@@ -18,14 +18,14 @@ import { CURRICULUM } from "../students/courses";
    the SEED. One file still says what the college teaches; this one says what
    has changed about it since the tab opened.
 
-   ── 🔑 KEYED BY CURRICULUM, NOT BY PROGRAMME ────────────────────────────
+   ── 🔑 KEYED BY CURRICULUM, NOT BY PROGRAM ────────────────────────────
    The decision worth keeping, and it is a correctness one rather than a
    convenience. `CURRICULUM` has three entries — RN, PN, Transition — while
-   #43 lists FIVE programmes, because PN Embedded and PN Stand-Alone are one
-   programme delivered two ways and ADN Mobility and Transition are one
-   programme under two names.
+   #43 lists FIVE programs, because PN Embedded and PN Stand-Alone are one
+   program delivered two ways and ADN Mobility and Transition are one
+   program under two names.
 
-   Key this by programme id and editing PN Stand-Alone's semester three would
+   Key this by program id and editing PN Stand-Alone's semester three would
    leave PN Embedded teaching the old one. They are not two curricula that
    happen to match; they are the same curriculum, which is the whole meaning
    of "embedded" and the reason an embedded PN cohort sits in the ADN

@@ -32,9 +32,9 @@ import {
      daily work  ->  records  ->  what the college teaches  ->  what it files
 
    Setup above Reports also puts them in DEPENDENCY order, which is the same
-   argument the Setup children are already in: programmes and courses exist,
+   argument the Setup children are already in: programs and courses exist,
    then the reports are computed from them. ACEN's completion rate is a
-   fraction of a programme's length; ABN's site module counts students against
+   fraction of a program's length; ABN's site module counts students against
    a curriculum. Reports cannot be right if Setup is wrong, and a rail that
    lists the input above the output says so without a word.
 
@@ -44,7 +44,7 @@ import {
 
    Two things about it that look wrong and are not:
 
-     · Setup sits near the bottom even though programmes and courses are
+     · Setup sits near the bottom even though programs and courses are
        created FIRST. It is touched once a year; the Tracker is touched every
        day. In a daily tool frequency beats hierarchy.
 
@@ -123,12 +123,12 @@ export const NAV = [
        "Sites", with the course catalogue living UNDER Programs. Built that
        way, it was wrong in a way only the built screen could show:
 
-         · clicking Programs & Curriculum landed on programmes, and the
+         · clicking Programs & Curriculum landed on programs, and the
            catalogue was reachable only through a button on that page
          · so every Program Detail page grew a "Course catalogue" button,
-           which said the catalogue belonged to a programme
+           which said the catalogue belonged to a program
          · and it does not. It is ONE college-wide list of fifteen courses,
-           shared by all five programmes. A programme POINTS AT courses; it
+           shared by all five programs. A program POINTS AT courses; it
            does not own them, which is what #47's "Used in" column shows from
            the other side.
 
@@ -137,7 +137,7 @@ export const NAV = [
        keep two menu." Yes.
 
        Order is dependency order, and it is also the order somebody sets the
-       college up in: courses exist, then programmes arrange them, then sites
+       college up in: courses exist, then programs arrange them, then sites
        say where they are taught. Programs leads because it is the one opened
        most — the catalogue is a once-a-year screen. */
     /* ── 🆕 A FOURTH CHILD — Users & Access, 2026-09-15, Dinesh ──────────
@@ -150,7 +150,7 @@ export const NAV = [
 
        🔑 It sits under Setup rather than becoming its own top-level line
        because of who does it and when. Setup is everything a person
-       configures once and then lives with: which programmes exist, which
+       configures once and then lives with: which programs exist, which
        courses they require, where they are taught — and, now, who can sign in
        to keep all that true. At a college with four staff and no IT
        department, the Dean who adds the third campus is the same person who
@@ -208,7 +208,7 @@ export const NAV = [
      #60 Statuses & Colours  the white-label lever. Not a v1 requirement —
                              #63 Branding was already deferred saying so
      #62 Completion Rules    🔑 FREE. Its two inputs had already left:
-                             programme length lives at #44/#45, and the
+                             program length lives at #44/#45, and the
                              census date moved onto the cohort earlier the
                              same day. It was describing a home that no
                              longer existed
@@ -257,7 +257,7 @@ export const NAV = [
      #/setup/rn-traditional    → nothing marked       🔴
      #/setup/courses           → Course catalogue     ✅
 
-   Open a programme and the submenu went blank. The rail still lit Setup, so
+   Open a program and the submenu went blank. The rail still lit Setup, so
    the section was right and the line inside it simply lost its mark — which
    reads as "you have left Programs" at the exact moment you are deepest
    inside it. Dinesh: "keep all time as Programs as selected one."
@@ -267,7 +267,7 @@ export const NAV = [
    ROOT: `#/setup` is a prefix of `#/setup/courses` and of `#/setup/sites`
    too, so a plain "starts with" would mark Programs on all three. Longest
    match wins, so each of the three keeps its own pages and Programs keeps
-   everything else in the section — including every programme detail page.
+   everything else in the section — including every program detail page.
 
    Both functions live here rather than in the router because they answer the
    same question about the same list, and a nav that disagrees with itself

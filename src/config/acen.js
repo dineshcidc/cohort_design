@@ -1,7 +1,7 @@
 /* ============================================================================
    ACEN — THE FACULTY'S EXPECTED LEVELS OF ACHIEVEMENT
    ----------------------------------------------------------------------------
-   Three numbers per programme type: the level the nursing faculty agreed each
+   Three numbers per program type: the level the nursing faculty agreed each
    outcome should reach. ACEN does not set them — the college does, in its own
    systematic evaluation plan — and then reports every result against them.
 
@@ -40,7 +40,7 @@
    Completion and licensure are one number across the college. JOB PLACEMENT
    IS NOT: 85 for ADN, 20 for PN, and the gap is not a typo — an embedded PN
    graduate mostly does not go and get a job, she carries on into the ADN
-   programme. That is why this file is keyed by programme type rather than
+   program. That is why this file is keyed by program type rather than
    holding three loose constants.
 
    🔑 The `id` keys are `acenYears.js`'s — `adn` and `pn`, the same strings the
@@ -54,7 +54,7 @@ export const EXPECTED_LEVELS = {
   pn: { completion: 50, licensure: 80, placement: 20 },
 };
 
-/* The shape a worksheet needs when the programme type is unknown — every
+/* The shape a worksheet needs when the program type is unknown — every
    field null, which `acenStore.js` already reads as "nobody has said".
 
    ⚠️ A FRESH OBJECT EVERY CALL, never a shared constant. These values are
@@ -79,7 +79,7 @@ export const expectedLevelsFor = (programme) => ({
    🟢 It is not a typo. Betty, question 5: "For embedded PNs the ELA is 20% or
    greater, because the majority of those students continue in the ADN program
    (RN)." An embedded PN graduate mostly does not go and look for a job; she
-   carries on into the ADN programme. A low target is the honest one.
+   carries on into the ADN program. A low target is the honest one.
 
    🔑 SO THE REASON TRAVELS WITH THE NUMBER, IN THE SAME FILE. A target whose
    justification lives in a screen file, a doc, or somebody's memory is a target
@@ -95,7 +95,7 @@ export const expectedLevelsFor = (programme) => ({
 export const EXPECTED_LEVEL_REASONS = {
   pn: {
     placement:
-      "Lower than the ADN target on purpose: most embedded PN graduates continue into the ADN programme rather than take a nursing job.",
+      "Lower than the ADN target on purpose: most embedded PN graduates continue into the ADN program rather than take a nursing job.",
   },
 };
 
@@ -140,7 +140,7 @@ export const acenSubmissionWindow = (year) =>
        #8   institutional accreditor   "Southern Association of Colleges and
                                          Schools Commission on Colleges"
        #9   state regulatory agency    "Alabama Board of Nursing"
-       #13  programmes at the
+       #13  programs at the
             additional location        "Practical"
 
    🔴 NOT PREFILLED — Dinesh, 2026-09-25: a fresh year opens empty. These

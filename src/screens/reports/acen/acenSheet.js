@@ -8,7 +8,7 @@ import { generalSheetSection } from "./acenGeneral";
    ----------------------------------------------------------------------------
    Screen 2 is arranged for BETTY: four cards, each holding an outcome and the
    target it is judged against, so she can check her way down. This file is
-   arranged for ACEN: one flat run per programme type, in the order their form
+   arranged for ACEN: one flat run per program type, in the order their form
    asks, because what happens next is a person reading a line here and typing
    it into a box there.
 
@@ -28,8 +28,8 @@ import { generalSheetSection } from "./acenGeneral";
    TRANSCRIBING one. The same figure, formatted for what is about to happen
    to it.
 
-   ── AND THE SHEET IS PER YEAR, NOT PER PROGRAMME ────────────────────────
-   One submission covers the college, with a section per programme type — so
+   ── AND THE SHEET IS PER YEAR, NOT PER PROGRAM ────────────────────────
+   One submission covers the college, with a section per program type — so
    both sections are on one page, because one page is what sits beside the
    portal window.
    ========================================================================= */
@@ -50,7 +50,7 @@ const met = (actual, target) =>
 
 /* 🆕 SECTION 1 FIRST — 2026-09-25. ACEN's form opens with General
    Information, so the sheet does too: one section for the college, then one
-   per programme type. `acenGeneral.js` builds it in the same shape. */
+   per program type. `acenGeneral.js` builds it in the same shape. */
 export function acenSheet(year, state) {
   return [generalSheetSection(state, year), ...programmeSections(year, state)];
 }
@@ -92,7 +92,7 @@ function programmeSections(year, state) {
         fill: "counted",
         blankNote:
           completionRate == null
-            ? "No cohort of this programme type finished inside this window."
+            ? "No cohort of this program type finished inside this window."
             : null,
         value: rate(completionRate),
       },
@@ -229,7 +229,7 @@ function programmeSections(year, state) {
          is sending her to fetch a number already on the page.
 
          ⚠️ The `faculty` test STAYS in the filter below, and deliberately. A
-         target that has been cleared, or a programme type config has no entry
+         target that has been cleared, or a program type config has no entry
          for, is genuinely missing — and on that day it belongs on this list
          again. The filter asks whether the value is there, never whether it
          was typed. */
@@ -250,7 +250,7 @@ function programmeSections(year, state) {
   });
 }
 
-/* Everything a person still has to supply, across both programme types, as
+/* Everything a person still has to supply, across both program types, as
    one list for the summary at the top of the sheet. */
 export const sheetGaps = (sections) =>
   sections.flatMap((section) =>

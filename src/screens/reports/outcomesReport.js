@@ -25,7 +25,7 @@ import { cohortsMatching } from "./reportFilters";
 
      the denominator is the CENSUS headcount, not the roster       (#11)
      a student who takes seven terms to finish a five-term
-       programme has completed but NOT completed on-time           (#13)
+       program has completed but NOT completed on-time           (#13)
      a reinstated joiner belongs to the cohort they STARTED in,
        so they are excluded from this one's rate                   (Q15, Q16)
 

@@ -50,11 +50,11 @@ import {
    It optimised the RARE edit — a cross-semester move, which happens when a
    curriculum is restructured, perhaps once — at the cost of the common one:
    a Director adding a course to semester three. The first design made that
-   person turn the whole programme into a form to change one table.
+   person turn the whole program into a form to change one table.
 
    🔑 And the orphan risk it was protecting against does not disappear, it
    becomes VISIBLE. Remove a course here and the confirmation says, in words,
-   that it will sit in no programme. The old design prevented a state the
+   that it will sit in no program. The old design prevented a state the
    product can perfectly well represent — #47 has shown orphans since it was
    built — by making every edit heavier. Surfacing beats preventing when the
    state is recoverable and the warning is honest.
@@ -71,7 +71,7 @@ import {
    Deliberately short, because the whole point is that an admin can see all of
    it at once:
 
-     back to the programme
+     back to the program
      Semester 3 · what it is, in one line
      the table, with reorder and remove on each row
      Add course  →  the picker opens in place, under the Total row
@@ -108,7 +108,7 @@ export default function SemesterEditPage({ programmeId, semester }) {
   const live = liveCurriculumFrom(store);
   /* 🔴 NOT `- 1`. The address carries the number a reader SEES, and since
      2026-09-15 Transition's first semester is four — so the index is measured
-     from wherever this programme's numbering begins. #44 links here with
+     from wherever this program's numbering begins. #44 links here with
      `block.semester`, which is already the shown number. */
   const index = Number(semester) - (row?.firstSemester ?? 1);
   const valid =
@@ -131,9 +131,9 @@ export default function SemesterEditPage({ programmeId, semester }) {
 
   if (!row) {
     return (
-      <Missing title="That programme could not be found">
-        The address names a programme the college does not teach. Every
-        programme it does is on the list.
+      <Missing title="That program could not be found">
+        The address names a program the college does not teach. Every
+        program it does is on the list.
       </Missing>
     );
   }
@@ -167,7 +167,7 @@ export default function SemesterEditPage({ programmeId, semester }) {
 
      🔑 That is the difference between "SPH 106 leaves this semester" — which
      is obvious, and would not need a dialog — and "SPH 106 leaves the college,
-     because this was the last programme teaching it". The second is a fact
+     because this was the last program teaching it". The second is a fact
      nobody could get from looking at this table, and it is exactly the fact a
      Director would want before pressing the button rather than after. */
   const pendingCourse = removing
@@ -193,7 +193,7 @@ export default function SemesterEditPage({ programmeId, semester }) {
      "Close x mark click, also show one confirmation popup."
 
      Both ways out of this editor go through here: the Cancel button and the
-     breadcrumb back to the programme. Two controls that do the same thing had
+     breadcrumb back to the program. Two controls that do the same thing had
      better not disagree about whether the work is worth protecting.
 
      ⚠️ AND IT IS SILENT WHEN NOTHING HAS CHANGED. A dialog asking whether to
@@ -235,7 +235,7 @@ export default function SemesterEditPage({ programmeId, semester }) {
           Semester {block.semester}
         </h1>
         {/* One line saying what this semester IS, so the page never depends on
-            the reader remembering which programme they came from. */}
+            the reader remembering which program they came from. */}
         <p className="mt-1 text-sm text-ink-muted">
           {programmeName(row)} · semester {block.semester} of {row.length} ·{" "}
           <span className="font-mono tabular-nums">
@@ -462,7 +462,7 @@ export default function SemesterEditPage({ programmeId, semester }) {
             {/* The one line that could not be read off the table. */}
             {stillUsed.length === 0 ? (
               <p className="text-sm text-ink-2">
-                No other programme teaches {pendingCourse.code}, so it would be
+                No other program teaches {pendingCourse.code}, so it would be
                 left in the course catalogue and taught by nobody.
               </p>
             ) : (

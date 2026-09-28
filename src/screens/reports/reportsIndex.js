@@ -70,14 +70,14 @@ export function reportCards() {
       href: "#/reports/attrition",
       icon: BanIcon,
       title: "Attrition & exits",
-      line: "How many students left, when in the programme they left, and by what route.",
+      line: "How many students left, when in the program they left, and by what route.",
     },
     {
       id: "enrolment",
       href: "#/reports/enrolment",
       icon: StudentsIcon,
       title: "Enrolment snapshot",
-      line: "How many students are studying today, in which programme and at which site.",
+      line: "How many students are studying today, in which program and at which site.",
     },
   ];
 }
@@ -87,7 +87,7 @@ export function reportCards() {
    kaattrom, appo Regulatory reports section vendaam."
 
    🔑 He is right, and it is the same mistake I made once already. #44 carried
-   a "Course catalogue" button on every programme page until he asked the same
+   a "Course catalogue" button on every program page until he asked the same
    question — "every view page-la Course catalogue irukku, anga en catalogue
    varudhu?" The rail already goes there. A second door to the same room, one
    screen away, is not convenience: it is the page claiming a relationship it

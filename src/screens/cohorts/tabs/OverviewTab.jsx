@@ -631,7 +631,7 @@ export default function OverviewTab({
       <div className="flex min-w-0 flex-col gap-shell">
         <Card title="Census record">
           <dl className="divide-y divide-line-soft">
-            <Pair label="Programme" value={cohort.program} />
+            <Pair label="Program" value={cohort.program} />
             {cohort.track && <Pair label="Track" value={cohort.track} />}
             <Pair
               label="Site"

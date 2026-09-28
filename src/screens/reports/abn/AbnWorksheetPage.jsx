@@ -4,6 +4,7 @@ import {
   CheckIcon,
   ChevronRightIcon,
 } from "../../../components/icons";
+import { abnReportById } from "../../../config/abn";
 import { MODULES, fieldShown, moduleById } from "./abnModules";
 import { abnYearKnown, abnPeriod } from "./abnYears";
 import {
@@ -25,7 +26,12 @@ import { seedAbn } from "./abnSeed";
 /* ============================================================================
    ABN SCREEN 2 — THE WORKSHEET
    ----------------------------------------------------------------------------
-   `#/reports/abn/2026/institution`. Roadmap #40 and #41 on one page.
+   `#/reports/abn/2026/adn/institution`. Roadmap #40 and #41 on one page.
+
+   🔴 ONE WORKSHEET PER REPORT — Betty, 2026-09-28: three reports a year
+   (ADN, PN Martin, PN Bibb; `config/abn.js`). The address carries the
+   report, the title names it, and everything below reads that report only.
+   The page itself did not change shape.
 
    ── 🔑 THE NAVIGATOR IS THE LEFT COLUMN, NOT A SCREEN OF ITS OWN ────────
    #40 was scoped as a separate "module navigator" page. A page of its own
@@ -112,8 +118,8 @@ const STATE_WORD = {
   skip: "Does not apply",
 };
 
-function ModuleList({ year, current, store }) {
-  const progress = progressFor(store, year);
+function ModuleList({ year, reportId, current, store }) {
+  const progress = progressFor(store, year, reportId);
 
   return (
     <nav aria-label="ABN report modules" className="overflow-hidden rounded-lg border border-line bg-surface">
@@ -129,12 +135,9 @@ function ModuleList({ year, current, store }) {
 
       <ol className="flex flex-col gap-0.5 py-3">
         {MODULES.map((module) => {
-          const state = module.kind === "submit" ? null : moduleState(store, year, module);
+          const state = module.kind === "submit" ? null : moduleState(store, year, reportId, module);
           const here = module.id === current;
-          const href =
-            module.kind === "submit"
-              ? `#/reports/abn/${year}/preview`
-              : `#/reports/abn/${year}/${module.id}`;
+          const href = hrefFor(year, reportId, module);
 
           return (
             <li key={module.id}>
@@ -235,30 +238,31 @@ function blanksIn(module, values) {
   return blanks;
 }
 
-function nextApplicable(store, year, module) {
+function nextApplicable(store, year, reportId, module) {
   return MODULES.slice(module.n).find(
-    (m) => m.kind === "submit" || moduleState(store, year, m) !== "skip",
+    (m) => m.kind === "submit" || moduleState(store, year, reportId, m) !== "skip",
   );
 }
 
-function previousApplicable(store, year, module) {
+function previousApplicable(store, year, reportId, module) {
   return [...MODULES.slice(0, module.n - 1)]
     .reverse()
-    .find((m) => moduleState(store, year, m) !== "skip");
+    .find((m) => moduleState(store, year, reportId, m) !== "skip");
 }
 
-const hrefFor = (year, module) =>
+const hrefFor = (year, reportId, module) =>
   module.kind === "submit"
-    ? `#/reports/abn/${year}/preview`
-    : `#/reports/abn/${year}/${module.id}`;
+    ? `#/reports/abn/${year}/${reportId}/preview`
+    : `#/reports/abn/${year}/${reportId}/${module.id}`;
 
-export default function AbnWorksheetPage({ year, moduleId }) {
+export default function AbnWorksheetPage({ year, reportId, moduleId }) {
   seedAbn();
   const store = useAbnState();
   const reportYear = Number(year);
+  const report = abnReportById(reportId);
   const module = moduleById(moduleId);
 
-  if (!module || module.kind === "submit" || Number.isNaN(reportYear) || !abnYearKnown(reportYear)) {
+  if (!report || !module || module.kind === "submit" || Number.isNaN(reportYear) || !abnYearKnown(reportYear)) {
     return (
       <Page>
         <div className="rounded-lg border border-line bg-surface px-5 py-8">
@@ -272,24 +276,25 @@ export default function AbnWorksheetPage({ year, moduleId }) {
   }
 
   const period = abnPeriod(reportYear);
-  const state = moduleState(store, reportYear, module);
-  const { values, carriedFrom } = moduleValues(store, reportYear, module.id);
-  const confirmedOn = reportFor(store, reportYear).confirmed[module.id];
-  const sent = submissionFor(store, reportYear);
+  const state = moduleState(store, reportYear, reportId, module);
+  const { values, carriedFrom } = moduleValues(store, reportYear, reportId, module.id);
+  const confirmedOn = reportFor(store, reportYear, reportId).confirmed[module.id];
+  const sent = submissionFor(store, reportYear, reportId);
 
-  const next = nextApplicable(store, reportYear, module);
-  const previous = previousApplicable(store, reportYear, module);
+  const next = nextApplicable(store, reportYear, reportId, module);
+  const previous = previousApplicable(store, reportYear, reportId, module);
 
   const typed = module.kind === "facts" || module.kind === "written";
   const problems =
     (module.fields ?? []).filter((f) => fieldShown(f, values) && fieldProblem(f, values[f.id])).length +
     countedProblem(module, values);
   const blanks = blanksIn(module, values);
-  const onChange = (fieldId, value) => setField(reportYear, module.id, fieldId, value);
+  const onChange = (fieldId, value) => setField(reportYear, reportId, module.id, fieldId, value);
+  const go = (target) => (window.location.hash = hrefFor(reportYear, reportId, target).slice(1));
 
   function confirmAndContinue() {
-    confirmModule(reportYear, module.id);
-    if (next) window.location.hash = hrefFor(reportYear, next).slice(1);
+    confirmModule(reportYear, reportId, module.id);
+    if (next) go(next);
   }
 
   return (
@@ -310,10 +315,12 @@ export default function AbnWorksheetPage({ year, moduleId }) {
           "Close view" sits at the same end for the same reason. */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <div className="min-w-0">
-          <h1 className="text-h2 font-bold text-ink">FY {reportYear} Annual Report</h1>
+          <h1 className="text-h2 font-bold text-ink">FY {reportYear} · {report.name}</h1>
           <p className="mt-0.5 text-sm text-ink-2">
             <span className="font-medium text-ink">{period.label}</span>
-            <span className="text-ink-muted"> — ADN and PN in one report</span>
+            {/* 🔴 Was "— ADN and PN in one report" until Betty's answer to
+                question 2. Now each of the three says what it holds. */}
+            <span className="text-ink-muted"> — {report.detail}</span>
           </p>
         </div>
         <a
@@ -333,9 +340,9 @@ export default function AbnWorksheetPage({ year, moduleId }) {
             <CheckCircleIcon size={16} />
           </span>
           <p className="text-sm font-medium text-action">
-            FY {reportYear} was sent to ABN on{" "}
+            FY {reportYear} {report.name} was sent to ABN on{" "}
             {new Date(sent.sentOn).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.{" "}
-            <a href={`#/reports/abn/archive/${reportYear}`} className="underline underline-offset-2">
+            <a href={`#/reports/abn/archive/${reportYear}/${reportId}`} className="underline underline-offset-2">
               See what was sent
             </a>
             {/* Said once, here, so a read-only form is never mistaken for a
@@ -351,7 +358,7 @@ export default function AbnWorksheetPage({ year, moduleId }) {
         {/* Sticky, so the list stays in reach on a long module — module 11
             runs to six questions. */}
         <div className="lg:sticky lg:top-6">
-          <ModuleList year={reportYear} current={module.id} store={store} />
+          <ModuleList year={reportYear} reportId={reportId} current={module.id} store={store} />
         </div>
 
         <article className="overflow-hidden rounded-lg border border-line bg-surface">
@@ -373,8 +380,8 @@ export default function AbnWorksheetPage({ year, moduleId }) {
           {state === "skip" ? (
             <div className="px-5 py-8">
               <p className="text-sm leading-[1.65] text-ink-2">
-                ABN asks this only of a 1plus1 program, and module 2 gives this
-                program a different type.
+                ABN asks this only of a 1plus1 program. That is the ADN report —
+                a Stand-Alone PN reports on its own and skips this module.
               </p>
             </div>
           ) : (
@@ -416,7 +423,7 @@ export default function AbnWorksheetPage({ year, moduleId }) {
               {typed ? (
                 <AbnFields module={module} values={values} onChange={onChange} readOnly={!!sent} />
               ) : (
-                <AbnCounted module={module} year={reportYear} values={values} onChange={onChange} readOnly={!!sent} />
+                <AbnCounted module={module} year={reportYear} reportId={reportId} values={values} onChange={onChange} readOnly={!!sent} />
               )}
             </>
           )}
@@ -436,7 +443,7 @@ export default function AbnWorksheetPage({ year, moduleId }) {
           <footer className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line bg-surface-sunk px-5 py-3.5">
             {previous ? (
               <a
-                href={hrefFor(reportYear, previous)}
+                href={hrefFor(reportYear, reportId, previous)}
                 className="whitespace-nowrap rounded-sm text-sm text-ink-2 underline-offset-2 hover:text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 ‹ Module {previous.n}
@@ -459,7 +466,7 @@ export default function AbnWorksheetPage({ year, moduleId }) {
                   <Button
                     variant={state === "skip" ? "outline" : "action"}
                     className="min-w-32 justify-center whitespace-nowrap"
-                    onClick={() => (window.location.hash = hrefFor(reportYear, next).slice(1))}
+                    onClick={() => go(next)}
                   >
                     {/* ⚠️ The chevron shares an inline-flex with the words.
                         `Button` wraps its children in a plain span, and

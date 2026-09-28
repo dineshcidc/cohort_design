@@ -48,7 +48,7 @@ import { ChevronRightIcon } from "../../components/icons";
                    same thing on both screens.
 
    ── THE ACTIONS ARE THE MODULE'S VERBS ──────────────────────────────────
-   Advance or Graduate — never both, because a cohort is either mid-programme
+   Advance or Graduate — never both, because a cohort is either mid-program
    or finishing, and offering the wrong one invites a transition that cannot
    be undone. Which one appears is read from the cohort's own milestone rather
    than from its semester number, so a cohort held back for a term still

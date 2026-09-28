@@ -44,8 +44,8 @@ import ReportsAbnGuide from "./ReportsAbnGuide";
    turned the claim inside out.
 
    🔑 SETUP DOES NOT FOLLOW THE SCHEMA. IT IS WHAT THE OTHER FOUR MEASURE
-   AGAINST. The Tracker's columns are a programme's semesters; a cohort's
-   graduation term is derived from a programme's length; on-time is judged
+   AGAINST. The Tracker's columns are a program's semesters; a cohort's
+   graduation term is derived from a program's length; on-time is judged
    against it; ACEN's completion rate is a fraction of it; ABN's course table
    is the catalogue. A developer who builds Setup last builds four menus on
    top of numbers they invented, and every one of them looks right.
@@ -166,7 +166,7 @@ export const TOPICS = [
         label: "Course catalogue",
         icon: EditIcon,
         app: "#/setup/courses",
-        line: "Fifteen courses, one college-wide list. A programme points at them, it does not own them.",
+        line: "Fifteen courses, one college-wide list. A program points at them, it does not own them.",
         guide: SetupCatalogueGuide,
       },
       {
@@ -219,7 +219,7 @@ export const TOPICS = [
         label: "ABN",
         icon: EditIcon,
         app: "#/reports/abn",
-        line: "Seventeen modules a year, typed into the Board's own site. Three are counted here; the rest carry forward.",
+        line: "Three reports a year, seventeen modules each, typed into the Board's own site. Three are counted here; the rest carry forward.",
         guide: ReportsAbnGuide,
       },
     ],

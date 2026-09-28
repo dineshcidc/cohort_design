@@ -230,7 +230,7 @@
      real. Status tokens there, always.
      -------------------------------------------------------------------- */
 
-  /* Completed — a term passed, a programme finished */
+  /* Completed — a term passed, a program finished */
   --color-step-done-fill: #DCF4E4;
   --color-step-done-edge: #1F8A4C;
   --color-step-done-text: #14663A;

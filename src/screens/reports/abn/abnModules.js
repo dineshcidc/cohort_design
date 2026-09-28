@@ -24,9 +24,14 @@
    ── ⚠️ SOME OPTION LISTS ARE OURS, NOT ABN's ────────────────────────────
    The instructions say "choose from drop down menu" and "check ALL boxes
    that apply" without listing the choices. Those lists are marked
-   `assumed: true`, and the worksheet says so on the module. Question 1 to
-   Betty asks for last year's submitted report, which would replace every one
-   of them with the portal's real wording.
+   `assumed: true`. Question 1 asked Betty for last year's submitted report,
+   which would have replaced every one of them with the portal's wording.
+
+   ⚠️ NO COPY CAME — Betty, 2026-09-28: "The course descriptions all remain
+   from the previous year's report. So, I just make sure everything is
+   correct." That confirms carry-forward is how she works, but the lists
+   stay ours. Whoever first logs in to the real portal matches each
+   `assumed: true` list to it; this file is the only place to change.
 
    ── `carry: false` ──────────────────────────────────────────────────────
    Most answers carry forward to next year as a draft — that is the point of
@@ -39,7 +44,7 @@ const YES_NO = [
   { value: "no", label: "No" },
 ];
 
-/* Accreditors a nursing programme or a community college in Alabama would
+/* Accreditors a nursing program or a community college in Alabama would
    plausibly name. Assumed — see the note above. */
 const INSTITUTION_ACCREDITORS = [
   { value: "sacscoc", label: "SACSCOC — Southern Association of Colleges and Schools" },
@@ -101,7 +106,10 @@ export const MODULES = [
           { value: "adn", label: "ADN" },
           { value: "pn", label: "PN" },
         ],
-        hint: "If this is 1plus1, the PN questions appear inside this same report.",
+        /* 🟢 Betty, question 2: the ADN is 1plus1, and each Stand-Alone PN
+           files its own report — so the hint names both, and each report
+           picks its own. */
+        hint: "The ADN report is 1plus1, with the Embedded PN inside it. Each Stand-Alone PN report is PN.",
       },
     ],
   },
@@ -360,9 +368,18 @@ export const MODULES = [
     id: "placement",
     title: "Job placement rate",
     kind: "counted",
+    /* 🔴 THE GRADUATION-DAY SURVEY — Betty, question 9, 2026-09-28: "For the
+       most part, it has come from the graduation day survey for the last few
+       years. We typically have around a 5% response rate to job surveys.
+       Because of the on-going nursing shortage, every nursing student who
+       graduates is always offered a job."
+
+       These labels named the six-month survey until her answer. That survey
+       stays where it is for ACEN (the graduated cohort's card, 2026-09-25);
+       it is only ABN's rate that comes from graduation day. */
     fields: [
-      { id: "replied", label: "Graduates who replied to the six-month survey", type: "number", carry: false },
-      { id: "employed", label: "Of those, working as an LPN or RN", type: "number", carry: false },
+      { id: "replied", label: "Graduates who answered the graduation-day survey", type: "number", carry: false },
+      { id: "employed", label: "Of those, with a job as an LPN or RN", type: "number", carry: false },
       {
         id: "basis",
         label: "Is the rate from all graduates, or from those who replied?",
@@ -438,15 +455,16 @@ export const moduleById = (id) => MODULES.find((m) => m.id === id) ?? null;
    anybody fills in, so it never counts towards "how far along". */
 export const WORK_MODULES = MODULES.filter((m) => m.kind !== "submit");
 
-/* Module 4 exists only for a 1plus1 program. Asked of module 2's answer
-   rather than of config, so the worksheet follows what Betty typed.
+/* Module 4 exists only for a 1plus1 program — the ADN report.
 
-   ⚠️ UNANSWERED MEANS "STILL APPLIES". Only a program type that has been
-   answered AND is not 1plus1 drops the module. Read the other way, a fresh
-   report showed module 4 as "does not apply" and counted 15 modules instead
-   of 16 before Betty had said anything at all. */
-export function moduleApplies(module, programType) {
-  return !module.onlyFor1plus1 || programType == null || programType === "1plus1";
+   🔴 READ FROM THE REPORT, NOT FROM MODULE 2 — 2026-09-28. It used to follow
+   whatever program type Betty picked in module 2, and treated an unanswered
+   one as "still applies" — so a fresh Stand-Alone PN report would have asked
+   the one-plus-one faculty question until she had picked "PN". Betty has now
+   said which report is 1plus1 (question 2), so it is a fact in
+   `config/abn.js`, and module 2's box is just what she types into ABN. */
+export function moduleApplies(module, report) {
+  return !module.onlyFor1plus1 || report?.programType === "1plus1";
 }
 
 /* Whether a field is on screen, given the answers around it. */

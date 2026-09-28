@@ -120,7 +120,7 @@ function RailItem({ topic, active, nested = false }) {
 
    ⚠️ THE HEADING IS NOT A LINK, and that is a decision rather than an
    omission. In the PRODUCT, `Setup` is both a parent and a page — it opens the
-   programmes list. Here there is no Setup map to open, and a heading that
+   programs list. Here there is no Setup map to open, and a heading that
    looks clickable and is not is worse than one that never offered. It is
    styled as a label: smaller, uppercase, muted, no hover.
 

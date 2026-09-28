@@ -41,7 +41,7 @@ import {
 function ListSketch() {
   return (
     <Wire label="#/setup">
-      <Zone n={1} label="Programs" sub="title · New programme" />
+      <Zone n={1} label="Programs" sub="title · New program" />
       <Zone n={2} label="ADN Traditional" sub="[3][4][3][2][2] · 14 · 72 · 94" />
       <Zone label="ADN Mobility" sub="(6 pre) (bridge) [2][2] · 4 · 20 · 11" />
       <Zone label="PN Embedded · PN Stand-Alone · ADN Transition" lines={2} />
@@ -53,7 +53,7 @@ function ListSketch() {
 function ViewSketch() {
   return (
     <Wire label="#/setup/rn-traditional">
-      <Zone label="< All programs · ADN Traditional" sub="Edit programme" />
+      <Zone label="< All programs · ADN Traditional" sub="Edit program" />
       <Row cols={4}>
         <Zone n={1} label="5" sub="Length" />
         <Zone label="14" sub="Courses" />
@@ -64,7 +64,7 @@ function ViewSketch() {
       <Zone n={3} label="Prerequisites · Bridge" sub="dashed · Transition only" />
       <Zone n={4} label="Semester 1 ▸" sub="3 courses · 14 credits · ✏" lines={2} />
       <Zone label="Semester 2 … 5 ▸" sub="collapsed" />
-      <Zone n={5} label="Whole programme" sub="the total row" />
+      <Zone n={5} label="Whole program" sub="the total row" />
     </Wire>
   );
 }
@@ -84,7 +84,7 @@ function CourseSketch() {
 
 function ProgrammeSketch() {
   return (
-    <Wire label="dialog · New programme">
+    <Wire label="dialog · New program">
       <Zone n={1} label="Type" sub="ADN · PN · ADN Transition" />
       <Zone n={2} label="Track" sub="depends on the type" />
       <Zone n={3} label="Length" sub="in semesters" />
@@ -102,8 +102,8 @@ export default function SetupProgramsGuide() {
       <div>
         <Headline>
           Where the college writes down what it teaches. Four screens — a list,
-          a programme, the courses in one semester, and the form that creates a
-          programme.
+          a program, the courses in one semester, and the form that creates a
+          program.
         </Headline>
 
         <div className="mt-5">
@@ -129,7 +129,7 @@ export default function SetupProgramsGuide() {
           so they carry ADN’s numbers.
         </p>
         <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          Every other programme starts at 1, which is why{" "}
+          Every other program starts at 1, which is why{" "}
           <span className="font-mono text-data">index + 1</span> looks right and
           is wrong. Use{" "}
           <span className="font-mono text-data text-ink">firstSemester(key)</span>{" "}
@@ -153,22 +153,22 @@ export default function SetupProgramsGuide() {
             <Annotated sketch={<ListSketch />}>
               <Part
                 n={1}
-                title="Title and New programme"
+                title="Title and New program"
                 sub="No search, no filter, no paging. Six rows never needed them."
-                click="Opens the Add programme dialog, blank."
+                click="Opens the Add program dialog, blank."
                 careful="It cannot succeed against today's demo data — every type-and-track pair already exists, so the form says 'already exists'. Kept so nobody thinks the button is missing."
               />
               <Part
                 n={2}
-                title="One row per programme"
+                title="One row per program"
                 sub="Name · semester strip · courses · credits · students."
-                data="Worked out from the curriculum, not read from a programmes table. There is no programmes table."
-                click="The whole row opens the programme."
-                careful="[3][4][3][2][2] is COURSES PER SEMESTER, not semester numbers. Three programmes are all '3 semesters' and only the strip tells them apart."
+                data="Worked out from the curriculum, not read from a programs table. There is no programs table."
+                click="The whole row opens the program."
+                careful="[3][4][3][2][2] is COURSES PER SEMESTER, not semester numbers. Three programs are all '3 semesters' and only the strip tells them apart."
               />
               <Part
                 n={3}
-                title="A programme with nothing in it"
+                title="A program with nothing in it"
                 sub="ADN Paramedic — three semesters, numbered, empty. Every figure is a dash."
                 data="Empty arrays. This is the state a new installation starts in, so it has to render."
                 careful="Demo data. Delete it when you wire real data."
@@ -180,7 +180,7 @@ export default function SetupProgramsGuide() {
             n={2}
             title="View page"
             route="#/setup/:id"
-            line="One programme, read-only. The numbers here are what four other screens measure against."
+            line="One program, read-only. The numbers here are what four other screens measure against."
           >
             <Annotated sketch={<ViewSketch />}>
               <Part
@@ -213,7 +213,7 @@ export default function SetupProgramsGuide() {
               />
               <Part
                 n={5}
-                title="The programme total"
+                title="The program total"
                 sub="Credits, theory, lab, clinical, weekly hours."
                 data="The sum of the blocks — which is also how we check the transcription is right."
               />
@@ -239,7 +239,7 @@ export default function SetupProgramsGuide() {
                 title="Add course"
                 sub="The picker opens under the total row, grouped Nursing then Academic."
                 data="The whole catalogue, every time. Only courses in the catalogue can be added — there is no free text."
-                careful="Courses that cannot be chosen are greyed with a reason, never hidden. A missing row reads as a catalogue that lost it. The rule: no course twice inside one programme."
+                careful="Courses that cannot be chosen are greyed with a reason, never hidden. A missing row reads as a catalogue that lost it. The rule: no course twice inside one program."
               />
               <Part
                 n={3}
@@ -252,14 +252,14 @@ export default function SetupProgramsGuide() {
                 title="Save asks, and says what it will do"
                 sub="Not 'are you sure'. A list of what this change breaks, then a sentence of what simply follows."
                 data="The curriculum is computed twice — as it is, and as it would be — and only the differences are shown."
-                careful="It reports effects on programmes you never opened. Adding a course to PN semester 3 can remove ADN's LPN exit point, and nothing else in the product would tell you."
+                careful="It reports effects on programs you never opened. Adding a course to PN semester 3 can remove ADN's LPN exit point, and nothing else in the product would tell you."
               />
             </Annotated>
           </Fold>
 
           <Fold
             n={4}
-            title="Add programme"
+            title="Add program"
             route="dialog, from the list or the view page"
             line="Three fields. It does not touch courses — the new semesters come out empty."
           >
@@ -273,7 +273,7 @@ export default function SetupProgramsGuide() {
                 n={2}
                 title="Track"
                 sub="ADN offers Traditional and Mobility, PN offers Embedded and Stand-Alone, Transition has none."
-                careful="Never free text. 'Stand Alone' and 'Stand-Alone' would become two programmes sharing one curriculum."
+                careful="Never free text. 'Stand Alone' and 'Stand-Alone' would become two programs sharing one curriculum."
               />
               <Part
                 n={3}
@@ -285,7 +285,7 @@ export default function SetupProgramsGuide() {
                 n={4}
                 title="The name is worked out, not typed"
                 sub="Type plus track gives 'ADN Mobility'. Shown back as you fill it in."
-                careful="A typed name lets a programme be called one thing on the list and another on its own page."
+                careful="A typed name lets a program be called one thing on the list and another on its own page."
               />
             </Annotated>
           </Fold>
@@ -318,9 +318,9 @@ export default function SetupProgramsGuide() {
 
         <Missing
           items={[
-            "There is no programmes table. The programmes exist only as a track list crossed with curriculum arrays, so there is no id to hang a cohort's foreign key on.",
+            "There is no programs table. The programs exist only as a track list crossed with curriculum arrays, so there is no id to hang a cohort's foreign key on.",
             "There is no curriculum versioning. It is built in memory today and gone when the tab closes — and a graduated cohort's completion rate depends on it.",
-            "Nothing records which semester number a programme starts at. Transition starts at four; today that is a constant in the code.",
+            "Nothing records which semester number a program starts at. Transition starts at four; today that is a constant in the code.",
             "Nobody has decided whether a curriculum change applies to cohorts already running or only to the next intake. The two give different completion rates for the same students.",
           ]}
         />

@@ -35,7 +35,7 @@ import { COHORTS_IN_FLIGHT } from "../dashboard/demoData";
 
    1. 🔴 THIS PAIR NO LONGER PROVES WHAT IT WAS BUILT TO PROVE — 2026-09-12.
       It read: "SITTING IS THE ONLY DISCRIMINATOR. 0825 PN Martin a.m. and
-      0825 PN Martin p.m. are the same code, programme, track AND site."
+      0825 PN Martin p.m. are the same code, program, track AND site."
 
       Betty, on the prototype: "There are two PN Stand-alone programs. One at
       Bibb and one at Martin, both are p.m. (evening programs)."
@@ -143,7 +143,7 @@ export function cohortById(id) {
 
    ── MEMBERSHIP AND STATUS ARE TWO DIFFERENT THINGS ──────────────────────
    `reinstated` counts JOINERS — students who entered this cohort
-   mid-programme. `exceptions` counts academic and exit STATES. They are
+   mid-program. `exceptions` counts academic and exit STATES. They are
    deliberately separate numbers and neither is a subset of the other, because
    they answer different questions and one of them is permanent:
 
@@ -190,7 +190,7 @@ export function cohortById(id) {
    where they began, which is exactly the half that matters.
 
    The values are demo cohorts, chosen to be POSSIBLE rather than invented:
-   same programme, same site, and running earlier than the term the student
+   same program, same site, and running earlier than the term the student
    re-entered at. ⚠️ The PM's schema has no `original_cohort_id` yet — see
    STUDENTS.md §7. */
 /* ⚠️ SEVEN COURSE NAMES IN THESE NOTES WERE WRONG UNTIL 2026-09-08.
@@ -575,7 +575,7 @@ function studentId(cohort, globalIndex) {
    ── TWO COHORTS HAVE NO HISTORY AT ALL, AND THAT IS THE GO-LIVE CASE ────
    0527 PN and 1227 RN are absent from this table on purpose. Client Q8: "start
    fresh, nothing historical" — so a cohort already part-way through its
-   programme when Easy Cohort goes live has terms nobody recorded. On day one
+   program when Easy Cohort goes live has terms nobody recorded. On day one
    EVERY cohort looks like this, so the tab has to render the gap honestly
    rather than invent a row. Their `progression: null` on the cohort record is
    the same fact seen from the header.
@@ -653,7 +653,7 @@ export const TERM_HISTORY = {
 
 /* Cohorts deliberately absent from TERM_HISTORY, with the reason a reader
    needs. Rendering "no data" without saying why reads as a bug; saying it came
-   in mid-programme at go-live reads as a fact. */
+   in mid-program at go-live reads as a fact. */
 export const NO_HISTORY_REASON = {
   "0527-pn": "entered Easy Cohort part-way through semester 2",
   "1227-rn": "entered Easy Cohort part-way through semester 2",
@@ -721,7 +721,7 @@ export function allRosterStudents() {
                         students being loaded in at go-live.
 
      REINSTATED JOINER  students who EXITED a cohort. You cannot be reinstated
-                        into a programme you were never in, so this list is
+                        into a program you were never in, so this list is
                         built from exits, and each candidate carries where they
                         came from and why they left. Picking the right person
                         depends on that history being visible.
@@ -841,7 +841,7 @@ const uniq = (key) =>
   [...new Set(ALL_COHORTS.map((c) => c[key]).filter(Boolean))].sort();
 
 export const FILTERS = [
-  { key: "program", label: "Programme", options: uniq("program") },
+  { key: "program", label: "Program", options: uniq("program") },
   { key: "track", label: "Track", options: uniq("track") },
   { key: "site", label: "Site", options: uniq("site") },
   { key: "sitting", label: "Sitting", options: uniq("sitting") },

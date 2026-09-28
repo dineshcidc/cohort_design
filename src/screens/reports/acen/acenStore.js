@@ -4,7 +4,7 @@ import { expectedLevelsFor } from "../../../config/acen";
 /* ============================================================================
    ACEN — THE TWO THINGS THIS MODULE REMEMBERS
    ----------------------------------------------------------------------------
-     WORKSHEETS    one per year AND programme type. What somebody typed: the
+     WORKSHEETS    one per year AND program type. What somebody typed: the
                    Board's pass rate, the two survey counts, the faculty's
                    targets, and the explanation ACEN demands when a target is
                    missed. Edited over weeks, never frozen.
@@ -15,11 +15,11 @@ import { expectedLevelsFor } from "../../../config/acen";
    ── 🔴 SENDING IS A YEAR-LEVEL ACT, AND THAT WAS CORRECTED ON 2026-09-21 ─
    Until step 5 this store carried `sentOn` on each worksheet, so a year could
    be half-sent. It cannot: ACEN receives ONE annual report from a college,
-   with a section per programme type, filled in at one sitting in their portal.
+   with a section per program type, filled in at one sitting in their portal.
    Betty does not send ADN in September and PN in November — she types both
    into one form and submits once.
 
-   🔑 The model has to say that, because screen 1 reads it. A per-programme
+   🔑 The model has to say that, because screen 1 reads it. A per-program
    `sentOn` puts two send dates on a card for one submission, and the day they
    differ the screen is describing something that never happened.
 
@@ -141,7 +141,7 @@ export const submissionFor = (state, year) =>
 
    🟢 She has. So the targets now come from `config/acen.js` — the college's
    own numbers, kept where an institution-specific value belongs, and a
-   different three per programme type because job placement is 85 for ADN and
+   different three per program type because job placement is 85 for ADN and
    20 for PN.
 
    ⚠️ STILL A DEFAULT AND NOT A LOCK. The field is editable, clearing it writes
@@ -255,7 +255,7 @@ export function sendReport(year, sheet, by, sentOn) {
    🆕 SECTION 1: GENERAL INFORMATION — ONE RECORD PER YEAR, 2026-09-25
    ----------------------------------------------------------------------------
    The college's facts — who runs it, where it is, who accredits it, how many
-   faculty. ONE per year, never per programme type: ACEN asks it once, before
+   faculty. ONE per year, never per program type: ACEN asks it once, before
    the ADN and PN sections.
 
        values      what has been typed, by field id

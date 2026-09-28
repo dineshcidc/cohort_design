@@ -49,7 +49,7 @@ import {
 
        A B C D F   a letter grade
        I           Incomplete, with a ~30-day deadline
-       W           withdrew from the course, stayed in the programme
+       W           withdrew from the course, stayed in the program
        ✓           a requirement met with no grade (TR3's "non-grade value")
 
    ⚠️ AND NOT A DOSAGE FIGURE. Client Q19 = B, 2026-09-09: "the course grade on
@@ -92,7 +92,7 @@ export const cellInput = (raw) =>
 
 /* ── WHICH CURRICULUM A COHORT IS ON ─────────────────────────────────────
    ⚠️ NOT `cohort.program`, and this cost a defect to find. The demo data
-   describes the same programme two different ways:
+   describes the same program two different ways:
 
        0527 Transition      program "Transition", track null,     3 semesters
        0525 RN Mobility     program "RN",         track Mobility, 3 semesters
@@ -104,7 +104,7 @@ export const cellInput = (raw) =>
    courses they are explicitly not required to take.
 
    #16 has the same blind spot and cannot show it, because one student's list
-   never states how long their programme is. Putting the curriculum and the
+   never states how long their program is. Putting the curriculum and the
    cohort side by side is what made it visible — which is the argument for
    building the grid rather than describing it. */
 export const curriculumProgram = (cohort) =>
@@ -181,8 +181,8 @@ export function columnsFor(cohort) {
 
 /* ── 🔴 WHICH NUMBERED SEMESTER A COHORT IS IN — 2026-09-15 ─────────────
    `cohort.semester` is its POSITION IN THE RUN — "term 2 of 3" — and until
-   today that happened to equal the semester number for every programme,
-   because every programme started at one. Transition no longer does: Betty's
+   today that happened to equal the semester number for every program,
+   because every program started at one. Transition no longer does: Betty's
    answer put NUR 209 outside the numbering, so a cohort in its second term is
    in semester FOUR.
 
@@ -200,14 +200,14 @@ export function currentSemester(cohort) {
 
 /* ── 🆕 THE SAME QUESTION, ASKED OF ANY POSITION — 2026-09-16, Dinesh ────
    `currentSemester` answered it only for the term a cohort is in now, and
-   #16's Programme journey needs it for every node on the track: a Transition
+   #16's Program journey needs it for every node on the track: a Transition
    student's three terms are the bridge, semester four and semester five, and
    the panel was numbering them one, two, three.
 
    🔑 Generalised rather than copied. A second function converting a run
    position into a semester number is a second place for the offset to be got
    wrong — which is exactly how `usedIn()` and the picker's reason line ended
-   up saying "TR 1" on 2026-09-15 while the programme page said Semester 4.
+   up saying "TR 1" on 2026-09-15 while the program page said Semester 4.
    One rule, every caller.
 
    `position` is 1-based and counts TERMS — "the second term this cohort has
@@ -226,12 +226,12 @@ export function semesterAt(cohort, position) {
 /* ── 🔴 THE MILESTONE LABEL, DERIVED — 2026-09-16 ───────────────────────
    `cohort.milestone` is a STORED string — "Advance to Sem 3", "Graduate" —
    and it carries a semester number inside it. That was harmless while every
-   programme numbered from one. Betty's bridge answer broke it on 2026-09-15
+   program numbered from one. Betty's bridge answer broke it on 2026-09-15
    and nobody noticed, because the fix that day went to `SemesterTrack` and
    stopped there.
 
    🔴 So `0527 Transition` read "Semester 4" in its own track and "Advance to
-   Sem 3" on the button beside it — a semester that programme does not have,
+   Sem 3" on the button beside it — a semester that program does not have,
    on the most prominent control of the page, saying the exact thing Betty
    wrote in to complain about:
 
@@ -246,7 +246,7 @@ export function semesterAt(cohort, position) {
    by hand cannot be written wrong by hand.
 
    Everything that is not an advance is passed through untouched: "Graduate"
-   and "Graduated" carry no number and mean the same on every programme. */
+   and "Graduated" carry no number and mean the same on every program. */
 export function milestoneLabel(cohort) {
   if (!cohort?.milestone) return "";
   if (!cohort.milestone.startsWith("Advance")) return cohort.milestone;
@@ -309,7 +309,7 @@ export function rowsFor(cohort) {
 
       /* The six prerequisites, which `gradeRecord` does not produce because
          their document puts them outside the semesters. Recorded as `prior`:
-         completed before this programme, with no grade held here — Client Q8,
+         completed before this program, with no grade held here — Client Q8,
          "start fresh, nothing historical". The cell shows a dash, which says
          "met, elsewhere" rather than the blank that would say "not done".
          Still editable, like every other cell on this grid. */

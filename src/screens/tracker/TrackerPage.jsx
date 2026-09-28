@@ -195,7 +195,7 @@ const readDraft = (id) => {
    already the notification. At 28px it sits under the 44px cohort selector,
    which is the control that actually governs the screen.
 
-   ⚠️ NO PROGRAMME / TRACK / SITE FILTERS, and the page list asks for them.
+   ⚠️ NO PROGRAM / TRACK / SITE FILTERS, and the page list asks for them.
    There are ten cohorts and every option in this list already names all four
    facts. Three selects to narrow a ten-row list is chrome that costs more
    attention than it saves. When the college has sixty cohorts this stops being

@@ -642,7 +642,7 @@ const EVENTS = [
     ],
     group: "moving",
     label: "Graduate student",
-    hint: "Only from the final semester of their programme.",
+    hint: "Only from the final semester of their program.",
     status: null,
     available: (s) => {
       const x = state(s);
@@ -682,14 +682,14 @@ const EVENTS = [
       note:
         s.membership === "reinstated"
           ? "Client Q16 again: they walk with this cohort, but the rate they count toward is their original one."
-          : "On time versus late cannot be worked out afterwards — it depends on the programme's advertised length when they started.",
+          : "On time versus late cannot be worked out afterwards — it depends on the program's advertised length when they started.",
     }),
   },
 ];
 
 export const EVENT_GROUPS = [
   { key: "grade", label: "Grades and coursework" },
-  { key: "leaving", label: "Leaving the programme" },
+  { key: "leaving", label: "Leaving the program" },
   { key: "moving", label: "Moving between cohorts" },
 ];
 

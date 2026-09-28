@@ -32,7 +32,7 @@ import { liveCurriculumFrom, useCurriculumStore } from "./curriculumStore";
    decision rather than a layout:
 
      semester structure with courses per semester   → their own table, redrawn
-     PN exit point marker for 1plus1 programmes     → derived, and now a CHECK
+     PN exit point marker for 1plus1 programs     → derived, and now a CHECK
                                                       at #46 rather than a band
      advertised program length                      → semesters, and why
      tab: curriculum version history                → real, and seeded so the
@@ -48,7 +48,7 @@ import { liveCurriculumFrom, useCurriculumStore } from "./curriculumStore";
    He is right. That design optimised the RARE edit — moving a course between
    two semesters, which wants to be atomic — at the cost of the common one,
    which is a Director adding a course to semester three. It made that person
-   turn the whole programme into a form to change one table, and it put a
+   turn the whole program into a form to change one table, and it put a
    permanent bar under the page while they did.
 
    So the mode is gone. Each semester header carries a pencil, it opens THAT
@@ -97,7 +97,7 @@ import { liveCurriculumFrom, useCurriculumStore } from "./curriculumStore";
 
    ── PREREQUISITES ARE NOT SEMESTER ZERO ─────────────────────────────────
    Mobility and Transition open with six courses their document places BEFORE
-   the programme. Drawn as a block outside the numbered run, dashed, exactly
+   the program. Drawn as a block outside the numbered run, dashed, exactly
    as #43's strip and #8's prefix columns draw them. Numbering them would put
    them inside a length they are not part of — and that length is what ACEN
    measures on-time completion against.
@@ -134,9 +134,9 @@ function Block({
     /* ── AN ACCORDION — Dinesh, 2026-09-11 ────────────────────────────────
        Five semesters stacked open is a page nobody scrolls to the end of, and
        it loses the thing that matters most: that these five are ONE
-       PROGRAMME, in an order, and the order is a student's three years.
+       PROGRAM, in an order, and the order is a student's three years.
 
-       Collapsed, the five summaries ARE the programme — courses, credits and
+       Collapsed, the five summaries ARE the program — courses, credits and
        weekly hours per semester, readable in five lines before anything is
        opened. Then you open the one you are checking.
 
@@ -150,7 +150,7 @@ function Block({
          stacked page this accordion existed to avoid; all five closed opens
          on a wall of summaries with nothing shown. One open is the reading
          order a person actually wants: semester one, in full, and the rest
-         of the programme legible above and below it in one line each. */
+         of the program legible above and below it in one line each. */
       open={open}
       className={[
         "group overflow-hidden rounded-lg border bg-surface",
@@ -259,7 +259,7 @@ function Figure({ label, value, note }) {
 
    🔑 He is right, and the reason is specific rather than stylistic. A card is
    a CONTAINER — it says "these things belong together, and the next card is a
-   separate thing." That is true of a cohort, a programme, a student. It is
+   separate thing." That is true of a cohort, a program, a student. It is
    the wrong sentence about a version: versions are not separate things, they
    are ONE curriculum at successive moments, and the fact that matters most on
    this tab is that they are a SEQUENCE. A column of cards states the one
@@ -387,7 +387,7 @@ function Version({ version, current, last }) {
 
         {origin ? (
           <p className="mt-1.5 text-data text-ink-muted">
-            The curriculum this programme started with —{" "}
+            The curriculum this program started with —{" "}
             {version.curriculum.flat().length} courses across{" "}
             {version.curriculum.length} semesters. Nothing has replaced it.
           </p>
@@ -443,9 +443,9 @@ export default function ProgramDetailPage({ programmeId, tab }) {
           <ChevronRightIcon size={13} className="rotate-180" />
           All programs
         </a>
-        <Alert tone="warn" title="That programme could not be found">
-          The address names a programme the college does not teach. Every
-          programme it does is on the list.
+        <Alert tone="warn" title="That program could not be found">
+          The address names a program the college does not teach. Every
+          program it does is on the list.
         </Alert>
       </div>
     );
@@ -490,19 +490,19 @@ export default function ProgramDetailPage({ programmeId, tab }) {
             irukku, anga en catalogue varudhu?" Exactly the right question.
 
             The catalogue is ONE college-wide list of fifteen courses. It is a
-            SIBLING of the programmes list, not a child of a programme. A
-            button on every programme's page said the opposite — that this
-            programme has a catalogue — and since the button went to the same
+            SIBLING of the programs list, not a child of a program. A
+            button on every program's page said the opposite — that this
+            program has a catalogue — and since the button went to the same
             place from all five pages, it also made five different screens
             look like they shared a component they had no business sharing.
 
-            A programme does not OWN courses. It points at them: BIO 201 is in
+            A program does not OWN courses. It points at them: BIO 201 is in
             ADN, in PN, and in Mobility's prerequisites. One course, three
-            programmes — which is what #47's "Used in" column shows from the
+            programs — which is what #47's "Used in" column shows from the
             other side.
 
             So the link lives once, on #43, where the catalogue really is a
-            sibling. What belongs on THIS page is which courses this programme
+            sibling. What belongs on THIS page is which courses this program
             requires, and that is the accordion below. */}
         <div className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
@@ -531,19 +531,19 @@ export default function ProgramDetailPage({ programmeId, tab }) {
             icon={null}
             onClick={() => setEditingProgramme(true)}
           >
-            Edit programme
+            Edit program
           </Button>
         </div>
       </div>
 
       {/* ── THE FOUR FIGURES ────────────────────────────────────────────
           Above the tabs and outside them, the shape #10 settled: these belong
-          to the PROGRAMME, not to a view of it, so switching tabs must not
+          to the PROGRAM, not to a view of it, so switching tabs must not
           move them.
 
           "Advertised length" is the page list's phrase and SEMESTERS is the
           honest answer to it. A figure in months would be invented — their
-          document states a programme in semesters, `terms.js` derives a
+          document states a program in semesters, `terms.js` derives a
           cohort's graduation term from the same number, and #13 decides
           on-time against that. One number, four screens. */}
       <div className="flex flex-wrap gap-shell">
@@ -556,7 +556,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
               : "semesters"
           }
         />
-        <Figure label="Courses" value={courseCount} note="in the programme" />
+        <Figure label="Courses" value={courseCount} note="in the program" />
         <Figure
           label="Credits"
           value={totals.credits}
@@ -592,7 +592,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
           {active === "curriculum" ? (
             <div className="flex flex-col gap-shell p-5">
               {/* ── 🆕 NOTHING TAUGHT YET — 2026-09-15, Dinesh ──────────────
-                  A programme is created with its semesters numbered and
+                  A program is created with its semesters numbered and
                   EMPTY, and until #46 fills them this page is three blocks
                   saying "No courses in this semester" with no explanation of
                   why or what to do.
@@ -602,11 +602,11 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                   rather than merely quiet, and the difference has to be
                   written down or it reads as a fault. */}
               {courseCount === 0 && (
-                <Alert tone="info" title="This programme has no courses yet" live={false}>
+                <Alert tone="info" title="This program has no courses yet" live={false}>
                   Its {row.length} semesters exist and are numbered, but
                   nothing is taught in them. Open a semester with the pencil
                   on its header and add courses from the catalogue. No cohort
-                  can start on this programme until every semester has some.
+                  can start on this program until every semester has some.
                 </Alert>
               )}
 
@@ -614,11 +614,11 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                 <Block
                   dashed
                   open
-                  eyebrow="Before the programme"
+                  eyebrow="Before the program"
                   title="Prerequisites"
                   courses={prereq.courses}
                   totals={prereq.totals}
-                  note="Taken before admission, and outside the advertised length — which is why this programme is three semesters inside a five-semester one. They are an admission requirement rather than a semester of teaching, so they are not edited here."
+                  note="Taken before admission, and outside the advertised length — which is why this program is three semesters inside a five-semester one. They are an admission requirement rather than a semester of teaching, so they are not edited here."
                 />
               )}
 
@@ -642,7 +642,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                   title="Bridge — NUR 209"
                   courses={bridge.courses}
                   totals={bridge.totals}
-                  note="Required of Mobility and Transition students and taught here, but not one of the five semesters — so it carries no semester number. The two semesters below are the ADN programme's own fourth and fifth, which is the room these students sit in."
+                  note="Required of Mobility and Transition students and taught here, but not one of the five semesters — so it carries no semester number. The two semesters below are the ADN program's own fourth and fifth, which is the room these students sit in."
                 />
               )}
 
@@ -658,11 +658,11 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                      Transition started numbering at four — the length is a
                      DURATION (three terms, bridge included) and the number is
                      ADN's. Two different things that only looked like one
-                     while both programmes started at 1. */
+                     while both programs started at 1. */
                   eyebrow={
                     row.firstSemester === 1
                       ? `Semester ${block.semester} of ${row.length}`
-                      : `Semester ${block.semester} — the ADN programme's own`
+                      : `Semester ${block.semester} — the ADN program's own`
                   }
                   title={`Semester ${block.semester}`}
                   courses={block.courses}
@@ -672,11 +672,11 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                 />
               ))}
 
-              {/* The programme's own Total, in the same shape their document
+              {/* The program's own Total, in the same shape their document
                   ends each curriculum with. */}
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-lg border border-line bg-surface-sunk px-5 py-4">
                 <p className="text-sm font-medium text-ink">
-                  {programmeName(row)} — whole programme
+                  {programmeName(row)} — whole program
                 </p>
                 <p className="font-mono text-data tabular-nums text-ink-2">
                   <span className="text-ink">{totals.credits}</span> credits ·{" "}
@@ -691,11 +691,11 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                A centred icon and "One version, since go-live" stood here
                whenever a curriculum had never been edited. Dinesh asked why
                the tab was empty at all, and the honest answer is that it
-               never was: "one version" is not zero. The programme HAS a
+               never was: "one version" is not zero. The program HAS a
                curriculum, that curriculum IS version 1, and drawing a
                placeholder in front of a real row was the mistake.
 
-               So the list always renders, and a never-edited programme shows
+               So the list always renders, and a never-edited program shows
                its single version rather than a picture of not having one.
                What the empty state was actually good at — explaining why the
                replaced versions matter — was never an empty-state job; it is
@@ -711,7 +711,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
               <p className="text-sm text-ink-muted">
                 Every version this curriculum has had, newest first. A cohort
                 that graduated under an earlier one stays measured against it —
-                its completion rate has to be answered against the programme it
+                its completion rate has to be answered against the program it
                 actually took, not the one taught after they left.
               </p>
 
