@@ -57,9 +57,12 @@
    on whichever screen used the other. */
 const PN_2025_ROWS = [
   {
-    key: "0823-pn-am",
-    label: "0823 PN Embedded",
-    long: "0823 · PN · Embedded · Martin · a.m.",
+    /* 🔴 WAS "0823 PN Embedded, Martin a.m." — Betty's design review Q1:
+       embedded is an ADN track, and the college's two Stand-Alone PNs are
+       the Martin and Bibb evening classes. Same figures. */
+    key: "0823-pn-bibb",
+    label: "0823 PN Stand-Alone",
+    long: "0823 · PN · Stand-Alone · Bibb · p.m.",
     detail: "Aug 9, 2024",
     census: 16,
     onTime: 13,

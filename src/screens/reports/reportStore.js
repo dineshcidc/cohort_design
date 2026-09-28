@@ -62,7 +62,9 @@ import { useSyncExternalStore } from "react";
    ⚠️ BUMP THIS whenever a column key or label changes in any of the four
    report modules. If it is not bumped, the old cards are not wrong — they are
    just older than the vocabulary, which on a demo is worse. */
-const KEY = "easycohort.reports.v2";
+/* v3 — 2026-09-28, Betty's design review Q1: "RN" became ADN and the
+   cohorts became hers, so every seeded report's rows were in the old names. */
+const KEY = "easycohort.reports.v3";
 
 /* Wrapped, because storage throws rather than returning null in a private
    window and in some embedded webviews — and a saved-reports list is not a

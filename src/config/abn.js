@@ -37,8 +37,12 @@
      pn-martin    the Stand-Alone PN taught at Martin
      pn-bibb      the Stand-Alone PN taught at Bibb
 
-   `sites` — the sites the report lists in module 3. `null` is every site in
-   Setup; a Stand-Alone PN is taught at one campus, so it lists one.
+   `sites` — the sites the report lists in module 3. A Stand-Alone PN is
+   taught at one campus, so it names it. `null` (the ADN) means every site
+   where one of the report's cohorts is taught — worked out, not typed, so a
+   site in Setup that runs none of them is not listed with a 0. 🔴 Since
+   Betty's design review Q1 that is Martin alone: Bibb runs only the
+   evening PN.
 
    `curriculum` — which program's courses module 10 lists. `null` (the ADN
    report) is the whole catalogue, as it was; a Stand-Alone PN lists only
@@ -53,7 +57,9 @@ export const ABN_REPORTS = [
     code: "ADN",
     name: "ADN, with the Embedded PN",
     short: "ADN",
-    detail: "RN Traditional · Mobility · Transition · Embedded PN · Martin and Bibb",
+    /* Betty's tracks (design review Q1) — Embedded is an ADN track, and it is
+       why this report is 1plus1: those students may leave with a PN. */
+    detail: "ADN Traditional · Embedded · Mobility/Transition · Martin",
     programType: "1plus1",
     sites: null,
     curriculum: null,

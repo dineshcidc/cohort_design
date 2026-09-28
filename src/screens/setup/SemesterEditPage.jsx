@@ -7,7 +7,7 @@ import CoursePicker from "./CoursePicker";
 import CurriculumImpact from "./CurriculumImpact";
 import SemesterTable from "./SemesterTable";
 import { ChevronRightIcon, AlertIcon, TermIcon } from "../../components/icons";
-import { programmeById, programmeName, semesterBlocks } from "./programmes";
+import { programmeById, programmeName, programmeRows, semesterBlocks } from "./programmes";
 import { usedIn } from "./courseCatalogue";
 import {
   addCourse,
@@ -104,6 +104,9 @@ function Missing({ title, children }) {
 export default function SemesterEditPage({ programmeId, semester }) {
   const store = useCurriculumStore();
   const row = programmeById(programmeId);
+  const sharedWith = row
+    ? programmeRows().filter((r) => r.curriculumKey === row.curriculumKey && r.id !== row.id)
+    : [];
 
   const live = liveCurriculumFrom(store);
   /* 🔴 NOT `- 1`. The address carries the number a reader SEES, and since
@@ -322,6 +325,15 @@ export default function SemesterEditPage({ programmeId, semester }) {
                 </>
               ) : (
                 "Add, remove or reorder the courses this semester requires."
+              )}
+              {/* 🆕 The course list is shared — ADN Traditional and ADN
+                  Embedded run the same one (Betty, design review Q1). Said
+                  at the Save button, where the change is committed. */}
+              {sharedWith.length > 0 && (
+                <span className="mt-1 block text-ink-2">
+                  {sharedWith.map(programmeName).join(" and ")} uses this course
+                  list too — saving changes both.
+                </span>
               )}
             </p>
 

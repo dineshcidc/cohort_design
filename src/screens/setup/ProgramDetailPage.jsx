@@ -12,6 +12,7 @@ import {
 import {
   programmeById,
   programmeName,
+  programmeRows,
   isExampleProgram,
   semesterBlocks,
   prereqBlock,
@@ -519,6 +520,35 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                 </span>
               )}
             </p>
+            {/* ── 🆕 ONE COURSE LIST, TWO PROGRAMS — 2026-09-28 ─────────────
+                Betty's design review Q1 made Embedded a track of ADN, and an
+                embedded student sits the same five semesters as a Traditional
+                one. So the two rows read the SAME course list, and a pencil
+                on either page edits both. Said here, once, where the pencil
+                is — a change that quietly lands on a second program is the
+                one surprise this page must not spring. */}
+            {(() => {
+              const shared = programmeRows().filter(
+                (r) => r.curriculumKey === row.curriculumKey && r.id !== row.id,
+              );
+              return shared.length > 0 ? (
+                <p className="mt-1.5 text-sm text-ink-2">
+                  Same course list as{" "}
+                  {shared.map((r, i) => (
+                    <span key={r.id}>
+                      {i > 0 && " and "}
+                      <a
+                        href={`#/setup/${r.id}`}
+                        className="font-medium text-action underline-offset-2 hover:underline"
+                      >
+                        {programmeName(r)}
+                      </a>
+                    </span>
+                  ))}{" "}
+                  — a change to a semester here changes both.
+                </p>
+              ) : null;
+            })()}
           </div>
 
           {/* ⚠️ ONE BUTTON AGAIN. An "Edit curriculum" sat beside this for
@@ -644,7 +674,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                   title="Bridge — NUR 209"
                   courses={bridge.courses}
                   totals={bridge.totals}
-                  note="Required of Mobility and Transition students and taught here, but not one of the five semesters — so it carries no semester number. The two semesters below are the ADN program's own fourth and fifth, which is the room these students sit in."
+                  note="Required of Mobility/Transition students and taught here, but not one of the five semesters — so it carries no semester number. The two semesters below are the ADN program's own fourth and fifth, which is the room these students sit in."
                 />
               )}
 

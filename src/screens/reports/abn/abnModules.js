@@ -109,7 +109,7 @@ export const MODULES = [
         /* 🟢 Betty, question 2: the ADN is 1plus1, and each Stand-Alone PN
            files its own report — so the hint names both, and each report
            picks its own. */
-        hint: "The ADN report is 1plus1, with the Embedded PN inside it. Each Stand-Alone PN report is PN.",
+        hint: "The ADN report is 1plus1 — its Embedded track can leave with a PN. Each Stand-Alone PN report is PN.",
       },
     ],
   },

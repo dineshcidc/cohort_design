@@ -270,9 +270,10 @@ export default function AbnListPage() {
       <header className="min-w-0">
         <h1 className="text-h1 font-bold text-ink">ABN Annual Report</h1>
         <p className="mt-1.5 text-sm text-ink-muted">
-          Three reports a year to the Alabama Board of Nursing — the ADN, with
-          the Embedded PN inside it, and one for each Stand-Alone PN. The
-          answers are typed into ABN’s own website, module by module.
+          Three reports a year to the Alabama Board of Nursing — the ADN
+          (1plus1, because its Embedded track can leave with a PN) and one for
+          each Stand-Alone PN. The answers are typed into ABN’s own website,
+          module by module.
         </p>
       </header>
 

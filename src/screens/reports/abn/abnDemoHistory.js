@@ -21,19 +21,14 @@
    ========================================================================= */
 
 const HISTORY = {
-  /* FY 2025 has real graduated cohorts for ADN and PN Martin
-     (`cohorts/demoData`), but none at Bibb — so the sent Bibb report would
-     have gone with a blank graduation rate. */
-  2025: {
-    "pn-bibb": [
-      { key: "0825-pn-bibb", label: "0825 PN Stand-Alone", detail: "Aug 8, 2025 · Bibb p.m.", census: 14, onTime: 12, joined: 0 },
-    ],
-  },
+  /* 🗑️ A FY 2025 Bibb row stood here until Betty's design review Q1 made
+     the demo's 0825 evening PN a real Bibb cohort — the real count finds it
+     now, so the fixture had nothing left to fill. */
   2026: {
     adn: [
-      { key: "0526-rn-trad", label: "0526 RN Traditional", detail: "May 8, 2026", census: 50, onTime: 37, joined: 2 },
-      { key: "0526-rn-mob", label: "0526 RN Mobility", detail: "May 8, 2026", census: 14, onTime: 13, joined: 0 },
-      { key: "0826-pn-emb", label: "0826 PN Embedded", detail: "Aug 7, 2026 · Martin a.m.", census: 18, onTime: 15, joined: 0 },
+      { key: "0526-rn-trad", label: "0526 ADN Traditional", detail: "May 8, 2026", census: 50, onTime: 37, joined: 2 },
+      { key: "0526-rn-mob", label: "0526 ADN Mobility/Transition", detail: "May 8, 2026", census: 14, onTime: 13, joined: 0 },
+      { key: "0826-adn-emb", label: "0826 ADN Embedded", detail: "Aug 7, 2026 · Martin a.m.", census: 18, onTime: 15, joined: 0 },
     ],
     "pn-martin": [
       { key: "0826-pn-martin", label: "0826 PN Stand-Alone", detail: "Aug 7, 2026 · Martin p.m.", census: 12, onTime: 10, joined: 0 },

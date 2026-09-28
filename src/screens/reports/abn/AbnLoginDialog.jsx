@@ -171,7 +171,7 @@ export default function AbnLoginDialog({ open, onClose, year, report }) {
             error={tried ? error : null}
             hint={
               report?.programType === "1plus1"
-                ? "The full code, including US78. The ADN (NCLEX-RN) code — the Embedded PN is inside this report."
+                ? "The full code, including US78. The ADN (NCLEX-RN) code — ABN asks the Embedded PN questions inside this report."
                 : `The full code, including US78. The NCLEX-PN code for the ${report?.name ?? "PN"} program.`
             }
           />

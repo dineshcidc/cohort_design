@@ -82,7 +82,8 @@ import { curriculumKey, exitPointFor } from "./programmes";
 const CURRICULUM_LABEL = {
   RN: "ADN",
   PN: "PN",
-  Transition: "Transition / Mobility",
+  /* One track since Betty's design review Q1 — "Mobility/Transition". */
+  Transition: "ADN Mobility/Transition",
 };
 
 export const curriculumLabel = (key) => CURRICULUM_LABEL[key] ?? key;

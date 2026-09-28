@@ -109,8 +109,11 @@ export function abnFigures(year, reportId) {
      campus for a Stand-Alone PN. Name, address and coordinator are #49's;
      the count is this report's own cohorts at the site, summed from the
      rows under it, so "Show working" adds up to the figure it sits under. */
+  /* No list in config means "wherever this report's cohorts are taught" —
+     any status, so a site keeps its row in a year its last class graduated. */
+  const taughtAt = new Set(ALL_COHORTS.filter((c) => report.cohorts(c)).map((c) => c.site));
   const sites = siteRows()
-    .filter((site) => !report.sites || report.sites.includes(site.name))
+    .filter((site) => (report.sites ? report.sites.includes(site.name) : taughtAt.has(site.name)))
     .map((site) => {
       const rows = byCohort
         .filter((row) => row.cohort.site === site.name)

@@ -339,9 +339,10 @@ adhu already mudiyum, ACEN-ku panninom.
 | 9 | 🟡 Mostly **graduation-day survey** — 6-maasa survey ~5% thaan | Module 14 label + band → graduation-day survey. ⚠️ ACEN six-month survey card **touch pannala** |
 | 10 | Yes — portal-um copy save/print pannum | — |
 
-🔑 **Number check:** ADN 140 + PN Martin 0 + PN Bibb 18 = **158** = `#7` active
-students. Site: Bibb 42 (ADN) + 18 (PN) = 60 = `#49`. Orey student rendu
-report-la varaadhu.
+🔑 **Number check** *(Betty cohort list-ku appuram, design review Q1)*: ADN 164
++ PN Martin 18 + PN Bibb 16 = **198** = `#7` active students. Site: Martin 164
+(ADN) + 18 (PN) = 182, Bibb 16 (PN mattum) = `#49`. ADN report-la **Martin
+mattum**: Bibb-la ADN illa. Orey student rendu report-la varaadhu.
 
 ---
 
