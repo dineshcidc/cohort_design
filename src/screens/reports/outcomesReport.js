@@ -128,7 +128,8 @@ export function outcomesReport(values) {
   const totals =
     rows.length > 0
       ? {
-          cohort: `${rows.length} cohort${rows.length === 1 ? "" : "s"}`,
+          /* "Total", as on every report — Betty, design review Q4. */
+          cohort: "Total",
           intake: "",
           census,
           onTime,

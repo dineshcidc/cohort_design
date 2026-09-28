@@ -159,7 +159,12 @@ export function attritionReport(values) {
   const totals =
     rows.length > 0
       ? {
-          semester: `${rows.length} semester${rows.length === 1 ? "" : "s"}`,
+          /* 🔴 "Total", NOT "2 semesters" — Betty, design review Q4,
+             2026-09-28: "for the Bibb campus I see semester 1, semester 2,
+             then 2 semesters. Why is that there instead of semester 3?" A
+             count of rows, printed in the Semester column, reads as one more
+             semester. The column's last cell names what the row IS. */
+          semester: "Total",
           started,
           withdrew: sum("withdrew"),
           optedtemp: sum("optedtemp"),
@@ -169,11 +174,27 @@ export function attritionReport(values) {
         }
       : null;
 
-  return { columns: ATTRITION_COLUMNS, rows, totals, omitted, exits };
+  /* Cohorts still in a term — their current semester has no row yet. */
+  const running = cohorts.filter((c) => c.status === "flight" && TERM_HISTORY[c.id]?.length);
+
+  return { columns: ATTRITION_COLUMNS, rows, totals, omitted, exits, running };
 }
 
 export function attritionScope(values) {
-  const { rows, omitted, exits } = attritionReport(values);
+  const { rows, omitted, exits, running } = attritionReport(values);
+
+  /* ── 🆕 THE RUNNING SEMESTER, SAID — Betty, design review Q4 ───────────
+     The other half of her question: Bibb's semester 3 was missing because
+     its PN cohort is IN semester 3, and exits are counted only once a term
+     has closed. That is the right rule — a term's exits are not final until
+     it ends — but nothing on screen said it, so an absent row read as a
+     lost one. One sentence, only when a running cohort is in the filters. */
+  const notes = [
+    running.length > 0 &&
+      "Finished semesters only — a semester still running gets its row when it ends.",
+    omitted.length > 0 &&
+      `${omitted.length} cohort${omitted.length === 1 ? " started" : "s started"} before go-live and ${omitted.length === 1 ? "carries" : "carry"} no term history — not included.`,
+  ].filter(Boolean);
 
   /* ── 🗑️ THE FAILURE RULE CAME OUT OF THIS NOTE — Dinesh, 2026-09-16 ──
      It read "Not counted: … course failures are not exits — a failed nursing
@@ -196,9 +217,6 @@ export function attritionScope(values) {
       rows.length === 0
         ? "No exits match these filters"
         : `${exits} exit${exits === 1 ? "" : "s"} · ${rows.length} semester${rows.length === 1 ? "" : "s"}`,
-    note:
-      omitted.length > 0
-        ? `${omitted.length} cohort${omitted.length === 1 ? " started" : "s started"} before go-live and ${omitted.length === 1 ? "carries" : "carry"} no term history — not included.`
-        : null,
+    note: notes.length > 0 ? notes.join(" ") : null,
   };
 }

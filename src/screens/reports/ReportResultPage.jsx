@@ -55,6 +55,20 @@ const cell = (value) => {
   return `"${text.replace(/"/g, '""')}"`;
 };
 
+/* ── 🔴 THE TOTAL ROW SAYS "Total", ON EVERY SAVED REPORT — 2026-09-28 ──
+   Betty, design review Q4: Attrition's last row read "2 semesters" and she
+   took it for one more semester. New reports now store "Total"; this puts
+   the same word on reports generated BEFORE the fix, which stored the row
+   count ("2 semesters", "5 terms", "4 cohorts").
+
+   ⚠️ A LABEL, NOT A FIGURE. A saved report is never recomputed — every
+   number stays exactly as it was taken. Only the first cell of the footer,
+   which names the row rather than measuring anything, is redrawn. Bumping
+   the store key would have deleted the reviewer's own reports to fix one
+   word. */
+const totalsOf = (record) =>
+  record.totals && { ...record.totals, [record.columns[0].key]: "Total" };
+
 function toCsv(record) {
   const lines = [
     [cell(record.title)],
@@ -80,7 +94,7 @@ function toCsv(record) {
     record.columns.map((c) => cell(c.label)),
     ...record.rows.map((row) => record.columns.map((c) => cell(row[c.key]))),
   ];
-  if (record.totals) lines.push(record.columns.map((c) => cell(record.totals[c.key])));
+  if (record.totals) lines.push(record.columns.map((c) => cell(totalsOf(record)[c.key])));
   return lines.map((l) => l.join(",")).join("\r\n");
 }
 
@@ -419,7 +433,7 @@ export default function ReportResultPage({ reportId, savedId }) {
                           : "text-sm text-ink",
                       ].join(" ")}
                     >
-                      {display(col, record.totals[col.key])}
+                      {display(col, totalsOf(record)[col.key])}
                     </td>
                   ))}
                 </tr>

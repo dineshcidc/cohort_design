@@ -157,7 +157,8 @@ export function enrolmentReport(values) {
   const totals =
     rows.length > 0
       ? {
-          programme: `${rows.length} program${rows.length === 1 ? "" : "s"}`,
+          /* "Total", as on every report — Betty, design review Q4. */
+          programme: "Total",
           cohorts: sum("cohorts"),
           ...Object.fromEntries(sites.map((s) => [s, sum(s)])),
           total: sum("total"),
