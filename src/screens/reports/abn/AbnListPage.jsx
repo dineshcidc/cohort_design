@@ -1,15 +1,12 @@
-import { useState } from "react";
 import {
   CheckCircleIcon,
   ChevronRightIcon,
   ClockIcon,
-  KeyIcon,
 } from "../../../components/icons";
 import { ABN_DUE } from "../../../config/abn";
 import { abnYearRows } from "./abnYears";
 import { WORK_MODULES } from "./abnModules";
-import { loginFor, moduleState, peekAbnState, useAbnState } from "./abnStore";
-import AbnLoginDialog from "./AbnLoginDialog";
+import { moduleState, peekAbnState, useAbnState } from "./abnStore";
 /* ⚠️ Demo — the one completed year. `abnSeed.js` says how it is removed. */
 import { seedAbn } from "./abnSeed";
 
@@ -34,11 +31,12 @@ import { seedAbn } from "./abnSeed";
    sent report's row opens what was sent instead — its worksheet is only a
    record by then.
 
-   ── THE PORTAL LOGIN, ON EACH ROW ───────────────────────────────────────
-   🟢 ABN: log in with the NCLEX program code; the password is the code
-   followed by the fiscal year. Three reports are three codes, so the one
-   button that sat beside the page title (Dinesh, 2026-09-24) moved onto each
-   row: "Add login" until she has typed that report's code, "Login" after.
+   ── 🗑️ THE PORTAL LOGIN WAS HERE, 2026-09-24 → 09-28 ─────────────────────
+   An "Add login" button on each row opened a dialog that kept the report's
+   NCLEX program code and showed the portal password. Dinesh, 2026-09-28:
+   Betty never asked for it — we added it — and three codes, a dialog and a
+   store for something she already has is complication for nothing. Gone,
+   with the dialog and the store behind it.
 
    ── 🔴 THE DEADLINE, SAID ONCE — Betty, question 5 ──────────────────────
    "The ABN report is due in April with a two-week time frame." The card
@@ -104,10 +102,8 @@ function statusLabel(report) {
 
 /* ── ONE REPORT ──────────────────────────────────────────────────────────
    The ACEN program row: a code box, the name and what it covers, where it
-   stands, a chevron. The login button sits OUTSIDE the link, beside it — a
-   button inside a link is two targets in one, and the key opens a dialog
-   rather than going anywhere. */
-function ReportRow({ year, report, isOpen, onLogin, hasLogin }) {
+   stands, a chevron. */
+function ReportRow({ year, report }) {
   const sent = report.state === "sent";
   const next = nextModule(year, report.id);
   const href = sent
@@ -154,24 +150,6 @@ function ReportRow({ year, report, isOpen, onLogin, hasLogin }) {
         </span>
       </a>
 
-      {/* Only where there is still work — a sent report needs no login. */}
-      {isOpen && !sent && (
-        <span className="shrink-0 pr-5">
-          <button
-            type="button"
-            onClick={onLogin}
-            className={[
-              "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-field border px-2.5 text-label font-medium",
-              "transition-colors duration-quick ease-out-soft",
-              "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-            ].join(" ")}
-          >
-            <KeyIcon size={13} />
-            {hasLogin ? "Login" : "Add login"}
-          </button>
-        </span>
-      )}
     </li>
   );
 }
@@ -179,7 +157,7 @@ function ReportRow({ year, report, isOpen, onLogin, hasLogin }) {
 const LINK =
   "group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-function YearCard({ row, store, onLogin }) {
+function YearCard({ row }) {
   const sent = row.state === "sent";
   const unsent = row.reports.filter((r) => r.state !== "sent");
 
@@ -224,9 +202,6 @@ function YearCard({ row, store, onLogin }) {
             key={report.id}
             year={row.year}
             report={report}
-            isOpen={row.isOpen}
-            hasLogin={loginFor(store, report.id) != null}
-            onLogin={() => onLogin(report)}
           />
         ))}
       </ul>
@@ -257,9 +232,8 @@ function YearCard({ row, store, onLogin }) {
 
 export default function AbnListPage() {
   seedAbn();
-  /* Subscribed so the rows and the login buttons follow the store. */
-  const store = useAbnState();
-  const [loginReport, setLoginReport] = useState(null);
+  /* Subscribed so the rows follow the store. */
+  useAbnState();
 
   const rows = abnYearRows();
   const open = rows.filter((row) => row.isOpen);
@@ -277,16 +251,9 @@ export default function AbnListPage() {
         </p>
       </header>
 
-      <AbnLoginDialog
-        open={loginReport != null}
-        onClose={() => setLoginReport(null)}
-        year={open[0]?.year}
-        report={loginReport}
-      />
-
       <section className="flex flex-col gap-shell">
         {open.map((row) => (
-          <YearCard key={row.year} row={row} store={store} onLogin={setLoginReport} />
+          <YearCard key={row.year} row={row} />
         ))}
       </section>
 
@@ -304,7 +271,7 @@ export default function AbnListPage() {
           </p>
           <div className="mt-5 flex flex-col gap-shell">
             {older.map((row) => (
-              <YearCard key={row.year} row={row} store={store} onLogin={setLoginReport} />
+              <YearCard key={row.year} row={row} />
             ))}
           </div>
         </section>

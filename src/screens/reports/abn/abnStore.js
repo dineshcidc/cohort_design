@@ -14,7 +14,6 @@ import { WORK_MODULES, moduleApplies, moduleById } from "./abnModules";
                    she marked it sent. Never edited, never deleted —
                    `acenStore.js` holds the full argument and it is the same.
 
-     LOGINS        one NCLEX program code per report.
 
    ── 🔴 EVERYTHING IS KEYED BY YEAR AND REPORT — Betty, 2026-09-28 ───────
    Question 2: "the Martin and Bibb PN Stand-alone programs require separate
@@ -66,7 +65,7 @@ import { WORK_MODULES, moduleApplies, moduleById } from "./abnModules";
    persistence here.
    ========================================================================= */
 
-let state = { reports: {}, submissions: [], logins: {} };
+let state = { reports: {}, submissions: [] };
 
 const listeners = new Set();
 
@@ -224,29 +223,9 @@ export function isolateYear(year, reportId) {
   writeReport(year, reportId, () => ({ isolated: true }));
 }
 
-/* ── THE ABN PORTAL LOGIN — Dinesh, 2026-09-24 ───────────────────────────
-   Betty types a report's NCLEX program code once, in the dialog on the list
-   page, and the app shows it back — with that year's password — every year.
-
-   🔴 ONE CODE PER REPORT since 2026-09-28. ABN's portal logs in by program
-   code; three reports are three programs, so three codes.
-
-   🔑 ONLY THE CODE IS KEPT. ABN's password is the code followed by the
-   fiscal year, so it is worked out on screen (`abnPassword`) and never
-   stored. There is no secret here to protect beyond the code itself.
-
-   ⚠️ FOR THE DEVELOPER: this is a college-level setting, not a per-year one,
-   and it outlives every report. It needs its own row per report when
-   persistence is added — not a field on a year's record. Starts empty on
-   purpose: the first state a college sees is the button that asks for it. */
-export const loginFor = (s, reportId) => s.logins[reportId] ?? null;
-
-export function saveLogin(reportId, code) {
-  commit({
-    ...state,
-    logins: { ...state.logins, [reportId]: { code, savedOn: new Date().toISOString() } },
-  });
-}
+/* 🗑️ THE ABN PORTAL LOGIN STOOD HERE, 2026-09-24 → 09-28 — one NCLEX program
+   code per report, and the password worked out from it. Removed on
+   Dinesh's call: Betty did not ask for it. See `AbnListPage.jsx`. */
 
 /* ── SENDING ─────────────────────────────────────────────────────────────
    The sheet is passed in exactly as it was on screen — see `acenStore.js`

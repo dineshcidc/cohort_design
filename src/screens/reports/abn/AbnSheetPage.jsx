@@ -6,7 +6,6 @@ import {
   CheckCircleIcon,
   CheckIcon,
   ChevronRightIcon,
-  KeyIcon,
 } from "../../../components/icons";
 import { getProfile } from "../../../config/profile";
 import { abnReportById } from "../../../config/abn";
@@ -20,7 +19,6 @@ import {
   submissionFor,
   useAbnState,
 } from "./abnStore";
-import AbnLoginDialog from "./AbnLoginDialog";
 /* ⚠️ Demo — the one completed year. `abnSeed.js` says how it is removed. */
 import { seedAbn } from "./abnSeed";
 
@@ -415,7 +413,6 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
   const report = abnReportById(reportId);
   const [copiedKey, setCopiedKey] = useState(null);
   const [confirming, setConfirming] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
   const [picked, setPicked] = useState(null);
 
   const sent = Number.isNaN(reportYear) ? null : submissionFor(store, reportYear, reportId);
@@ -510,11 +507,6 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
           </p>
         </div>
         <div className="ml-auto flex shrink-0 flex-wrap items-center gap-3">
-          {!archive && (
-            <Button variant="outline" icon={KeyIcon} onClick={() => setLoginOpen(true)}>
-              ABN login
-            </Button>
-          )}
           <a
             href={archive ? "#/reports/abn" : `#/reports/abn/${reportYear}/${reportId}/${firstOpen?.id ?? WORK_MODULES[0].id}`}
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-field border border-line-strong bg-surface px-3.5 text-sm font-medium text-ink-2 transition-colors duration-quick ease-out-soft hover:border-ink-faint hover:bg-surface-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
@@ -525,7 +517,6 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
         </div>
       </div>
 
-      <AbnLoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} year={reportYear} report={report} />
 
       {/* ── THE ARCHIVE SAYS WHAT IT IS, ONCE ────────────────────────────
           The ACEN archive's band: the date and who sent it, and nothing

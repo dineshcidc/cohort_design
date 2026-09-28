@@ -10,11 +10,10 @@
    assumptions here.
 
    🗑️ THE NCLEX PROGRAM CODE STOOD HERE until 2026-09-24, as a `US78XXXXXX`
-   placeholder printed on the list page. Dinesh: "namba inga katurom — but
-   eppadi add panuvom, atha dev team-kku eppadi solradhu?" A value in a config
-   file is invisible to both of them: Betty cannot fill it in, and a developer
-   cannot tell it is meant to be hers. It is typed by Betty in a dialog
-   (`AbnLoginDialog.jsx`) and held in `abnStore.js` — one code per report.
+   placeholder printed on the list page, and then until 2026-09-28 in a login
+   dialog that kept one code per report and showed the portal password.
+   Removed on Dinesh's call: Betty never asked for it, and she already has
+   her ABN login. The app keeps no portal credentials.
    ========================================================================= */
 
 /* ── 🔴 THREE REPORTS A YEAR, NOT ONE — Betty, question 2 ────────────────
@@ -110,7 +109,3 @@ export const ABN_DUE = { month: "April", window: "two weeks" };
 
 export const abnDueYear = (fiscalYear) => fiscalYear + 1;
 
-/* 🟢 ABN's own rule: "Your password is your (full) NCLEX code with the fiscal
-   year (no space)" — code US78000000, password US780000002023. So the
-   password is never stored; it is worked out from the code for each year. */
-export const abnPassword = (code, fiscalYear) => `${code}${fiscalYear}`;

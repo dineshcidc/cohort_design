@@ -78,7 +78,7 @@ export default function ReportsAbnGuide() {
           items={[
             "ABN is the “Board” on the ACEN map — the body that also sends the NCLEX results.",
             "Three ABN reports a year: ADN (1plus1, with the Embedded PN inside), PN Stand-Alone Martin, PN Stand-Alone Bibb.",
-            "Each report has its own NCLEX code, its own login, its own sixteen modules. `config/abn.js` → ABN_REPORTS.",
+            "Each report has its own sixteen modules, progress and sheet. `config/abn.js` → ABN_REPORTS.",
           ]}
         />
         <Points
@@ -162,7 +162,7 @@ export default function ReportsAbnGuide() {
             n={1}
             route="#/reports/abn"
             title="Year list"
-            points={["Three report rows per year.", "“Add login” per row — code only."]}
+            points={["Three report rows per year.", "Each row opens its own worksheet."]}
           />
           <div className="flex items-center justify-center">
             <Arrow dir="right" />
@@ -250,7 +250,7 @@ export default function ReportsAbnGuide() {
       </Slab>
 
       {/* ── THE TRAPS ────────────────────────────────────────────────── */}
-      <Slab step="Watch" title="Five that will bite">
+      <Slab step="Watch" title="Four that will bite">
         <Points
           tone="watch"
           items={[
@@ -258,7 +258,6 @@ export default function ReportsAbnGuide() {
             "ABN counts enrolment on the first day of Fall. We store terms, not days — so we count today and say so.",
             "Module 4 is only for the 1plus1 report — read from ABN_REPORTS, not from module 2's answer.",
             "Job placement is the GRADUATION-DAY survey for ABN. The six-month survey is ACEN's — ~5% reply.",
-            "Only the NCLEX code is stored. The password is the code plus the fiscal year, worked out each time.",
           ]}
         />
       </Slab>
@@ -284,7 +283,7 @@ export default function ReportsAbnGuide() {
         <Points
           items={[
             "All ten answers: docs/04-client-questions/ABN-QUESTIONS-FOR-BETTY.md.",
-            "Not asked, on purpose: the NCLEX codes (Betty types them) and site addresses (real data, at build).",
+            "Not asked, on purpose: site addresses (real data, at build). No portal login is kept — Betty has her own.",
           ]}
         />
       </Slab>
