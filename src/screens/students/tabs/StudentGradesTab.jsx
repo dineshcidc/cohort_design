@@ -4,6 +4,7 @@ import {
   nonProgressionWatch,
   TRANSITION_PREREQ,
   COURSES,
+  MOBILITY,
 } from "../courses";
 import {
   CheckCircleIcon,
@@ -478,7 +479,7 @@ export default function StudentGradesTab({ student, recorded }) {
   const passed = all.filter((c) => c.state === "passed");
   const earned = passed.reduce((n, c) => n + c.credits, 0);
   const total = all.reduce((n, c) => n + c.credits, 0);
-  const transition = student.program === "Transition";
+  const transition = student.track === MOBILITY;
   const needsAttention = all.filter(
     (c) => c.state === "failed" || c.state === "incomplete",
   ).length;

@@ -75,7 +75,7 @@ export default function CohortFormPage({ cohortId }) {
   const editing = !!cohortId;
 
   const [form, setForm] = useState(() => ({
-    program: cohort?.program ?? "RN",
+    program: cohort?.program ?? "ADN",
     track: cohort?.track ?? "",
     site: cohort?.site ?? "",
     sitting: cohort?.sitting ?? "",
@@ -210,7 +210,7 @@ export default function CohortFormPage({ cohortId }) {
         <div className="flex min-w-0 flex-col gap-shell">
           <Card
             title="Identity"
-            note="Four parts, because a code alone is not unique — an RN and a PN cohort can both graduate in December."
+            note="Four parts, because a code alone is not unique — an ADN and a PN cohort can both graduate in December."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Program" htmlFor="f-program" required>

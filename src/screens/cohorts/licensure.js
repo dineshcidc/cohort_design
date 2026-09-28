@@ -106,7 +106,7 @@ const SEED = {
     "255575 P1 255596 P1 255624 P1 255659 P1 255617 P1 255589 P1 255631 P1 " +
     "255638 P1 255610 P1 255582 P1 255652 P1 255666 P1 255645 P1 255603 P2",
   /* 14 walked, 12 with a result: 11 P – 1st, one failed their 1st. */
-  "0825-pn-am":
+  "0825-pn-bibb":
     "255141 P1 255190 P1 255197 P1 255134 P1 255127 P1 255169 P1 255162 P1 " +
     "255204 P1 255120 P1 255155 P1 255148 P1 255183 F1",
   "0825-pn-pm": "",
@@ -157,9 +157,9 @@ export function saveNclex(entries) {
    `dashboard/demoData.js` — a lookup would close that loop. Four hand-written
    strings against a cycle is the cheaper trade. */
 export const LICENSURE_LABEL = {
-  "0525-rn-trad": "0525 RN · Traditional",
-  "0525-rn-mob": "0525 RN · Mobility",
-  "0825-pn-am": "0825 PN · a.m.",
+  "0525-rn-trad": "0525 ADN · Traditional",
+  "0525-rn-mob": "0525 ADN · Mobility/Transition",
+  "0825-pn-bibb": "0825 PN · Bibb",
   "0825-pn-pm": "0825 PN · p.m.",
 };
 

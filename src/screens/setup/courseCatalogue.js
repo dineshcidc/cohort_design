@@ -36,7 +36,9 @@ import { courseSortKey } from "../../components/course/CourseIdentity";
    because the six prerequisites are taken BEFORE the program starts — they
    are not its first semester, and calling them semester 1 would put them
    inside a length they are not part of. */
-const PROGRAMME_LABEL = { RN: "RN", PN: "PN", Transition: "TR" };
+/* Keyed by `CURRICULUM` list. "RN" read as a program name until Betty's
+   design review Q1 — the RN list is the ADN's. */
+const PROGRAMME_LABEL = { RN: "ADN", PN: "PN", Transition: "TR" };
 
 export function usedIn(code, curriculum = CURRICULUM) {
   const out = [];

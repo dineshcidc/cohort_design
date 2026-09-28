@@ -10,6 +10,7 @@ import {
   gradeRecord,
   isNursing,
   PASS_MARK,
+  curriculumOf,
 } from "../students/courses";
 
 /* ============================================================================
@@ -108,11 +109,7 @@ export const cellInput = (raw) =>
    cohort side by side is what made it visible — which is the argument for
    building the grid rather than describing it. */
 export const curriculumProgram = (cohort) =>
-  cohort?.program === "Transition" || cohort?.track === "Mobility"
-    ? "Transition"
-    : cohort?.program === "RN"
-      ? "RN"
-      : cohort?.program;
+  cohort ? curriculumOf(cohort.program, cohort.track) : undefined;
 
 /* ── THE COLUMNS ─────────────────────────────────────────────────────────
    Flat, in curriculum order, each carrying the semester it belongs to. Flat

@@ -15,14 +15,15 @@ import { nonProgressionStudents } from "../students/courses";
    that the columns don't add up starts auditing arithmetic instead of looking
    at the design:
 
-     175 enrolled at census · 160 on the rosters · 158 active · 12 in an
+     🔴 Eight cohorts since Betty's design review Q1 (2026-09-28):
+     215 enrolled at census · 200 on the rosters · 198 active · 12 in an
      exception state
-     12 exceptions = 3 + 2 + 4 + 2 + 0 + 1 across the six cohorts in progress
-     160 on roster = 31 + 18 + 36 + 11 + 22 + 42
-     175 at census = 34 + 20 + 41 + 12 + 24 + 44
+     12 exceptions = 3 + 2 + 4 + 2 + 1 + 0 + 0 + 0 across the eight in progress
+     200 on roster = 31 + 18 + 36 + 11 + 42 + 22 + 16 + 24
+     215 at census = 34 + 20 + 41 + 12 + 44 + 24 + 16 + 24
 
-   ⚠️ 160 AND 158 ARE BOTH RIGHT, and the gap is the product's whole point.
-   160 is the roster sum; 158 is how many of them are active. The two apart
+   ⚠️ 200 AND 198 ARE BOTH RIGHT, and the gap is the product's whole point.
+   200 is the roster sum; 198 is how many of them are active. The two apart
    are Marcus Teague (withdrew, 0527 RN) and Priya Nandan (opted out, 0527
    Transition), who stay on their rosters forever because their cohorts still
    count them in a denominator. The card says active, so the card says 158 —
@@ -82,19 +83,19 @@ export const STATS = [
        Active lens applies the real rule — on an in-flight roster, no
        completed exit — and returns 158. A stat card that says 160 above a
        list of 158 is the Needs Attention problem again. */
-    value: "158",
+    value: "198",
     /* 175, not 172 — the six per-cohort census figures added at D2 sum to 175
        (34+20+41+12+24+44) and this note was left at the older invented total.
        #10 prints each cohort against its own census figure, so the two were one
        click apart. */
-    note: "of 175 at census",
+    note: "of 215 at census",
     href: "#/students",
   },
   {
     id: "cohorts",
     icon: "cohorts",
     label: "Cohorts in progress",
-    value: "6",
+    value: "8",
     /* WAS "3 graduate in December" — corrected 2026-09-07 while building #9.
        Only TWO rows in COHORTS_IN_FLIGHT carry the Graduate milestone (1226 RN
        and 1226 PN); the third was never there. Inert while this figure and
@@ -128,10 +129,10 @@ export const STATS = [
        cohorts real figures. This is the ACEN denominator: who finished, over
        who was there on census day, across every cohort that has graduated.
 
-         0825 PN a.m.   14 of 16
+         0825 PN Bibb   14 of 16
          0825 PN p.m.   11 of 12
-         0525 RN trad   36 of 54
-         0525 RN mob    14 of 16
+         0525 ADN trad  36 of 54
+         0525 ADN mob   14 of 16
                         ───────── 75 of 98  =  76.5%  →  77%
 
        ⚠️ WEIGHTED, not the average of the four percentages. Averaging
@@ -208,10 +209,10 @@ export const NEEDS_ATTENTION = [
        on the screen. The five deadlines, read off the roster notes:
 
          Sep 18   Sunni Aldridge    1226 PN   NUR 113
-         Oct 2    Ashley Rowe       0527 RN   NUR 211
-         Oct 4    Talia Brennan     1226 RN   NUR 221
-         Oct 9    Hollis Barnwell   0527 Tr   NUR 211
-         Oct 16   Wren Halloway     1227 RN   NUR 113
+         Oct 2    Ashley Rowe       0527 ADN  NUR 211
+         Oct 4    Talia Brennan     1226 ADN  NUR 221
+         Oct 9    Hollis Barnwell   0527 M/T  NUR 209
+         Oct 16   Wren Halloway     0827 ADN  NUR 114
 
        The row said "earliest Oct 2" and named Rowe, Brennan and Barnwell.
        Sunni Aldridge was in neither — so the ONE person whose deadline is
@@ -367,10 +368,38 @@ export function openAttentionItems() {
    of the RN program rather than a program of its own. Reconciling that
    vocabulary changes a label on #7, which is still awaiting sign-off, so it
    waits. Recorded in COHORTS.md D2. */
+/* ── 🔴 BETTY'S OWN LIST — design review Q1, 2026-09-28 ──────────────────
+   She sent the college's real Fall 2026 cohorts, and they replace the six we
+   had invented:
+
+     Grad   Program              Campus & time   Taking now      → here
+     1226   ADN                  Martin p.m.     NUR 221         sem 5 of 5
+     1226   PN                   Martin p.m.     NUR 114/115     sem 3 of 3
+     0527   ADN                  Martin          NUR 211         sem 4 of 5
+     0527   Mobility/Transition  Martin          NUR 209         the bridge
+     0827   ADN                  Martin          NUR 114/115     sem 3 of 5
+     0827   ADN (embedded)       Martin          NUR 114/115     sem 3 of 5
+     0827   PN                   Bibb p.m.       NUR 112         sem 1 of 3
+     0528   ADN (embedded)       Martin          NUR 112         sem 1 of 5
+
+   What changed against ours: "RN" is ADN everywhere; 1226 PN is at MARTIN,
+   not Bibb; Bibb runs only the 0827 evening PN; "PN Embedded" is ADN
+   (embedded); Mobility/Transition is one track, sitting NUR 209 now. Our
+   0527 PN Embedded and 1227 RN at Bibb do not exist and are gone.
+
+   ⚠️ THE CAMPUS, THE SEMESTER AND THE LABEL ARE HERS; THE HEADCOUNTS ARE
+   STILL OURS. She did not send numbers, so the four cohorts we already had
+   keep theirs, and the two that took the place of ours keep those rosters
+   (22 and 42) — which keeps every student id in the system where it was.
+   The two new ones are sized plainly: 16 and 24, no exceptions yet.
+
+   `students` sums to 200 (31+18+36+11+42+22+16+24) and `census` to 215 —
+   the Dashboard's Active students card is 198: the two who left, Marcus
+   Teague and Priya Nandan, stay on their rosters. */
 export const COHORTS_IN_FLIGHT = [
   {
-    id: "1226-rn", code: "1226", program: "RN", track: "Traditional",
-    site: "Martin", sitting: "a.m.", semester: 5, of: 5,
+    id: "1226-rn", code: "1226", program: "ADN", track: "Traditional",
+    site: "Martin", sitting: "p.m.", semester: 5, of: 5,
     students: 31, census: 34, exceptions: 3, progression: 94,
     milestone: "Graduate", when: "Dec 12",
   },
@@ -381,33 +410,48 @@ export const COHORTS_IN_FLIGHT = [
        figure becomes 90. A director seeing 85 today is seeing the truth as
        recorded, and #10 says on the row that a correction is outstanding. */
     id: "1226-pn", code: "1226", program: "PN", track: "Stand-Alone",
-    site: "Bibb", sitting: "p.m.", semester: 3, of: 3,
+    site: "Martin", sitting: "p.m.", semester: 3, of: 3,
     students: 18, census: 20, exceptions: 2, progression: 85,
     milestone: "Graduate", when: "Dec 12",
   },
   {
-    id: "0527-rn", code: "0527", program: "RN", track: "Traditional",
+    id: "0527-rn", code: "0527", program: "ADN", track: "Traditional",
     site: "Martin", sitting: "a.m.", semester: 4, of: 5,
     students: 36, census: 41, exceptions: 4, progression: 88,
     milestone: "Advance to Sem 5", when: "Jan 5",
   },
   {
-    id: "0527-tr", code: "0527", program: "Transition", track: null,
-    site: "Martin", sitting: null, semester: 2, of: 3,
-    students: 11, census: 12, exceptions: 2, progression: 92,
-    milestone: "Advance to Sem 3", when: "Jan 5",
+    /* On the bridge — NUR 209 — so its first term is still running and no
+       term has closed: `progression` is null, as it is for any cohort in
+       its first term. Semester 4 of the numbering comes next. */
+    id: "0527-tr", code: "0527", program: "ADN", track: "Mobility/Transition",
+    site: "Martin", sitting: null, semester: 1, of: 3,
+    students: 11, census: 12, exceptions: 2, progression: null,
+    milestone: "Advance to Sem 4", when: "Jan 5",
   },
   {
-    id: "0527-pn", code: "0527", program: "PN", track: "Embedded",
-    site: "Martin", sitting: "a.m.", semester: 2, of: 3,
-    students: 22, census: 24, exceptions: 0, progression: null,
-    milestone: "Advance to Sem 3", when: "Jan 5",
-  },
-  {
-    id: "1227-rn", code: "1227", program: "RN", track: "Traditional",
-    site: "Bibb", sitting: "a.m.", semester: 2, of: 5,
+    id: "0827-adn", code: "0827", program: "ADN", track: "Traditional",
+    site: "Martin", sitting: "a.m.", semester: 3, of: 5,
     students: 42, census: 44, exceptions: 1, progression: null,
-    milestone: "Advance to Sem 3", when: "Jan 5",
+    milestone: "Advance to Sem 4", when: "Jan 5",
+  },
+  {
+    id: "0827-adn-emb", code: "0827", program: "ADN", track: "Embedded",
+    site: "Martin", sitting: "a.m.", semester: 3, of: 5,
+    students: 22, census: 24, exceptions: 0, progression: null,
+    milestone: "Advance to Sem 4", when: "Jan 5",
+  },
+  {
+    id: "0827-pn", code: "0827", program: "PN", track: "Stand-Alone",
+    site: "Bibb", sitting: "p.m.", semester: 1, of: 3,
+    students: 16, census: 16, exceptions: 0, progression: null,
+    milestone: "Advance to Sem 2", when: "Jan 5",
+  },
+  {
+    id: "0528-adn-emb", code: "0528", program: "ADN", track: "Embedded",
+    site: "Martin", sitting: "a.m.", semester: 1, of: 5,
+    students: 24, census: 24, exceptions: 0, progression: null,
+    milestone: "Advance to Sem 2", when: "Jan 5",
   },
 ];
 
@@ -439,12 +483,12 @@ export const COHORTS_IN_FLIGHT = [
    This is the same conflation the Roster tab keeps apart with two columns
    instead of one flag, and for the same reason. */
 export const RECENT_CHANGES = [
-  { id: "c1", status: "withdrew",    student: "Marcus Teague",  event: "Withdrew",                   context: "0527 RN · Semester 4", by: "Betty Wilson", when: "2h ago" },
-  { id: "c2", status: "reinstated",  student: "Dana Whitfield", event: "Reinstated into Semester 2", context: "1227 RN",              by: "Betty Wilson", when: "Yesterday" },
-  { id: "c3", status: "withdrawing", student: "Cole Bassett",   event: "Withdrawal started",         context: "0527 RN · Semester 4", by: "Anita Cross",  when: "Yesterday" },
+  { id: "c1", status: "withdrew",    student: "Marcus Teague",  event: "Withdrew",                   context: "0527 ADN · Semester 4", by: "Betty Wilson", when: "2h ago" },
+  { id: "c2", status: "reinstated",  student: "Dana Whitfield", event: "Reinstated into Semester 2", context: "0827 ADN",              by: "Betty Wilson", when: "Yesterday" },
+  { id: "c3", status: "withdrawing", student: "Cole Bassett",   event: "Withdrawal started",         context: "0527 ADN · Semester 4", by: "Anita Cross",  when: "Yesterday" },
   { id: "c4", status: "optedtemp",   student: "Priya Nandan",   event: "Opted out temporarily",      context: "returning Fall 2027",  by: "Anita Cross",  when: "Sep 2" },
   { id: "c5", status: "incomplete",  student: "Ashley Rowe",    event: "Incomplete recorded",        context: "NUR 211",              by: "Anita Cross",  when: "Sep 2" },
-  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 221",     context: "1226 RN · Semester 5", by: "Betty Wilson", when: "Sep 1" },
+  { id: "c6", status: "nursing",     student: "Reuben Ortiz",   event: "Unsuccessful · NUR 221",     context: "1226 ADN · Semester 5", by: "Betty Wilson", when: "Sep 1" },
 ];
 
 /* ⚠️ THE COURSE CODES ON c5 AND c6 WERE INVENTED, AND FIXED 2026-09-11.

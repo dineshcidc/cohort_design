@@ -2,6 +2,14 @@ import { STATUS_TOKENS } from "../../dashboard/demoData";
 import { TERM_HISTORY, NO_HISTORY_REASON } from "../demoData";
 import { closeTerm } from "../termBoundary";
 import { parseTerm, addTerms, termLabel } from "../terms";
+import { currentSemester, semesterAt } from "../../tracker/trackerData";
+
+/* The college's name for a position in the run — "Bridge" for NUR 209, then
+   its own numbering (Mobility/Transition runs Bridge · 4 · 5). */
+const nameOf = (cohort, position) => {
+  const n = semesterAt(cohort, position);
+  return n == null ? "Bridge" : `Semester ${n}`;
+};
 
 /* ============================================================================
    PROGRESS BY SEMESTER — the client's Program Data workbook, per cohort
@@ -267,6 +275,31 @@ export default function ProgressTab({ cohort, detail, roster }) {
   const termFor = (semester) =>
     intake ? termLabel(addTerms(intake, semester - 1)) : null;
 
+  /* ── 🆕 IN ITS FIRST TERM — 2026-09-28 ─────────────────────────────────
+     Betty's design review Q1 brought three cohorts sitting their FIRST term
+     (0527 Mobility/Transition on NUR 209, 0827 PN, 0528 ADN embedded). They
+     have no history because nothing has closed yet — not because they came
+     in part-way, which is what the message below says and would be wrong. */
+  if (!history && cohort.semester === 1) {
+    return (
+      <div className="flex flex-col gap-shell p-5">
+        <h3 className="text-h3 text-ink">Progress by semester</h3>
+        <section className="overflow-hidden rounded-lg border border-line bg-surface">
+          <div className="px-5 py-10">
+            <p className="text-h3 text-ink">First term still running</p>
+            <p className="mt-2 text-sm text-ink-muted">
+              This cohort started in {detail?.intakeTerm ?? "its first term"} and
+              no term has closed yet, so there is nothing to show here.
+            </p>
+            <p className="mt-4 border-t border-line-soft pt-3.5 text-sm text-ink-muted">
+              Closing the first term on the Advance screen writes the first row.
+            </p>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   /* ── NOTHING RECORDED ────────────────────────────────────────────────── */
   if (!history) {
     return (
@@ -283,7 +316,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
               nothing to show.
             </p>
             <p className="mt-4 border-t border-line-soft pt-3.5 text-sm text-ink-muted">
-              Closing semester {cohort.semester} on the Advance or Graduate
+              Closing semester {currentSemester(cohort) ?? cohort.semester} on the Advance or Graduate
               screen writes the first row.
             </p>
           </div>
@@ -374,6 +407,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
                     key={t.semester}
                     term={t}
                     label={termFor(t.semester)}
+                    name={nameOf(cohort, t.semester)}
                     first={i === 0}
                     joinsNext={joinsNext}
                   />
@@ -392,7 +426,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
                   >
                     <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                       <span className="text-sm font-medium text-ink">
-                        Semester {cohort.semester}
+                        {nameOf(cohort, cohort.semester)}
                       </span>
                       {termFor(cohort.semester) && (
                         <span className="text-data text-ink-2">
@@ -490,7 +524,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
       {running && (
         <section className="overflow-hidden rounded-lg border border-line bg-surface-sunk">
           <p className="border-b border-line px-5 py-2.5 text-micro font-medium uppercase text-action">
-            If semester {cohort.semester} closed today
+            If semester {currentSemester(cohort) ?? cohort.semester} closed today
           </p>
 
           {/* Two columns from md up: the figure is short and the explanation is
@@ -579,7 +613,7 @@ export default function ProgressTab({ cohort, detail, roster }) {
 }
 
 /* A closed term, plus the connector that carries it into the next one. */
-function TermRows({ term, label, first, joinsNext }) {
+function TermRows({ term, name, label, first, joinsNext }) {
   const exitCount = Object.values(term.exits).reduce((a, b) => a + b, 0);
   const held = term.held ?? 0;
   const restated = term.restated ?? null;
@@ -600,7 +634,7 @@ function TermRows({ term, label, first, joinsNext }) {
         <th scope="row" className="px-5 py-4 text-left align-top font-normal">
           <span className="flex flex-wrap items-baseline gap-x-2.5">
             <span className="text-sm font-medium text-ink">
-              Semester {term.semester}
+              {name}
             </span>
             {label && <span className="text-data text-ink-muted">{label}</span>}
           </span>

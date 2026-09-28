@@ -173,11 +173,27 @@ export default function CohortsInFlight() {
                         graduating in December are both 1226. The code alone is
                         not an identifier. */}
                     <span className="text-sm text-ink-2">{cohort.program}</span>
+                    {/* 🆕 THE TRACK, UNDER IT — Betty, design review Q1. Her
+                        own list has two 0527 ADN cohorts and two 0827 ADN
+                        cohorts; the track (Traditional, Embedded, Mobility/
+                        Transition) is the only thing that tells them apart,
+                        and it is the column she wrote first after the code. */}
+                    {cohort.track && (
+                      <span className="mt-0.5 block text-data text-ink-muted">
+                        {cohort.track}
+                      </span>
+                    )}
                   </a>
                 </td>
 
+                {/* Campus AND time of day, as her list pairs them — "Martin
+                    - pm". Two cohorts can share a campus and differ only by
+                    sitting. */}
                 <td className={[CELL, "whitespace-nowrap text-sm text-ink-muted"].join(" ")}>
                   {cohort.site}
+                  {cohort.sitting && (
+                    <span className="text-ink-faint"> · {cohort.sitting}</span>
+                  )}
                 </td>
 
                 <td className={[CELL, "whitespace-nowrap"].join(" ")}>

@@ -228,6 +228,21 @@ export function semestersFor(program) {
   return CURRICULUM[program] ?? null;
 }
 
+/* ── 🆕 WHICH LIST A PROGRAM AND TRACK RUN — Betty, design review Q1 ─────
+   Programs are ADN and PN now; Mobility/Transition is a track of ADN. The
+   three lists above keep their names, and this is the one rule from a
+   cohort (or a student) to its list — Setup, the Tracker and the grades tab
+   all read it:
+
+     ADN · Mobility/Transition   → Transition   NUR 209, then semesters 4–5
+     ADN · any other track       → RN           the five-semester list
+     PN                          → PN
+     Example                     → Example      the empty demo program */
+export const MOBILITY = "Mobility/Transition";
+
+export const curriculumOf = (programme, track) =>
+  track === MOBILITY ? "Transition" : programme === "ADN" ? "RN" : programme;
+
 /* ── GRADES ──────────────────────────────────────────────────────────────
    DERIVED, and this is a design decision rather than a shortcut.
 
@@ -419,7 +434,9 @@ export function nonProgressionStudents() {
                  asterisk marks students "not required to take the first three
                  semesters of nursing courses" */
 export function gradeRecord(student) {
-  const program = student.program === "RN" ? "RN" : student.program;
+  /* The course list the student's program and TRACK run — a Mobility/
+     Transition student is on the Transition list, not the full ADN one. */
+  const program = curriculumOf(student.program, student.track);
   const semesters = semestersFor(program);
   if (!semesters) return null;
 

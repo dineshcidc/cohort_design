@@ -56,7 +56,10 @@ import { institution } from "../../config/institution";
    -------------------------------------------------------------------------- */
 
 const STATS = [
-  { value: "3", label: "Programs", note: "RN · PN · Transition" },
+  /* 🔴 Two programs, ADN and PN — Betty, design review Q1, 2026-09-28. It
+     read "3 · RN · PN · Transition": RN is the licence, not the program, and
+     Transition is a track of ADN. */
+  { value: "2", label: "Programs", note: "ADN · PN" },
   { value: "2", label: "Regulators", note: "ACEN · ABN" },
   { value: "0", label: "Records lost", note: "Ever" },
 ];

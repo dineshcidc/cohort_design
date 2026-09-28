@@ -96,9 +96,13 @@ import { COHORTS_IN_FLIGHT } from "../dashboard/demoData";
    ========================================================================= */
 
 export const COHORTS_GRADUATED = [
+  /* 🔴 WAS "0825 PN Embedded, Martin a.m." — ours, invented, and a program
+     the college does not run (Betty, design review Q1: embedded is ADN).
+     It is the Bibb evening PN now, the other Stand-Alone she named, with the
+     same figures. */
   {
-    id: "0825-pn-am", code: "0825", program: "PN", track: "Embedded",
-    site: "Martin", sitting: "a.m.", semester: 3, of: 3,
+    id: "0825-pn-bibb", code: "0825", program: "PN", track: "Stand-Alone",
+    site: "Bibb", sitting: "p.m.", semester: 3, of: 3,
     students: 0, census: 16, exceptions: 0,
     graduates: 14, completion: 88,
     milestone: "Graduated", when: "Aug 8, 2025",
@@ -111,14 +115,14 @@ export const COHORTS_GRADUATED = [
     milestone: "Graduated", when: "Aug 8, 2025",
   },
   {
-    id: "0525-rn-trad", code: "0525", program: "RN", track: "Traditional",
+    id: "0525-rn-trad", code: "0525", program: "ADN", track: "Traditional",
     site: "Martin", sitting: "a.m.", semester: 5, of: 5,
     students: 0, census: 54, exceptions: 0,
     graduates: 36, completion: 67,
     milestone: "Graduated", when: "May 9, 2025",
   },
   {
-    id: "0525-rn-mob", code: "0525", program: "RN", track: "Mobility",
+    id: "0525-rn-mob", code: "0525", program: "ADN", track: "Mobility/Transition",
     site: "Martin", sitting: "a.m.", semester: 3, of: 3,
     students: 0, census: 16, exceptions: 0,
     graduates: 14, completion: 88,
@@ -224,8 +228,8 @@ export const COHORT_DETAIL = {
       { name: "Reuben Ortiz", status: "nursing", note: "Unsuccessful · NUR 221" },
       { name: "Talia Brennan", status: "incomplete", note: "NUR 221 · due Oct 4" },
       { name: "Iris Kovacs", status: "withdrawing", note: "Started Sep 1" },
-      { name: "Dwayne Ferris", membership: "reinstated", entrySemester: 3, originalCohort: "0526 RN · Martin" },
-      { name: "Nadia Sowell", membership: "reinstated", entrySemester: 4, originalCohort: "1225 RN · Martin" },
+      { name: "Dwayne Ferris", membership: "reinstated", entrySemester: 3, originalCohort: "0526 ADN · Martin" },
+      { name: "Nadia Sowell", membership: "reinstated", entrySemester: 4, originalCohort: "1225 ADN · Martin" },
     ],
   },
   "1226-pn": {
@@ -254,20 +258,20 @@ export const COHORT_DETAIL = {
       { name: "Ashley Rowe", status: "incomplete", note: "NUR 211 · due Oct 2" },
       { name: "Odalys Vergara", status: "nursing", note: "Unsuccessful · NUR 211" },
       { name: "Beckett Lyle", status: "nursing", note: "Unsuccessful · NUR 211" },
-      { name: "Corinne Adebayo", membership: "reinstated", entrySemester: 2, originalCohort: "0526 RN · Martin" },
-      { name: "Silas Whitcomb", membership: "reinstated", entrySemester: 2, originalCohort: "1225 RN · Martin" },
-      { name: "Fenella Drake", membership: "reinstated", entrySemester: 3, originalCohort: "0526 RN · Martin" },
+      { name: "Corinne Adebayo", membership: "reinstated", entrySemester: 2, originalCohort: "0526 ADN · Martin" },
+      { name: "Silas Whitcomb", membership: "reinstated", entrySemester: 2, originalCohort: "1225 ADN · Martin" },
+      { name: "Fenella Drake", membership: "reinstated", entrySemester: 3, originalCohort: "0526 ADN · Martin" },
     ],
     planned: [
       {
         name: "Jonah Pruitt",
-        from: "0526 RN · Martin",
+        from: "0526 ADN · Martin",
         entrySemester: 3,
         testing: "Testing through Sem 1–2",
       },
       {
         name: "Maribel Ocasio",
-        from: "0527 RN · Bibb",
+        from: "0526 ADN · Martin",
         entrySemester: 3,
         testing: "Eligibility pending",
       },
@@ -295,38 +299,62 @@ export const COHORT_DETAIL = {
   "0527-tr": {
     reinstated: 0,
     exceptionBreakdown: { incomplete: 1, nursing: 1 },
-    censusDate: "Jun 3, 2026",
-    intakeTerm: "Summer 2026",
+    /* Fall 2026 — Betty, design review Q1: it is on NUR 209 now, the
+       bridge, which is the term a Mobility/Transition cohort starts in. */
+    censusDate: "Sep 2, 2026",
+    intakeTerm: "Fall 2026",
     seeded: [
       { name: "Priya Nandan", status: "optedtemp", note: "Returning Fall 2027" },
-      { name: "Hollis Barnwell", status: "incomplete", note: "NUR 211 · due Oct 9" },
-      { name: "Garrick Oyelaran", status: "nursing", note: "Unsuccessful · NUR 211" },
+      /* NUR 209, not 211 — Betty, design review Q1: 0527 Mobility/
+         Transition is sitting NUR 209, the bridge, this fall. */
+      { name: "Hollis Barnwell", status: "incomplete", note: "NUR 209 · due Oct 9" },
+      { name: "Garrick Oyelaran", status: "nursing", note: "Unsuccessful · NUR 209" },
     ],
   },
-  "0527-pn": {
-    reinstated: 0,
-    exceptionBreakdown: {},
-    censusDate: "Jun 3, 2026",
-    intakeTerm: "Summer 2026",
-    seeded: [],
-  },
-  "1227-rn": {
+  /* ── 🆕 BETTY'S FOUR, design review Q1 ───────────────────────────────
+     0827 ADN takes the roster 1227 RN (Bibb) had, and 0827 ADN (embedded)
+     the one 0527 PN Embedded had — see ID_ORDER. Both are in semester 3 and
+     entered Easy Cohort part-way through, so neither has term history. */
+  "0827-adn": {
     reinstated: 1,
     exceptionBreakdown: { incomplete: 1 },
-    censusDate: "Jun 3, 2026",
-    intakeTerm: "Summer 2026",
+    censusDate: "Jan 8, 2026",
+    intakeTerm: "Spring 2026",
     seeded: [
-      { name: "Dana Whitfield", membership: "reinstated", entrySemester: 2, originalCohort: "1226 RN · Bibb" },
-      { name: "Wren Halloway", status: "incomplete", note: "NUR 113 · due Oct 16" },
+      { name: "Dana Whitfield", membership: "reinstated", entrySemester: 2, originalCohort: "0527 ADN · Martin" },
+      { name: "Wren Halloway", status: "incomplete", note: "NUR 114 · due Oct 16" },
     ],
     planned: [
       {
         name: "Tobias Renner",
-        from: "1226 RN · Martin",
-        entrySemester: 2,
-        testing: "Passed Sem 1 · joins January",
+        from: "0527 ADN · Martin",
+        entrySemester: 4,
+        testing: "Passed Sem 1–3 · joins January",
       },
     ],
+  },
+  "0827-adn-emb": {
+    reinstated: 0,
+    exceptionBreakdown: {},
+    censusDate: "Jan 8, 2026",
+    intakeTerm: "Spring 2026",
+    seeded: [],
+  },
+  /* In their first term — nothing has closed yet, which is why there is no
+     history, not a go-live gap. */
+  "0827-pn": {
+    reinstated: 0,
+    exceptionBreakdown: {},
+    censusDate: "Sep 2, 2026",
+    intakeTerm: "Fall 2026",
+    seeded: [],
+  },
+  "0528-adn-emb": {
+    reinstated: 0,
+    exceptionBreakdown: {},
+    censusDate: "Sep 2, 2026",
+    intakeTerm: "Fall 2026",
+    seeded: [],
   },
 
   /* ── GRADUATED COHORTS ─────────────────────────────────────────────────
@@ -345,7 +373,7 @@ export const COHORT_DETAIL = {
      joined by reinstatement and graduated alongside them. Thirteen people on
      the roster, and the rate is 11/12 = 92% — the two joiners count toward
      the cohort they originally started in. */
-  "0825-pn-am": {
+  "0825-pn-bibb": {
     reinstated: 0,
     exceptionBreakdown: {},
     censusDate: "Aug 28, 2024",
@@ -368,8 +396,8 @@ export const COHORT_DETAIL = {
     censusDate: "Aug 30, 2023",
     intakeTerm: "Fall 2023",
     seeded: [
-      { name: "Lucinda Ashcombe", membership: "reinstated", entrySemester: 3, originalCohort: "0524 RN · Martin" },
-      { name: "Rafferty Nwachukwu", membership: "reinstated", entrySemester: 4, originalCohort: "0524 RN · Martin" },
+      { name: "Lucinda Ashcombe", membership: "reinstated", entrySemester: 3, originalCohort: "0524 ADN · Martin" },
+      { name: "Rafferty Nwachukwu", membership: "reinstated", entrySemester: 4, originalCohort: "0524 ADN · Martin" },
     ],
   },
   "0525-rn-mob": {
@@ -491,11 +519,29 @@ function rosterSize(cohort) {
 }
 
 /* Where each cohort's block of ids and names begins. Fixed cohort order, so
-   the same student keeps the same id across reloads and screenshots. */
+   the same student keeps the same id across reloads and screenshots.
+
+   🔴 THE ORDER IS ITS OWN LIST SINCE 2026-09-28 (Betty, design review Q1).
+   Her real cohorts replaced two of ours and added two, and the screen order
+   put the new ones in the middle. Allocating in screen order would have
+   given two hundred students new ids — and ids are what the grades, the
+   withdrawals and the NCLEX results are keyed on. So the two that took the
+   place of ours take their slots (same roster size), and the two new ones
+   are allocated LAST. */
+const ID_ORDER = [
+  "1226-rn", "1226-pn", "0527-rn", "0527-tr",
+  "0827-adn-emb", /* the slot 0527 PN Embedded held, 22 */
+  "0827-adn",     /* the slot 1227 RN Bibb held, 42 */
+  "0825-pn-bibb", "0825-pn-pm", "0525-rn-trad", "0525-rn-mob",
+  "0827-pn", "0528-adn-emb",
+];
+
 const ID_OFFSETS = (() => {
   const out = {};
   let next = 0;
-  for (const cohort of ALL_COHORTS) {
+  const ordered = ID_ORDER.map((id) => ALL_COHORTS.find((c) => c.id === id)).filter(Boolean);
+  const rest = ALL_COHORTS.filter((c) => !ID_ORDER.includes(c.id));
+  for (const cohort of [...ordered, ...rest]) {
     out[cohort.id] = next;
     next += rosterSize(cohort);
   }
@@ -610,9 +656,9 @@ export const TERM_HISTORY = {
     { semester: 3, joined: 1, started: 41, exits: { withdrew: 3, optedtemp: 1, optedperm: 1 }, held: 0, ended: 36 },
   ],
 
-  "0527-tr": [
-    { semester: 1, joined: 0, started: 12, exits: { withdrew: 1 }, held: 0, ended: 11 },
-  ],
+  /* 🗑️ 0527 Transition's closed first term stood here. Betty (design
+     review Q1) has the cohort on NUR 209 now — its first term, still
+     running — so there is nothing closed to record. */
 
   /* ── GRADUATED ──────────────────────────────────────────────────────── */
 
@@ -626,7 +672,7 @@ export const TERM_HISTORY = {
     { semester: 3, joined: 0, started: 13, exits: {}, held: 0, ended: 13 },
   ],
 
-  "0825-pn-am": [
+  "0825-pn-bibb": [
     { semester: 1, joined: 0, started: 16, exits: { withdrew: 1 }, held: 0, ended: 15 },
     { semester: 2, joined: 0, started: 15, exits: { withdrew: 1 }, held: 0, ended: 14 },
     { semester: 3, joined: 0, started: 14, exits: {}, held: 0, ended: 14 },
@@ -655,8 +701,8 @@ export const TERM_HISTORY = {
    needs. Rendering "no data" without saying why reads as a bug; saying it came
    in mid-program at go-live reads as a fact. */
 export const NO_HISTORY_REASON = {
-  "0527-pn": "entered Easy Cohort part-way through semester 2",
-  "1227-rn": "entered Easy Cohort part-way through semester 2",
+  "0827-adn": "entered Easy Cohort part-way through semester 3",
+  "0827-adn-emb": "entered Easy Cohort part-way through semester 3",
 };
 
 
@@ -785,7 +831,7 @@ const REINSTATEMENT_META = {
 const EXITED_ELSEWHERE = [
   {
     id: "249110", name: "Georgia Pemberton",
-    originalCohort: "1226 RN · Martin", exitStatus: "nursing",
+    originalCohort: "1226 ADN · Martin", exitStatus: "nursing",
     exitedFrom: 4, exitedOn: "May 15, 2026",
     testedThrough: 3,
   },
@@ -797,13 +843,13 @@ const EXITED_ELSEWHERE = [
   },
   {
     id: "249124", name: "Perpetua Nightingale",
-    originalCohort: "1226 PN · Bibb", exitStatus: "academic",
+    originalCohort: "0826 PN · Bibb", exitStatus: "academic",
     exitedFrom: 2, exitedOn: "Dec 18, 2025",
     testedThrough: null,
   },
   {
     id: "249131", name: "Rufus Oyelowo",
-    originalCohort: "0527 RN · Bibb", exitStatus: "optedtemp",
+    originalCohort: "0527 ADN · Martin", exitStatus: "optedtemp",
     exitedFrom: 2, exitedOn: "Aug 30, 2026",
     testedThrough: 1,
   },

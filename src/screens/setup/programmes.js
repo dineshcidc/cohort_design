@@ -1,6 +1,6 @@
 import { ALL_COHORTS, rosterFor } from "../cohorts/demoData";
 import { ALL_STUDENTS, matchesLens } from "../students/demoData";
-import { PROGRAMME_TRACKS, semestersFor } from "../cohorts/terms";
+import { PROGRAMME_TRACKS, curriculumOf, semestersFor } from "../cohorts/terms";
 import {
   CURRICULUM,
   TRANSITION_PREREQ,
@@ -49,18 +49,16 @@ import {
    and this is the screen she opens.
    ========================================================================= */
 
-/* Mobility is filed under `Transition` in `CURRICULUM` — `curriculumProgram()`
-   in the Tracker makes the same jump, and for the same reason: `cohort.program`
-   reads "RN" while only `track` says Mobility. One rule, stated twice, is one
-   too many; this reads it from the same place the grid does. */
-export function curriculumKey(programme, track) {
-  return track === "Mobility" ? "Transition" : programme;
-}
+/* Which `CURRICULUM` list a program and track run — `curriculumOf` in
+   terms.js, the one rule the Tracker and a student's grades read too. */
+export const curriculumKey = curriculumOf;
 
 /* Their own shorthand. `ADN` and `PN` are what the client writes on every
    worksheet; `RN` is what the data carries, and the two have to be shown
    together or the screen and the record stop matching. */
-const FAMILY = { RN: "ADN", PN: "PN", Transition: "ADN", Example: "Example" };
+/* 🔴 The program IS the family now — ADN or PN (Betty, design review Q1).
+   Until then "RN" and "Transition" had to be mapped onto ADN here. */
+const FAMILY = { ADN: "ADN", PN: "PN", Example: "Example" };
 
 /* The demo program with no courses — see `CURRICULUM.Example`. */
 export const isExampleProgram = (row) => row?.programme === "Example";
@@ -104,7 +102,8 @@ export function programmeRows() {
       const inFlight = cohorts.filter((c) => c.status === "flight");
 
       out.push({
-        id: `${programme}-${track ?? "none"}`.toLowerCase(),
+        /* "Mobility/Transition" has a slash, and an id is a URL segment. */
+        id: `${programme}-${track ?? "none"}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         programme,
         track,
         family: FAMILY[programme] ?? programme,

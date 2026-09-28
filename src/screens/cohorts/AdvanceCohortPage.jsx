@@ -270,6 +270,17 @@ export default function AdvanceCohortPage({ cohortId }) {
   const nextShown =
     currentSemester({ ...cohort, semester: nextSemester }) ?? nextSemester;
 
+  /* 🔴 AND EVERY OTHER NUMBER ON THE PAGE — 2026-09-28. The button said
+     "Semester 4" while the page under it said "Semester 1 ran…", "To
+     Semester 2" and "Sem 1 → Sem 2" — positions, on the one kind of cohort
+     whose positions are not its semesters. Betty's design review Q1 put
+     0527 Mobility/Transition on NUR 209, the bridge, which made it the case
+     on screen. The arithmetic still counts positions; what is SAID is the
+     college's numbering, and the bridge is called the bridge. */
+  const nowShown = currentSemester(cohort);
+  const nowName = nowShown == null ? "The bridge" : `Semester ${nowShown}`;
+  const nowShort = nowShown == null ? "Bridge" : `Sem ${nowShown}`;
+
   /* The term this takes effect in, derived from the cohort's own intake plus
      its current position — right without being typed, and editable because a
      cohort advanced late is a real thing. */
@@ -387,8 +398,8 @@ export default function AdvanceCohortPage({ cohortId }) {
   }
 
   const SUMMARY = [
-    { label: `To Semester ${nextSemester}`, value: counts.advance, strong: true },
-    { label: `Repeating Semester ${cohort.semester}`, value: counts.repeat },
+    { label: `To Semester ${nextShown}`, value: counts.advance, strong: true },
+    { label: `Repeating ${nowShown == null ? "the bridge" : nowName}`, value: counts.repeat },
     { label: "Not advancing", value: counts.notAdvancing },
     { label: "Joining", value: counts.joins },
   ];
@@ -443,7 +454,7 @@ export default function AdvanceCohortPage({ cohortId }) {
             </div>
             <p className="mt-1.5 text-data text-ink-muted">
               {currentTerm ? (
-                <>Semester {cohort.semester} ran in {termLabel(currentTerm)}.</>
+                <>{nowName} ran in {termLabel(currentTerm)}.</>
               ) : (
                 <>The term this takes effect in.</>
               )}
@@ -463,7 +474,7 @@ export default function AdvanceCohortPage({ cohortId }) {
                     <StatusChip status={s.status} />
                     <Disposition
                       value={dispositionOf(s)}
-                      nextSemester={nextSemester}
+                      nextSemester={nextShown}
                       onChange={(v) => setOverrides((o) => ({ ...o, [s.id]: v }))}
                     />
                   </Row>
@@ -550,7 +561,7 @@ export default function AdvanceCohortPage({ cohortId }) {
               reviewable — a default nobody can inspect is a default nobody can
               trust. */}
           <Group
-            title={`Advancing to Semester ${nextSemester}`}
+            title={`Advancing to Semester ${nextShown}`}
             count={
               groups.advancing.filter((s) => dispositionOf(s) === "advance").length
             }
@@ -568,7 +579,7 @@ export default function AdvanceCohortPage({ cohortId }) {
                   )}
                   <Disposition
                     value={dispositionOf(s)}
-                    nextSemester={nextSemester}
+                    nextSemester={nextShown}
                     onChange={(v) => setOverrides((o) => ({ ...o, [s.id]: v }))}
                   />
                 </Row>
@@ -666,10 +677,10 @@ export default function AdvanceCohortPage({ cohortId }) {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <dt className="text-sm text-ink-2">Cohort position</dt>
                   <dd className="font-mono text-sm">
-                    <span className="text-ink-muted">Sem {cohort.semester}</span>
+                    <span className="text-ink-muted">{nowShort}</span>
                     <span className="mx-1.5 text-ink-faint">&rarr;</span>
                     <span className="font-medium text-ink">
-                      Sem {nextSemester}
+                      Sem {nextShown}
                     </span>
                   </dd>
                 </div>
@@ -687,7 +698,7 @@ export default function AdvanceCohortPage({ cohortId }) {
 
                 <div className="border-t border-action-edge pt-2.5">
                   <dt className="text-sm font-medium text-ink">
-                    Semester {cohort.semester} closes
+                    {nowName} closes
                   </dt>
                   <dd className="mt-1 font-mono text-sm text-ink">
                     started <span className="font-medium">{started}</span> ·
@@ -711,7 +722,7 @@ export default function AdvanceCohortPage({ cohortId }) {
                           ? "One student carries an unresolved Incomplete, so they are"
                           : `${heldCount} students carry an unresolved Incomplete, so they are`}{" "}
                         left out of Ended until it is finished. They still move
-                        to Semester {nextSemester}, and this term is restated
+                        to Semester {nextShown}, and this term is restated
                         when the work is done &mdash; whichever way it goes.
                       </p>
                       <p className="mt-1.5 font-mono text-data text-ink-2">

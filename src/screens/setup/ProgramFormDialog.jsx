@@ -52,10 +52,11 @@ import { programmeRows, programmeName } from "./programmes";
 
 const LATENCY_MS = 420;
 
+/* 🔴 Two, not three — Betty, design review Q1. Mobility/Transition is a
+   TRACK of ADN now, chosen in the track select below. */
 const TYPES = [
-  { value: "RN", label: "ADN — Associate Degree Nursing" },
+  { value: "ADN", label: "ADN — Associate Degree Nursing" },
   { value: "PN", label: "PN — Practical Nursing" },
-  { value: "Transition", label: "ADN Transition — bridge into the ADN track" },
 ];
 
 const BLANK = { type: "", track: "", length: "" };
@@ -102,7 +103,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
   const name = form.type
     ? form.track
       ? `${family} ${form.track}`
-      : `${family} ${form.type === "Transition" ? "Transition" : form.type}`
+      : `${family}`
     : "";
 
   const length = form.length.trim() === "" ? null : Number(form.length);

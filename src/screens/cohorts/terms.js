@@ -63,10 +63,22 @@ const SEASON_MONTH = { Spring: "05", Summer: "08", Fall: "12" };
    numbers of terms. 3 is the route-A default used to SUGGEST a graduation
    term; it is never enforced, and #13 captures on-time vs late per student
    precisely because this number cannot decide it. */
+/* ── 🔴 TWO PROGRAMS: ADN AND PN — Betty, design review Q1, 2026-09-28 ──
+   "Instead of RN (that is the students title once they successfully pass
+   boards), please change to ADN." And her cohort table names every program
+   as ADN, ADN (embedded), Mobility/Transition or PN.
+
+   So the program is ADN or PN, and everything else is a TRACK of it. Until
+   this answer the data said "RN", and "Transition" stood as a program of
+   its own beside an RN "Mobility" track — two names for one route (Client
+   Q2: "the terms are used interchangeably"), now one: Mobility/Transition.
+
+   ⚠️ THE CURRICULUM KEYS DID NOT CHANGE. `CURRICULUM` still files the three
+   course lists as RN, PN and Transition; `curriculumOf` below is the one
+   rule from a cohort's program and track to its list. */
 export const PROGRAMME_SEMESTERS = {
-  RN: 5,
+  ADN: 5,
   PN: 3,
-  Transition: 3,
   /* 🆕 The empty demo program — see `CURRICULUM.Example`. Three
      semesters, none of them taught yet. */
   Example: 3,
@@ -88,28 +100,37 @@ export const PROGRAMME_SEMESTERS = {
    a classroom in semesters 4 and 5 and they do NOT share a length, an intake
    or a denominator.
 
-     Traditional  5    the full program
-     Mobility     3    NUR 209 → NUR 211 → NUR 221   (Q12 route A)
+     Traditional          5    the full program
+     Embedded             5    the full program, with a PN exit after 3
+     Mobility/Transition  3    NUR 209 → NUR 211 → NUR 221   (Q12 route A)
 
    Q12 route B — an LPN with the ACCS concept-based curriculum who passed
    NCLEX-PN within a year — runs TWO. It is not in this map on purpose: route B
    is a property of the individual student, not of the cohort, so it cannot
    decide a cohort's expected graduation term. It is exactly why #13 captures
    on-time versus late per student rather than deriving it. */
-const TRACK_SEMESTERS = { Mobility: 3 };
+import { MOBILITY } from "../students/courses";
+export { MOBILITY };
+
+const TRACK_SEMESTERS = { [MOBILITY]: 3 };
 
 export function semestersFor(programme, track) {
   return TRACK_SEMESTERS[track] ?? PROGRAMME_SEMESTERS[programme] ?? null;
 }
 
-/* Tracks per program, from the client's own taxonomy: ADN splits Traditional
-   and Mobility, PN splits Embedded and Stand-Alone. Transition has none —
-   Client Q2 says Transition and Mobility are the same thing, "the terms are
-   used interchangeably", so a track on it would be the program repeated. */
+/* Tracks per program — Betty's own labels, design review Q1:
+
+     ADN   Traditional · Embedded · Mobility/Transition
+     PN    Stand-Alone
+
+   🔴 EMBEDDED IS ADN, NOT PN. We had "PN Embedded". Betty writes "ADN
+   (embedded)": an ADN student who may leave with a PN after semester 3 —
+   which is what "embedded" meant all along, the PN inside the ADN. The only
+   PN program the college runs on its own is the Stand-Alone one, at Martin
+   and at Bibb, both evenings. */
 export const PROGRAMME_TRACKS = {
-  RN: ["Traditional", "Mobility"],
-  PN: ["Embedded", "Stand-Alone"],
-  Transition: [],
+  ADN: ["Traditional", "Embedded", MOBILITY],
+  PN: ["Stand-Alone"],
   /* No track — it is one example, not two. */
   Example: [],
 };
@@ -123,6 +144,11 @@ export const PROGRAMME_TRACKS = {
    TERM-adjacent concern from that screen's point of view, and a re-export
    costs one line where a rename would touch a signed-off form. */
 export { SITE_NAMES as SITES } from "../setup/sites";
+
+/* Which course list a program and track run — defined beside `CURRICULUM`
+   in students/courses.js, which imports nothing, so every screen can reach
+   it without a cycle. */
+export { curriculumOf } from "../students/courses";
 export const SITTINGS = ["a.m.", "p.m."];
 
 /* One integer per term, so "how many terms apart" is subtraction. */

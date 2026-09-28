@@ -505,13 +505,10 @@ export default function StudentFormPage({ studentId }) {
                     onChange={(v) => set("program", v)}
                     options={[
                       { value: "", label: "Not decided" },
-                      { value: "RN", label: "RN", hint: "5 semesters" },
+                      /* ADN and PN — Betty, design review Q1. The track,
+                         Mobility/Transition included, comes with the cohort. */
+                      { value: "ADN", label: "ADN", hint: "5 semesters" },
                       { value: "PN", label: "PN", hint: "3 semesters" },
-                      {
-                        value: "Transition",
-                        label: "Transition",
-                        hint: "2 or 3 semesters",
-                      },
                     ]}
                   />
                 </Field>
