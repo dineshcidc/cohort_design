@@ -142,6 +142,8 @@ function gradeTone(state) {
   if (state === "failed") return "text-st-nursing-text font-semibold";
   if (state === "incomplete") return "text-st-incomplete-text font-semibold";
   if (state === "withdrawn") return "text-st-withdrew-text font-semibold";
+  /* "E" — exempt from NUR 209. Quiet: nothing is owed and nothing failed. */
+  if (state === "exempt") return "text-ink-muted";
   return "text-ink";
 }
 

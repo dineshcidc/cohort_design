@@ -121,8 +121,11 @@ export function incompleteTerm(student) {
   const block = record?.find((b) => b.courses.some((c) => c.code === code));
   if (!block) return null;
 
-  const now = student.cohort?.semester ?? student.semester ?? block.semester;
-  return { semester: block.semester, course: code, closed: block.semester < now };
+  const now = student.cohort?.semester ?? student.semester ?? block.position ?? block.semester;
+  /* Positions, not the printed number — see `gradeRecord` (a Transition
+     block carries both since 2026-09-28). */
+  const at = block.position ?? block.semester;
+  return { semester: at, course: code, closed: at < now };
 }
 
 /* ── REINSTATEMENT ELIGIBILITY — the handbook's three bars ────────────────

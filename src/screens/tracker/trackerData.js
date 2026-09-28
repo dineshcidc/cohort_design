@@ -79,11 +79,14 @@ export const CELL_INPUT = {
   I: "I",
   W: "W",
   V: "✓",
+  /* 🆕 Exempt — NUR 209 only (Betty, design review Q1). TrackerPage refuses
+     it in any other column. */
+  E: "E",
 };
 
 /* The hint, built from the map rather than typed beside it. Change the map and
    the bar that teaches it changes with it. */
-export const CELL_HINT = "A–F · I · W · V for ✓ · Backspace clears";
+export const CELL_HINT = "A–F · I · W · V for ✓ · E exempt (NUR 209) · Backspace clears";
 
 /* Null when the key is not a cell value at all, so a caller can tell "not a
    grade" apart from "cleared" — an empty string is a legitimate value here and
@@ -484,7 +487,8 @@ export function columnProgress(rows, code, edits) {
 
     expected += 1;
     const edited = edits[`${student.id}:${code}`];
-    if (edited || cell.grade || cell.state === "incomplete") done += 1;
+    /* An exempt NUR 209 is done — there is nothing to enter. */
+    if (edited || cell.grade || cell.state === "incomplete" || cell.state === "exempt") done += 1;
   }
 
   return { expected, done, left: expected - done };

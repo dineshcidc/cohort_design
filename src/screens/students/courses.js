@@ -337,6 +337,27 @@ export const PRIOR_ATTEMPTS = {
    row flag, next to the row status colour. Reserved, not built: #8 has not
    been designed yet, and the flag is listed in its notes rather than guessed
    at here. */
+/* ── 🆕 EXEMPT FROM NUR 209 — Betty, design review Q1, 2026-09-28 ────────
+   "We list all students in the mobility cohort whether or not they are
+   required to take NUR 209. For those who are not required, we put 'Exempt'
+   in the NUR 209 course grade spot. I suppose we could put an 'E' to denote
+   that they were exempt. Let me know your thoughts."
+
+   🔑 Yes — an "E", in the NUR 209 cell and nowhere else. It is not a grade:
+   it does not pass or fail anything, and it is not a blank waiting for one.
+   The student is on the cohort's list with the others, as she wants, and the
+   one cell says why there is no grade in it.
+
+   ⚠️ DEMO — which students are exempt is invented. Two in 0527 Mobility/
+   Transition (on the bridge now), three in 0525, which has graduated. */
+export const NUR209_EXEMPT = new Set([
+  "274630", // Amara Falkenrath, 0527
+  "274658", // Eloise Whitlock, 0527
+  "255589", // Rosalind Ibori, 0525
+  "255617", // Verity Falkenrath, 0525
+  "255645", // Zora Whitlock, 0525
+]);
+
 export const COURSE_WITHDRAWALS = {
   /* TRIGGERS — two courses, two different semesters. */
   274427: {
@@ -430,15 +451,36 @@ export function nonProgressionStudents() {
                  these in separate semesters is non-progression (Client Q20)
      current     the term is running, no grade yet
      ahead       the cohort has not reached this semester
-     exempt      a Mobility student's first three semesters — Client Q2: the
-                 asterisk marks students "not required to take the first three
-                 semesters of nursing courses" */
+     exempt      "E" in NUR 209 — a Mobility/Transition student not
+                 required to take the bridge (Betty, design review Q1)
+
+   🔴 THE BRIDGE IS IN THE RECORD NOW — 2026-09-28. A Mobility/Transition
+   record used to be only semesters 4 and 5, numbered 1 and 2, and NUR 209
+   appeared nowhere: not on the student's grades tab, and blank for everyone
+   on the Tracker. Worse, the cohort's position was read as a block — a
+   cohort ON the bridge (position 1) showed NUR 211 as the course running.
+   Betty's design review put 0527 on NUR 209, which made all three visible.
+
+   So a Transition record is three blocks, in the order they are sat:
+
+     position 1   the bridge, NUR 209        `semester: 0`, `bridge: true`
+     position 2   semester 4                 `semester: 4`
+     position 3   semester 5                 `semester: 5`
+
+   `semester` is the college's number (what a heading prints) and
+   `position` is where the run is (what `reached` and `entrySemester`
+   compare against). Every other program has the two equal. */
 export function gradeRecord(student) {
   /* The course list the student's program and TRACK run — a Mobility/
      Transition student is on the Transition list, not the full ADN one. */
   const program = curriculumOf(student.program, student.track);
-  const semesters = semestersFor(program);
-  if (!semesters) return null;
+  const list = semestersFor(program);
+  if (!list) return null;
+
+  const transition = program === "Transition";
+  const semesters = transition ? [TRANSITION_BRIDGE, ...list] : list;
+  const shownAt = (i) =>
+    transition ? (i === 0 ? 0 : firstSemester(program) + i - 1) : i + 1;
 
   const graduated = student.status === "graduated";
   const gone = ["withdrew", "optedtemp", "optedperm"].includes(student.status);
@@ -451,7 +493,10 @@ export function gradeRecord(student) {
   const withdrawn = COURSE_WITHDRAWALS[student.id]?.courses ?? {};
 
   return semesters.map((codes, i) => {
-    const semester = i + 1;
+    /* The position in the run — what `reached` and `entryAt` are. */
+    const position = i + 1;
+    const semester = position;
+    const bridge = transition && i === 0;
     /* ⚠️ THE BLOCK HAS TO CARRY THIS, NOT JUST ITS COURSES. Every course in
        here was already marked `prior`, and the tab still told the reader the
        opposite: its header counts PASSED courses, a prior course is not
@@ -466,17 +511,27 @@ export function gradeRecord(student) {
        behind the student rather than ahead of them. */
     const before = semester < entryAt;
     return {
-      semester,
+      /* The college's number — 0 for the bridge — and the label a heading
+         prints. `position` is kept beside it for anything that compares. */
+      semester: shownAt(i),
+      position,
+      bridge,
+      label: bridge ? "The bridge" : `Semester ${shownAt(i)}`,
       prior: before,
       priorCohort: before ? (student.originalCohort ?? null) : null,
-      note: SEMESTER_NOTE[program]?.[semester] ?? null,
+      note: SEMESTER_NOTE[program]?.[shownAt(i)] ?? null,
       credits: codes.reduce((n, c) => n + (COURSES[c]?.credits ?? 0), 0),
       courses: codes.map((code) => {
         const nursing = isNursing(code);
         let state;
         let grade = null;
 
-        if (semester > reached) state = "ahead";
+        if (bridge && NUR209_EXEMPT.has(student.id)) {
+          /* "E" — not required to take NUR 209. Before `ahead`: it is true
+             from the day they join the cohort, not once the term ends. */
+          state = "exempt";
+          grade = "E";
+        } else if (semester > reached) state = "ahead";
         else if (semester < entryAt) {
           /* Client Q7: passing reinstatement testing means "those semesters
              count as completed". So a reinstated student's earlier terms are

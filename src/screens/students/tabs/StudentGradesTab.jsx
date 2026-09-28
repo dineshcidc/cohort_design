@@ -111,6 +111,13 @@ const STATE = {
     icon: AlertIcon,
   },
   ahead: { label: "Not yet taken", dot: "bg-surface-alt text-ink-faint", icon: TermIcon },
+  /* 🆕 "E" — not required to take NUR 209 (Betty, design review Q1). Grey
+     and a tick: nothing is owed, and nothing was graded. */
+  exempt: {
+    label: "Exempt",
+    dot: "bg-surface-alt text-ink-2",
+    icon: CheckCircleIcon,
+  },
   prior: {
     label: "Completed before this cohort",
     dot: "bg-st-reinstated-fill text-st-reinstated-text",
@@ -264,6 +271,9 @@ function Semester({ block, program, defaultOpen }) {
      bottom of the chain and borrowed the words meant for a semester the
      student has not reached yet. */
   const prior = block.prior === true;
+  /* 🆕 "E" for the whole block — the bridge, for a student not required to
+     take NUR 209 (Betty, design review Q1). Not "Not yet taken". */
+  const exempt = block.courses.length > 0 && block.courses.every((c) => c.state === "exempt");
   const panelId = `sem-${block.semester}-panel`;
 
   return (
@@ -310,10 +320,10 @@ function Semester({ block, program, defaultOpen }) {
             </span>
             <span className="min-w-0">
               <span className="block text-h3 text-ink">
-                Semester {block.semester}
+                {block.label ?? `Semester ${block.semester}`}
               </span>
               <span className="block text-label text-ink-muted">
-                {block.courses.length} courses · {block.credits} credits
+                {block.courses.length} {block.courses.length === 1 ? "course" : "courses"} · {block.credits} credits
               </span>
             </span>
           </span>
@@ -333,6 +343,10 @@ function Semester({ block, program, defaultOpen }) {
             ) : running ? (
               <span className="rounded-sm bg-step-now-fill px-2 py-0.5 text-label font-medium text-step-now-text">
                 In progress
+              </span>
+            ) : exempt ? (
+              <span className="rounded-sm bg-surface-alt px-2 py-0.5 text-label font-medium text-ink-2">
+                Exempt
               </span>
             ) : prior ? (
               /* NOT "Not yet taken", and not a credit count either. This
@@ -407,7 +421,7 @@ function Semester({ block, program, defaultOpen }) {
         <div className="overflow-x-auto">
         <table className="w-full min-w-[32rem] border-collapse text-left">
           <caption className="sr-only">
-            Semester {block.semester} courses for this {program} student
+            {block.label ?? `Semester ${block.semester}`} courses for this {program} student
           </caption>
           <thead>
             {/* ⚠️ WHITE, while every list table in the product took
@@ -475,7 +489,10 @@ export default function StudentGradesTab({ student, recorded }) {
     );
   }
 
-  const all = record.flatMap((b) => b.courses);
+  /* An exempt NUR 209 is not owed (Betty, design review Q1), so it is in
+     neither total — "0 / 21", not "0 / 31" for a student who will never
+     sit it. */
+  const all = record.flatMap((b) => b.courses).filter((c) => c.state !== "exempt");
   const passed = all.filter((c) => c.state === "passed");
   const earned = passed.reduce((n, c) => n + c.credits, 0);
   const total = all.reduce((n, c) => n + c.credits, 0);

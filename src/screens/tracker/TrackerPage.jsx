@@ -32,6 +32,7 @@ import {
   cellInput,
   CELL_INPUT,
   CELL_HINT,
+  currentSemester,
 } from "./trackerData";
 
 /* ============================================================================
@@ -298,7 +299,11 @@ function CohortStrip({
               value: c.id,
               label: cohortLabel(c),
               hint: c.editable
-                ? `${cohortWhere(c)} · semester ${c.semester} of ${c.of}`
+                ? currentSemester(c) == null
+                  ? `${cohortWhere(c)} · on the bridge`
+                  : currentSemester(c) === c.semester
+                    ? `${cohortWhere(c)} · semester ${c.semester} of ${c.of}`
+                    : `${cohortWhere(c)} · semester ${currentSemester(c)}`
                 : `${cohortWhere(c)} · graduated ${c.when}`,
             }))}
           />
@@ -690,6 +695,9 @@ export default function TrackerPage({ full = false, cohortParam = null }) {
        per column, and it is what makes the grid feel like the spreadsheet it
        is replacing rather than a form. */
     const mapped = CELL_INPUT[e.key.toUpperCase()];
+    /* "E" is NUR 209's alone — exempt from the bridge (Betty, design review
+       Q1). In any other column it is not a value, so it does nothing. */
+    if (mapped === "E" && !columns[focus.c]?.bridge) return;
     if (mapped && e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
       startEditing(mapped);
@@ -697,7 +705,8 @@ export default function TrackerPage({ full = false, cohortParam = null }) {
   }
 
   const onDraft = (raw) => {
-    const mapped = cellInput(raw);
+    const typed = cellInput(raw);
+    const mapped = typed === "E" && !columns[focus?.c]?.bridge ? null : typed;
     /* A key that is not a cell value is IGNORED rather than shown and then
        rejected on commit. Typing "Q" into a grade cell should do nothing at
        all — a character that appears and then vanishes reads as a bug. */
@@ -805,12 +814,23 @@ export default function TrackerPage({ full = false, cohortParam = null }) {
             {/* A graduated cohort is not IN a semester — "Semester 3 of 3"
                 read as a class still sitting its last term (Dinesh,
                 2026-09-28, the same review that took "· now" off its grid). */}
+            {/* The college's numbering — "On the bridge" for a Mobility/
+                Transition cohort sitting NUR 209, where "Semester 1 of 3"
+                named a position no heading on the grid uses. */}
             {editable ? (
-              <span>
-                Semester{" "}
-                <span className="font-mono text-ink-2">{cohort.semester}</span> of{" "}
-                <span className="font-mono">{cohort.of}</span>
-              </span>
+              currentSemester(cohort) == null ? (
+                <span>On the bridge &middot; NUR 209</span>
+              ) : currentSemester(cohort) !== cohort.semester ? (
+                <span>
+                  Semester <span className="font-mono text-ink-2">{currentSemester(cohort)}</span>
+                </span>
+              ) : (
+                <span>
+                  Semester{" "}
+                  <span className="font-mono text-ink-2">{cohort.semester}</span> of{" "}
+                  <span className="font-mono">{cohort.of}</span>
+                </span>
+              )
             ) : (
               <span>
                 All <span className="font-mono text-ink-2">{cohort.of}</span> semesters complete
