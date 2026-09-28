@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Mark } from "../ui/Wordmark";
+import Wordmark, { Mark } from "../ui/Wordmark";
 import { ChevronDownIcon } from "../icons";
 import { NAV } from "../../config/navigation";
-import { product } from "../../config/institution";
 
 /* ============================================================================
    SIDEBAR — a floating rail, not a wall
@@ -260,13 +259,20 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
           almost touched the logo, which read as one thing instead of two. */}
       <div
         className={[
-          "flex h-16 shrink-0 items-center",
-          collapsed ? "justify-center" : "gap-2.5 px-4",
+          "flex shrink-0 items-center",
+          /* Open, the full logo with its tagline needs more than the 64px
+             the emblem does — Dinesh, 2026-09-28: the logo without its
+             tagline "looks different". */
+          collapsed ? "h-16 justify-center" : "px-4 pb-3 pt-4",
         ].join(" ")}
       >
-        <Mark size={26} onDark />
-        {!collapsed && (
-          <span className="truncate text-h3 text-slate-0">{product.name}</span>
+        {/* 🆕 The Cohort logo — 2026-09-28. The C emblem alone on the 68px
+            rail, the emblem and "ohort" when the rail is open. The logo
+            carries the name, so the typed "Easy Cohort" beside it went. */}
+        {collapsed ? (
+          <Mark size={38} className="drop-shadow-sm" />
+        ) : (
+          <Wordmark width={112} className="drop-shadow-sm" />
         )}
       </div>
 

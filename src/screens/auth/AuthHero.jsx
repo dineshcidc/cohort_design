@@ -1,5 +1,4 @@
 import Wordmark from "../../components/ui/Wordmark";
-import { institution } from "../../config/institution";
 
 /* ----------------------------------------------------------------------------
    AuthHero — the left panel of the auth split (screens #1–4)
@@ -107,12 +106,6 @@ function WideStatCard({ value, label, note }) {
 }
 
 export default function AuthHero({ className = "" }) {
-  /* filter(Boolean) so a blank institution name leaves no dangling " · ".
-     It is blank today by design — see config/institution.js. */
-  const identity = [institution.name, institution.unit]
-    .filter(Boolean)
-    .join(" · ");
-
   return (
     <div
       className={
@@ -124,7 +117,10 @@ export default function AuthHero({ className = "" }) {
       <div className="hero-dots pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative shrink-0">
-        <Wordmark onDark sub={identity} />
+        {/* 🆕 The Cohort logo, full lockup with its tagline — 2026-09-28.
+            Alone: the "Nursing Programs" line under it came out on Dinesh's
+            review the same day — the logo and its tagline already say it. */}
+        <Wordmark width={160} />
       </div>
 
       {/* flex-1 + justify-center centres the message between the lockup above
