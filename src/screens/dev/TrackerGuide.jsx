@@ -170,7 +170,7 @@ export default function TrackerGuide() {
             data={
               <>
                 The columns come from the <strong>program</strong>, not from
-                the student. RN has 14, PN has 10, the transition route has 11.
+                the student. ADN has 14, PN has 10, the Mobility/Transition route has 11.
                 A cell holds a letter grade, or I for Incomplete, or W for
                 withdrew-from-this-course, or a tick.
               </>

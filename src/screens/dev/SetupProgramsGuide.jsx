@@ -43,8 +43,8 @@ function ListSketch() {
     <Wire label="#/setup">
       <Zone n={1} label="Programs" sub="title · New program" />
       <Zone n={2} label="ADN Traditional" sub="[3][4][3][2][2] · 14 · 72 · 94" />
-      <Zone label="ADN Mobility" sub="(6 pre) (bridge) [2][2] · 4 · 20 · 11" />
-      <Zone label="PN Embedded · PN Stand-Alone · ADN Transition" lines={2} />
+      <Zone label="ADN Mobility/Transition" sub="(6 pre) (bridge) [2][2] · 4 · 20 · 11" />
+      <Zone label="ADN Embedded · PN Stand-Alone" lines={2} />
       <Zone n={3} label="Example program" sub="[0][0][0] · — · — · —" />
     </Wire>
   );
@@ -85,10 +85,10 @@ function CourseSketch() {
 function ProgrammeSketch() {
   return (
     <Wire label="dialog · New program">
-      <Zone n={1} label="Type" sub="ADN · PN · ADN Transition" />
+      <Zone n={1} label="Type" sub="ADN · PN" />
       <Zone n={2} label="Track" sub="depends on the type" />
       <Zone n={3} label="Length" sub="in semesters" />
-      <Zone n={4} label="ADN Mobility" sub="the name, worked out for you" />
+      <Zone n={4} label="ADN Embedded" sub="the name, worked out for you" />
       <Zone label="Cancel · Save" />
     </Wire>
   );
@@ -267,12 +267,12 @@ export default function SetupProgramsGuide() {
               <Part
                 n={1}
                 title="Type"
-                sub="ADN · PN · ADN Transition. A fixed list."
+                sub="ADN · PN. A fixed list (Betty, design review Q1)."
               />
               <Part
                 n={2}
                 title="Track"
-                sub="ADN offers Traditional and Mobility, PN offers Embedded and Stand-Alone, Transition has none."
+                sub="ADN offers Traditional, Embedded and Mobility/Transition; PN offers Stand-Alone."
                 careful="Never free text. 'Stand Alone' and 'Stand-Alone' would become two programs sharing one curriculum."
               />
               <Part
@@ -284,7 +284,7 @@ export default function SetupProgramsGuide() {
               <Part
                 n={4}
                 title="The name is worked out, not typed"
-                sub="Type plus track gives 'ADN Mobility'. Shown back as you fill it in."
+                sub="Type plus track gives 'ADN Embedded'. Shown back as you fill it in."
                 careful="A typed name lets a program be called one thing on the list and another on its own page."
               />
             </Annotated>

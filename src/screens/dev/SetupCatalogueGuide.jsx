@@ -42,10 +42,10 @@ function ListSketch() {
 
       <Zone n={2} label="Course | Credits | Theory Lab Clinical Weekly | Used in" sub="the header" />
 
-      <Zone n={3} label="NUR 112  pass 75%" sub="7 · 4 6 3 · 13 · RN 1 · PN 1" />
-      <Zone label="NUR 113  pass 75%" sub="8 · 4 3 9 · 16 · RN 2 · PN 2" />
+      <Zone n={3} label="NUR 112  pass 75%" sub="7 · 4 6 3 · 13 · ADN 1 · PN 1" />
+      <Zone label="NUR 113  pass 75%" sub="8 · 4 3 9 · 16 · ADN 2 · PN 2" />
       <Zone label="… five more nursing" lines={2} />
-      <Zone n={4} label="BIO 201  pass 70%" sub="4 · 3 3 0 · 6 · RN 1 · PN 1 · TR pre" />
+      <Zone n={4} label="BIO 201  pass 70%" sub="4 · 3 3 0 · 6 · ADN 1 · PN 1 · TR pre" />
       <Zone label="… seven more academic" lines={2} />
     </Wire>
   );

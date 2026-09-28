@@ -402,7 +402,7 @@ export default function CohortsGuide() {
                 title="The table"
                 sub="Code, program, track, site, sitting, semester, headcount, exceptions, what happens next."
                 click="A row opens that cohort."
-                careful="A cohort code alone is not an identifier. Two cohorts can share 1226 — an RN and a PN both graduating that December. Program is part of the name, not decoration."
+                careful="A cohort code alone is not an identifier. Two cohorts can share 1226 — an ADN and a PN both graduating that December. Program is part of the name, not decoration."
               />
             </Annotated>
           </Fold>

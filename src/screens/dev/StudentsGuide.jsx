@@ -22,10 +22,10 @@ import { STATUS_TOKENS } from "../dashboard/demoData";
    else folds around them.
 
    ── THE STORY IS MARCUS TEAGUE, AND HE IS NOT INVENTED ──────────────────
-   He is a real row in the demo set: 0527 RN, semester 3, withdrew on Sep 5,
+   He is a real row in the demo set: 0527 ADN, semester 3, withdrew on Sep 5,
    and he is currently sitting in the reinstatement candidate pool. So one
    student carries a withdrawal in two stages, an exit, a reinstatement into a
-   different cohort, and the rule that his completion still belongs to 0527 RN.
+   different cohort, and the rule that his completion still belongs to 0527 ADN.
 
    That last part is the same fact the Cohorts guide ends on — 13 walked, the
    rate says 11 — seen from the student's side instead of the cohort's. A
@@ -257,7 +257,7 @@ function Journey() {
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-body font-medium text-ink">Marcus Teague</p>{" "}
         <p className="text-sm text-ink-2">
-          0527 RN · Martin — he left from semester 3
+          0527 ADN · Martin — he left from semester 3
         </p>
       </div>
 
@@ -286,14 +286,14 @@ function Journey() {
           event="Complete withdrawal"
           status="Withdrew"
           lens="Not studying"
-          note="Now he has left. The cohort's active students drops by one. His row stays on 0527 RN's roster permanently — losing it is the failure this whole product exists to prevent."
+          note="Now he has left. The cohort's active students drops by one. His row stays on 0527 ADN's roster permanently — losing it is the failure this whole product exists to prevent."
         />
 
         <Arrow />
 
         <Step
           when="Later"
-          event="Reinstate into 1227 RN, entering semester 3"
+          event="Reinstate into 0827 ADN, entering semester 3"
           status="Active"
           lens="Active"
           accent
@@ -306,11 +306,11 @@ function Journey() {
           He is now on two cohorts, and that is correct.
         </p>
         <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          0527 RN is where he <span className="font-medium">started</span>. 1227
-          RN is where he is <span className="font-medium">now</span>, and where
-          he will graduate. If he graduates, his name is on 1227 RN&rsquo;s
+          0527 ADN is where he <span className="font-medium">started</span>. 0827
+          ADN is where he is <span className="font-medium">now</span>, and where
+          he will graduate. If he graduates, his name is on 0827 ADN&rsquo;s
           graduation list — but his{" "}
-          <span className="font-medium">completion counts toward 0527 RN</span>,
+          <span className="font-medium">completion counts toward 0527 ADN</span>,
           the cohort he originally started in.
         </p>
         <p className="mt-2 max-w-3xl text-sm text-ink-2">
@@ -513,12 +513,12 @@ const MOVED = [
     "he appears in the In exception lens as well as Active",
   ],
   [
-    "0527 RN's figures",
+    "0527 ADN's figures",
     "in-exception count +1 — active students unchanged, because he has not actually left",
   ],
   [
     "Advance cohort",
-    "0527 RN can no longer be advanced past him until this is finished or cancelled",
+    "0527 ADN can no longer be advanced past him until this is finished or cancelled",
   ],
   ["The Dashboard queue", "a withdrawals-awaiting-a-final-status row appears"],
 ];
@@ -612,7 +612,7 @@ const ProfileSketch = () => (
   <Wire label="#/students/:id">
     <Zone
       n={1}
-      label="Marcus Teague · 0527 RN"
+      label="Marcus Teague · 0527 ADN"
       sub="identity + status + Record change"
     />
     <Row cols={3}>
