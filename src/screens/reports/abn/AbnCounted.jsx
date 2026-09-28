@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AlertIcon, EyeIcon } from "../../../components/icons";
 import { abnCourses, abnFigures, placementRate } from "./abnFigures";
+import { totalHours } from "../../students/courses";
 import AbnFields from "./AbnFields";
 
 /* ============================================================================
@@ -269,8 +270,11 @@ function Curriculum({ figures }) {
               <th scope="col" className={HEAD}>Course</th>
               <th scope="col" className={HEAD}>Title</th>
               <th scope="col" className={[HEAD, "text-right"].join(" ")}>Credit</th>
+              {/* TOTAL clock hours for the course — what ABN's form asks
+                  for — not the weekly figure Setup stores (× 15 weeks). */}
               <th scope="col" className={[HEAD, "text-right"].join(" ")}>Theory hrs</th>
               <th scope="col" className={[HEAD, "text-right"].join(" ")}>Lab hrs</th>
+              <th scope="col" className={[HEAD, "text-right"].join(" ")}>Clinical hrs</th>
               <th scope="col" className={HEAD}>Description</th>
             </tr>
           </thead>
@@ -283,10 +287,11 @@ function Curriculum({ figures }) {
                   {c.elec && <span className="mt-0.5 block text-sm text-ink-muted">Last entry — all electives as one row</span>}
                 </td>
                 <td className={[NUM, "text-ink"].join(" ")}>{c.credits}</td>
-                <td className={[NUM, "text-ink"].join(" ")}>{c.theory}</td>
-                <td className={[NUM, "text-ink"].join(" ")}>{c.lab}</td>
-                <td className={[CELL, "text-sm", c.description ? "text-ink-2" : "text-ink-faint"].join(" ")}>
-                  {c.description || "—"}
+                <td className={[NUM, "text-ink"].join(" ")}>{totalHours(c.theory)}</td>
+                <td className={[NUM, "text-ink"].join(" ")}>{totalHours(c.lab)}</td>
+                <td className={[NUM, "text-ink"].join(" ")}>{c.nursing ? totalHours(c.clinical) : "—"}</td>
+                <td className={[CELL, "text-sm", c.description ? "text-ink-2" : "text-ink-muted"].join(" ")}>
+                  {c.description || "On ABN’s form from last year"}
                 </td>
               </tr>
             ))}

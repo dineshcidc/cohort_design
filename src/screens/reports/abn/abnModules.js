@@ -467,6 +467,24 @@ export function moduleApplies(module, report) {
   return !module.onlyFor1plus1 || report?.programType === "1plus1";
 }
 
+/* ── 🆕 THE MODULES A REPORT HAS, AND WHAT EACH IS CALLED IN IT ──────────
+   Dinesh, 2026-09-28, looking at the PN Bibb report: the worksheet listed
+   module 4 and opened it on "Does not apply", while its sheet and archive
+   skipped it and counted 1, 2, 3, 5 — "4 kanom, but 5 iruku". Both were
+   wrong for the same reason: a Stand-Alone PN report does not HAVE the
+   one-plus-one module. ABN's own PN form has no such section (the FY 2025
+   Bibb report, docs/03-client-docs).
+
+   🔑 So a report's list is the modules that apply to it, and a module's
+   number is its place in THAT list. The ADN report runs 1–17 as before; a
+   PN report runs 1–16, with no gap and no empty page. `n` on each module
+   stays the ADN (1plus1) portal position — the file's order — and is
+   never printed. */
+export const modulesFor = (report) => MODULES.filter((m) => moduleApplies(m, report));
+
+export const moduleNumber = (module, report) =>
+  modulesFor(report).findIndex((m) => m.id === module?.id) + 1;
+
 /* Whether a field is on screen, given the answers around it. */
 export const fieldShown = (field, values) =>
   !field.showIf || field.showIf(values);

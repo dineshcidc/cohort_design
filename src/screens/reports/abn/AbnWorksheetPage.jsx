@@ -5,7 +5,7 @@ import {
   ChevronRightIcon,
 } from "../../../components/icons";
 import { abnReportById } from "../../../config/abn";
-import { MODULES, fieldShown, moduleById } from "./abnModules";
+import { fieldShown, moduleById, moduleNumber, modulesFor } from "./abnModules";
 import { abnYearKnown, abnPeriod } from "./abnYears";
 import {
   confirmModule,
@@ -134,7 +134,7 @@ function ModuleList({ year, reportId, current, store }) {
       </div>
 
       <ol className="flex flex-col gap-0.5 py-3">
-        {MODULES.map((module) => {
+        {modulesFor(abnReportById(reportId)).map((module) => {
           const state = module.kind === "submit" ? null : moduleState(store, year, reportId, module);
           const here = module.id === current;
           const href = hrefFor(year, reportId, module);
@@ -144,7 +144,7 @@ function ModuleList({ year, reportId, current, store }) {
               <a
                 href={href}
                 aria-current={here ? "page" : undefined}
-                aria-label={`Module ${module.n}, ${module.title}${state ? `, ${STATE_WORD[state]}` : ""}`}
+                aria-label={`Module ${moduleNumber(module, abnReportById(reportId))}, ${module.title}${state ? `, ${STATE_WORD[state]}` : ""}`}
                 className={[
                   "relative flex items-center gap-3 px-4 py-2.5",
                   "transition-colors duration-quick ease-out-soft",
@@ -157,7 +157,7 @@ function ModuleList({ year, reportId, current, store }) {
                 {here && <span aria-hidden="true" className="absolute inset-y-1 left-0 w-[3px] rounded-r-full bg-action" />}
 
                 <span className="w-5 shrink-0 text-right font-mono text-sm tabular-nums text-ink-faint">
-                  {module.n}
+                  {moduleNumber(module, abnReportById(reportId))}
                 </span>
                 <span
                   className={[
@@ -238,16 +238,17 @@ function blanksIn(module, values) {
   return blanks;
 }
 
+/* The next and previous module IN THIS REPORT — a PN report has no module 4
+   to step through. */
 function nextApplicable(store, year, reportId, module) {
-  return MODULES.slice(module.n).find(
-    (m) => m.kind === "submit" || moduleState(store, year, reportId, m) !== "skip",
-  );
+  const list = modulesFor(abnReportById(reportId));
+  return list[list.findIndex((m) => m.id === module.id) + 1];
 }
 
 function previousApplicable(store, year, reportId, module) {
-  return [...MODULES.slice(0, module.n - 1)]
-    .reverse()
-    .find((m) => moduleState(store, year, reportId, m) !== "skip");
+  const list = modulesFor(abnReportById(reportId));
+  const at = list.findIndex((m) => m.id === module.id);
+  return at > 0 ? list[at - 1] : undefined;
 }
 
 const hrefFor = (year, reportId, module) =>
@@ -262,7 +263,9 @@ export default function AbnWorksheetPage({ year, reportId, moduleId }) {
   const report = abnReportById(reportId);
   const module = moduleById(moduleId);
 
-  if (!report || !module || module.kind === "submit" || Number.isNaN(reportYear) || !abnYearKnown(reportYear)) {
+  /* A module this report does not have — module 4 on a PN report — is not
+     a page at all, the same as a module that does not exist. */
+  if (!report || !module || module.kind === "submit" || !modulesFor(report).some((m) => m.id === module.id) || Number.isNaN(reportYear) || !abnYearKnown(reportYear)) {
     return (
       <Page>
         <div className="rounded-lg border border-line bg-surface px-5 py-8">
@@ -365,7 +368,7 @@ export default function AbnWorksheetPage({ year, reportId, moduleId }) {
           <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line bg-surface-sunk px-5 py-4">
             <div className="min-w-0">
               <p className="text-micro font-medium uppercase text-ink-muted">
-                Module {module.n} of {MODULES.length}
+                Module {moduleNumber(module, report)} of {modulesFor(report).length}
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h2 className="text-h3 text-ink">{module.title}</h2>
@@ -446,7 +449,7 @@ export default function AbnWorksheetPage({ year, reportId, moduleId }) {
                 href={hrefFor(reportYear, reportId, previous)}
                 className="whitespace-nowrap rounded-sm text-sm text-ink-2 underline-offset-2 hover:text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
-                ‹ Module {previous.n}
+                ‹ Module {moduleNumber(previous, report)}
               </a>
             ) : (
               <span />
@@ -474,7 +477,7 @@ export default function AbnWorksheetPage({ year, reportId, moduleId }) {
                         chevron dropped in beside the text always took a line
                         of its own, whatever `nowrap` said. */}
                     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                      {next.kind === "submit" ? "Preview the sheet" : `Module ${next.n}`}
+                      {next.kind === "submit" ? "Preview the sheet" : `Module ${moduleNumber(next, report)}`}
                       <ChevronRightIcon size={14} />
                     </span>
                   </Button>

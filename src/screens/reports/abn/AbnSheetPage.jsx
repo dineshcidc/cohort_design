@@ -9,7 +9,7 @@ import {
 } from "../../../components/icons";
 import { getProfile } from "../../../config/profile";
 import { abnReportById } from "../../../config/abn";
-import { WORK_MODULES } from "./abnModules";
+import { WORK_MODULES, moduleNumber } from "./abnModules";
 import { abnPeriod, abnYearKnown } from "./abnYears";
 import { abnSheet, sheetBlanks } from "./abnSheet";
 import {
@@ -94,10 +94,14 @@ function CopyButton({ copied, onCopy }) {
    down another. */
 function Row({ row, copied, onCopy, frozen = false }) {
   const missing = row.value == null;
+  /* Already on ABN's form from last year — a course description Setup does
+     not hold (Betty, ABN question 1). Not a blank, and nothing to copy. */
+  const kept = missing && row.kept;
   return (
     <tr className="border-b border-line-soft last:border-b-0">
       <td className="px-5 py-3 align-middle">
         <span className="block text-sm text-ink-2">{row.label}</span>
+        {row.hint && <span className="mt-0.5 block text-data text-ink-muted">{row.hint}</span>}
       </td>
       <td className="px-5 py-3 text-left align-middle">
         <span
@@ -107,7 +111,11 @@ function Row({ row, copied, onCopy, frozen = false }) {
             missing ? "text-ink-faint" : "font-medium text-ink",
           ].join(" ")}
         >
-          {row.value ?? "—"}
+          {kept ? (
+            <span className="font-sans text-sm font-normal text-ink-muted">Kept on ABN’s form from last year</span>
+          ) : (
+            row.value ?? "—"
+          )}
         </span>
       </td>
       <td className="w-24 px-5 py-3 text-right align-middle">
@@ -131,12 +139,12 @@ function StepButton({ onClick, back = false, children, primary = false }) {
   );
 }
 
-function Card({ n, title, action, children, foot }) {
+function Card({ n, of, title, action, children, foot }) {
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-surface">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface-sunk px-5 py-4">
         <div className="min-w-0">
-          <p className="text-micro font-medium uppercase text-ink-muted">Module {n} of 17</p>
+          <p className="text-micro font-medium uppercase text-ink-muted">Module {n} of {of}</p>
           <h2 className="mt-1 text-h3 text-ink">{title}</h2>
         </div>
         {action && <span className="ml-auto shrink-0">{action}</span>}
@@ -214,8 +222,11 @@ function SectionBody({ section, copiedKey, onCopy, frozen = false }) {
    module here changes what is shown, not where the page is. */
 function ModulePicker({ sections, current, onPick, store, year, reportId }) {
   const items = [
-    ...sections.map((s) => ({ id: s.id, n: s.n, title: s.title })),
-    { id: SEND, n: 17, title: "Preview & submit" },
+    /* Numbered by place in THIS report — a PN report has no module 4, so
+       it runs 1–16 (see `modulesFor`). Stored archives carry the portal
+       position in `n`; it is not what is printed. */
+    ...sections.map((s, i) => ({ id: s.id, n: i + 1, title: s.title })),
+    { id: SEND, n: sections.length + 1, title: "Preview & submit" },
   ];
 
   return (
@@ -330,11 +341,11 @@ function Step({ n, title, children, last = false, state = "todo" }) {
 
    ⚠️ THIS APP SENDS NOTHING, AND STEP 3 SAYS SO. "Mark as sent" records the
    date and freezes this sheet; ABN's own SUBMIT is what files the report. */
-function SubmitCard({ year, report, progress, blanks, sent, firstOpen, foot, onMark, archive = false }) {
+function SubmitCard({ year, report, progress, blanks, sent, firstOpen, foot, onMark, archive = false, n }) {
   const allConfirmed = progress.done === progress.total;
 
   return (
-    <Card n={17} title="Preview & submit" foot={foot}>
+    <Card n={n} of={n} title="Preview & submit" foot={foot}>
       {!sent && (
         <div className="grid gap-3 border-b border-line-soft bg-surface-sunk px-5 py-5 sm:grid-cols-2">
           <ReadyTile
@@ -349,7 +360,7 @@ function SubmitCard({ year, report, progress, blanks, sent, firstOpen, foot, onM
                   href={`#/reports/abn/${year}/${report.id}/${firstOpen.id}`}
                   className="mt-1 inline-block text-sm font-medium text-action underline-offset-2 hover:underline"
                 >
-                  Continue with module {firstOpen.n}
+                  Continue with module {moduleNumber(firstOpen, report)}
                 </a>
               )
             }
@@ -448,7 +459,8 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
   const prevId = order[at - 1];
   const nextId = order[at + 1];
   const section = sections.find((s) => s.id === current);
-  const nameOf = (id) => (id === SEND ? "Preview & submit" : `Module ${sections.find((s) => s.id === id)?.n}`);
+  const numberOf = (id) => order.indexOf(id) + 1;
+  const nameOf = (id) => (id === SEND ? "Preview & submit" : `Module ${numberOf(id)}`);
 
   const firstOpen = WORK_MODULES.find((m) => {
     const st = moduleState(store, reportYear, reportId, m);
@@ -560,7 +572,7 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
           </span>
           {firstOpen && (
             <a href={`#/reports/abn/${reportYear}/${reportId}/${firstOpen.id}`} className="font-medium text-action underline-offset-2 hover:underline">
-              Continue with module {firstOpen.n}
+              Continue with module {moduleNumber(firstOpen, report)}
             </a>
           )}
         </div>
@@ -582,10 +594,12 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
             foot={foot}
             onMark={() => setConfirming(true)}
             archive={archive}
+            n={order.length}
           />
         ) : (
           <Card
-            n={section.n}
+            n={numberOf(section.id)}
+            of={order.length}
             title={section.title}
             foot={foot}
             action={

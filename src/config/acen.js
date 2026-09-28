@@ -95,7 +95,11 @@ export const expectedLevelsFor = (programme) => ({
 export const EXPECTED_LEVEL_REASONS = {
   pn: {
     placement:
-      "Lower than the ADN target on purpose: most embedded PN graduates continue into the ADN program rather than take a nursing job.",
+      /* "embedded" came out 2026-09-28: the PN section is the Stand-Alone PN
+         now (Betty, design review Q1). Her own words on the FY 2025 ABN
+         report: "Most of the PN graduates were continuing in the ADN
+         program." */
+      "Lower than the ADN target on purpose: most PN graduates continue into the ADN program rather than take a nursing job.",
   },
 };
 

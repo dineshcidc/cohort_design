@@ -84,6 +84,16 @@ export const COURSES = {
   "HUM ELE": { name: "Humanity Elective (Ethics preferred)", credits: 3, nursing: false, theory: 3, lab: 0, clinical: 0 },
 };
 
+/* ── 🆕 WEEKS IN A SEMESTER — 2026-09-28 ──────────────────────────────────
+   The hours above are PER WEEK, as the college's course document gives them.
+   ABN's form asks for TOTAL clock/contact hours for the course. The FY 2025
+   reports Betty sent (docs/03-client-docs) settle the multiplier: every
+   course's totals there are its weekly hours × 15 — NUR 112 theory 4 → 60,
+   NUR 114 theory 5 → 75, NUR 209 theory 6 → 90 and lab 3 → 45, BIO 220
+   theory 2 → 30 and lab 4 → 60, MTH 100 theory 3 → 45. */
+export const SEMESTER_WEEKS = 15;
+export const totalHours = (weekly) => (weekly ?? 0) * SEMESTER_WEEKS;
+
 /* The client's own "Total Weekly Contact Hours". Derived — see the note above. */
 export const weeklyHours = (course) =>
   (course?.theory ?? 0) + (course?.lab ?? 0) + (course?.clinical ?? 0);

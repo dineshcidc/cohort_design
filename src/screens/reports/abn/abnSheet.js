@@ -1,6 +1,34 @@
 import { abnReportById } from "../../../config/abn";
 import { MODULES, fieldShown, moduleApplies } from "./abnModules";
 import { abnCourses, abnFigures, placementRate } from "./abnFigures";
+import { totalHours } from "../../students/courses";
+
+/* 🔴 TOTAL HOURS, NOT WEEKLY — 2026-09-28. These rows printed the weekly
+   hours (NUR 112 theory "4") under ABN's own label "Total theory
+   clock/contact hours", which on the real FY 2025 form reads 60. Copied as
+   it was, the sheet would have put the wrong number into ABN's form.
+
+   A nursing course also carries its clinical hours: ABN's nursing table has
+   Simulation and Direct Patient columns, and our clinical hours are those
+   two together (NUR 112 clinical 3 × 15 = 45 = direct patient 45). ABN splits
+   out simulation, sometimes from lab and sometimes from clinical, so that
+   split is Betty's from the syllabus — the row says so.
+
+   🔑 AND A BLANK DESCRIPTION IS NOT A BLANK ON ABN's FORM. Betty, ABN
+   question 1: "The course descriptions all remain from the previous year's
+   report." So a description Setup does not hold is `kept` — shown as on
+   ABN's form already, never counted as a blank answer, never copied. */
+const hourRows = (c) => [
+  { key: "theory", label: "Total theory clock/contact hours", value: String(totalHours(c.theory)) },
+  { key: "lab", label: "Total lab clock/contact hours", value: String(totalHours(c.lab)) },
+  ...(c.nursing
+    ? [{ key: "clinical", label: "Simulation + direct patient clock/contact hours", value: String(totalHours(c.clinical)), hint: "ABN splits simulation out — take it from the syllabus" }]
+    : []),
+];
+const descriptionRow = (c) =>
+  c.description
+    ? { key: "description", label: "Course description", value: text(c.description), long: true }
+    : { key: "description", label: "Course description", value: null, kept: true };
 import { moduleValues } from "./abnStore";
 
 /* ============================================================================
@@ -110,9 +138,8 @@ export function abnSheet(year, reportId, state) {
             { key: "number", label: "Course number", value: c.code },
             { key: "title", label: "Course title", value: c.name },
             { key: "credit", label: "Total credit", value: String(c.credits) },
-            { key: "theory", label: "Theory clock/contact hours", value: String(c.theory) },
-            { key: "lab", label: "Lab clock/contact hours", value: String(c.lab) },
-            { key: "description", label: "Course description", value: text(c.description), long: true },
+            ...hourRows(c),
+            descriptionRow(c),
           ],
         })),
         ...(elective
@@ -124,8 +151,7 @@ export function abnSheet(year, reportId, state) {
                   { key: "number", label: "Course number", value: "ELEC" },
                   { key: "title", label: "Course title", value: "Humanities" },
                   { key: "credit", label: "Total credit", value: String(elective.credits) },
-                  { key: "theory", label: "Theory clock/contact hours", value: String(elective.theory) },
-                  { key: "lab", label: "Lab clock/contact hours", value: String(elective.lab) },
+                  ...hourRows(elective),
                   { key: "description", label: "Course description", value: "Miscellaneous Electives" },
                 ],
               },
@@ -188,6 +214,6 @@ export function abnSheet(year, reportId, state) {
 export const sheetBlanks = (sections) =>
   sections.reduce(
     (a, s) =>
-      a + s.groups.reduce((b, g) => b + g.rows.filter((r) => r.value == null).length, 0),
+      a + s.groups.reduce((b, g) => b + g.rows.filter((r) => r.value == null && !r.kept).length, 0),
     0,
   );
