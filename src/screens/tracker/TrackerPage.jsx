@@ -9,6 +9,14 @@ import {
   CollapseIcon,
 } from "../../components/icons";
 import { STATUS_TOKENS } from "../dashboard/demoData";
+import {
+  licensureFor,
+  nclexCode,
+  nclexFor,
+  parseNclex,
+  saveNclex,
+  useLicensure,
+} from "../cohorts/licensure";
 import TrackerGrid from "./TrackerGrid";
 import {
   columnsFor,
@@ -159,6 +167,11 @@ import {
    Keyed by cohort: two half-finished cohorts must not overwrite each other. */
 const DRAFT_KEY = (id) => `easycohort:tracker:${id}`;
 
+/* 🆕 An NCLEX result waits in the same draft as the grades, under its own
+   key — so "3 unsaved", Save and Discard mean exactly what they mean for a
+   grade. `@` cannot start a course code, so the two can never collide. */
+const NCLEX_KEY = (studentId) => `${studentId}:@nclex`;
+
 const readDraft = (id) => {
   try {
     return JSON.parse(sessionStorage.getItem(DRAFT_KEY(id)) ?? "{}");
@@ -284,7 +297,9 @@ function CohortStrip({
             options={cohorts.map((c) => ({
               value: c.id,
               label: cohortLabel(c),
-              hint: `${cohortWhere(c)} · semester ${c.semester} of ${c.of}`,
+              hint: c.editable
+                ? `${cohortWhere(c)} · semester ${c.semester} of ${c.of}`
+                : `${cohortWhere(c)} · graduated ${c.when}`,
             }))}
           />
         </div>
@@ -442,9 +457,13 @@ function CohortStrip({
   );
 }
 
-export default function TrackerPage({ full = false }) {
+export default function TrackerPage({ full = false, cohortParam = null }) {
   const cohorts = useMemo(() => trackerCohorts(), []);
-  const [lens, setLens] = useState("flight");
+  /* 🆕 `#/tracker?cohort=0525-rn-trad` opens on that cohort — the cohort
+     card's "Enter results" link lands on the graduated grid, not on the
+     first running cohort with the NCLEX column nowhere in sight. */
+  const asked = cohorts.find((c) => c.id === cohortParam);
+  const [lens, setLens] = useState(asked && !asked.editable ? "graduated" : "flight");
 
   const inLens = useMemo(
     () => cohorts.filter((c) => (lens === "flight" ? c.editable : !c.editable)),
@@ -452,8 +471,10 @@ export default function TrackerPage({ full = false }) {
   );
 
   const [cohortId, setCohortId] = useState(
-    () => cohorts.find((c) => c.editable)?.id,
+    () => asked?.id ?? cohorts.find((c) => c.editable)?.id,
   );
+  /* Subscribed so a saved result redraws the cells and the readout. */
+  useLicensure();
   const cohort = cohorts.find((c) => c.id === cohortId) ?? inLens[0] ?? cohorts[0];
 
   /* Switching lens must land on a cohort that lens contains, or the grid shows
@@ -602,6 +623,9 @@ export default function TrackerPage({ full = false }) {
   };
 
   function onKeyDown(e) {
+    /* The NCLEX select owns its own keys — arrows choose an option there.
+       Without this the grid's cursor would take them. */
+    if (e.target.tagName === "SELECT") return;
     if (!focus) return;
 
     if (editing) {
@@ -717,9 +741,41 @@ export default function TrackerPage({ full = false }) {
   const bulkAt = bulkColumn ? columns.findIndex((c) => c.code === bulkColumn) : -1;
   const progress = bulkColumn ? columnProgress(rows, bulkColumn, edits) : null;
 
+  /* ── 🆕 NCLEX ON A GRADUATED COHORT ────────────────────────────────────
+     The grades stay a record; this is the one column that takes an entry.
+     A choice that puts the cell back to what is stored drops the edit, so
+     "unsaved" never counts a change that is not one. */
+  const nclex = editable
+    ? null
+    : {
+        valueFor: (id) => edits[NCLEX_KEY(id)] ?? nclexCode(nclexFor(id)),
+        editedFor: (id) => edits[NCLEX_KEY(id)] !== undefined,
+        onChange: (id, code) =>
+          setEdits((prev) => {
+            const next = { ...prev };
+            if (code === nclexCode(nclexFor(id))) delete next[NCLEX_KEY(id)];
+            else next[NCLEX_KEY(id)] = code;
+            return next;
+          }),
+      };
+
+  /* The cohort's figure, read from the same results as the column under it
+     — so the two can be checked against each other on one screen. */
+  const licensure = editable ? null : licensureFor(cohort.id, rows.length);
+
   const save = () => {
     setSaving(true);
+    /* NCLEX results go to `licensure.js`, where the cohort card, the
+       Dashboard and the outcomes report read them. */
+    const results = Object.entries(edits)
+      .filter(([key]) => key.endsWith(":@nclex"))
+      .map(([key, code]) => ({
+        studentId: key.slice(0, -":@nclex".length),
+        cohortId: cohort.id,
+        result: parseNclex(code),
+      }));
     window.setTimeout(() => {
+      if (results.length > 0) saveNclex(results);
       setEdits({});
       setSaving(false);
       setJustSaved(dirty);
@@ -746,14 +802,25 @@ export default function TrackerPage({ full = false }) {
             <span aria-hidden="true">·</span>
             <span>{cohortWhere(cohort)}</span>
             <span aria-hidden="true">·</span>
-            <span>
-              Semester{" "}
-              <span className="font-mono text-ink-2">{cohort.semester}</span> of{" "}
-              <span className="font-mono">{cohort.of}</span>
-            </span>
+            {/* A graduated cohort is not IN a semester — "Semester 3 of 3"
+                read as a class still sitting its last term (Dinesh,
+                2026-09-28, the same review that took "· now" off its grid). */}
+            {editable ? (
+              <span>
+                Semester{" "}
+                <span className="font-mono text-ink-2">{cohort.semester}</span> of{" "}
+                <span className="font-mono">{cohort.of}</span>
+              </span>
+            ) : (
+              <span>
+                All <span className="font-mono text-ink-2">{cohort.of}</span> semesters complete
+              </span>
+            )}
+            {/* 🔴 Was "a record, not a worksheet" — true of the grades, and
+                no longer of the cohort: the NCLEX column takes entries. */}
             {!editable && (
               <span className="rounded-sm bg-surface-alt px-2 py-0.5 text-label font-medium text-ink-muted">
-                Graduated &mdash; a record, not a worksheet
+                Graduated &mdash; grades are a record, NCLEX results can be added
               </span>
             )}
             {/* Said once, quietly, and only while the navigation is hidden.
@@ -792,7 +859,9 @@ export default function TrackerPage({ full = false }) {
             variant="outline"
             icon={full ? CollapseIcon : ExpandIcon}
             onClick={() => {
-              window.location.hash = full ? "#/tracker" : "#/tracker?view=full";
+              window.location.hash = full
+                ? `#/tracker?cohort=${cohort.id}`
+                : `#/tracker?view=full&cohort=${cohort.id}`;
             }}
           >
             {full ? "Close view" : "Full view"}
@@ -843,7 +912,43 @@ export default function TrackerPage({ full = false }) {
           />
         </div>
 
+        {/* ── 🆕 THE COHORT'S NCLEX FIGURE, OVER THE COLUMN IT COMES FROM ─
+            One line, on a graduated cohort only: the first-time pass rate
+            counted from the column, and what is still missing. The same
+            numbers the cohort's Overview card prints. */}
+        {licensure && (
+          <div className="no-print flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line-soft bg-surface-sunk px-4 py-2.5 text-sm">
+            <span className="text-micro font-medium uppercase text-action">NCLEX</span>
+            {licensure.entered ? (
+              <>
+                <span className="text-ink-2">
+                  First-time pass{" "}
+                  <span className="font-mono font-semibold text-ink">{licensure.rate}%</span>
+                  <span className="text-ink-muted">
+                    {" "}· <span className="font-mono">{licensure.passedFirst}</span> of{" "}
+                    <span className="font-mono">{licensure.sat}</span> with a result
+                  </span>
+                </span>
+                {licensure.notSat > 0 && (
+                  <span className="text-ink-muted">
+                    <span className="font-mono">{licensure.notSat}</span> no result yet
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="text-ink-muted">
+                No results yet. Choose each graduate&rsquo;s result in the NCLEX
+                column, then save.
+              </span>
+            )}
+            <span className="ml-auto text-data text-ink-faint">
+              P or F, and which attempt — for example P – 1st
+            </span>
+          </div>
+        )}
+
         <TrackerGrid
+          nclex={nclex}
           cohort={cohort}
           columns={columns}
           groups={groups}

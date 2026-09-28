@@ -4,7 +4,7 @@ import Button from "../../../components/ui/Button";
 import { CheckIcon, MailIcon } from "../../../components/icons";
 import { STATUS_TOKENS } from "../../dashboard/demoData";
 import { formatDate } from "../terms";
-import { licensureFor } from "../licensure";
+import { licensureFor, useLicensure } from "../licensure";
 import { surveyFor } from "../survey";
 
 /* ============================================================================
@@ -271,6 +271,8 @@ export default function OverviewTab({
      reinstated joiners because it is the completion rate's numerator (Q16),
      and a joiner who graduates sits NCLEX like anyone else — using it here
      would shrink the denominator of a figure that goes to ACEN. */
+  /* Subscribed: a result saved on the Tracker is on this card straight away. */
+  useLicensure();
   const licensure = licensureFor(cohort.id, cohort.graduates + detail.reinstated);
   const survey = surveyFor(cohort);
 
@@ -503,45 +505,35 @@ export default function OverviewTab({
       </Card>
       )}
 
-      {/* ── NCLEX LICENSURE — Client Q13 = A, answered 2026-09-09 ──────────
-          UNDER THE COMPLETION RATE, in the same column, at the same width.
-          It briefly spanned the whole grid and that was too much: a card that
-          wide put its four figures a long way apart and made the licensure
-          block shout louder than the completion rate above it — which is the
-          wrong way round, since completion is the figure the cohort is judged
-          on and licensure is what happens afterwards. Dinesh's call.
+      {/* ── NCLEX LICENSURE ──────────────────────────────────────────────
+          UNDER THE COMPLETION RATE, in the same column, at the same width —
+          completion is the figure the cohort is judged on, licensure is what
+          happens afterwards. Dinesh's call, 2026-09-09.
 
-          The 1fr column is still wide enough for the thing that mattered about
-          the width: the rate on the left and the three figures ACROSS from it.
-          Read vertically they are four separate facts; read across they are
-          one sentence — how many finished, how many sat, how many the Board
-          has reported on, and what fraction of those passed first time.
+          🔴 COUNTED, NOT TYPED — Betty, design review 2026-09-28, question 3.
+          This card used to take three typed figures (sat, confirmed by the
+          Board, passed first time). She asked for a result PER STUDENT on the
+          Progression Tracker — "P – 1st", "F – 1st", "P – 3rd" — "so the NCLEX
+          data stays with the cohort". So the Tracker's NCLEX column is where a
+          result is entered, and this card counts them:
 
-          The card draws THREE figures because her answer described three, and
-          the middle one is what a two-figure card would have lost:
+            Graduates         everyone who walked, joiners included
+            With a result     P or F entered, any attempt
+            Passed first time "P – 1st" — the ACEN numerator
 
-            Sat           who has taken it              monthly ABN report
-            Confirmed     who an annual report covers   January report
-            Passed first  the ACEN numerator            January report
-
-          ⚠️ THE RATE DIVIDES BY CONFIRMED, NOT BY SAT. A graduate who sat in
-          March is not in any annual report until the following January, so
-          including them would put a known-unknown in the denominator and the
-          rate would lurch every January for reasons unrelated to the students.
-          See licensure.js for the whole derivation.
+          The "Confirmed by the Board" figure and its "two reports, two
+          clocks" note came out with the typed figures: with a result per
+          student, a graduate simply has one or does not yet.
 
           NO COLOUR ON THE RATE, deliberately. She tracks it "against the
           expected level of achievement" for ACEN and did not say what that
-          level is, so there is no threshold to judge against — and inventing
-          one would be inventing an accreditation verdict. Same rule #10
-          applies to progression, and for the same reason. */}
+          level is — inventing a threshold would be inventing an accreditation
+          verdict. Same rule #10 applies to progression. */}
       {graduated && (
         <Card title="NCLEX licensure">
           {licensure.entered ? (
             <div className="grid gap-x-8 gap-y-5 px-5 py-5 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)]">
-              {/* THE RATE LEADS. It is the only reason anyone opens this card,
-                  and the fraction under it is what makes it checkable — a bare
-                  86% invites exactly the question the next line answers. */}
+              {/* THE RATE LEADS, with the fraction that makes it checkable. */}
               <div className="md:border-r md:border-line md:pr-8">
                 <p className="font-mono text-display font-bold text-ink">
                   {licensure.rate}
@@ -551,15 +543,13 @@ export default function OverviewTab({
                   First-time pass rate
                 </p>
                 <p className="mt-2 font-mono text-data text-ink-muted">
-                  {licensure.passedFirst} of {licensure.confirmed} confirmed
+                  {licensure.passedFirst} of {licensure.sat} with a result
                 </p>
               </div>
 
               <div className="min-w-0">
-                {/* ACROSS, not stacked. Left to right these three read as the
-                    funnel they are: everyone who finished → everyone who has
-                    sat → everyone the Board has reported on. The rate to the
-                    left divides the last of them. */}
+                {/* ACROSS, left to right as the funnel they are: finished →
+                    has a result → passed first time. */}
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
                   <Figure
                     label="Graduates"
@@ -567,57 +557,58 @@ export default function OverviewTab({
                     note="joiners included"
                   />
                   <Figure
-                    label="Have sat NCLEX"
+                    label="With a result"
                     value={licensure.sat}
                     note={
                       licensure.notSat > 0
-                        ? `${licensure.notSat} not sat yet`
+                        ? `${licensure.notSat} no result yet`
                         : "all of them"
                     }
                   />
-                  {/* THE WAIT IS ITS OWN FIGURE. These students have a result;
-                      the Board simply has not reported it. That is a different
-                      thing from not having sat, and a director reading "2 not
-                      counted" needs to know which before chasing anyone. */}
+                  {/* What the other results are, so "31 of 36" does not leave
+                      a reader wondering about the five. */}
                   <Figure
-                    label="Confirmed by the Board"
-                    value={licensure.confirmed}
+                    label="Passed first time"
+                    value={licensure.passedFirst}
                     note={
-                      licensure.awaiting > 0
-                        ? `${licensure.awaiting} awaiting January`
-                        : "all reported"
+                      [
+                        licensure.passedLater > 0 && `${licensure.passedLater} passed later`,
+                        licensure.failed > 0 && `${licensure.failed} not passed yet`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || "every result"
                     }
                   />
                 </dl>
 
-                <p className="mt-5 border-t border-line-soft pt-3.5 text-data text-ink-muted">
-                  Two reports, two clocks. The Board&rsquo;s{" "}
-                  <span className="font-medium text-ink-2">monthly</span> report
-                  says who tested; only the{" "}
-                  <span className="font-medium text-ink-2">
-                    {licensure.report}
-                  </span>{" "}
-                  annual report says whether each of them passed on the first
-                  attempt &mdash; which is the figure ACEN asks for.
+                <p className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line-soft pt-3.5 text-data text-ink-muted">
+                  <span>Counted from each graduate&rsquo;s result on the Progression Tracker.</span>
+                  <a
+                    href={`#/tracker?cohort=${cohort.id}`}
+                    className="font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    Update NCLEX results
+                  </a>
                 </p>
               </div>
             </div>
           ) : (
             /* NOT AN ERROR STATE. Client Q8 is "start fresh, nothing
-               historical", so on day one every graduated cohort reads like this
-               and will until the first monthly report is entered. The line says
-               what is needed and where it comes from, not that something is
-               wrong. */
+               historical", so on day one every graduated cohort reads like
+               this. The line says where the results go, and the link goes
+               there. */
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
               <p className="max-w-[68ch] text-sm text-ink-muted">
-                No licensure figures recorded for this cohort yet. They come
-                from the Alabama Board of Nursing &mdash; a monthly report of
-                who tested, and each January an annual report giving the
-                first-attempt result for the previous calendar year.
+                No NCLEX results for this cohort yet. Choose each graduate&rsquo;s
+                result and attempt &mdash; for example P &ndash; 1st &mdash; in
+                the NCLEX column of the Progression Tracker.
               </p>
-              <p className="inline-flex shrink-0 items-center gap-2 rounded-md bg-warn-50 px-2.5 py-1.5 text-data text-warn-600">
-                Nothing entered
-              </p>
+              <a
+                href={`#/tracker?cohort=${cohort.id}`}
+                className="inline-flex h-9 shrink-0 items-center rounded-field border border-action-edge bg-action-wash px-3.5 text-sm font-medium text-action transition-colors duration-quick ease-out-soft hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                Enter NCLEX results
+              </a>
             </div>
           )}
         </Card>

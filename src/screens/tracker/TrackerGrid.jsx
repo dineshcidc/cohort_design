@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { STATUS_TOKENS } from "../dashboard/demoData";
 import { surnameFirst } from "../../components/cohort/StudentIdentity";
-import { ChevronRightIcon } from "../../components/icons";
+import { ChevronDownIcon, ChevronRightIcon } from "../../components/icons";
+import { NCLEX_ATTEMPTS, nclexLabel, ordinal, parseNclex } from "../cohorts/licensure";
 import { cellValue, currentSemester, rowTone } from "./trackerData";
 
 /* ============================================================================
@@ -117,7 +118,12 @@ import { cellValue, currentSemester, rowTone } from "./trackerData";
    student who needs attention. Dinesh's call, and it is the same principle
    that keeps active rows white. Every rule is now one weight; the width is
    what separates the blocks. */
-const W = { who: "224px", course: "68px", note: "212px" };
+const W = { who: "224px", course: "68px", note: "212px", nclex: "116px" };
+
+/* The NCLEX column freezes against the Notes column, so it sits exactly one
+   Notes-width in from the right edge. A style rather than a class: Tailwind
+   cannot build `right-[212px]` from a variable. */
+const NCLEX_RIGHT = { right: W.note, width: W.nclex };
 
 /* The two header rows carry explicit heights because the second one has to
    know where the first one ends in order to stick beneath it. Derived from
@@ -137,6 +143,97 @@ function gradeTone(state) {
   if (state === "incomplete") return "text-st-incomplete-text font-semibold";
   if (state === "withdrawn") return "text-st-withdrew-text font-semibold";
   return "text-ink";
+}
+
+/* ── 🆕 THE NCLEX CELL — Betty, design review 2026-09-28, question 3 ─────
+   "A column for their respective NCLEX outcome, pass or fail (P/F) and a
+   place to enter or select which attempt it is for the student … P – 1st
+   attempt or F – 1st attempt, P – 3rd attempt."
+
+   🔑 A SELECT, NOT A TYPED LETTER. A grade is one keystroke from a closed
+   vocabulary, which is why the grade cells take typing. An NCLEX result is
+   TWO facts — the result and the attempt — and she asked to "enter or
+   select" it. One select holding both, in her notation, is one choice
+   instead of two, and cannot produce a "P" with no attempt.
+
+   A native <select> dressed as the cell: it opens outside the grid's scroll
+   box (a custom popover would be clipped on the bottom rows), and it works
+   from the keyboard for free.
+
+   A pass is plain ink and a fail uses the failed-course red the grade cells
+   use — only the exception gets colour here. The letter carries it too, so
+   the printout still says which is which. */
+function NclexCell({ value, edited, rowBg, onChange, label }) {
+  const result = parseNclex(value);
+  const tone =
+    result?.result === "F"
+      ? "font-semibold text-st-nursing-text"
+      : result
+        ? "font-medium text-ink"
+        : "text-ink-faint";
+
+  return (
+    <td
+      className={[
+        "sticky z-20 border-b border-l border-line-soft border-l-line p-0 text-center align-middle",
+        rowBg,
+      ].join(" ")}
+      style={NCLEX_RIGHT}
+    >
+      <span className="group/nclex relative block">
+        {/* What the closed cell shows is the SHORT form, "P – 1st", drawn
+            under a transparent select — a native select can only show its
+            option's own text, and "P – 1st attempt" does not fit. */}
+        <span
+          aria-hidden="true"
+          className={[
+            "pointer-events-none absolute inset-0 flex items-center justify-center pr-3 font-mono text-sm",
+            tone,
+          ].join(" ")}
+        >
+          {result ? nclexLabel(result) : "—"}
+        </span>
+        <select
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          aria-label={label}
+          className={[
+            "relative h-9 w-full cursor-pointer appearance-none bg-transparent text-transparent",
+            "outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-inset",
+          ].join(" ")}
+        >
+          <option value="" className="text-ink">No result yet</option>
+          <optgroup label="Passed" className="text-ink">
+            {NCLEX_ATTEMPTS.map((n) => (
+              <option key={`P${n}`} value={`P${n}`} className="text-ink">
+                P – {ordinal(n)} attempt
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Failed" className="text-ink">
+            {NCLEX_ATTEMPTS.map((n) => (
+              <option key={`F${n}`} value={`F${n}`} className="text-ink">
+                F – {ordinal(n)} attempt
+              </option>
+            ))}
+          </optgroup>
+        </select>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-faint transition-colors duration-instant group-hover/nclex:text-ink-2"
+        >
+          <ChevronDownIcon size={12} />
+        </span>
+        {/* UNSAVED — the grade cells' dot, for the same reason. */}
+        {edited && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-1 top-1 size-1.5 rounded-full bg-action"
+          />
+        )}
+      </span>
+    </td>
+  );
 }
 
 function GradeCell({
@@ -229,6 +326,9 @@ export default function TrackerGrid({
   onFocus,
   onDraft,
   onKeyDown,
+  /* 🆕 `{ valueFor, editedFor, onChange }` on a graduated cohort, null on a
+     running one — nobody has sat NCLEX before they graduate. */
+  nclex = null,
 }) {
   const refs = useRef(new Map());
 
@@ -238,6 +338,13 @@ export default function TrackerGrid({
      numbering and a Transition cohort in its second term became semester
      FOUR. `null` while it is still on the bridge. See `trackerData`. */
   const at = currentSemester(cohort);
+  /* 🔴 A GRADUATED COHORT HAS NO "NOW" — Dinesh, 2026-09-28. Its last
+     semester still carried the azure banner and "· now", as if the class
+     were sitting it. Every semester of a graduated grid is finished, so
+     none is emphasised; on that grid the azure belongs to NCLEX alone, the
+     one column still being filled in. */
+  const live = cohort.status !== "graduated";
+  const isNow = (g) => live && (g.bridge ? at === null : !g.prereq && g.semester === at);
 
   /* The DOM follows the cursor, rather than the cursor following the DOM. With
      `focus` as the single source of truth, arrow keys, clicks and bulk mode all
@@ -304,9 +411,7 @@ export default function TrackerGrid({
                   students attend, and a cohort sitting in it has no numbered
                   semester yet, which is exactly what `currentSemester`
                   returns null for. */
-              const now = g.bridge
-                ? at === null
-                : !g.prereq && g.semester === at;
+              const now = isNow(g);
               return (
                 <th
                   key={g.semester}
@@ -341,6 +446,23 @@ export default function TrackerGrid({
               );
             })}
 
+            {/* 🆕 NCLEX — graduated cohorts only. Frozen beside Notes, so it
+                is on screen at every scroll position: on a graduated cohort
+                it is the one column still being filled in, and it wears the
+                azure the running semester wears on a live cohort. */}
+            {nclex && (
+              <th
+                scope="col"
+                className={[
+                  "sticky top-0 z-40 border-b border-l border-line bg-action-wash px-2 text-center",
+                  BANNER_H,
+                ].join(" ")}
+                style={NCLEX_RIGHT}
+              >
+                <span className="text-micro font-medium uppercase text-action">NCLEX</span>
+              </th>
+            )}
+
             <th
               scope="col"
               className={[
@@ -373,9 +495,7 @@ export default function TrackerGrid({
             </th>
 
             {columns.map((col) => {
-              const now = col.bridge
-                ? at === null
-                : !col.prereq && col.semester === at;
+              const now = isNow(col);
               return (
                 <th
                   key={col.code}
@@ -408,6 +528,20 @@ export default function TrackerGrid({
               );
             })}
 
+            {nclex && (
+              <th
+                scope="col"
+                className={[
+                  "sticky z-40 h-10 border-b border-l border-t-2 border-line border-t-action bg-action-wash px-1 pb-2 pt-1 text-center align-bottom",
+                  COURSE_TOP,
+                ].join(" ")}
+                style={NCLEX_RIGHT}
+              >
+                <span className="block font-mono text-label font-medium text-ink">Result</span>
+                <span className="mt-0.5 block font-mono text-micro text-ink-faint">and attempt</span>
+              </th>
+            )}
+
             <th
               scope="col"
               className={[
@@ -437,7 +571,7 @@ export default function TrackerGrid({
               of the width rather than under the frozen identity rail. */}
           {rows.length === 0 && (
             <tr>
-              <td colSpan={columns.length + 2} className="px-4 py-16 text-center">
+              <td colSpan={columns.length + (nclex ? 3 : 2)} className="px-4 py-16 text-center">
                 <p className="text-h3 text-ink">
                   No students with this status
                 </p>
@@ -521,6 +655,16 @@ export default function TrackerGrid({
                     />
                   );
                 })}
+
+                {nclex && (
+                  <NclexCell
+                    value={nclex.valueFor(student.id)}
+                    edited={nclex.editedFor(student.id)}
+                    rowBg={rowBg}
+                    onChange={(code) => nclex.onChange(student.id, code)}
+                    label={`${student.name}, NCLEX result`}
+                  />
+                )}
 
                 {/* ── NOTES, FROZEN RIGHT ──────────────────────────────────
                     The status label, then the client's own note. Colour is

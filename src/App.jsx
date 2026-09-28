@@ -113,7 +113,9 @@ const ROUTES = [
     shell: "tracker",
     /* The second argument is the shell's state, not a route param. Only the
        Tracker reads it; every other `render` ignores it. */
-    render: (params, view) => <TrackerPage full={view?.full} />,
+    render: (params, view) => (
+      <TrackerPage full={view?.full} cohortParam={view?.query?.get("cohort")} />
+    ),
   },
 
   /* ── Cohorts #9–#14 ─────────────────────────────────────────────────── */

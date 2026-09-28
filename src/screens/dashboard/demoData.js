@@ -309,9 +309,11 @@ function licensureItem() {
   return {
     id: "licensure",
     status: "reinstated",
-    headline: `${missing.length} graduated ${missing.length === 1 ? "cohort is" : "cohorts are"} missing ${missing.length === 1 ? "its" : "their"} NCLEX licensure figures`,
+    headline: `${missing.length} graduated ${missing.length === 1 ? "cohort is" : "cohorts are"} missing ${missing.length === 1 ? "its" : "their"} NCLEX results`,
     detail: missing.map((id) => LICENSURE_LABEL[id] ?? id).join(" · "),
-    href: "#/cohorts",
+    /* 🔴 To the Tracker, where the results are now entered (Betty, design
+       review Q3, 2026-09-28) — straight onto the cohort when there is one. */
+    href: `#/tracker?cohort=${missing[0]}`,
   };
 }
 

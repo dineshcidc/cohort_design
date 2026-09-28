@@ -36,7 +36,8 @@ import { cohortsMatching } from "./reportFilters";
    could say which was right.
 
    ── ⚠️ AND THE NCLEX DENOMINATOR IS A DIFFERENT NUMBER ──────────────────
-   The trap on this screen. The pass rate divides by CONFIRMED results, and it
+   The trap on this screen. The pass rate divides by graduates WITH A RESULT
+   (entered per student on the Tracker, `licensure.js`), and it
    counts everybody who walked — including the reinstated joiners the
    completion rate excludes. A joiner who graduates sits the exam like anyone
    else, so using `cohort.graduates` here would quietly shrink the denominator
@@ -54,8 +55,11 @@ export const OUTCOMES_COLUMNS = [
   { key: "onTime", label: "On time", align: "right", group: "Completion" },
   { key: "completion", label: "Rate", align: "right", group: "Completion", percent: true },
 
-  { key: "sat", label: "Sat", align: "right", group: "NCLEX" },
-  { key: "confirmed", label: "Results in", align: "right", group: "NCLEX" },
+  /* 🔴 ONE COLUMN WHERE THERE WERE TWO — 2026-09-28. "Sat" and "Results in"
+     were the monthly and the January report. With a result per student on
+     the Tracker (Betty, design review Q3), a graduate has a result or not,
+     and the two columns would always print the same number. */
+  { key: "sat", label: "With a result", align: "right", group: "NCLEX" },
   { key: "passedFirst", label: "Passed first time", align: "right", group: "NCLEX" },
   { key: "passRate", label: "Rate", align: "right", group: "NCLEX", percent: true },
 ];
@@ -155,7 +159,7 @@ export function outcomesScope(values) {
        is where she clears it. */
     note:
       waiting.length > 0
-        ? `${waiting.length} cohort${waiting.length === 1 ? "" : "s"} still waiting on NCLEX figures — completion is shown, the pass rate is not.`
+        ? `${waiting.length} cohort${waiting.length === 1 ? "" : "s"} still waiting on NCLEX results — completion is shown, the pass rate is not.`
         : null,
   };
 }

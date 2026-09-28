@@ -98,7 +98,7 @@ export default function DashboardGuide() {
           <Part
             n={3}
             title="Needs attention — the work queue"
-            sub="Unresolved Incompletes, withdrawals in progress, reinstatements to decide, missing licensure figures."
+            sub="Unresolved Incompletes, withdrawals in progress, reinstatements to decide, missing NCLEX results."
             data="Every row is worked out on the fly. There is no notifications table — nothing here is stored as a row anywhere."
             click="Each row opens the screen where that work is actually done."
             careful="This queue is the only way the app tells anyone anything. There is no email, no bell, no notification centre — by design. If a row is missing from here, that work is invisible everywhere in the product."
