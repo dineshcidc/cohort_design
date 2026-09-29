@@ -3,6 +3,18 @@ import MembershipMarker from "../../components/cohort/MembershipMarker";
 import CohortIdentity from "../../components/cohort/CohortIdentity";
 import { ChevronRightIcon } from "../../components/icons";
 import { STATUS_TOKENS } from "../dashboard/demoData";
+import { semesterAt } from "../tracker/trackerData";
+
+/* The college's semester NUMBER, not the cohort's run position — 2026-09-29.
+   `student.semester` is the position ("the first term this cohort has run"),
+   and for Mobility/Transition that is not the number the college prints: its
+   first term is the NUR 209 bridge, its second is Semester 4. This column
+   showed "1" where every other screen says "Bridge". One rule, the same one
+   the cohort pages and the Tracker use. */
+function semesterLabel(student) {
+  if (student.semester == null || !student.cohort) return student.semester;
+  return semesterAt(student.cohort, student.semester) ?? "Bridge";
+}
 
 /* ============================================================================
    STUDENTS TABLE — the body of #15
@@ -175,7 +187,7 @@ export default function StudentsTable({ students }) {
               <td className={[CELL, "whitespace-nowrap text-center"].join(" ")}>
                 {student.semester != null ? (
                   <span className="font-mono text-body text-ink">
-                    {student.semester}
+                    {semesterLabel(student)}
                   </span>
                 ) : (
                   <span className="font-mono text-data text-ink-muted">—</span>

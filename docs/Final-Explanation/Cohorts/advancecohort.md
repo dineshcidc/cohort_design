@@ -191,8 +191,8 @@ ADVANCING TO SEMESTER 5  31   [Review]                       all resolve -> 94%
 
 | Student | Status | Reason |
 |---|---|---|
-| Cole Bassett | Withdrawal in process | *Withdrawal in process — finish or cancel it first* |
-| Marcus Teague | Withdrew | Withdrew |
+| Cole Bassett | Withdrawal in process | *Finish or cancel it first* |
+| Marcus Teague | Withdrew | — *(chip mattum)* |
 
 **4. Joining as reinstatement — 2**
 

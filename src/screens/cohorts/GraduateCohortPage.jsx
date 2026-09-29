@@ -111,6 +111,13 @@ const NOT_GRADUATING = {
 /* Prefilled from the cohort's own code and milestone date, so the ceremony
    date is right without being typed. `1226` is December 2026 and `when` is
    "Dec 12", which is the day. */
+/* "Unsuccessful · NUR 221" → "NUR 221". The roster note leads with the
+   status word, which the badge beside it already shows. */
+function courseNote(note) {
+  if (!note) return null;
+  return note.replace(/^Unsuccessful\s*·\s*/, "") || null;
+}
+
 function defaultCompletionDate(cohort) {
   const month = cohort.code.slice(0, 2);
   const year = `20${cohort.code.slice(2)}`;
@@ -273,28 +280,45 @@ export default function GraduateCohortPage({ cohortId }) {
     let onTime = 0;
     let late = 0;
     let originals = 0;
+    let originalsOnTime = 0;
+    let originalsLate = 0;
     for (const s of graduating) {
       if (timingOf(s) === "late") late += 1;
       else onTime += 1;
-      if (s.membership !== "reinstated") originals += 1;
+      if (s.membership !== "reinstated") {
+        originals += 1;
+        if (timingOf(s) === "late") originalsLate += 1;
+        else originalsOnTime += 1;
+      }
     }
     return {
       total: graduating.length,
       onTime,
       late,
       originals,
+      originalsOnTime,
+      originalsLate,
       reinstated: graduating.length - originals,
       notGraduating:
         groups.gone.length + groups.blocked.filter((s) => !includedOf(s)).length,
     };
   }, [graduating, timing, include, groups]);
 
-  /* 🔴 THE NUMBER ACEN JUDGES. Graduates from the ORIGINAL intake divided by
-     the census headcount. Reinstated joiners are excluded from the numerator —
-     they count toward the cohort they originally started in — which is why
-     `originals` is used here and `total` is not. */
+  /* 🔴 THE NUMBER ACEN JUDGES. Graduates from the ORIGINAL intake who
+     finished ON TIME, divided by the census headcount. Reinstated joiners are
+     excluded from the numerator — they count toward the cohort they originally
+     started in.
+
+     🔴 ON TIME TOO — fixed 2026-09-29. This divided `originals` alone, so
+     flagging an original student Late changed nothing: the rate still counted
+     them. ACEN's completion is "within the advertised program length (i.e.,
+     on-time)", and `cohort.graduates` — what every report reads afterwards —
+     is on-time original intake (acenFigures.js). The Late toggle has to move
+     this number, or the flag it records is decoration. */
   const completion =
-    cohort.census > 0 ? Math.round((counts.originals / cohort.census) * 100) : null;
+    cohort.census > 0
+      ? Math.round((counts.originalsOnTime / cohort.census) * 100)
+      : null;
 
   const valid = !!date && counts.total > 0;
 
@@ -311,7 +335,7 @@ export default function GraduateCohortPage({ cohortId }) {
             total: counts.total,
             onTime: counts.onTime,
             late: counts.late,
-            originals: counts.originals,
+            originals: counts.originalsOnTime,
             census: cohort.census,
             completion,
           }),
@@ -382,7 +406,6 @@ export default function GraduateCohortPage({ cohortId }) {
                     onDate={(v) => setDates((d) => ({ ...d, [s.id]: v }))}
                     timing={timingOf(s)}
                     onTiming={(v) => setTiming((t) => ({ ...t, [s.id]: v }))}
-                    reason={`Reinstated at Semester ${s.entrySemester} — started with an earlier cohort.`}
                   />
                 ))}
               </ul>
@@ -413,10 +436,17 @@ export default function GraduateCohortPage({ cohortId }) {
                             {s.id}
                           </span>
                         </span>
-                        <span className="mt-0.5 block text-data text-ink-muted">
-                          {s.reason}
-                          {s.note ? ` · ${s.note}` : ""}
-                        </span>
+                        {/* The badge on the right says WHAT; this line keeps only
+                            what it cannot — the course, and an Incomplete's due
+                            date, which is what decides whether to opt them in.
+                            "Incomplete not yet resolved" / "Unsuccessful in a
+                            nursing course" repeated the badge — removed
+                            2026-09-29, Dinesh. */}
+                        {courseNote(s.note) && (
+                          <span className="mt-0.5 block text-data text-ink-muted">
+                            {courseNote(s.note)}
+                          </span>
+                        )}
                       </span>
 
                       <StatusChip status={s.status} />
@@ -461,10 +491,11 @@ export default function GraduateCohortPage({ cohortId }) {
                         </span>
                       </span>
                     </span>
+                    {/* The chip IS the reason here — every NOT_GRADUATING
+                        reason is the status label word for word, so printing
+                        both read "Withdrawal in process  Withdrawal in
+                        process". Removed 2026-09-29. */}
                     <StatusChip status={s.status} />
-                    <span className="shrink-0 text-data text-ink-muted">
-                      {s.reason}
-                    </span>
                   </li>
                 ))}
               </ul>
@@ -516,14 +547,23 @@ export default function GraduateCohortPage({ cohortId }) {
                     )}
                   </span>
                   <span className="font-mono text-body text-ink-2">
-                    {counts.originals} of {cohort.census}
+                    {counts.originalsOnTime} of {cohort.census}
                   </span>
                 </p>
 
                 <p className="mt-2.5 text-data text-ink-2">
-                  Graduates from the original intake, divided by the
-                  census-date headcount.
+                  Graduates from the original intake who finished on time,
+                  divided by the census-date headcount.
                 </p>
+
+                {counts.originalsLate > 0 && (
+                  <p className="mt-2.5 border-t border-action-edge pt-2.5 text-data text-ink-muted">
+                    {counts.originalsLate} original{" "}
+                    {counts.originalsLate === 1 ? "student is" : "students are"}{" "}
+                    marked late, so not counted — ACEN counts on-time completion
+                    only.
+                  </p>
+                )}
 
                 {counts.reinstated > 0 && (
                   /* THE EXCLUSION, STATED WHERE THE FRACTION IS READ. Without
@@ -643,19 +683,18 @@ export default function GraduateCohortPage({ cohortId }) {
 
 /* One row shape for both timing groups, so an on-time student and a late one
    cannot end up with different controls or a different date affordance. */
-function StudentRow({ student, date, onDate, timing, onTiming, reason }) {
+function StudentRow({ student, date, onDate, timing, onTiming }) {
   const [editingDate, setEditingDate] = useState(false);
 
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2.5">
+      {/* No reason line under the name — the Reinstated · Sem N tag on the
+          right already says it (removed 2026-09-29, Dinesh). */}
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-sm font-medium text-ink">{student.name}</span>
           <span className="font-mono text-data text-ink-muted">{student.id}</span>
         </span>
-        {reason && (
-          <span className="mt-0.5 block text-data text-ink-muted">{reason}</span>
-        )}
       </span>
 
       {student.membership === "reinstated" && (

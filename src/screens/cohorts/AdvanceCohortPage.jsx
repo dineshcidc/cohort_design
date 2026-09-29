@@ -504,9 +504,14 @@ export default function AdvanceCohortPage({ cohortId }) {
                 {[...groups.blocked, ...groups.gone].map((s) => (
                   <Row key={s.id} student={s}>
                     <StatusChip status={s.status} />
-                    <span className="shrink-0 text-data text-ink-muted">
-                      {s.reason}
-                    </span>
+                    {/* Only where it adds something. For every other exit the
+                        reason is the chip's own word, so "Withdrew  Withdrew"
+                        printed twice — removed 2026-09-29. */}
+                    {s.status === "withdrawing" && (
+                      <span className="shrink-0 text-data text-ink-muted">
+                        Finish or cancel it first
+                      </span>
+                    )}
                   </Row>
                 ))}
               </ul>
