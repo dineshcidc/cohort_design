@@ -1,5 +1,6 @@
 import { COHORT_DETAIL } from "../cohorts/demoData";
 import { parseTerm, addTerms, termLabel } from "../cohorts/terms";
+import { semesterAt } from "../tracker/trackerData";
 
 /* ============================================================================
    STUDENT TIMELINE — the events, and the cohorts they happened inside
@@ -137,6 +138,18 @@ function currentCohortEvents(student, cohort) {
 
   const out = [];
   const termOf = (semester) => addTerms(intake, semester - 1);
+  /* The college's number for a run position — 2026-09-29. These labels said
+     the POSITION, so a Mobility/Transition student read "Advanced to
+     semester 2" for what the college calls Semester 4, and "Semester 1" for
+     the NUR 209 bridge. Same rule as the cohort pages and the Tracker. */
+  const nameAt = (position) => {
+    const n = semesterAt(cohort, position);
+    return n == null ? "the bridge" : `semester ${n}`;
+  };
+  const NameAt = (position) => {
+    const name = nameAt(position);
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  };
 
   /* 1 — how they arrived */
   out.push(
@@ -145,8 +158,8 @@ function currentCohortEvents(student, cohort) {
       reinstated ? "reinstated" : "joined",
       reinstated ? "Reinstated into this cohort" : "Joined the cohort",
       reinstated
-        ? `Entered at semester ${entryAt} · ${termLabel(termOf(entryAt))}`
-        : `Semester 1 · ${termLabel(termOf(1))}`,
+        ? `Entered at ${nameAt(entryAt)} · ${termLabel(termOf(entryAt))}`
+        : `${NameAt(1)} · ${termLabel(termOf(1))}`,
       reinstated ? "reinstated" : null,
     ),
   );
@@ -159,7 +172,7 @@ function currentCohortEvents(student, cohort) {
       event(
         termStart(termOf(s)),
         "advanced",
-        `Advanced to semester ${s}`,
+        `Advanced to ${nameAt(s)}`,
         termLabel(termOf(s)),
       ),
     );
@@ -192,7 +205,7 @@ function currentCohortEvents(student, cohort) {
         cohort.when ?? termEnd(termOf(cohort.of)),
         "graduated",
         "Graduated",
-        `Completed semester ${cohort.of} · ${termLabel(termOf(cohort.of))}`,
+        `Completed ${nameAt(cohort.of)} · ${termLabel(termOf(cohort.of))}`,
         null,
       ),
     );

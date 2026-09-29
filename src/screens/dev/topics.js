@@ -106,7 +106,7 @@ export const TOPICS = [
     label: "Dashboard",
     icon: DashboardIcon,
     app: "#/dashboard",
-    line: "Writes nothing, reads from everywhere. Start here — it is the index.",
+    line: "The morning screen. Shows how the college is doing today, and changes nothing.",
     guide: DashboardGuide,
   },
   {
@@ -117,7 +117,7 @@ export const TOPICS = [
        A diagram nobody can check against the screen is a diagram nobody
        trusts. */
     app: "#/tracker",
-    line: "The grid that replaces the spreadsheet. One cell per student per course.",
+    line: "The grade spreadsheet, inside the app. In progress for grades, Graduated for NCLEX.",
     guide: TrackerGuide,
   },
   {
@@ -125,7 +125,7 @@ export const TOPICS = [
     label: "Cohorts",
     icon: CohortsIcon,
     app: "#/cohorts",
-    line: "The lifecycle, and the home of BOTH rates — progression and completion.",
+    line: "A cohort from start to finish — list, view, create, add students, advance, graduate.",
     guide: CohortsGuide,
   },
   {
@@ -133,7 +133,7 @@ export const TOPICS = [
     label: "Students",
     icon: StudentsIcon,
     app: "#/students",
-    line: "One person’s whole record, and the history that must never be lost.",
+    line: "Every student, one student’s whole story, and the one place their status changes.",
     guide: StudentsGuide,
   },
 
@@ -219,7 +219,7 @@ export const TOPICS = [
         label: "ABN",
         icon: EditIcon,
         app: "#/reports/abn",
-        line: "Three reports a year, seventeen modules each, typed into the Board's own site. Three are counted here; the rest carry forward.",
+        line: "Three reports a year, typed into the Board's own site. Four modules are counted here; the rest come from Setup or the college.",
         guide: ReportsAbnGuide,
       },
     ],

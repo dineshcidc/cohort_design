@@ -1,249 +1,290 @@
 import {
-  Annotated,
-  Facts,
-  Fold,
-  Headline,
-  Heading,
-  Missing,
-  Part,
-  Row,
-  Wire,
-  Zone,
-} from "./pieces";
+  Calc,
+  Guide,
+  Key,
+  OneLine,
+  P,
+  Points,
+  QA,
+  Section,
+  Steps,
+  Sub,
+  Table,
+  Words,
+} from "./explain";
 
 /* ============================================================================
    DEVELOPER GUIDE — SETUP › COURSE CATALOGUE
 
-   Written 2026-09-16, straight to the short shape that Programs had to be
-   rewritten into. Two screens, so this one is shorter again — a guide is as
-   long as the thing it describes, and padding it to match its neighbours
-   would be the same mistake in reverse.
+   🆕 REWRITTEN 2026-09-29 — Dinesh. The English version of
+   docs/Final-Explanation/Setup/coursecatalogue.md, in the explain.jsx shape,
+   including the answers to Dinesh's own doubts that day (nursing vs
+   academic, credits, "Used in", TR / TR pre / TR bridge, Embedded).
 
-   ── THE WARNING AT THE TOP IS THE OWNERSHIP ONE, NOT THE PREFIX ONE ─────
-   Two things on this menu are easy to get wrong, and only one of them is
-   expensive:
-
-     a programme_id on a course   30 rows instead of 15, "Used in" impossible,
-                                  ABN's course table double-counting
-     a stored `type` column       drift between the prefix and the column
-
-   The first is a data model that cannot be walked back once cohorts point at
-   it; the second is a field to delete. So the first is the banner and the
-   second is a `Careful` line inside the form fold, where somebody is actually
-   building the thing.
+   Figures were read off the running app on 2026-09-29.
    ========================================================================= */
 
-/* ── SKETCHES ───────────────────────────────────────────────────────────── */
+const B = ({ children }) => <b className="font-semibold text-ink">{children}</b>;
 
-function ListSketch() {
-  return (
-    <Wire label="#/setup/courses">
-      <Zone n={1} label="Course catalogue" sub="[Nursing 7] [Academic 8] · search · New course" />
-
-      <Zone n={2} label="Course | Credits | Theory Lab Clinical Weekly | Used in" sub="the header" />
-
-      <Zone n={3} label="NUR 112  pass 75%" sub="7 · 4 6 3 · 13 · ADN 1 · PN 1" />
-      <Zone label="NUR 113  pass 75%" sub="8 · 4 3 9 · 16 · ADN 2 · PN 2" />
-      <Zone label="… five more nursing" lines={2} />
-      <Zone n={4} label="BIO 201  pass 70%" sub="4 · 3 3 0 · 6 · ADN 1 · PN 1 · TR pre" />
-      <Zone label="… seven more academic" lines={2} />
-    </Wire>
-  );
-}
-
-function FormSketch() {
-  return (
-    <Wire label="dialog · New course">
-      <Zone n={1} label="Course number" sub="NUR 112 — and the line under it" />
-      <Zone label="Course title" />
-      <Row cols={4}>
-        <Zone n={2} label="Credits" />
-        <Zone label="Theory" />
-        <Zone label="Lab" />
-        <Zone label="Clinical" />
-      </Row>
-      <Zone label="Description" sub="ABN asks for one" />
-      <Zone n={3} label="Add NUR 112?" sub="step two — what gets filed" />
-      <Zone n={4} label="It is in the catalogue" sub="step three" />
-    </Wire>
-  );
-}
-
-/* ── THE GUIDE ──────────────────────────────────────────────────────────── */
+const CONTENTS = [
+  ["cc-what", "What it is"],
+  ["cc-tabs", "Nursing and Academic"],
+  ["cc-notes", "The two lines at the bottom"],
+  ["cc-columns", "The table"],
+  ["cc-credits", "Credits"],
+  ["cc-used", "Used in"],
+  ["cc-tr", "TR, TR pre, TR bridge"],
+  ["cc-embedded", "Why Embedded works"],
+  ["cc-list", "All fifteen courses"],
+  ["cc-search", "Search"],
+  ["cc-form", "New / Edit course"],
+  ["cc-where", "Where it is used"],
+  ["cc-words", "Words"],
+  ["cc-qa", "Questions"],
+];
 
 export default function SetupCatalogueGuide() {
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <Headline>
-          Fifteen courses, one list for the whole college. Two screens — the
-          list, and the form behind every row of it.
-        </Headline>
+    <Guide contents={CONTENTS}>
+      <OneLine
+        who={[
+          ["Who uses it", "Betty · Director"],
+          ["When", "When a course is added or its hours change"],
+          ["Changes anything?", "Yes — the courses every program points at"],
+        ]}
+      >
+        Every course the college teaches, in one list. A semester can only
+        require a course that exists here.
+      </OneLine>
 
-        <div className="mt-5">
-          <Facts
-            items={[
-              { label: "Who opens it", value: "Program Director · whoever sets the college up" },
-              { label: "How often", value: "Once at go-live, then rarely" },
-              { label: "How many rows", value: "15 — seven nursing, eight academic" },
-              { label: "Read by", value: "Programs · Tracker · ABN" },
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* ── THE ONE WARNING ───────────────────────────────────────────── */}
-      <div className="rounded-lg border border-warn-500/30 bg-warn-50 px-5 py-4">
-        <p className="text-label font-medium text-warn-600">
-          One thing to know before you start
-        </p>
-        <p className="mt-2 max-w-3xl text-body text-ink">
-          A course does not belong to a program.{" "}
-          <span className="font-mono text-data">BIO 201</span> is in ADN, in PN,
-          and in Mobility’s prerequisites — <strong>one course, three
-          programs</strong>.
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          So there is no{" "}
-          <span className="font-mono text-data">programme_id</span> on a course.
-          Put one there and the catalogue becomes thirty rows instead of
-          fifteen, the “Used in” column is impossible to build, and ABN’s course
-          table counts the same credits three times. The link lives in the
-          curriculum — a program <em>points at</em> courses.
-        </p>
-      </div>
-
-      {/* ── THE TWO SCREENS ───────────────────────────────────────────── */}
-      <div>
-        <Heading note="Open the one you are building.">The two screens</Heading>
-
-        <div className="flex flex-col gap-3">
-          <Fold
-            open
-            n={1}
-            title="List page"
-            route="#/setup/courses"
-            line="Fifteen rows, and the only list in this app whose data is real rather than invented."
-          >
-            <Annotated sketch={<ListSketch />}>
-              <Part
-                n={1}
-                title="Two lenses, a search, and New course"
-                sub="Nursing and Academic. Nursing is the default — it is the half that decides whether a student progresses."
-                data="Seven plus eight is all fifteen, so there is no 'All' — a third segment could only mean 'stop filtering'."
-                click="New course opens the form, blank. A row opens the form on that course."
-                careful="Search matches the code AND the title — somebody looking for 'microbiology' does not know it is BIO 220. When a search finds nothing on this lens, say how many it would find on the other one, or an empty table reads as a bug."
-              />
-              <Part
-                n={2}
-                title="Eight columns, four of them grouped"
-                sub="Theory · Lab · Clinical · Weekly sit under one header: contact hours per week."
-                data="Weekly is theory + lab + clinical, computed. Their document prints it too — that the two agree is how we know the transcription is right."
-                careful="Do not let Weekly be typed. Four numbers side by side, one of them copied, is four numbers that disagree within a year."
-              />
-              <Part
-                n={3}
-                title="A course row"
-                sub="Code first, title under it, pass mark beside the code."
-                data="The pass mark is 75% for nursing and 70% for academic — the college's own handbook sets both."
-                careful="Nursing courses are marked, academic ones are not, because only one of the two changes what happens on a failure: a failed nursing course repeats the semester, a failed academic one does not."
-              />
-              <Part
-                n={4}
-                title="Used in"
-                sub="Which program and which semester need this course."
-                data="Read out of the curriculum — never typed. Three places count: the semesters, Transition's prerequisites, and the bridge course."
-                careful="Rows are sorted nursing first, then alphabetically. Plain alphabetical puts BIO, ENG, HUM and MTH above NUR, which pushes the seven courses that matter most below the eight that do not."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={2}
-            title="Add / edit course"
-            route="dialog, from New course or any row"
-            line="Seven fields and three steps. Six of the fields are the regulator's, not ours."
-          >
-            <Annotated sketch={<FormSketch />}>
-              <Part
-                n={1}
-                title="Course number and title"
-                sub="The number is checked against a shape: three letters, a space, three digits."
-                data="A line under the number says what the form worked out — 'A nursing course, passing at 75%'. It updates as you type."
-                careful="It is a WARNING, not a block. One real row is not a course number at all: the humanities elective. A rule that rejects it would reject something the college actually teaches."
-              />
-              <Part
-                n={2}
-                title="Credits and three hour fields"
-                sub="Theory, lab, clinical — on one row, because they are one measurement in three parts."
-                data="Clinical is the client's own column, not ABN's. For a nursing course it is the biggest of the three — NUR 221 is 3 theory against 12 clinical."
-                careful="Empty is not zero. An untouched hours field is unanswered; a typed 0 is a fact. Keep them apart or validation cannot tell a blank form from a lecture-only course."
-              />
-              <Part
-                n={3}
-                title="Step two — what gets filed"
-                sub="Not 'are you sure'. Adding a course is not dangerous — nothing happens to any student until a semester requires it."
-                data="It shows the three things nobody typed: the type, the pass mark and the weekly total. Those are the facts worth a second look."
-                careful="There is no 'nursing or academic?' control anywhere in this form. The NUR prefix IS the rule. Add a dropdown and you get records where the prefix says one thing and the column says another — and the Tracker then has two sources for one cell."
-              />
-              <Part
-                n={4}
-                title="Step three — it is in the catalogue"
-                sub="And that is all it is in. No semester requires it yet."
-                careful="No delete, on purpose. A course sitting in three semesters cannot be removed without deciding what happens to those semesters — that is the Programs screen's question, not this form's."
-              />
-            </Annotated>
-          </Fold>
-        </div>
-      </div>
-
-      {/* ── THE IDEA ──────────────────────────────────────────────────── */}
-      <div>
-        <Heading>What the “Used in” column is really for</Heading>
-
-        <div className="rounded-lg border border-action-edge bg-action-wash px-5 py-4">
-          <p className="max-w-3xl text-body text-ink">
-            It is the only place in the product where an{" "}
-            <strong>orphan</strong> is visible — a course that exists, costs a
-            row, and is taught to nobody.
-          </p>
-          <p className="mt-3 max-w-3xl text-sm text-ink-2">
-            Add a course here and never put it in a semester and that is exactly
-            what you have. No other screen can show it: you cannot look at a
-            program and see a course that is <em>not</em> in it. Today none of
-            the fifteen is an orphan — and being able to see that is worth the
-            column on its own.
-          </p>
-          <p className="mt-3 max-w-3xl text-sm text-ink-2">
-            ⚠️ Which is why the column has to read <em>every</em> place a course
-            can be required. It missed the bridge course for a few minutes on
-            2026-09-15 and drew{" "}
-            <span className="font-mono text-data">NUR 209</span> — a course the
-            college teaches on purpose — as an orphan.
-          </p>
-        </div>
-      </div>
-
-      {/* ── BLOCKERS ──────────────────────────────────────────────────── */}
-      <div>
-        <Heading>Things that will block you</Heading>
-
-        <Missing
+      <Section id="cc-what" n={1} title="What it is">
+        <P>Think of a menu card. A program is a meal; it can only be made from dishes on the menu.</P>
+        <Steps
           items={[
-            "A course cannot be retired. There is no active flag, so a course that stops being taught either stays in the list forever or is deleted out from under the cohorts that took it.",
-            "The course code is the primary key. Renaming BIO 201 is a migration, not an edit — it is in the curriculum, in the grades, and in every report already filed.",
-            "Credit hours have no history. Change a course from 4 credits to 3 and every past cohort's totals move with it, including ones already submitted to ACEN.",
-            "ABN files the electives row under its own code, ELEC, not under the code we use in the curriculum. They are two records for one thing, and the report has to print the regulator's.",
-            "None of the fifteen has a description. ABN asks for one on every course except electives, so this is incomplete data rather than an unused field.",
+            <>Course catalogue → <B>+ New course</B>.</>,
+            <>Programs → a program → a semester&rsquo;s ✏️ → <B>+ Add course</B> → pick it.</>,
+            <>Back in the catalogue, <B>Used in</B> now shows that program and semester — worked out, not typed.</>,
           ]}
         />
+      </Section>
 
-        <p className="mt-4 max-w-3xl text-sm text-ink-muted">
-          The first three are all the same question in different clothes: a
-          course changes over time, and nothing here records when. Worth
-          settling before the first ACEN submission, not after.
-        </p>
-      </div>
-    </div>
+      <Section id="cc-tabs" n={2} title="Nursing and Academic" lead="Two tabs — both ADN and PN students take both kinds.">
+        <Table
+          head={["", "Nursing", "Academic"]}
+          rows={[
+            ["What", "The nursing subjects", "General subjects — science, English, maths, speech"],
+            ["Taught by", "The nursing department", "Other departments"],
+            ["Code", "NUR 112, NUR 113 …", "BIO, ENG, MTH, PSY, SPH, HUM"],
+            ["Pass mark", "75%", "70%"],
+            ["Count", "7", "8"],
+          ]}
+        />
+        <P>ADN semester 1 is NUR 112 (nursing) + BIO 201 and MTH 100 (academic). PN semester 1 is the same three.</P>
+        <P>Which tab a course is in comes from its code: <B>NUR</B> = nursing, anything else = academic.</P>
+      </Section>
+
+      <Section id="cc-notes" n={3} title="The two lines at the bottom">
+        <Table
+          head={["Line", "Meaning"]}
+          rows={[
+            ["“A nursing course passes at 75%, an academic course at 70% — their handbook sets both.”", "The pass marks. Shown under every course code in the Tracker too"],
+            ["“Failing a nursing course repeats the semester; failing an academic one does not, because academic courses are taken out of sequence.”", "Why the Advance page defaults a nursing failure to Repeats and an academic failure to advance"],
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-columns" n={4} title="The table">
+        <Table
+          head={["Column", "Meaning", "NUR 112"]}
+          rows={[
+            ["Course", "Code · pass mark · title", "NUR 112 · pass 75% · Fundamental Concepts of Nursing"],
+            ["Credits", "The course's weight", "7"],
+            ["Theory", "Classroom hours a week", "4"],
+            ["Lab", "Lab hours a week", "6"],
+            ["Clinical", "Hospital hours a week", "3"],
+            ["Weekly", "Theory + Lab + Clinical", "13"],
+            ["Used in", "Which program and semester", "ADN 1 · PN 1"],
+          ]}
+        />
+        <P>Theory, Lab, Clinical and Weekly sit under one heading — <B>Contact hours per week</B>. A zero shows grey.</P>
+      </Section>
+
+      <Section id="cc-credits" n={5} title="Credits" lead="How much a course counts toward the degree. Typed from the college's course document; this is the pattern behind the numbers.">
+        <Table
+          head={["Kind of hour", "Hours per credit"]}
+          rows={[
+            ["Theory", "1 hour = 1 credit"],
+            ["Clinical", "3 hours = 1 credit"],
+            ["Nursing lab", "3 hours = 1 credit"],
+            ["Science lab", "2 hours = 1 credit"],
+          ]}
+        />
+        <Calc
+          lines={[
+            "NUR 112   Theory 4 → 4   Lab 6 ÷ 3 → 2   Clinical 3 ÷ 3 → 1   =  7 credits",
+            "BIO 201   Theory 3 → 3   Lab 2 ÷ 2 → 1                        =  4 credits",
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-used" n={6} title="Used in" lead={'"Who takes this course, and when?" — program + semester.'}>
+        <Table
+          head={["Chip", "Meaning"]}
+          rows={[
+            ["ADN 1", "ADN students, semester 1 (Traditional and Embedded — they share one course list)"],
+            ["PN 2", "PN students, semester 2"],
+            ["TR 4", "Mobility/Transition students, semester 4"],
+            ["TR bridge", "Mobility/Transition, the bridge term"],
+            ["TR pre", "Mobility/Transition — needed before admission"],
+          ]}
+        />
+        <Table
+          head={["Course", "Used in", "Reads as"]}
+          rows={[
+            ["BIO 201", "ADN 1 · PN 1 · TR pre", "ADN and PN take it in semester 1; Mobility students must have it before they start"],
+            ["NUR 211", "ADN 4 · TR 4", "ADN and Mobility sit the same semester 4 class"],
+            ["NUR 209", "TR bridge", "Mobility students only, first term"],
+          ]}
+        />
+        <Key>Used in is never typed. It is read from the programs&rsquo; curricula.</Key>
+      </Section>
+
+      <Section id="cc-tr" n={7} title="TR, TR pre, TR bridge" lead="TR is the ADN Mobility/Transition program — students who are already LPNs.">
+        <Calc
+          lines={[
+            "Before admission     Term 1          Term 2          Term 3",
+            "TR pre               TR bridge       TR 4            TR 5",
+            "MTH 100 · BIO 201    NUR 209         NUR 211         NUR 221",
+            "BIO 202 · ENG 101                    BIO 220         HUM ELE",
+            "PSY 210 · SPH 106",
+          ]}
+        />
+        <Points
+          items={[
+            <><B>TR pre</B> — six academic courses they must already have. Like a school certificate needed to enter college: done before, not taught here.</>,
+            <><B>TR bridge</B> — NUR 209, their first term, with no semester number.</>,
+            <><B>TR 4 / TR 5</B> — they join the ADN semester 4 and 5 classes.</>,
+          ]}
+        />
+        <P>These come from the Mobility/Transition program page, which shows Prerequisites and the Bridge as their own blocks. Those two blocks are fixed — they have no pencil (see Programs).</P>
+      </Section>
+
+      <Section id="cc-embedded" n={8} title="Why Embedded works" lead="ADN semesters 1–3 and PN semesters 1–3 are the same courses.">
+        <Calc
+          lines={[
+            "          ADN                              PN",
+            "Sem 1     NUR 112 · MTH 100 · BIO 201      same",
+            "Sem 2     NUR 113 · ENG 101 · PSY 210 ·    same",
+            "          BIO 202",
+            "Sem 3     NUR 114 · NUR 115 · SPH 106      same",
+            "Sem 4     NUR 211 · BIO 220                —",
+            "Sem 5     NUR 221 · HUM ELE                —",
+          ]}
+        />
+        <P>An ADN student who finishes semester 3 has finished every PN course — so they may sit the LPN exam and carry on. That is what the Embedded track is. The chips show it: NUR 112 → <B>ADN 1 · PN 1</B>.</P>
+      </Section>
+
+      <Section id="cc-list" n={9} title="All fifteen courses">
+        <Sub>Nursing — 7</Sub>
+        <Table
+          head={["Course", "Title", "Cr", "T", "L", "C", "Wk", "Used in"]}
+          rows={[
+            ["NUR 112", "Fundamental Concepts of Nursing", "7", "4", "6", "3", "13", "ADN 1 · PN 1"],
+            ["NUR 113", "Nursing Concepts I", "8", "4", "3", "9", "16", "ADN 2 · PN 2"],
+            ["NUR 114", "Nursing Concepts II", "8", "5", "0", "9", "14", "ADN 3 · PN 3"],
+            ["NUR 115", "Evidence Based Clinical Reasoning", "2", "1", "0", "3", "4", "ADN 3 · PN 3"],
+            ["NUR 209", "Concepts for Healthcare Transition", "10", "6", "3", "9", "18", "TR bridge"],
+            ["NUR 211", "Advanced Nursing Concepts", "7", "4", "0", "9", "13", "ADN 4 · TR 4"],
+            ["NUR 221", "Advanced Evidence Based Clinical Reasoning", "7", "3", "0", "12", "15", "ADN 5 · TR 5"],
+          ]}
+        />
+        <Sub>Academic — 8</Sub>
+        <Table
+          head={["Course", "Title", "Cr", "T", "L", "C", "Wk", "Used in"]}
+          rows={[
+            ["BIO 201", "Anatomy & Physiology I", "4", "3", "2", "0", "5", "ADN 1 · PN 1 · TR pre"],
+            ["BIO 202", "Anatomy & Physiology II", "4", "3", "2", "0", "5", "ADN 2 · PN 2 · TR pre"],
+            ["BIO 220", "General Microbiology", "4", "2", "4", "0", "6", "ADN 4 · TR 4"],
+            ["ENG 101", "English Composition I", "3", "3", "0", "0", "3", "ADN 2 · PN 2 · TR pre"],
+            ["HUM ELE", "Humanity Elective (Ethics preferred)", "3", "3", "0", "0", "3", "ADN 5 · TR 5"],
+            ["MTH 100", "Intermediate Algebra or higher", "3", "3", "0", "0", "3", "ADN 1 · PN 1 · TR pre"],
+            ["PSY 210", "Human Growth and Development", "3", "3", "0", "0", "3", "ADN 2 · PN 2 · TR pre"],
+            ["SPH 106", "Speech (SPH 106 or 107)", "3", "3", "0", "0", "3", "ADN 3 · PN 3 · TR pre"],
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-search" n={10} title="Search">
+        <Points
+          items={[
+            <>The <B>Code or title</B> box searches the tab you are on — e.g. <B>NUR 2</B>, <B>anatomy</B>.</>,
+            "If nothing matches here but something matches on the other tab: “It is an academic course” with a button to switch.",
+            "If nothing matches anywhere: “Nothing in the catalogue is called …” with Clear the search.",
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-form" n={11} title="New / Edit course" lead={'Click a row to edit it, or + New course. "Every field here goes to the Alabama Board of Nursing."'}>
+        <Table
+          head={["Field", "Required", "Notes"]}
+          rows={[
+            ["Course number", "Yes", "e.g. BIO 201. An unusual shape is allowed, with a note"],
+            ["Course title", "Yes", "—"],
+            ["Credits", "Yes", "A whole number"],
+            ["Theory · Lab · Clinical", "No", "Hours a week. Weekly is added up for you"],
+            ["Course description", "No", "“The Alabama Board of Nursing asks for this on every course.”"],
+          ]}
+        />
+        <Points
+          items={[
+            <>Under the number, the app says what kind it is: &ldquo;An academic course — passes at 70%. Failing it does not repeat the semester.&rdquo; That comes from the prefix, not a choice.</>,
+            <>At the top when editing: <B>&ldquo;Used in ADN 1 · PN 1 · TR pre — what you change here changes what those cohorts see.&rdquo;</B></>,
+            <>Save asks first — <B>&ldquo;Save BIO 201?&rdquo;</B> or <B>&ldquo;Add BIO 230?&rdquo;</B>. A new course joins the catalogue only; no semester requires it until someone adds it.</>,
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-where" n={12} title="Where it is used">
+        <Table
+          head={["From the catalogue", "Used by"]}
+          rows={[
+            ["The course list", "Programs → semester editor → + Add course"],
+            ["Pass marks 75 / 70", "Tracker column headings · student Grades tab"],
+            ["Nursing / academic", "Record a change → Mark unsuccessful (two separate actions) · Advance defaults"],
+            ["Hours", "Programs totals · ABN report (total clock hours = weekly × 15)"],
+            ["Description", "ABN report — course descriptions"],
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-words" n={13} title="Words">
+        <Words
+          items={[
+            ["Catalogue", "Every course the college teaches."],
+            ["Nursing course", "Code starts with NUR. Pass mark 75%."],
+            ["Academic course", "Any other code. Pass mark 70%."],
+            ["Credits", "A course's weight toward the degree."],
+            ["Contact hours", "Theory, lab and clinical hours a week."],
+            ["Used in", "The program + semester chips, worked out from the curricula."],
+            ["TR", "ADN Mobility/Transition."],
+            ["TR pre", "Needed before a Mobility student is admitted."],
+            ["TR bridge", "NUR 209, Mobility's first term."],
+          ]}
+        />
+      </Section>
+
+      <Section id="cc-qa" n={14} title="Questions">
+        <QA
+          items={[
+            { q: "Is Nursing for ADN and Academic for PN?", a: <p>No. Both programs take both. The split is the kind of course, not the program.</p> },
+            { q: "Can the pass marks be changed here?", a: <p>No. They are fixed by the handbook — 75 and 70.</p> },
+            { q: "Is Weekly typed?", a: <p>No. It is Theory + Lab + Clinical.</p> },
+            { q: "Why is there no ADN Embedded chip?", a: <p>ADN Traditional and ADN Embedded share one course list, so both are &ldquo;ADN&rdquo;.</p> },
+            { q: "Where does TR pre come from?", a: <p>The Prerequisites block on the Mobility/Transition program page.</p> },
+            { q: "Does adding a course here put it in a program?", a: <p>No. It only joins the catalogue. A semester has to be edited to require it.</p> },
+          ]}
+        />
+      </Section>
+    </Guide>
   );
 }

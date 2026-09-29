@@ -182,3 +182,64 @@ Normal status-ku colour **illa**. Problem-ku mattum colour — Betty-oda Excel m
 
 - Status keezhe *"Unsuccessful · NUR 211"* — "Unsuccessful" badge-laiyum irukku, rendu thadava varudhu
 - Cohort-la **Add students** pannina student inga maaraadhu — innum *Awaiting placement*-aa thaan irukkum
+
+---
+
+## 📋 Ellaa status-um — oru list
+
+Rendu kelvi: **Innum class-la irukkaangalaa?** **Endha tab-la varuvaanga?**
+
+### ✅ Innum class-la irukkaanga — padikkiraanga
+
+| Status | Artham | Tab | Betty epdi podraanga |
+|---|---|---|---|
+| **Active** | Normal-aa padikkiraanga. Problem illa | Active | — *(default)* |
+| **Incomplete** | Oru course-la assignment / exam innum mudiyala. Due date irukku | Active + In exception | Record a change → Record Incomplete |
+| **Unsuccessful — nursing** | Nursing course **fail**. Innum batch-la irukkaanga | Active + In exception | Record a change → Mark unsuccessful — nursing |
+| **Unsuccessful — academic** | Academic course *(English, SPH…)* **fail**. Innum batch-la | Active + In exception | Record a change → Mark unsuccessful — academic |
+| **Withdrawal in process** | Withdraw panna **start** pannittaanga, innum mudiyala. Roster-la irukkaanga | Active + In exception | Record a change → Start withdrawal |
+
+### ❌ Poyittaanga — class-la illa
+
+| Status | Artham | Tab | Thirumba varalaamaa | Betty epdi podraanga |
+|---|---|---|---|---|
+| **Withdrew** | Withdraw **mudinjadhu**. Program-a vittu poyittaanga | Not studying | Aamaa — reinstate | Record a change → Complete withdrawal |
+| **Opted out — temporarily** | Konja naal break. Return term irukku *(ex: Returning Fall 2027)* | Not studying | Aamaa — return term-la | Record a change → Opt out — temporary |
+| **Opted out — permanently** | Thirumba vara maattaanga | Not studying | Normal-aa illa *(app-la reinstate button irukku)* | Record a change → Opt out — permanent |
+| **Unsuccessful + Left** | Fail aagi **batch-a vittu** poyittaanga *(ex: Georgia)* | Not studying | Aamaa — reinstate exam | Fail status + batch-la irundhu veliya |
+
+### 🎓 Mudichittaanga
+
+| Status | Artham | Tab |
+|---|---|---|
+| **Graduated** | Batch graduate aachu | Graduated |
+
+### ⏳ Innum start pannala
+
+| Status | Artham | Tab | Adutha step |
+|---|---|---|---|
+| **Awaiting placement** | Admit aanavanga, **batch-la innum podala** | Not studying | Cohort → Add students → Original intake |
+
+---
+
+### 🔑 Oru confusing point — "Unsuccessful" rendu tab-la varum
+
+Orey status, aana student **enga irukkaanga** nu paathu tab maarum:
+
+| Student | Status | Innum batch-la? | Tab |
+|---|---|---|---|
+| Beckett Lyle | Unsuccessful — nursing | ✅ 0527 ADN roster-la | **In exception** |
+| Georgia Pemberton | Unsuccessful — nursing | ❌ 1226-a vittu poyittaanga | **Not studying** |
+
+👉 Cohort column paaru:
+- **"0527 ADN · Traditional…"** → innum batch-la → In exception
+- **"Left 1226 ADN · Martin · Semester 4"** → poyittaanga → Not studying
+
+### Tab-wise summary
+
+```
+Active (198)         Active + Incomplete + Unsuccessful + Withdrawal in process
+  └ In exception (12)        Incomplete + Unsuccessful + Withdrawal in process
+Graduated (79)       Graduated
+Not studying (14)    Awaiting placement (8) + Withdrew / Opted out / Unsuccessful-left (6)
+```

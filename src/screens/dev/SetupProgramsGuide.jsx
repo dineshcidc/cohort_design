@@ -1,337 +1,515 @@
 import {
-  Annotated,
-  Facts,
-  Fold,
-  Headline,
-  Heading,
-  Missing,
-  Part,
-  Row,
-  Wire,
-  Zone,
-} from "./pieces";
+  Calc,
+  Chapter,
+  Guide,
+  Key,
+  OneLine,
+  P,
+  Points,
+  QA,
+  Section,
+  Steps,
+  Sub,
+  Table,
+  Words,
+} from "./explain";
 
 /* ============================================================================
    DEVELOPER GUIDE — SETUP › PROGRAMS
 
-   ── 🔴 THIS IS THE SECOND VERSION. THE FIRST WAS TOO LONG. ──────────────
-   Written 2026-09-16 and rewritten the same day. Dinesh read version one and
-   said the plain thing: "honestly ithe developer padikka kashtama irukkum."
+   🆕 REWRITTEN 2026-09-29 — Dinesh. Grouped explain.jsx shape:
 
-   He was right, and the failure was the same one `pieces.jsx` already warns
-   about, in a new costume. Version one did not open with our abstractions —
-   it opened with a wireframe, correctly — but it put TWO essays in front of
-   the four screens, a code block of data shapes, a four-card table of who
-   reads what, a grid of four rules and seven blockers. All of it true. None
-   of it what a developer opening this page needs in the first minute.
+     0 Basics · 1 Programs list · 2 Program page · 3 Edit a semester ·
+     4 New / Edit program · 5 Where it is used · 6 Words
 
-   🔑 A GUIDE IS NOT A DOCUMENT. It is the thing somebody reads with an empty
-   editor open beside it. Everything that is true but not needed right now
-   pushes the useful part further down the page — and a page that is long
-   reads as a page that is hard, before a word of it is read.
-
-   So: four screens, the numbers on each, three lines per number. One short
-   warning, because it is the one thing that is actually easy to get wrong.
-   Four blockers instead of seven. The rest lives in the module's own markdown
-   and this guide does not repeat it.
+   Every screen and message was opened and read in the running app on
+   2026-09-29, including a real semester edit (ADN Traditional semester 3,
+   SPH 106 removed) to see the confirm, the impact and the new version. If
+   this page and the app disagree, the app is right.
    ========================================================================= */
 
-/* ── SKETCHES ───────────────────────────────────────────────────────────── */
+const B = ({ children }) => <b className="font-semibold text-ink">{children}</b>;
 
-function ListSketch() {
-  return (
-    <Wire label="#/setup">
-      <Zone n={1} label="Programs" sub="title · New program" />
-      <Zone n={2} label="ADN Traditional" sub="[3][4][3][2][2] · 14 · 72 · 94" />
-      <Zone label="ADN Mobility/Transition" sub="(6 pre) (bridge) [2][2] · 4 · 20 · 11" />
-      <Zone label="ADN Embedded · PN Stand-Alone" lines={2} />
-      <Zone n={3} label="Example program" sub="[0][0][0] · — · — · —" />
-    </Wire>
-  );
-}
-
-function ViewSketch() {
-  return (
-    <Wire label="#/setup/rn-traditional">
-      <Zone label="< All programs · ADN Traditional" sub="Edit program" />
-      <Row cols={4}>
-        <Zone n={1} label="5" sub="Length" />
-        <Zone label="14" sub="Courses" />
-        <Zone label="72" sub="Credits" />
-        <Zone label="94" sub="Students" />
-      </Row>
-      <Zone n={2} label="Curriculum | Version history" sub="two tabs" />
-      <Zone n={3} label="Prerequisites · Bridge" sub="dashed · Transition only" />
-      <Zone n={4} label="Semester 1 ▸" sub="3 courses · 14 credits · ✏" lines={2} />
-      <Zone label="Semester 2 … 5 ▸" sub="collapsed" />
-      <Zone n={5} label="Whole program" sub="the total row" />
-    </Wire>
-  );
-}
-
-function CourseSketch() {
-  return (
-    <Wire label="#/setup/rn-traditional/semester/3">
-      <Zone label="< ADN Traditional · Semester 3" />
-      <Zone n={1} label="Course rows" sub="▲▼ reorder · ✕ remove" lines={3} />
-      <Zone label="TOTAL" sub="credits · theory · lab · clinical · weekly" />
-      <Zone n={2} label="+ Add course" sub="picker opens here" />
-      <Zone n={3} label="2 changes" sub="Cancel · Save curriculum" />
-      <Zone n={4} label="Save this change?" sub="what it will do, before it does it" />
-    </Wire>
-  );
-}
-
-function ProgrammeSketch() {
-  return (
-    <Wire label="dialog · New program">
-      <Zone n={1} label="Type" sub="ADN · PN" />
-      <Zone n={2} label="Track" sub="depends on the type" />
-      <Zone n={3} label="Length" sub="in semesters" />
-      <Zone n={4} label="ADN Embedded" sub="the name, worked out for you" />
-      <Zone label="Cancel · Save" />
-    </Wire>
-  );
-}
-
-/* ── THE GUIDE ──────────────────────────────────────────────────────────── */
+const GROUPS = [
+  {
+    id: "p-basics",
+    n: 0,
+    label: "Basics",
+    items: [
+      ["p0-what", "What a program is"],
+      ["p0-five", "The five programs"],
+      ["p0-shared", "Shared course lists"],
+      ["p0-exit", "Exit points"],
+      ["p0-mobility", "Mobility/Transition is different"],
+    ],
+  },
+  {
+    id: "p-list",
+    n: 1,
+    label: "Programs list",
+    items: [
+      ["p1-columns", "The table"],
+      ["p1-strip", "The semester strip"],
+      ["p1-qa", "Questions"],
+    ],
+  },
+  {
+    id: "p-page",
+    n: 2,
+    label: "Program page",
+    items: [
+      ["p2-header", "Header and cards"],
+      ["p2-curriculum", "Curriculum tab"],
+      ["p2-mobility", "The Mobility page"],
+      ["p2-empty", "A program with no courses"],
+      ["p2-history", "Version history tab"],
+      ["p2-qa", "Questions"],
+    ],
+  },
+  {
+    id: "p-edit",
+    n: 3,
+    label: "Edit a semester",
+    items: [
+      ["p3-open", "Opening it"],
+      ["p3-change", "Add, remove, reorder"],
+      ["p3-save", "Saving — the impact check"],
+      ["p3-after", "After saving"],
+      ["p3-qa", "Questions"],
+    ],
+  },
+  {
+    id: "p-form",
+    n: 4,
+    label: "New / Edit program",
+    items: [
+      ["p4-fields", "The form"],
+      ["p4-new", "Creating one"],
+      ["p4-edit", "Editing one"],
+      ["p4-qa", "Questions"],
+    ],
+  },
+  { id: "p-used", n: 5, label: "Where it is used", items: [] },
+  { id: "p-words", n: 6, label: "Words", items: [] },
+];
 
 export default function SetupProgramsGuide() {
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <Headline>
-          Where the college writes down what it teaches. Four screens — a list,
-          a program, the courses in one semester, and the form that creates a
-          program.
-        </Headline>
+    <Guide groups={GROUPS}>
+      <OneLine
+        who={[
+          ["Who uses it", "Betty · Director"],
+          ["When", "Rarely — when the college changes what it teaches"],
+          ["Changes anything?", "Yes — the course list every other menu measures against"],
+        ]}
+      >
+        What the college teaches, and how long each program takes. Every
+        cohort, every Tracker column and every completion rate is measured
+        against these.
+      </OneLine>
 
-        <div className="mt-5">
-          <Facts
-            items={[
-              { label: "Who opens it", value: "Program Director" },
-              { label: "How often", value: "Once or twice a year" },
-              { label: "What it replaces", value: "Curriculum tables in a Word document" },
-              { label: "Read by", value: "Tracker · Cohorts · ACEN · ABN" },
-            ]}
-          />
-        </div>
-      </div>
+      {/* ══ 0 BASICS ═══════════════════════════════════════════════════ */}
+      <Chapter id="p-basics" n={0} title="Basics" lead="Five ideas that make the rest of this menu read easily." />
 
-      {/* ── THE ONE WARNING ───────────────────────────────────────────── */}
-      <div className="rounded-lg border border-warn-500/30 bg-warn-50 px-5 py-4">
-        <p className="text-label font-medium text-warn-600">
-          One thing to know before you start
-        </p>
-        <p className="mt-2 max-w-3xl text-body text-ink">
-          Transition’s semesters are numbered <strong>4 and 5</strong>, not 1
-          and 2. A bridge student sits in the ADN classroom for those two terms,
-          so they carry ADN’s numbers.
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          Every other program starts at 1, which is why{" "}
-          <span className="font-mono text-data">index + 1</span> looks right and
-          is wrong. Use{" "}
-          <span className="font-mono text-data text-ink">firstSemester(key)</span>{" "}
-          to turn a position into a number. Three places in this codebase got it
-          wrong before anybody noticed.
-        </p>
-      </div>
-
-      {/* ── THE FOUR SCREENS ──────────────────────────────────────────── */}
-      <div>
-        <Heading note="Open the one you are building.">The four screens</Heading>
-
-        <div className="flex flex-col gap-3">
-          <Fold
-            open
-            n={1}
-            title="List page"
-            route="#/setup"
-            line="Six rows. Nothing here is stored — every column is counted when the page loads."
-          >
-            <Annotated sketch={<ListSketch />}>
-              <Part
-                n={1}
-                title="Title and New program"
-                sub="No search, no filter, no paging. Six rows never needed them."
-                click="Opens the Add program dialog, blank."
-                careful="It cannot succeed against today's demo data — every type-and-track pair already exists, so the form says 'already exists'. Kept so nobody thinks the button is missing."
-              />
-              <Part
-                n={2}
-                title="One row per program"
-                sub="Name · semester strip · courses · credits · students."
-                data="Worked out from the curriculum, not read from a programs table. There is no programs table."
-                click="The whole row opens the program."
-                careful="[3][4][3][2][2] is COURSES PER SEMESTER, not semester numbers. Three programs are all '3 semesters' and only the strip tells them apart."
-              />
-              <Part
-                n={3}
-                title="A program with nothing in it"
-                sub="Example program — three semesters, numbered, empty. Every figure is a dash. Not a real program (Betty, Q6)."
-                data="Empty arrays. This is the state a new installation starts in, so it has to render."
-                careful="Demo data. Delete it when you wire real data."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={2}
-            title="View page"
-            route="#/setup/:id"
-            line="One program, read-only. The numbers here are what four other screens measure against."
-          >
-            <Annotated sketch={<ViewSketch />}>
-              <Part
-                n={1}
-                title="Four figures"
-                sub="Length · courses · credits · students."
-                data="Length is in SEMESTERS, and it is the same number a cohort's graduation term comes from."
-                careful="Do not add a second 'length in months'. Two fields for one fact is how they end up disagreeing."
-              />
-              <Part
-                n={2}
-                title="Two tabs"
-                sub="Curriculum, and Version history."
-                data="Saving a change adds a version, it does not overwrite. A cohort that graduated under an older curriculum stays measured against it."
-              />
-              <Part
-                n={3}
-                title="Prerequisites and bridge — dashed"
-                sub="Transition only. Six courses before admission, then NUR 209, then the numbered semesters."
-                data="Two separate lists, outside the curriculum. Required, they cost credits, but they are not semesters."
-                careful="No edit control on either, on purpose — prerequisites are an admissions decision, not a curriculum one."
-              />
-              <Part
-                n={4}
-                title="Semester blocks"
-                sub="An accordion. Closed, each line reads: n courses · n credits · n hours a week."
-                data="One block per semester, totals computed from the courses."
-                click="The pencil opens that semester's edit page."
-                careful="The URL carries the number you SEE — /semester/4 for Transition. The edit page converts it back to a position."
-              />
-              <Part
-                n={5}
-                title="The program total"
-                sub="Credits, theory, lab, clinical, weekly hours."
-                data="The sum of the blocks — which is also how we check the transcription is right."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={3}
-            title="Add course to a semester"
-            route="#/setup/:id/semester/:n"
-            line="The only screen that changes a curriculum. One semester at a time."
-          >
-            <Annotated sketch={<CourseSketch />}>
-              <Part
-                n={1}
-                title="The course table, editable"
-                sub="Reorder with the arrows, remove with the ✕."
-                data="A draft, seeded once when the page opens. Nothing is written until Save."
-                careful="Remove asks first, reorder does not — after a reorder you can see what happened and undo it, after a remove you cannot."
-              />
-              <Part
-                n={2}
-                title="Add course"
-                sub="The picker opens under the total row, grouped Nursing then Academic."
-                data="The whole catalogue, every time. Only courses in the catalogue can be added — there is no free text."
-                careful="Courses that cannot be chosen are greyed with a reason, never hidden. A missing row reads as a catalogue that lost it. The rule: no course twice inside one program."
-              />
-              <Part
-                n={3}
-                title="Cancel and Save"
-                sub="With a plain count of what has changed."
-                careful="Leaving with unsaved work asks — from Cancel and from the breadcrumb. It stays silent when nothing has changed."
-              />
-              <Part
-                n={4}
-                title="Save asks, and says what it will do"
-                sub="Not 'are you sure'. A list of what this change breaks, then a sentence of what simply follows."
-                data="The curriculum is computed twice — as it is, and as it would be — and only the differences are shown."
-                careful="It reports effects on programs you never opened. Adding a course to PN semester 3 can remove ADN's LPN exit point, and nothing else in the product would tell you."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={4}
-            title="Add program"
-            route="dialog, from the list or the view page"
-            line="Three fields. It does not touch courses — the new semesters come out empty."
-          >
-            <Annotated sketch={<ProgrammeSketch />}>
-              <Part
-                n={1}
-                title="Type"
-                sub="ADN · PN. A fixed list (Betty, design review Q1)."
-              />
-              <Part
-                n={2}
-                title="Track"
-                sub="ADN offers Traditional, Embedded and Mobility/Transition; PN offers Stand-Alone."
-                careful="Never free text. 'Stand Alone' and 'Stand-Alone' would become two programs sharing one curriculum."
-              />
-              <Part
-                n={3}
-                title="Length, in semesters"
-                sub="One field, although the brief asked for two."
-                data="Creates that many empty semesters, and it is what a cohort's graduation term is derived from."
-              />
-              <Part
-                n={4}
-                title="The name is worked out, not typed"
-                sub="Type plus track gives 'ADN Embedded'. Shown back as you fill it in."
-                careful="A typed name lets a program be called one thing on the list and another on its own page."
-              />
-            </Annotated>
-          </Fold>
-        </div>
-      </div>
-
-      {/* ── THE IDEA ──────────────────────────────────────────────────── */}
-      <div>
-        <Heading>Why this menu is careful about saving</Heading>
-
-        <div className="rounded-lg border border-action-edge bg-action-wash px-5 py-4">
-          <p className="max-w-3xl text-body text-ink">
-            Everything else in Setup edits a <strong>record</strong> — an
-            address, a credit total, an email. Get one wrong, fix the record.
-          </p>
-          <p className="mt-3 max-w-3xl text-sm text-ink-2">
-            A curriculum is not a record. It is what the Tracker draws columns
-            from, what a cohort’s graduation term is derived from, and what both
-            regulator reports are a fraction of. A wrong one is not a wrong
-            field — it is four screens quietly answering the wrong question. So
-            the save explains itself first, and adds a version instead of
-            replacing one.
-          </p>
-        </div>
-      </div>
-
-      {/* ── BLOCKERS ──────────────────────────────────────────────────── */}
-      <div>
-        <Heading>Things that will block you</Heading>
-
-        <Missing
+      <Section id="p0-what" n="0.1" title="What a program is">
+        <Points
           items={[
-            "There is no programs table. The programs exist only as a track list crossed with curriculum arrays, so there is no id to hang a cohort's foreign key on.",
-            "There is no curriculum versioning. It is built in memory today and gone when the tab closes — and a graduated cohort's completion rate depends on it.",
-            "Nothing records which semester number a program starts at. Transition starts at four; today that is a constant in the code.",
-            "Nobody has decided whether a curriculum change applies to cohorts already running or only to the next intake. The two give different completion rates for the same students.",
+            <>A <B>program</B> is a program + track — for example <B>ADN Traditional</B>.</>,
+            <>It has a <B>length</B> in semesters, and a <B>curriculum</B>: which courses are taught in each semester.</>,
+            <>Courses are not created here. They come from <B>Setup → Course catalogue</B>; a program only points at them.</>,
           ]}
         />
+        <Key>
+          The length is also the advertised length ACEN measures on-time
+          completion against. The same number builds a cohort&rsquo;s code and
+          its expected graduation.
+        </Key>
+      </Section>
 
-        <p className="mt-4 max-w-3xl text-sm text-ink-muted">
-          The last one is the one worth settling early — it is cheap now and
-          expensive after the first cohort graduates. The fields named on this
-          page are what the prototype holds, not an agreed schema; where the two
-          disagree, the schema wins.
-        </p>
-      </div>
-    </div>
+      <Section id="p0-five" n="0.2" title="The five programs">
+        <Table
+          head={["Program", "Length", "Courses", "Credits", "Cohorts in progress", "Students"]}
+          rows={[
+            ["ADN Traditional", "5 semesters", "14", "66", "3 (4 ever)", "108"],
+            ["ADN Embedded", "5 semesters", "14", "66", "2", "46"],
+            ["PN Stand-Alone", "3 semesters", "10", "45", "2 (4 ever)", "34"],
+            ["ADN Mobility/Transition", "3 semesters, after 6 prerequisites", "4", "21 (+20 pre)", "1 (2 ever)", "10"],
+            ["Example program", "3 semesters, none taught yet", "0", "—", "—", "—"],
+          ]}
+        />
+        <P>108 + 46 + 34 + 10 = <B>198</B> — the Dashboard&rsquo;s active students.</P>
+        <P><B>Example program</B> is not real. It shows what a brand-new program looks like before courses are added. It never appears in the cohort form.</P>
+      </Section>
+
+      <Section id="p0-shared" n="0.3" title="Shared course lists" lead="Some programs teach exactly the same courses.">
+        <Table
+          head={["Program", "Uses the course list of"]}
+          rows={[
+            ["ADN Traditional", "ADN"],
+            ["ADN Embedded", "ADN — the same list"],
+            ["PN Stand-Alone", "PN"],
+            ["ADN Mobility/Transition", "Transition"],
+          ]}
+        />
+        <P>
+          So ADN Traditional says: <B>&ldquo;Same course list as ADN Embedded — a change to a semester here changes both.&rdquo;</B>
+        </P>
+      </Section>
+
+      <Section id="p0-exit" n="0.4" title="Exit points" lead="Where a student can stop and leave qualified.">
+        <Calc
+          lines={[
+            "          ADN                           PN",
+            "Sem 1     NUR 112 · MTH 100 · BIO 201   NUR 112 · MTH 100 · BIO 201   same",
+            "Sem 2     NUR 113 · ENG 101 · PSY 210   NUR 113 · ENG 101 · PSY 210   same",
+            "          · BIO 202                     · BIO 202",
+            "Sem 3     NUR 114 · NUR 115 · SPH 106   NUR 114 · NUR 115 · SPH 106   same",
+            "Sem 4     NUR 211 · BIO 220             —",
+            "Sem 5     NUR 221 · HUM ELE             —",
+          ]}
+        />
+        <Points
+          items={[
+            "ADN semesters 1–3 are the whole PN program, course for course.",
+            <>So ADN semester 3 carries the note <B>&ldquo;Eligible to apply to sit for the NCLEX-PN and leave as an LPN after this semester.&rdquo;</B></>,
+            "The app works this out by comparing the lists — it is not typed. Change a course in one of those semesters and the exit point can disappear (see 3.3).",
+          ]}
+        />
+        <Table
+          head={["Semester note", "Where"]}
+          rows={[
+            ["Eligible for the Nursing Assistant Certification Exam after this semester", "ADN semester 1"],
+            ["Eligible to apply to sit for the NCLEX-PN and leave as an LPN", "ADN semester 3"],
+            ["Eligible to apply to sit for the NCLEX-RN", "ADN semester 5"],
+          ]}
+        />
+      </Section>
+
+      <Section id="p0-mobility" n="0.5" title="Mobility/Transition is different" lead="Students are already LPNs, so the program starts part-way.">
+        <Calc
+          lines={[
+            "Before the program     Prerequisites — 6 academic courses, done before admission",
+            "Before semester 4      Bridge — NUR 209",
+            "Semester 4             NUR 211 · BIO 220     (the ADN class)",
+            "Semester 5             NUR 221 · HUM ELE     (the ADN class)",
+          ]}
+        />
+        <Points
+          items={[
+            "Prerequisites are an admission requirement, not teaching. They sit outside the length.",
+            "The bridge is taught, but has no semester number.",
+            "Length is 3 — bridge, semester 4, semester 5.",
+            "Semesters 4 and 5 are the ADN program's own; these students sit in that room.",
+          ]}
+        />
+      </Section>
+
+      {/* ══ 1 LIST ═════════════════════════════════════════════════════ */}
+      <Chapter id="p-list" n={1} title="Programs list" lead="Every program in one table." where="Setup → Programs · #/setup" />
+
+      <Section id="p1-columns" n="1.1" title="The table" lead={'Title: "What the college teaches, and how long each one takes." Right: + New program.'}>
+        <Table
+          head={["Column", "Shows", "Example"]}
+          rows={[
+            ["Program", "Name, and program · track", "ADN Traditional · ADN · Traditional"],
+            ["Semesters", "One chip per semester, with its course count; the length under it", "3 4 3 2 2 · 5 semesters"],
+            ["Courses", "Courses in the program", "14"],
+            ["Credits", "Credits to graduate (+ prerequisites)", "66  ·  21 +20 pre"],
+            ["In progress", "Cohorts running now (and ever)", "3 · 4 ever"],
+            ["Students", "Active students on it", "108"],
+          ]}
+        />
+        <P>Clicking a row opens the program page.</P>
+      </Section>
+
+      <Section id="p1-strip" n="1.2" title="The semester strip">
+        <Table
+          head={["Program", "Strip", "Reads as"]}
+          rows={[
+            ["ADN Traditional", "3 4 3 2 2", "Five semesters with 3, 4, 3, 2 and 2 courses"],
+            ["PN Stand-Alone", "3 4 3", "Three semesters"],
+            ["ADN Mobility/Transition", "6 pre · NUR 209 · 2 2", "6 prerequisites, the bridge, then semesters 4 and 5"],
+            ["Example program", "0 0 0", "Three semesters, nothing in them — “open it to add courses”"],
+          ]}
+        />
+        <P>Dashed chips are outside the numbered semesters.</P>
+      </Section>
+
+      <Section id="p1-qa" n="1.3" title="Questions">
+        <QA
+          items={[
+            { q: "What does “4 ever” mean?", a: <p>3 cohorts are running now; 4 have ever been on this program, including one that has graduated.</p> },
+            { q: "Why +20 pre on Mobility?", a: <p>Its 6 prerequisites carry 20 credits. They are required, but taken before the program, so they are shown apart.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 2 PROGRAM PAGE ═════════════════════════════════════════════ */}
+      <Chapter id="p-page" n={2} title="Program page" lead="One program's curriculum, and every version it has had." where="Programs → row · #/setup/adn-traditional" />
+
+      <Section id="p2-header" n="2.1" title="Header and cards">
+        <Points
+          items={[
+            <><B>ADN Traditional</B> · ADN · Traditional · <B>curriculum version 3</B>.</>,
+            "“Same course list as ADN Embedded — a change to a semester here changes both.” (linked)",
+            <><B>Edit program</B> on the right (see chapter 4).</>,
+          ]}
+        />
+        <Table
+          head={["Card", "ADN Traditional"]}
+          rows={[
+            ["Advertised length", "5 · semesters"],
+            ["Courses", "14 · in the program"],
+            ["Credits", "66 · to graduate"],
+            ["Students", "108 · across 3 cohorts"],
+          ]}
+        />
+        <P>Two tabs: <B>Curriculum 14</B> · <B>Version history 3</B>.</P>
+      </Section>
+
+      <Section id="p2-curriculum" n="2.2" title="Curriculum tab" lead="One card per semester. Semester 1 opens; click any header to open it.">
+        <Table
+          head={["Part", "Example — Semester 1"]}
+          rows={[
+            ["Header", "Semester 1 of 5 · 3 courses · 14 credits · 21 hours a week · ✏️"],
+            ["Table", "Course · Credits · Theory · Lab · Clinical · Weekly"],
+            ["Rows", "NUR 112 7 4 6 3 13 · MTH 100 3 3 0 0 3 · BIO 201 4 3 2 0 5"],
+            ["Total", "14 · 10 · 8 · 3 · 21"],
+            ["Note", "Eligible for the Nursing Assistant Certification Exam after this semester."],
+          ]}
+        />
+        <P>The pencil ✏️ on an open semester&rsquo;s header opens the semester editor (chapter 3).</P>
+        <P>At the bottom: <B>ADN Traditional — whole program · 66 credits · 44 theory · 17 lab · 45 clinical · 106 hours a week</B>.</P>
+      </Section>
+
+      <Section id="p2-mobility" n="2.3" title="The Mobility page" lead="ADN Mobility/Transition has four blocks instead of numbered semesters 1…N.">
+        <Table
+          head={["Block", "Contents", "Pencil"]}
+          rows={[
+            ["Before the program — Prerequisites", "MTH 100 · BIO 201 · BIO 202 · ENG 101 · PSY 210 · SPH 106 — 20 credits", "No"],
+            ["Before the numbered semesters — Bridge — NUR 209", "NUR 209 — 10 credits", "No"],
+            ["Semester 4 — the ADN program's own", "NUR 211 · BIO 220", "Yes"],
+            ["Semester 5 — the ADN program's own", "NUR 221 · HUM ELE", "Yes"],
+          ]}
+        />
+        <P>
+          Prerequisites note: &ldquo;Taken before admission, and outside the advertised length… They are an admission requirement rather than a semester of teaching, so they are not edited here.&rdquo;
+        </P>
+        <P>Cards: Advertised length 3 · semesters, after 6 prerequisites · Courses 4 · Credits 21 · + 20 before it starts.</P>
+      </Section>
+
+      <Section id="p2-empty" n="2.4" title="A program with no courses" lead="Example program — what a newly created program looks like.">
+        <Points
+          items={[
+            <>Alert: <B>&ldquo;This program has no courses yet.&rdquo;</B> — its semesters exist and are numbered, but nothing is taught in them. Open a semester with the pencil and add courses from the catalogue.</>,
+            "Each semester reads “No courses in this semester.”",
+            "No cohort can start on it until every semester has some.",
+          ]}
+        />
+      </Section>
+
+      <Section id="p2-history" n="2.5" title="Version history tab" lead="Every version the curriculum has had, newest first.">
+        <Table
+          head={["Version", "Date", "What changed"]}
+          rows={[
+            ["Version 3 — Current", "Jun 24, 2026 · 2 changes", "Semester 4 + BIO 220 · Semester 5 − BIO 220"],
+            ["Version 2 — Replaced", "Jan 6, 2026 · 1 change", "Semester 5 + HUM ELE"],
+            ["Version 1 — Replaced", "Mar 11, 2025", "The curriculum this program started with — 13 courses across 5 semesters"],
+          ]}
+        />
+        <Key>
+          A cohort that graduated under an earlier version stays measured
+          against it. Its completion rate has to be answered against the
+          program it actually took, not the one taught after it left.
+        </Key>
+      </Section>
+
+      <Section id="p2-qa" n="2.6" title="Questions">
+        <QA
+          items={[
+            { q: "Why can the Mobility prerequisites not be edited?", a: <p>They are an admission requirement, not a semester the college teaches — a different question with a different owner. The page says so instead of offering a pencil.</p> },
+            { q: "Why does changing ADN Traditional change ADN Embedded?", a: <p>They use one course list. There is one list to keep right, not two to keep in step.</p> },
+            { q: "Why keep old versions?", a: <p>So a graduated cohort is always measured against what it was taught.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 3 EDIT A SEMESTER ══════════════════════════════════════════ */}
+      <Chapter id="p-edit" n={3} title="Edit a semester" lead="Add, remove or reorder the courses one semester requires." where="Program page → ✏️ on a semester · #/setup/adn-traditional/semester/3" />
+
+      <Section id="p3-open" n="3.1" title="Opening it">
+        <Points
+          items={[
+            <>Title <B>Semester 3</B> · ADN Traditional · semester 3 of 5 · 3 courses, 13 credits, 21 hours a week.</>,
+            "The semester's table, with ↑ ↓ ✕ on each row.",
+            <><B>+ Add course</B> under the table.</>,
+            "Footer: “Add, remove or reorder the courses this semester requires. ADN Embedded uses this course list too — saving changes both.” · Cancel · Save curriculum.",
+          ]}
+        />
+      </Section>
+
+      <Section id="p3-change" n="3.2" title="Add, remove, reorder">
+        <Sub>Add</Sub>
+        <Steps
+          items={[
+            <>Click <B>+ Add course</B>. A panel opens: &ldquo;Add a course to semester 3&rdquo;, with a search box.</>,
+            "Every catalogue course, grouped Nursing / Academic. Each says where it already is — “Already in semester 1”, “Already in this semester” — or offers + Add.",
+            <>Click <B>+ Add</B>. <B>Done</B> closes the panel.</>,
+          ]}
+        />
+        <Sub>Remove</Sub>
+        <P>
+          ✕ asks first: <B>&ldquo;Remove SPH 106 from semester 3?&rdquo;</B> — &ldquo;It stays in the catalogue and is still taught in PN semester 3, TR semester pre. Nothing changes until you save.&rdquo; · Keep it · Remove.
+        </P>
+        <Sub>Reorder</Sub>
+        <P>↑ and ↓ move a course. The order is the column order in the Tracker.</P>
+        <P>Each change is counted in the footer: &ldquo;1 change in this semester — nothing moves anywhere else until you save.&rdquo;</P>
+      </Section>
+
+      <Section id="p3-save" n="3.3" title="Saving — the impact check" lead="Save curriculum opens a check of everything the change will touch.">
+        <P>Example: SPH 106 removed from ADN Traditional semester 3.</P>
+        <Calc
+          lines={[
+            "Save this change to the curriculum?",
+            "Semester 3 of ADN Traditional",
+            "",
+            "Semester 3    − SPH 106",
+            "",
+            "⚠ One thing to weigh before you save",
+            "  students can no longer stop after semester 3 and leave qualified —",
+            "  those semesters are no longer the whole PN program.",
+            "  Semester 3 would still read “Eligible to apply to sit for the NCLEX-PN…”",
+            "",
+            "This also moves the tracker grid, 14 → 13 columns, for 5 cohorts and 155 students",
+            "· credits to graduate, 66 → 63 — ACEN's completion rate divides by this",
+            "· 1 graduated cohort stays on the version it took.",
+            "",
+            "                                         [Go back]  [Save curriculum]",
+          ]}
+        />
+        <Sub>What the check can warn about</Sub>
+        <Table
+          head={["Warning", "When"]}
+          rows={[
+            ["An exit point is lost, gained or moves", "The first semesters stop (or start) matching another whole program"],
+            ["A course is left in no program", "The last semester using it lets it go — still in the catalogue, taught by nobody"],
+            ["A semester would be empty", "It still counts toward the advertised length"],
+          ]}
+        />
+        <Sub>What it always reports</Sub>
+        <Points
+          items={[
+            "Tracker columns before → after, and how many cohorts and students that touches.",
+            "Credits to graduate before → after.",
+            "How many graduated cohorts stay on their old version.",
+          ]}
+        />
+      </Section>
+
+      <Section id="p3-after" n="3.4" title="After saving">
+        <Points
+          items={[
+            <>Back on the program page: <B>curriculum version 4</B> · Courses 13 · Credits 63.</>,
+            <>Version history gains a row: <B>Version 4 · Current · Sep 29, 2026 · 1 change · Semester 3 − SPH 106</B>. Version 3 becomes Replaced.</>,
+            "ADN Embedded changes with it.",
+          ]}
+        />
+      </Section>
+
+      <Section id="p3-qa" n="3.5" title="Questions">
+        <QA
+          items={[
+            { q: "Does removing a course delete it?", a: <p>No. It stays in the catalogue. Only this semester stops requiring it.</p> },
+            { q: "Does a change reach graduated cohorts?", a: <p>No. They stay on the version they took.</p> },
+            { q: "Why ask before saving if the change is already on screen?", a: <p>Because its effects are elsewhere — the Tracker, credits, exit points, another program. The check shows those before anything moves.</p> },
+            { q: "Can I edit a semester that belongs to two programs?", a: <p>Yes. The page says so in the footer, and saving changes both.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 4 NEW / EDIT PROGRAM ═══════════════════════════════════════ */}
+      <Chapter id="p-form" n={4} title="New / Edit program" lead="Name and length. Courses come afterwards." where="Programs → + New program · Program page → Edit program" />
+
+      <Section id="p4-fields" n="4.1" title="The form">
+        <Table
+          head={["Field", "Required", "Rule"]}
+          rows={[
+            ["Program", "Yes", "ADN — Associate Degree Nursing · PN — Practical Nursing"],
+            ["Track", "When the program has tracks", "ADN: Traditional · Embedded · Mobility/Transition. PN: Stand-Alone. Changing the program clears it"],
+            ["Length", "Yes", "Semesters, 1 to 5 — only those digits can be typed"],
+          ]}
+        />
+        <Points
+          items={[
+            <>The name is never typed: &ldquo;It will be listed as <B>ADN Traditional</B> — the name is the program and the track.&rdquo;</>,
+            <>Length note: &ldquo;Semesters — and this is also the advertised length ACEN measures on-time completion against. The same number builds a cohort&rsquo;s code, sets its expected graduation term, and draws the Tracker&rsquo;s columns.&rdquo;</>,
+            "A program + track that already exists is blocked: “ADN Traditional already exists.”",
+          ]}
+        />
+      </Section>
+
+      <Section id="p4-new" n="4.2" title="Creating one">
+        <Steps
+          items={[
+            "Programs → + New program.",
+            "Choose program, track, length.",
+            <>An info box: <B>&ldquo;Courses come next — creating this makes 3 empty semesters.&rdquo;</B></>,
+            <><B>Create program</B> → &ldquo;ADN … created — 3 empty semesters, waiting for their courses.&rdquo;</>,
+            "Open it and add courses to each semester (chapter 3).",
+          ]}
+        />
+      </Section>
+
+      <Section id="p4-edit" n="4.3" title="Editing one">
+        <Points
+          items={[
+            "“Changing the length changes what on-time graduation means for every cohort on it.”",
+            <>If cohorts are running on it, a warning says how many and how many students: their expected term was worked out from this number.</>,
+            <>Button: <B>Update program</B>.</>,
+          ]}
+        />
+      </Section>
+
+      <Section id="p4-qa" n="4.4" title="Questions">
+        <QA
+          items={[
+            { q: "Why only 1 to 5 semesters?", a: <p>The longest program the college runs is ADN, at five.</p> },
+            { q: "Why is there one length field, not “semesters” and “advertised length”?", a: <p>They are the same number. Two fields is how they end up different.</p> },
+            { q: "Can a program be deleted?", a: <p>No. A program with cohorts on it cannot be removed without deciding what happens to those students.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 5 WHERE IT IS USED ═════════════════════════════════════════ */}
+      <Section id="p-used" n={5} title="Where it is used" lead="Almost everything else in the product reads this menu.">
+        <Table
+          head={["Screen", "Uses"]}
+          rows={[
+            ["Cohorts → Create cohort", "Length → suggested graduation term and the cohort code"],
+            ["Progression Tracker", "The columns — one per course, grouped by semester"],
+            ["Student profile → Course & Grade Progress", "The course list and credits"],
+            ["Advance / Graduate", "Which semester is the last one"],
+            ["Reports → ACEN", "The advertised length for on-time completion"],
+            ["Reports → ABN", "Credits and total clock hours per course"],
+            ["Course catalogue → Used in", "Which program and semester each course is in"],
+          ]}
+        />
+      </Section>
+
+      {/* ══ 6 WORDS ════════════════════════════════════════════════════ */}
+      <Section id="p-words" n={6} title="Words">
+        <Words
+          items={[
+            ["Program", "Program + track — e.g. ADN Traditional."],
+            ["Curriculum", "The courses each semester requires."],
+            ["Length", "Semesters in the program. Also the advertised length for on-time completion."],
+            ["Exit point", "A semester after which a student can leave qualified — ADN semester 3 → LPN."],
+            ["Prerequisite", "A course needed before admission. Mobility/Transition only."],
+            ["Bridge", "NUR 209, taught before Mobility's semester 4, with no number."],
+            ["Version", "A saved state of the curriculum. Graduated cohorts keep theirs."],
+          ]}
+        />
+      </Section>
+    </Guide>
   );
 }

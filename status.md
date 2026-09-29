@@ -51,9 +51,9 @@ One entry per working day. Newest day at the top.
 | **Dinesh's role** | UI/UX Designer |
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
-| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🏁 **Step 3 Design — Phase 1 MUDINJADHU (2026-09-28).** ACEN Betty answers (09-25) · ABN Betty badhil + Betty design review 7 point (09-28) — ellaam UI-la |
+| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🏁 **Step 3 Design — Phase 1 MUDINJADHU (2026-09-28).** 📘 **09-29: Final-Explanation 15 file + Developer guide 10 menu pudhu style (English)** · ACEN Betty answers (09-25) · ABN Betty badhil + Betty design review 7 point (09-28) — ellaam UI-la |
 | **Phase 1 scope** | 🟢 **48 screens · 41 done** — 2026-09-25. ACEN **3 → 4** *(🆕 Section 1 General information page)*. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · **ACEN 4** · ABN 3 · Setup 8 · Users & Access 4 · My Profile 1 = **41**. Left: Data Import 6 · Global search 1 = **7** — ❓ **Phase 1-aa nu innum mudivu illa**. ➕ `#/guides/survey-timeline` explanation page *(count-la illa, dev guide maadhiri)* |
-| **App state** | 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
+| **App state** | 🔧 **2026-09-29:** Graduate completion = on-time original · Advance "Joining" badge illaama · reinstated list adhe program · Testing column poachu · Bridge label (Students, timeline) · program length 1–5 · logo 176px center. 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
 | 🧪 **QA** | ⚠️ **Sheet pinnadi.** 299 case-la **ABN illa**, ACEN 09-23 + **09-25 maatram illa** *(General info, deadline, personal email, survey card, Survey timeline page)*. ABN Betty badhil vandha appuram **orey thadavaiyaa** update |
 | 🧪 **QA sheet** | **2026-09-22.** [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) — **299 case**, padhinoru module, **ABN illa**. `Read Me` sheet-la **prototype limit aaru** |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** |
@@ -61,25 +61,29 @@ One entry per working day. Newest day at the top.
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-09-29 — 📘 **Final-Explanation thodaru. Adutha menu: COHORTS**
+> ### ⏭️ 2026-09-30 — 📤 **CLIENT SHARE DAY. Commit mudhalla, appuram dev team call**
 >
-> 🟢 **09-28:** ABN Betty badhil (9 / 10) + Betty design review (7 point)
-> ellaam UI-la. 12 commit, kadaisi `0e68118`. Saayangaalam
-> `docs/Final-Explanation/` aarambam — **Dashboard ✅ · Tracker In progress ✅ ·
-> Tracker Graduated ✅**. Vivaram keezhe **Day 21 → Pagudhi 4**.
->
-> 📅 **Wednesday 09-30 = client share.** Testing team naalai kekkalaam.
+> 🟢 **09-29:** Final-Explanation **15 file** (Cohorts 7 · Students 4 · Setup 1 ·
+> Dashboard · Tracker 2) + **Developer guide muzhusaa pudhu style-la** —
+> Dashboard · Tracker · Cohorts · Students · Setup ×4 · ACEN · ABN. Code fix
+> 10+. Vivaram keezhe **Day 22**.
 >
 > ```
-> 1   📘 Cohorts.md — A to Z, Dashboard / Tracker style (short, step by step)
-> 2   📘 Appuram: Students · Setup · Users & Access · Reports (Analytics, ACEN, ABN) · My Profile
+> 1   🔴 COMMIT — dev guide rewrite + explain.jsx + timeline.js + Students/Setup docs (innum commit aagala)
+> 2   🎤 Dev team call — #/dev open panni, kelvi vandhaa left rail-la andha section
 > 3   📤 Betty — design review badhil (Q2 archive, Q7) + Vercel link
-> 4   🧪 QA sheet — ABN + ACEN 09-25 + design review 09-28
-> 5   🗺️ DESIGN-ROADMAP.md · ⚠️ Numbers pass
+> 4   ❓ Betty-kitta: Repeats vs non-progression · academic fail rule (keezhe Day 22 Pagudhi 5)
+> 5   🧪 QA sheet — ABN + ACEN 09-25 + design review 09-28 + 09-29 fixes
+> 6   🗺️ DESIGN-ROADMAP.md · ⚠️ Numbers pass
 > ```
 >
-> 🔑 **Explain style:** oru vari → Betty-oda steps → words → Q&A. **Neelam
-> vendaam.** Doubt vandhaa adhe file keezhe. **Chat-um Tanglish.**
+> 🔑 **Dev guide epdi use pannanum:** `#/dev/<menu>` → left-la "On this page"
+> → click → andha card. Ovvoru menu-kkum kadaisila **Questions**. English,
+> QA findings illa. Pudhu menu ezhudhanum-na `src/screens/dev/explain.jsx`
+> vocabulary mattum.
+>
+> 🔑 **Explain style (Final-Explanation):** oru vari → Betty-oda steps → words →
+> Q&A. **Neelam vendaam.** Doubt vandhaa adhe file keezhe. **Chat-um Tanglish.**
 >
 > ---
 >
@@ -97,7 +101,6 @@ One entry per working day. Newest day at the top.
 > | Census **day** — Betty submission window mattum sonnaanga | enrolment label "October 2026"-aave |
 > | Replies "+ about 3 months" | `cohorts/survey.js` · Survey timeline page |
 > | Survey anuppuradhu "Director of Nursing Programs" — Betty thaan Director-aa? | guide page + survey card copy |
-> | Dev guide `#/dev/reports-acen`-la Section 1 + personal email **innum serkala** | `ReportsAcenGuide.jsx` |
 
 
 > ### ⚠️ Scope kelvi — **Dinesh mudivu pannanum**
@@ -129,10 +132,10 @@ One entry per working day. Newest day at the top.
 | 🎓 ✅ **Reports → ACEN** | 🆕 **2026-09-25 — 100%.** Betty Q15–Q19 + **Section 1 General information** (`/:year/general`, 4 card accordion). **Anju address, naalu screen** · Sheet + archive-la General tab first |
 | ✉️ 🆕 **Personal email + survey** | 2026-09-25. Student form **Contact** card · profile row · **graduated cohort → Six-month employment survey** card (Copy emails) · sidebar **Guides → Survey timeline** |
 | 🏛️ ✅ **Reports → ABN** | 🆕 **2026-09-24. Moonu screen, naalu address, ezhu padi.** List *(login popup)* · worksheet *(full page, 17 module left-la, data-driven form)* · sheet *(oru module oru thadava, Copy)* · archive. 🆕 FY 2025 demo — **isolated**, 2026-ku carry aagaadhu |
-| 🎤 ✅ **Developer guide** | 🆕 **Pathu map** — 09-24-la **Reports › ABN**. ACEN maadhiri **map + script**, plus 🆕 **Map 5: "How is a module built?"** |
+| 🎤 ✅ **Developer guide** | 🆕 **2026-09-29 — muzhusaa pudhu style.** 10 menu, English, `explain.jsx` · left rail "On this page" + Q&A. Map style (mapPieces) poachu |
 | 🔬 **Test** | Scratchpad-la, repo-la illa. 09-24 ABN **12 / 12**. 🆕 09-25 ACEN **36 check** + **headless Chrome screenshots** 9 page |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11. 🔴 **Innum odaikkala** |
-| ✅ **Commit** | `0e68118` (09-28 17:23). **Working tree clean** |
+| ⚠️ **Commit** | `c55d496` (09-29 15:45). **Adhukku appuram-oda velai commit aagala** — Day 22 Pagudhi 6 |
 | 🧪 **QA sheet** | **299 case, ABN illa, ACEN 09-25 illa.** ABN badhil vandha appuram **orey thadavaiyaa** |
 | 📤 **Betty-kku** | ✅ ACEN Q15–19 badhil vandhu UI-la (09-25). ✅ **ACEN UI Vercel link anuppiyaachu** — comment-ku wait. ⏳ **ABN: 3 kelvi + 7 Yes/No** — badhil-ku wait |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
@@ -207,6 +210,136 @@ One entry per working day. Newest day at the top.
 | [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | `exitPoint()` — **set, sequence illa** |
 | [`src/config/navigation.js`](src/config/navigation.js) | 🔴 Setup-ku yen naalu child — muzhu vaadham inga |
 | [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Section 4 **anuppala** |
+
+---
+
+# 📅 2026-09-29 (Day 22) — 📘 **Final-Explanation + Developer guide muzhusaa pudhu style**
+
+> Kaalaila Cohorts explanation-la aarambichu, maalaila **Developer guide
+> 10 menu-um English-la pudhu style**-la mudinjadhu. Naalai (09-30) client
+> share + dev team call — Dinesh-oda payam: *"dev team kelvi kettaa naan
+> Final-Explanation vechu solla mudiyaadhu"* → adhukku thaan dev guide rewrite.
+>
+> Dinesh 2 commit: `12bfe6c` (13:29) · `c55d496` (15:45). ⚠️ **Adhukku
+> appuram-oda velai innum commit aagala** (keezhe Pagudhi 6).
+
+---
+
+## PAGUDHI 1 — 📘 **Final-Explanation — 15 file**
+
+| Folder | File | Enna |
+|---|---|---|
+| Cohorts | `cohortlist.md` | 2 tab, filters, 1226 code, ADN/PN, tracks · doubts: track, 0525, RN/LPN, progression vs completion, Bridge |
+| | `cohortdetail.md` | In progress + Graduated view, 3 tab · doubts: census, 29 + 2 = 31, reinstated endha batch |
+| | `reinstatedflow.md` | Normal batch Sem 1–5 + **Georgia** journey · on-time-la yen 1226-ku count aagaadhu · Sem 1 fail = new applicant |
+| | `advancecohort.md` | Pass flow (0827 Embedded) + fail flow (0527 ADN), 4 group, 33/36 = 92% |
+| | `createcohort.md` | 0828 kanakku (innaikku Betty create panra kadha), dates rule, census, length warning |
+| | `cohortstudent.md` | Original vs Reinstated, 16 → 18, Georgia Sem 4 |
+| | `graduatecohort.md` | 4 group, 26/34 = 76%, Talia switch → 79% |
+| Students | `studentlist.md` | 4 tab + **ellaa status oru list** (class-la vs poyittaanga) |
+| | `studentview.md` | 3 card, Overview / Timeline / Grades |
+| | `recordchange.md` | 12 action, **"8 of 12"** enna, student vaariyaa |
+| | `addstudent.md` | 4 card, number check, placement |
+| Setup | `coursecatalogue.md` | Nursing vs Academic, credits pattern, Used in, TR / TR pre / TR bridge, Embedded yen |
+
+---
+
+## PAGUDHI 2 — 🎤 **Developer guide — 10 menu pudhu style**
+
+**Yen:** pazhaya guide *"romba confusing"* + pazhaya number (158 active, 6 cohorts).
+Dinesh: *"Final-Explanation maadhiri English-la, easy, step, space, Q&A — QA
+findings / prototype unwanted venam."*
+
+| Menu | Amaippu |
+|---|---|
+| Dashboard | 9 section |
+| Progression Tracker | 13 section (In progress + Graduated / NCLEX) |
+| Cohorts | 🆕 **grouped** — 0 Basics · 1 List · 2 View · 3 Create · 4 Add students · 5 Advance · 6 Graduate · 7 Reinstated · 8 Words |
+| Students | grouped — 0 Basics (status) · 1 List · 2 Profile · 3 Record a change · 4 Add student |
+| Setup › Programs | grouped — Basics · List · Program page · **Edit a semester (impact check)** · New/Edit · Where used |
+| Setup › Course catalogue · Sites · Users & Access | flat |
+| Reports › ACEN | grouped, 29 section — Section 1, 2025 archive table ellaam |
+| Reports › ABN | grouped, 32 section — 3 report, 17 module, clock hours, module 17 |
+
+- 🆕 **`src/screens/dev/explain.jsx`** — pudhu vocabulary: `OneLine · Chapter · Section · Steps · Table · Calc · Key · Words · QA · Guide`
+- Layout: **left 3 col "On this page"** (sticky, scroll-spy highlight, grouped-na open aana group mattum) · **right 9 col** full-width cards
+- Ovvoru number-um **app-la run panni / screen open panni** eduthadhu (Programs-la nejamaa semester edit panni impact check paathom)
+- Analytics — Dinesh: *"no need"*
+- `mapPieces.jsx`, `pieces.jsx` innum irukku — ippo use illa, later delete pannalaam
+
+---
+
+## PAGUDHI 3 — 🔧 **Code fix — innaikku**
+
+| Enga | Enna |
+|---|---|
+| Advance | "Joining" card **badge illaama** thirumba (peru + checkbox + entering Sem) · button **"Advance 32"** (munnadi 33) · "Withdrew · Withdrew" duplicate text poachu |
+| Add students | Testing column poachu · entry default = **left Sem X** · reinstated list **adhe program mattum** |
+| Roster tab · Dashboard | "Planned reinstatements" list + "3 planned reinstatements" row poachu |
+| Cohort header | Progression note **last closed semester** (1226: "semester 4") |
+| Cohort list | note "for the last semester that closed" |
+| Graduate | 🔴 **completion = on-time original mattum** (Late toggle ippo % maathum) · duplicate sub-text poachu |
+| Students list | Mobility semester **"Bridge"** (munnadi "1") |
+| Student timeline | Mobility "Advanced to semester **4**", "The bridge" |
+| Program form | Length **1–5 mattum** type panna mudiyum |
+| Sidebar | Pudhu logo **176px, center** |
+
+---
+
+## PAGUDHI 4 — 🔑 **Innaikku kathukittadhu**
+
+**Oru badge-ku source illaati, adhu mudhal pass-laye sollanum.** Joining
+"Eligibility pending" badge demo-nu rendu turn appuram sonnen — Dinesh:
+*"ipdi last min la solatha"*. Ippo ovvoru badge / group-kkum *"Betty idha enga
+podraanga?"* mudhalla trace.
+
+**Dev team-ku sollura page ≠ Dinesh kathukkura page.** Final-Explanation
+Dinesh kathukka; Developer guide Dinesh **sollikudukka** — adhe content,
+English, kelvi-badhil vadivula.
+
+---
+
+## PAGUDHI 5 — ❓ **Betty-kitta kekkanum (pending)**
+
+| Kelvi | Yen |
+|---|---|
+| Nursing fail = adhe batch-la **Repeats**-aa, illa veliya poyi adutha batch-la **reinstate**-aa? | Handbook: "failure of one or more courses… non-progression". App default Repeats |
+| Academic fail = advance-aa? | Handbook-padi idhuvum non-progression |
+| Mobility chip "TR" → "MOB"? | Dinesh mudivu |
+
+**Dev team-ku open item** *(guide-la podala, Dinesh vaayaala sollanum)*:
+Cancel withdrawal action illa · Effective term box-la year theriyala ·
+Record a change "Graduate student" fail/Incomplete student-kkum allow ·
+Add student form-la cohort choose pannaa current semester-la join (Add
+students rule-oda vera) · direct URL guard (graduated cohort `/advance`) ·
+Mobility Prerequisites / Bridge fixed, UI-la edit illa · logo PNG "Tommarrow" spelling.
+
+---
+
+## PAGUDHI 6 — ⚠️ **Commit aagaadhadhu** *(c55d496-ku appuram)*
+
+```
+src/screens/dev/explain.jsx                 🆕
+src/screens/dev/DashboardGuide.jsx          TrackerGuide.jsx   CohortsGuide.jsx
+src/screens/dev/StudentsGuide.jsx           SetupProgramsGuide.jsx
+src/screens/dev/SetupCatalogueGuide.jsx     SetupSitesGuide.jsx  SetupUsersGuide.jsx
+src/screens/dev/ReportsAcenGuide.jsx        ReportsAbnGuide.jsx  topics.js
+src/screens/students/timeline.js
+docs/Final-Explanation/Students/  (studentview, recordchange, addstudent, studentlist)
+docs/Final-Explanation/Setup/coursecatalogue.md
+status.md
+```
+
+---
+
+## ⏭️ Naalai *(2026-09-30)*
+
+```
+🔴 Commit
+🎤 Dev team call — #/dev
+📤 Betty — design review badhil + Vercel link
+🧪 QA sheet update
+```
 
 ---
 

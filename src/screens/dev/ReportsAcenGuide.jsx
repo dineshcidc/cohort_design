@@ -1,318 +1,458 @@
 import {
-  Arrow,
-  Band,
-  Beat,
-  Lane,
-  Node,
-  Opening,
-  Paper,
+  Calc,
+  Chapter,
+  Guide,
+  Key,
+  OneLine,
+  P,
   Points,
-  Script,
-  Slab,
-  Source,
-  Station,
-  Step,
-} from "./mapPieces";
+  QA,
+  Section,
+  Steps,
+  Sub,
+  Table,
+  Words,
+} from "./explain";
 
 /* ============================================================================
    DEVELOPER GUIDE — REPORTS › ACEN
 
-   ── DRAWN DIFFERENTLY FROM THE OTHER EIGHT MENUS, ON PURPOSE ────────────
-   Dinesh's call. The others are wireframes, because a developer opening them
-   is about to build a screen. This one is maps and a spoken script, because a
-   developer opening ACEN is about to build four cards they will get visibly
-   right and invisibly wrong:
+   🆕 REWRITTEN 2026-09-29 — Dinesh. Replaces the 2026-09-23 map page
+   (mapPieces.jsx) with the grouped explain.jsx shape used by every other
+   menu. Source: docs/06-Dinesh-Explantion/Reports/acenfull.md, brought up to
+   date with everything after it — Betty's answers to Q15–Q19 (2026-09-25:
+   the October 12–23 window, 85% of those who replied, personal email,
+   Section 1) and the ADN rename.
 
-     "The worksheet has fourteen figures" → fourteen inputs. Reviews
-     beautifully. Ends the college's accreditation, because ACEN asks where
-     each figure came from and nothing on that screen remembers.
-
-     "The app has the data" → compute all fourteen. Four of them are decisions
-     humans made in a meeting, and a computed target is not a target.
-
-   ── 🔴 SECOND VERSION. THE FIRST ONE WAS TOO LONG, 2026-09-23 ───────────
-   *"looks very large and lot of paragraph — this gives confusion."*
-
-   The maps survived unchanged; everything bolted underneath them did not.
-   Every map had carried two titled cards explaining in prose what the picture
-   had just said in shapes — so the page taught each idea twice, and the
-   second telling buried the first.
-
-   WHAT CHANGED: prose cards → one-line bullets. Script paragraphs → two
-   sentences a beat. Two whole blocks deleted — a five-item "carry this into
-   the build" list that only repeated the script, and a sub-line under every
-   heading that was already a question.
-
-   🔑 THE TEST FOR ANYTHING ADDED HERE: it is a shape, or it is one line. A
-   second sentence means the picture above it is not working — fix the
-   picture.
-
-   ── AND A THIRD PASS, SAME DAY ──────────────────────────────────────────
-   Dinesh cut the "why is there no date picker" map — the three reporting
-   periods drawn as three bars on one ruler — so there are four maps, not
-   five. Its components are gone from `mapPieces.jsx` rather than left unused.
-
-   🔑 THE POINT SURVIVES AS A SPOKEN BEAT, and that is the right place for it:
-   it is an argument about a control we DID NOT build, which is a thing you
-   say out loud when somebody asks, not a thing that earns a picture on a page
-   about the ones we did.
-
-   ⚠️ NO ARITHMETIC ANYWHERE ON THIS PAGE. Build against the source, never
-   against the figure: the figures are the one part of ACEN that changes every
-   year. The worked numbers live in
-   `docs/06-Dinesh-Explantion/Reports/acenfull.md`.
+   Every screen was opened and read in the running app on 2026-09-29. If this
+   page and the app disagree, the app is right.
    ========================================================================= */
+
+const B = ({ children }) => <b className="font-semibold text-ink">{children}</b>;
+
+const GROUPS = [
+  {
+    id: "a-basics",
+    n: 0,
+    label: "Basics",
+    items: [
+      ["a0-what", "What it is"],
+      ["a0-people", "Four parties"],
+      ["a0-asks", "What ACEN asks"],
+      ["a0-ela", "Expected level (ELA)"],
+      ["a0-sources", "Where each figure comes from"],
+      ["a0-periods", "Three periods — no date picker"],
+      ["a0-when", "When it is due"],
+    ],
+  },
+  {
+    id: "a-list",
+    n: 1,
+    label: "Report list",
+    items: [
+      ["a1-open", "The open year"],
+      ["a1-older", "Older years"],
+    ],
+  },
+  {
+    id: "a-general",
+    n: 2,
+    label: "General information",
+    items: [
+      ["a2-cards", "Four cards"],
+      ["a2-confirm", "Filling and confirming"],
+    ],
+  },
+  {
+    id: "a-work",
+    n: 3,
+    label: "Program worksheet",
+    items: [
+      ["a3-shape", "Four cards, two programs"],
+      ["a3-enrol", "1 Enrolment"],
+      ["a3-completion", "2 Program completion"],
+      ["a3-nclex", "3 NCLEX first-time pass rate"],
+      ["a3-placement", "4 Job placement"],
+      ["a3-verdict", "Met or not met"],
+    ],
+  },
+  {
+    id: "a-sheet",
+    n: 4,
+    label: "Sheet to send",
+    items: [
+      ["a4-sheet", "The sheet"],
+      ["a4-sent", "Mark as sent"],
+    ],
+  },
+  {
+    id: "a-archive",
+    n: 5,
+    label: "What was sent",
+    items: [
+      ["a5-frozen", "Frozen"],
+      ["a5-2025", "2025, as it went"],
+    ],
+  },
+  { id: "a-words", n: 6, label: "Words", items: [] },
+  { id: "a-qa", n: 7, label: "Questions", items: [] },
+];
 
 export default function ReportsAcenGuide() {
   return (
-    <div className="flex flex-col gap-9">
-      {/* ── THE ONE LINE ─────────────────────────────────────────────── */}
-      <Opening>
-        Once a year ACEN opens a web form and the college types about fourteen
-        figures into it. Only three are ours.{" "}
-        <strong className="font-medium">
-          Not a submission tool — a preparation tool.
-        </strong>
-      </Opening>
+    <Guide groups={GROUPS}>
+      <OneLine
+        who={[
+          ["Who uses it", "Betty — the Director of Nursing Programs"],
+          ["When", "Once a year, in October"],
+          ["Changes anything?", "It prepares the answers; Betty types them into ACEN's own form"],
+        ]}
+      >
+        Once a year the college tells its accreditor, ACEN, how its programs
+        did. This menu gathers every figure ACEN asks for, so Betty can copy
+        them into ACEN&rsquo;s website.
+      </OneLine>
 
-      {/* ── MAP 1 — THE PEOPLE ───────────────────────────────────────── */}
-      <Slab step="Map 1" title="Who are these four?">
-        <Paper>
-          <Band label="Outside the college" tone="away">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Node tone="away" name="ACEN" line="Accredits the program" />
-              <Node tone="away" name="Alabama Board of Nursing" line="Runs the licence exam" />
-            </div>
-          </Band>
+      {/* ══ 0 BASICS ═══════════════════════════════════════════════════ */}
+      <Chapter id="a-basics" n={0} title="Basics" lead="Read these first — the rest of ACEN follows from them." />
 
-          <div className="grid sm:grid-cols-2">
-            <Arrow label="wants the report" />
-            <Arrow label="sends the pass rate" />
-          </div>
+      <Section id="a0-what" n="0.1" title="What it is">
+        <Key>
+          It is a preparation tool, not a submission tool. The app sends
+          nothing to ACEN. Betty types the answers into ACEN&rsquo;s own form.
+          The app saves her the work of finding them.
+        </Key>
+        <P>Betty&rsquo;s own words (question 1): &ldquo;I log in and type in the numbers.&rdquo; So there is no PDF and no upload.</P>
+      </Section>
 
-          <Band label="Inside the college">
-            <Node tone="focus" name="Betty · Director" line="The only person who opens this" />
-            <Arrow label="set the targets" />
-            <Node name="The faculty" line="The college's own nursing teachers" />
-          </Band>
-        </Paper>
-
-        <Points
-          tone="watch"
-          items={["Faculty are insiders. The Board is the outsider. Everybody gets this backwards once."]}
+      <Section id="a0-people" n="0.2" title="Four parties">
+        <Table
+          head={["Who", "What they do", "Inside or outside the college"]}
+          rows={[
+            ["Betty", "Director of Nursing Programs. The one who uses this menu", "Inside"],
+            ["Faculty", "The college's own nursing teachers. They set the targets (ELA)", "Inside"],
+            ["The Board", "Alabama Board of Nursing. Licenses nurses; sends NCLEX results", "Outside — state government"],
+            ["ACEN", "The accreditor. Asks for this report", "Outside"],
+          ]}
         />
-      </Slab>
+        <P>The common mistake: faculty are not outsiders. They are the college&rsquo;s own team.</P>
+      </Section>
 
-      {/* ── MAP 2 — WHERE THE FIGURES COME FROM ──────────────────────── */}
-      <Slab step="Map 2" title="Where does each figure come from?">
-        <div className="grid gap-3 lg:grid-cols-4">
-          <Lane
-            ours
-            title="Our app"
-            badge="Counted here"
-            items={["How many enrolled", "How many finished on time", "How many graduated"]}
-          />
-          <Lane title="The Board" badge="From the Board" items={["First-time exam pass rate"]} />
-          <Lane title="The faculty" badge="From your faculty" items={["A target per outcome"]} />
-          <Lane
-            title="The graduates"
-            badge="From your graduates"
-            items={["Survey replies", "How many are working in nursing"]}
-          />
-        </div>
+      <Section id="a0-asks" n="0.3" title="What ACEN asks" lead="Three outcomes, and one headcount — for each program type (ADN and PN).">
+        <Table
+          head={["", "Question"]}
+          rows={[
+            ["Enrolment", "How many students are enrolled? (a headcount, not an outcome)"],
+            ["1 · Completion", "How many finished the program on time?"],
+            ["2 · Licensure", "What share passed NCLEX at the first attempt?"],
+            ["3 · Placement", "How many graduates are working in nursing?"],
+          ]}
+        />
+        <P>Plus <B>Section 1 — General information</B> about the college itself, answered once for both program types.</P>
+      </Section>
 
-        <Paper className="mt-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Source ours>Counted here</Source>
-            <Source>From the Board</Source>
-            <Source>From your faculty</Source>
-            <Source>From your graduates</Source>
-            <Source>Worked out above</Source>
-          </div>
-        </Paper>
-
+      <Section id="a0-ela" n="0.4" title="Expected level (ELA)" lead="For each outcome ACEN asks: what was your target, what happened, did you meet it, and if not, what is your plan?">
         <Points
           items={[
-            "Every figure on the worksheet wears one of these.",
-            "Blue says you already hold it. Grey says which file to go and open.",
+            <><B>ELA — Expected Level of Achievement</B> — the target.</>,
+            <>Set by the <B>faculty</B>, in their Systematic Evaluation Plan. Not by ACEN, not by the app.</>,
+            "The app starts with the faculty's current targets; Betty changes them on the worksheet when the faculty moves one.",
+          ]}
+        />
+        <Table
+          head={["", "Completion", "Licensure", "Placement"]}
+          rows={[
+            ["ADN", "50%", "80%", "85%"],
+            ["PN", "50%", "80%", "20%"],
+          ]}
+        />
+        <P>PN placement is 20% on purpose — the screen says why: &ldquo;most PN graduates continue into the ADN program rather than take a nursing job.&rdquo;</P>
+      </Section>
+
+      <Section id="a0-sources" n="0.5" title="Where each figure comes from" lead="Every figure on the worksheet carries a badge naming its source.">
+        <Table
+          head={["Badge", "Meaning", "Where Betty gets it"]}
+          rows={[
+            ["Counted here", "The app counts it", "Nowhere — click Show working to see the sum"],
+            ["From the Board", "Alabama Board of Nursing", "Their email each January, and their website"],
+            ["From your faculty", "The faculty's target", "The evaluation plan"],
+            ["From your graduates", "The six-month employment survey", "The survey replies"],
+            ["Worked out above", "Calculated from two figures above it", "Nowhere — automatic"],
+          ]}
+        />
+        <Key>
+          Only three figures are the app&rsquo;s own: enrolment, completion and
+          number of graduates. The badge says which file to open — Betty types
+          everything.
+        </Key>
+      </Section>
+
+      <Section id="a0-periods" n="0.6" title="Three periods — no date picker" lead="The figures for one report come from three different stretches of time.">
+        <Table
+          head={["Figure", "Period in the 2026 report"]}
+          rows={[
+            ["Completion, graduates", "Academic year · July 1, 2025 – June 30, 2026"],
+            ["Enrolment", "Census date · October 2026"],
+            ["NCLEX", "Calendar year · January 1 – December 31, 2025"],
+          ]}
+        />
+        <Key>
+          So there is no reporting-period date picker. One range would be right
+          for one figure and silently wrong for the other two. Betty picks a
+          year; each figure prints its own period underneath.
+        </Key>
+      </Section>
+
+      <Section id="a0-when" n="0.7" title="When it is due">
+        <Points
+          items={[
+            <>ACEN&rsquo;s form is open <B>October 12 – October 23, 2026</B>, due by <B>11:59 pm ET</B> (Betty, question 15).</>,
+            "The window is kept per year in the app's ACEN settings.",
+          ]}
+        />
+      </Section>
+
+      {/* ══ 1 LIST ═════════════════════════════════════════════════════ */}
+      <Chapter id="a-list" n={1} title="Report list" lead="One report a year." where="Reports → ACEN · #/reports/acen" />
+
+      <Section id="a1-open" n="1.1" title="The open year">
+        <P>&ldquo;One report a year: general information about the college once, then each program type.&rdquo;</P>
+        <Table
+          head={["Row", "What it is", "Status"]}
+          rows={[
+            ["2026", "ACEN's form is open October 12 – October 23, 2026 · due by 11:59 pm ET", "Not sent yet"],
+            ["S1 · General information", "The college — once for both program types", "Not started"],
+            ["ADN · Associate Degree Nursing", "ADN Traditional · ADN Embedded · ADN Mobility/Transition", "Not started"],
+            ["PN · Practical Nursing", "PN Stand-Alone", "Not started"],
+          ]}
+        />
+        <P>Each row opens its worksheet. <B>Sheet to send to ACEN</B> opens the copy sheet.</P>
+        <P>The row is a year, not a program, because ACEN takes one submission a year covering both.</P>
+      </Section>
+
+      <Section id="a1-older" n="1.2" title="Older years">
+        <Points
+          items={[
+            "“What the college has already sent. These are held as they went and cannot be edited.”",
+            <>2025 — <B>Sent October 20, 2025</B> — S1, ADN, PN all Sent. <B>See what was sent for 2025</B>.</>,
+            "A search box finds a year once there are many.",
+          ]}
+        />
+      </Section>
+
+      {/* ══ 2 GENERAL ══════════════════════════════════════════════════ */}
+      <Chapter id="a-general" n={2} title="General information" lead="Section 1 of ACEN's form — about the college, once for both program types." where="#/reports/acen/2026/general" />
+
+      <Section id="a2-cards" n="2.1" title="Four cards">
+        <Table
+          head={["Card", "ACEN items", "Asks for"]}
+          rows={[
+            ["1 The institution", "1–9", "Governing organization and address, institution type, ownership, single-purpose, special focus, institutional accreditor, state nursing regulator"],
+            ["2 CEO and nurse administrator", "10, 15–16", "Name, credentials, phone, email for each — and whether ACEN's copy is correct"],
+            ["3 Locations", "11–14", "Main campus address; each additional location (Bibb): status, programs, start year, address, distance"],
+            ["4 Nursing faculty", "17", "Full-time and part-time nursing faculty"],
+          ]}
+        />
+        <P>A ring at the top counts progress: <B>0 of 4 cards checked</B>.</P>
+      </Section>
+
+      <Section id="a2-confirm" n="2.2" title="Filling and confirming">
+        <Steps
+          items={[
+            "The first card is open. Every field starts empty.",
+            <>Some fields show Betty&rsquo;s own earlier answer as a hint — e.g. &ldquo;Betty&rsquo;s answer: Southern Association of Colleges and Schools Commission on Colleges (SACSCOC).&rdquo;</>,
+            <>The card counts what is left — &ldquo;8 still blank&rdquo;.</>,
+            <><B>Confirm</B> ticks the card and opens the next one.</>,
+            "Editing a confirmed card takes its tick away.",
+          ]}
+        />
+        <P>The first card also says: &ldquo;Some choices here are our reading of ACEN&rsquo;s list. If their form offers different wording, pick the closest and tell us.&rdquo;</P>
+      </Section>
+
+      {/* ══ 3 WORKSHEET ════════════════════════════════════════════════ */}
+      <Chapter id="a-work" n={3} title="Program worksheet" lead="One per program type. Four cards — ACEN's four questions." where="#/reports/acen/2026/adn · /pn" />
+
+      <Section id="a3-shape" n="3.1" title="Four cards, two programs">
+        <Table
+          head={["", "ADN worksheet", "PN worksheet"]}
+          rows={[
+            ["Covers", "ADN Traditional · Embedded · Mobility/Transition", "PN Stand-Alone"],
+            ["Card 3 title", "NCLEX-RN first-time pass rate", "NCLEX-PN first-time pass rate"],
+            ["Placement target", "85%", "20% — with its reason on screen"],
+          ]}
+        />
+        <P>Every counted figure has <B>Show working</B>: it opens the sum right there on the page, not on a new screen, so Betty can check each number as she goes.</P>
+      </Section>
+
+      <Section id="a3-enrol" n="3.2" title="1 Enrolment" lead="How many students are enrolled in the program? · Census date · October 2026 · Counted here.">
+        <Table
+          head={["ADN — 164 across 6 cohorts", "Studying"]}
+          rows={[
+            ["1226 ADN Traditional", "31"],
+            ["0527 ADN Traditional", "35"],
+            ["0527 ADN Mobility/Transition", "10"],
+            ["0827 ADN Traditional", "42"],
+            ["0827 ADN Embedded", "22"],
+            ["0528 ADN Embedded", "24"],
+            ["Total", "164"],
+          ]}
+        />
+        <P>PN: <B>34 across 2 cohorts</B>. 164 + 34 = 198, the Dashboard&rsquo;s active students.</P>
+        <P>Everyone on a running cohort who has not left is counted — including anyone with an Incomplete or a failed course, because they are still being taught.</P>
+      </Section>
+
+      <Section id="a3-completion" n="3.3" title="2 Program completion" lead="How many students completed the program on time? · Academic year · Counted here.">
+        <Points
+          items={[
+            <><B>PN 2026:</B> 89.29% — 25 of 28. &ldquo;Finished within the advertised length, from the census intake of 2 cohorts.&rdquo;</>,
+            <><B>ADN 2026:</B> &ldquo;No cohort finished inside this window.&rdquo; The two 0525 ADN cohorts finished May 9, 2025 — the screen lists them: &ldquo;These finished outside the window, so they are in another report: … 2025 report.&rdquo;</>,
+          ]}
+        />
+        <Calc
+          lines={[
+            "Completion  =  graduates from the original intake who finished on time",
+            "            ÷  census headcount of the cohorts that finished in the window",
+          ]}
+        />
+        <P>Then the target (from your faculty, 50%) and the verdict.</P>
+      </Section>
+
+      <Section id="a3-nclex" n="3.4" title="3 NCLEX first-time pass rate" lead="What share of your graduates passed at the first attempt? · Calendar year · January 1 – December 31, 2025 · From the Board.">
+        <Points
+          items={[
+            "“The Board emails this to the Director of Nursing Programs each January, and publishes it on their website. A graduate who passed on a retake does not count here.”",
+            "Betty types the Board's figure.",
+            "Target 80% — “ACEN requires a target on this one.”",
+          ]}
+        />
+      </Section>
+
+      <Section id="a3-placement" n="3.5" title="4 Job placement">
+        <P>
+          The card opens with: &ldquo;Both figures come from the survey the Director of Nursing Programs emails graduates six months after they leave — not the pre-employment survey they fill in on graduation day, which records job offers rather than employment.&rdquo;
+        </P>
+        <Table
+          head={["Field", "Source", "PN 2026"]}
+          rows={[
+            ["How many graduates were there in total?", "Counted here", "27 — 25 on time, plus 2 who joined from another cohort"],
+            ["How many replied to the six-month survey?", "From your graduates", "typed"],
+            ["How many of those said they are working in nursing?", "From your graduates", "typed"],
+            ["Job placement rate", "Worked out above", "working ÷ replied"],
           ]}
         />
         <Points
-          tone="watch"
           items={[
-            "The badge is a source, not an owner. Betty types all of them, blue included.",
-            "No stated source is the thing that costs accreditation.",
+            "The rate is out of those who replied (Betty, question 16).",
+            "Hint under the survey count: “Graduates of Summer 2025, Fall 2025 and Spring 2026. Anyone who graduated after April 23, 2026 is not six months out by October 23 — count the replies you have when you file.”",
+            "The graduated cohort page has a Six-month employment survey card with Copy emails, built from each student's personal email.",
           ]}
         />
-      </Slab>
+        <P>Why graduates (27) differs from on-time completers (25): two students joined by reinstatement. They graduated, but they are not in this cohort&rsquo;s on-time completion.</P>
+      </Section>
 
-      {/* ── MAP 3 — THE TARGET ───────────────────────────────────────── */}
-      <Slab step="Map 3" title="Who sets the target?">
-        <Paper>
-          <div className="grid gap-3 lg:grid-cols-4">
-            <Step n="First" title="The faculty meet" />
-            <Step n="Then" title="They agree a figure" />
-            <Step n="Then" title="It goes in a plan document" />
-            <Step n="Next year" title="Betty reads it and types it" />
-          </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <Step muted n="Not them" title="ACEN only asks what yours is" />
-            <Step muted n="Not us" title="Nothing to calculate it from" />
-          </div>
-        </Paper>
-
+      <Section id="a3-verdict" n="3.6" title="Met or not met">
         <Points
           items={[
-            "A target is a decision, not a calculation.",
-            "Under the target, ACEN wants a written plan. There is a box for it.",
+            <>Each card ends with <B>&ldquo;Did you meet your expected level?&rdquo;</B> — worked out: <B>Met — 89.29% against 50%</B>.</>,
+            "Until the figure is in: “Waiting on the figure above.”",
+            "Below target, a Plan for improvement box appears — ACEN asks for it.",
           ]}
         />
-        <Points
-          tone="watch"
-          items={["Make it editable on screen. In config only, every faculty meeting is a dev ticket."]}
-        />
-      </Slab>
+      </Section>
 
-      {/* ── MAP 4 — THE ROUTE ────────────────────────────────────────── */}
-      <Slab step="Map 4" title="What does Betty walk through?">
-        <div className="flex flex-col gap-2 xl:flex-row xl:items-stretch">
-          <Station
-            n={1}
-            route="#/reports/acen"
-            title="Year list"
-            points={["One row per YEAR, not per program.", "Has this year gone yet?"]}
-          />
-          <div className="flex items-center justify-center">
-            <Arrow dir="right" />
-          </div>
-          <Station
-            n={2}
-            route="#/reports/acen/2026/adn"
-            title="Worksheet"
-            points={[
-              "One per program. Four cards, ACEN's four questions.",
-              "Click a counted figure — the working opens underneath.",
-            ]}
-          />
-          <div className="flex items-center justify-center">
-            <Arrow dir="right" />
-          </div>
-          <Station
-            n={3}
-            route="#/reports/acen/2026/preview"
-            title="Sheet"
-            points={["Everything in ACEN's own order.", "One Copy button per line."]}
-          />
-          <div className="flex items-center justify-center">
-            <Arrow dir="right" />
-          </div>
-          <Station
-            n={4}
-            route="#/reports/acen/archive/2025"
-            title="Archive"
-            points={["The same sheet, frozen on the day it went.", "What did we tell them last year?"]}
-          />
-        </div>
+      {/* ══ 4 SHEET ════════════════════════════════════════════════════ */}
+      <Chapter id="a-sheet" n={4} title="Sheet to send" lead="Every figure in the order ACEN's form asks for it, ready to copy." where="#/reports/acen/2026/preview" />
 
-        {/* ── THE DETOUR — the step that is not in our product ───────── */}
-        <div className="mt-3">
-          <Paper>
-            <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
-              <Node tone="focus" name="Sheet" line="Copy, line by line" className="lg:flex-1" />
-              <Arrow dir="right" label="paste" />
-              <Node
-                tone="away"
-                name="ACEN's portal"
-                line="Their website — not our product"
-                className="lg:flex-1"
-              />
-              <Arrow dir="right" label="comes back" />
-              <Node tone="focus" name="Mark the year as sent" line="Freezes the sheet" className="lg:flex-1" />
-            </div>
-          </Paper>
-        </div>
-
+      <Section id="a4-sheet" n="4.1" title="The sheet">
         <Points
           items={[
-            "Nothing here submits anything. No integration, no PDF — she types into their site.",
-            "So the sheet's job is to be easy to read aloud from.",
+            "Three tabs: General information · Associate Degree Nursing · Practical Nursing.",
+            "One row per ACEN field, each with a Copy button.",
+            "“The per cent signs are left off on purpose, because ACEN's form does not want them.”",
+            "Anything still blank says so, with a link back to the worksheet.",
           ]}
         />
-        <Points
-          tone="watch"
-          items={["The archive keeps what was sent and shows the difference. It never recomputes history."]}
+        <Calc
+          lines={[
+            "Betty's screen:   [ this app — the sheet ]   [ ACEN's website — their form ]",
+            "                    Copy  →  paste   ·   Copy  →  paste   …   then SUBMIT on ACEN",
+          ]}
         />
-      </Slab>
+      </Section>
 
-      {/* ── THE TRAPS ────────────────────────────────────────────────── */}
-      <Slab step="Watch" title="Three we already got wrong">
+      <Section id="a4-sent" n="4.2" title="Mark as sent">
+        <P>
+          At the bottom, for the open year only: &ldquo;This app does not send anything to ACEN — you type these figures into their own form. Once you have done that, come back and mark 2026 as sent here.&rdquo; · &ldquo;ACEN&rsquo;s form closes at 11:59 pm ET on October 23, 2026.&rdquo; · <B>Mark 2026 as sent</B>.
+        </P>
+        <P>Marking it sent freezes the sheet as it is and moves the year to Older year reports.</P>
+      </Section>
+
+      {/* ══ 5 ARCHIVE ══════════════════════════════════════════════════ */}
+      <Chapter id="a-archive" n={5} title="What was sent" lead="Last year's answers, exactly as they went." where="#/reports/acen/archive/2025" />
+
+      <Section id="a5-frozen" n="5.1" title="Frozen">
         <Points
-          tone="watch"
           items={[
-            "The exam name changes with the program. It was hardcoded to one — a wrong label over a right box.",
-            "Two graduate surveys exist. Graduation day records job offers; six months later records employment. Only the second counts.",
-            "Finishers and graduates are different counts. Keep them on one card so the gap reads as a fact, not a bug.",
+            "“Sent October 20, 2025 by …” — the date and who marked it.",
+            "The same three tabs, no Copy, nothing editable.",
           ]}
         />
-      </Slab>
+        <Key>
+          The app keeps what was sent, and counts everything else. If a record
+          is corrected later, today&rsquo;s count may differ — but what went to
+          ACEN does not change. That is a fact, not a figure to recalculate.
+        </Key>
+      </Section>
 
-      {/* ── THE SCRIPT ───────────────────────────────────────────────── */}
-      <Slab step="Say" title="Explaining it to the team">
-        <Script
-          title="Two minutes, out loud"
-          note="The words on the right get said. The words on the left never do."
-          minutes="≈ 2 min"
-        >
-          <Beat cue="What it is">
-            ACEN accredits this nursing program. Once a year the college types
-            about fourteen figures into their web form. We do not send it — we
-            stop Betty hunting for the figures.
-          </Beat>
+      <Section id="a5-2025" n="5.2" title="2025, as it went">
+        <Table
+          head={["Figure", "ADN", "PN"]}
+          rows={[
+            ["Students currently enrolled", "164", "34"],
+            ["Program completion rate", "71.43 · target 50 · Met", "82.14 · target 50 · Met"],
+            ["NCLEX first-time pass rate", "78.26 · target 80 · Not met", "84.62 · target 80 · Met"],
+            ["Graduates in the period", "52", "24"],
+            ["Replied · employed in nursing", "31 · 27", "18 · 4"],
+            ["Job placement rate", "87.10 · target 85 · Met", "22.22 · target 20 · Met"],
+          ]}
+        />
+        <P>ADN NCLEX was not met, so it carries its plan: &ldquo;Two graduates sat in December after a delayed application. Review sessions have moved to the final term from the 2026 intake.&rdquo;</P>
+      </Section>
 
-          <Beat cue="Who is involved">
-            Betty is the only user. The faculty are her own teachers, inside the
-            college. ACEN and the licensing Board are outside.
-          </Beat>
+      {/* ══ 6 WORDS ════════════════════════════════════════════════════ */}
+      <Section id="a-words" n={6} title="Words">
+        <Words
+          items={[
+            ["ACEN", "The accreditor. Asks for this report once a year."],
+            ["The Board", "Alabama Board of Nursing. Sends NCLEX results."],
+            ["Faculty", "The college's own nursing teachers. Set the targets."],
+            ["Outcome", "Completion, licensure or placement."],
+            ["ELA", "Expected level of achievement — the faculty's target."],
+            ["Census date", "The day enrolment is counted."],
+            ["First-time pass rate", "Passed NCLEX at the first attempt ÷ those who sat."],
+            ["Six-month survey", "The Director's email to graduates, six months after they leave."],
+            ["Section 1", "General information about the college."],
+          ]}
+        />
+      </Section>
 
-          <Beat cue="The figures">
-            Only three are ours — enrolled, finished on time, graduated. The
-            rest come from the Board, the faculty and a graduate survey, so
-            every figure carries a badge saying where it came from.
-          </Beat>
-
-          <Beat cue="Why the badge">
-            ACEN asks where a figure came from. If the college cannot say, that
-            is the part that costs them accreditation.
-          </Beat>
-
-          <Beat cue="The targets">
-            ACEN also asks what the college was aiming for. Faculty decide that
-            in a meeting — nobody calculates it. Miss it and ACEN wants a
-            written improvement plan.
-          </Beat>
-
-          <Beat cue="No date picker">
-            The three figures come from three different periods. One picker
-            would be quietly wrong for two of them, so Betty picks a year and
-            each figure prints its own period.
-          </Beat>
-
-          <Beat cue="The screens">
-            Year list, worksheet, sheet, archive. The worksheet is the real
-            work — click any figure we counted and the working opens underneath
-            it.
-          </Beat>
-
-          <Beat cue="The archive">
-            It keeps what was actually sent, frozen. If our figure moves later
-            it shows the difference. Sending is an event, not a query.
-          </Beat>
-
-          <Beat cue="Close">
-            One sentence to remember: preparation tool, not submission tool.
-          </Beat>
-        </Script>
-      </Slab>
-    </div>
+      {/* ══ 7 QUESTIONS ════════════════════════════════════════════════ */}
+      <Section id="a-qa" n={7} title="Questions">
+        <QA
+          items={[
+            { q: "Does the app send the report to ACEN?", a: <p>No. Betty types the figures into ACEN&rsquo;s website. The app gathers them and gives her a sheet to copy from.</p> },
+            { q: "Which figures does the app work out itself?", a: <p>Enrolment, on-time completion and the number of graduates. Placement rate and the verdicts are calculated from figures on the page. The rest are typed from their source.</p> },
+            { q: "Who sets the 50 / 80 / 85 targets?", a: <p>The faculty. They are defaults Betty can change on the worksheet.</p> },
+            { q: "Why is there no date range to pick?", a: <p>Completion, enrolment and NCLEX each have a different period. One range would be wrong for two of them without anyone noticing.</p> },
+            { q: "Why is ADN completion empty for 2026?", a: <p>No ADN cohort finished between July 1, 2025 and June 30, 2026. The 0525 cohorts finished in May 2025 — they are in the 2025 report.</p> },
+            { q: "Why do graduates (27) and on-time completers (25) differ?", a: <p>Two graduates joined by reinstatement. They count as graduates, but not toward this cohort&rsquo;s on-time completion.</p> },
+            { q: "Which survey is placement from?", a: <p>The six-month employment survey — not the graduation-day survey, which records job offers, not jobs.</p> },
+            { q: "Why no PDF?", a: <p>ACEN takes the answers on its own form. A file would have nowhere to go.</p> },
+            { q: "What if a number changes after it was sent?", a: <p>The archive keeps what was sent. It is never recalculated.</p> },
+            { q: "Why is Section 1 empty the first time?", a: <p>Nothing about the college is invented. Betty fills it once; earlier answers show as hints.</p> },
+          ]}
+        />
+      </Section>
+    </Guide>
   );
 }

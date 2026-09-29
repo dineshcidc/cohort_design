@@ -1,906 +1,683 @@
 import {
-  Annotated,
-  Facts,
-  Fold,
-  Headline,
-  Heading,
-  Missing,
-  Part,
-  Row,
-  Wire,
-  Zone,
-} from "./pieces";
-import { STATUS_TOKENS } from "../dashboard/demoData";
+  Calc,
+  Chapter,
+  Guide,
+  Key,
+  OneLine,
+  P,
+  Points,
+  QA,
+  Section,
+  Steps,
+  Sub,
+  Table,
+  Words,
+} from "./explain";
 
 /* ============================================================================
    DEVELOPER GUIDE — STUDENTS
 
-   ── WHAT DINESH ASKED FOR ───────────────────────────────────────────────
-   2026-09-10: the twelve status events on Record change — what makes each one
-   visible, and where the student GOES after one is recorded. Those two
-   questions are the module, so they get the middle of the page and everything
-   else folds around them.
+   🆕 REWRITTEN 2026-09-29 — Dinesh. The English version of the four files in
+   docs/Final-Explanation/Students, in the grouped explain.jsx shape:
 
-   ── THE STORY IS MARCUS TEAGUE, AND HE IS NOT INVENTED ──────────────────
-   He is a real row in the demo set: 0527 ADN, semester 3, withdrew on Sep 5,
-   and he is currently sitting in the reinstatement candidate pool. So one
-   student carries a withdrawal in two stages, an exit, a reinstatement into a
-   different cohort, and the rule that his completion still belongs to 0527 ADN.
+     0 Basics · 1 Student list · 2 Student profile · 3 Record a change ·
+     4 Add student · 5 Words
 
-   That last part is the same fact the Cohorts guide ends on — 13 walked, the
-   rate says 11 — seen from the student's side instead of the cohort's. A
-   developer who reads both should recognise it as one rule, not two.
+   Basics come first because the whole menu stands on one idea — a student's
+   STATUS — and the four tabs, the row colours and Record a change all follow
+   from it. Then the screens in the order they are opened.
 
-   ── ⚠️ MAINTENANCE ──────────────────────────────────────────────────────
-   The twelve events below are RE-WORDED, not imported from `events.js`. That
-   is deliberate — the guide's job is to be readable by someone who has not
-   opened the code — but it means this file has to be revisited when an event
-   is added or a gate changes. `events.js` is the source of truth; this is the
-   translation.
+   Every figure was run against the app's data on 2026-09-29. If a figure
+   here and the app disagree, the app is right and this page is out of date.
    ========================================================================= */
 
-/* ── THE TWELVE ──────────────────────────────────────────────────────────
-   Grouped exactly as the screen groups them.
+const B = ({ children }) => <b className="font-semibold text-ink">{children}</b>;
 
-     needs     the gate, in plain words — what has to be true of the student
-     sets      the STATUS this event puts them into, keyed to the client's own
-               eight colours
-     setsNote  used instead, for the four events that set no status of their
-               own — resolving, appealing, transferring, graduating
-
-   ⚠️ `sets` is a key into STATUS_TOKENS, which is the product's real palette
-   rather than a copy of it. Dinesh asked for the colour on the card, and the
-   only version of that worth having is the SAME colour the grid and the
-   roster use: staff read these eight fluently off their own spreadsheet, and
-   a guide teaching a ninth shade of yellow would be teaching a lie. */
 const GROUPS = [
   {
-    title: "Grades and coursework",
-    sub: "Something happened in a course.",
-    events: [
-      {
-        label: "Mark unsuccessful — nursing course",
-        line: "Breaks the sequence. They repeat the semester.",
-        needs: "In a running cohort",
-        sets: "nursing",
-      },
-      {
-        label: "Mark unsuccessful — academic course",
-        line: "Does not gate the nursing sequence. They still advance.",
-        needs: "In a running cohort",
-        sets: "academic",
-      },
-      {
-        label: "Record Incomplete",
-        line: "Carries a deadline, usually about 30 days.",
-        needs: "In a running cohort, with no Incomplete already open",
-        sets: "incomplete",
-      },
-      {
-        label: "Resolve Incomplete",
-        line: "The outstanding work is finished — passed or not.",
-        needs: "Has an unresolved Incomplete",
-        setsNote: "Active if passed · a failure if not",
-      },
-      {
-        label: "Apply grade appeal outcome",
-        line: "The result of an appeal against a recorded grade.",
-        needs: "Has a recorded course failure",
-        setsNote: "Active if upheld · unchanged if denied",
-      },
+    id: "s-basics",
+    n: 0,
+    label: "Basics",
+    items: [
+      ["s0-status", "Status"],
+      ["s0-in", "Still in class"],
+      ["s0-out", "Left, finished, not started"],
+      ["s0-same", "Same status, two places"],
+      ["s0-grade", "Grade and status"],
+      ["s0-qa", "Questions"],
     ],
   },
   {
-    title: "Leaving the program",
-    sub: "Withdrawal is two events, not one.",
-    events: [
-      {
-        label: "Start withdrawal",
-        line: "Begins the process. They stay on the roster and stay counted.",
-        needs: "In a running cohort, no withdrawal already started",
-        sets: "withdrawing",
-      },
-      {
-        label: "Complete withdrawal",
-        line: "Finishes it. Now they have left.",
-        needs: "A withdrawal is already in process",
-        sets: "withdrew",
-      },
-      {
-        label: "Opt out — temporary",
-        line: "They intend to return in a named term.",
-        needs: "In a running cohort, no withdrawal in process",
-        sets: "optedtemp",
-      },
-      {
-        label: "Opt out — permanent",
-        line: "They are not coming back.",
-        needs: "In a running cohort, no withdrawal in process",
-        sets: "optedperm",
-      },
-    ],
-  },
-  {
-    title: "Moving between cohorts",
-    sub: "Where the student's history gets complicated.",
-    events: [
-      {
-        label: "Reinstate student",
-        line: "Back into a cohort after leaving one.",
-        needs: "Has left a cohort — and has been in one before",
-        sets: "reinstated",
-      },
-      {
-        label: "Transfer cohort",
-        line: "Same program, different group.",
-        needs: "In a running cohort, no withdrawal in process",
-        setsNote: "Status unchanged — only the cohort moves",
-      },
-      {
-        label: "Graduate student",
-        line: "They have finished the program.",
-        needs: "In the FINAL semester of their cohort",
-        setsNote: "Graduated",
-      },
-    ],
-  },
-];
-
-/* The status chip, in the client's own colour. Same three tokens the roster
-   and the Tracker grid use — border, fill, text — so a colour learned here is
-   the same colour everywhere in the product. The name is always written out
-   beside it: colour is never the only signal in this system, because these
-   sheets get printed. */
-function StatusChip({ status }) {
-  const token = STATUS_TOKENS[status];
-  if (!token) return null;
-  return (
-    <span
-      data-status={status}
-      className={[
-        "inline-flex w-fit items-center rounded-sm border-l-2 py-0.5 pl-1.5 pr-1.5 text-label",
-        token.border,
-        token.fill,
-        token.text,
-      ].join(" ")}
-    >
-      {token.label}
-    </span>
-  );
-}
-
-function EventCard({ event }) {
-  return (
-    <li className="rounded-md border border-line bg-surface px-4 py-3">
-      <p className="text-sm font-medium text-ink">{event.label}</p>
-      <p className="mt-1 text-data text-ink-2">{event.line}</p>
-
-      <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-micro uppercase text-ink-muted">Becomes</span>
-        {event.sets ? (
-          <StatusChip status={event.sets} />
-        ) : (
-          <span className="text-data text-ink-2">{event.setsNote}</span>
-        )}
-      </div>
-
-      <p className="mt-2 text-data text-ink-muted">
-        <span className="text-micro uppercase">Needs</span> &nbsp;
-        {event.needs}
-      </p>
-    </li>
-  );
-}
-
-function Twelve() {
-  return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {GROUPS.map((group) => (
-        <div key={group.title}>
-          <p className="text-label font-medium text-ink">{group.title}</p>
-          <p className="mt-0.5 text-data text-ink-muted">{group.sub}</p>
-          <ul className="mt-3 flex flex-col gap-2">
-            {group.events.map((event) => (
-              <EventCard key={event.label} event={event} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* ── THE STORY ───────────────────────────────────────────────────────────
-   One student, four events, and the list lens he sits in after each. The
-   lens column is the answer to "andha student enga povaan" — it is literally
-   where he moves to on the list screen. */
-function Step({ when, event, status, lens, note, accent }) {
-  return (
-    <div
-      className={[
-        "rounded-md border px-4 py-3",
-        accent ? "border-action-edge bg-action-wash" : "border-line bg-surface",
-      ].join(" ")}
-    >
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <p className="w-20 shrink-0 font-mono text-data text-ink-muted">
-          {when}
-        </p>
-        <p className="min-w-0 flex-1 text-sm font-medium text-ink">{event}</p>
-        <p className="text-sm text-ink-2">
-          <span className="text-micro uppercase text-ink-muted">Status</span>{" "}
-          {status}
-        </p>
-        <p className="text-sm text-ink-2">
-          <span className="text-micro uppercase text-ink-muted">
-            On the list
-          </span>{" "}
-          <span className="font-medium text-ink">{lens}</span>
-        </p>
-      </div>
-      {note && <p className="mt-2 text-data text-ink-muted">{note}</p>}
-    </div>
-  );
-}
-
-function Arrow() {
-  return (
-    <div className="py-1.5 pl-6" aria-hidden="true">
-      <span className="block h-5 w-px bg-line-strong" />
-    </div>
-  );
-}
-
-function Journey() {
-  return (
-    <div>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="text-body font-medium text-ink">Marcus Teague</p>{" "}
-        <p className="text-sm text-ink-2">
-          0527 ADN · Martin — he left from semester 3
-        </p>
-      </div>
-
-      <div className="mt-4">
-        <Step
-          when="—"
-          event="Studying normally"
-          status="Active"
-          lens="Active"
-        />
-
-        <Arrow />
-
-        <Step
-          when="Sep 1"
-          event="Start withdrawal"
-          status="Withdrawal in process"
-          lens="Active + In exception"
-          note="He has NOT left. He is still on the roster, still counted in the cohort's active students, and the cohort cannot be advanced past him until this is finished or cancelled."
-        />
-
-        <Arrow />
-
-        <Step
-          when="Sep 5"
-          event="Complete withdrawal"
-          status="Withdrew"
-          lens="Not studying"
-          note="Now he has left. The cohort's active students drops by one. His row stays on 0527 ADN's roster permanently — losing it is the failure this whole product exists to prevent."
-        />
-
-        <Arrow />
-
-        <Step
-          when="Later"
-          event="Reinstate into 0827 ADN, entering semester 3"
-          status="Active"
-          lens="Active"
-          accent
-          note="He tested through semester 2, so he re-enters at 3 — not wherever the new cohort happens to be."
-        />
-      </div>
-
-      <div className="mt-5 rounded-lg border border-warn-500/30 bg-warn-50 px-5 py-4">
-        <p className="text-label font-medium text-warn-600">
-          He is now on two cohorts, and that is correct.
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          0527 ADN is where he <span className="font-medium">started</span>. 0827
-          ADN is where he is <span className="font-medium">now</span>, and where
-          he will graduate. If he graduates, his name is on 0827 ADN&rsquo;s
-          graduation list — but his{" "}
-          <span className="font-medium">completion counts toward 0527 ADN</span>,
-          the cohort he originally started in.
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-2">
-          This is the same rule the Cohorts guide ends on, seen from the
-          student&rsquo;s side. A student record that stores only one cohort
-          cannot support it.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* ── WHICH OF THE TWELVE ARE OFFERED ─────────────────────────────────────
-   ⚠️ SECOND VERSION. The first was a checklist of eight abstract questions
-   ("Are they in a cohort? Is that cohort still running?") and Dinesh's verdict
-   was that it did not land — *"suthma purila"*. He was right, and it is the
-   same mistake as the first version of the whole guide: it asked the reader to
-   hold an imaginary student in their head and mentally run eight tests.
-
-   So it is concrete now. One ordinary student to start from, then FOUR REAL
-   MOMENTS showing only what CHANGES at each. A developer reads down the cards
-   and has the whole rule without ever being told there is a rule. */
-const START_OPEN = [
-  "Mark unsuccessful — nursing",
-  "Mark unsuccessful — academic",
-  "Record Incomplete",
-  "Start withdrawal",
-  "Opt out — temporary",
-  "Opt out — permanent",
-  "Transfer cohort",
-];
-
-const MOMENTS = [
-  {
-    when: "is carrying an Incomplete",
-    opens: ["Resolve Incomplete"],
-    closes: [["Record Incomplete", "they already have one open"]],
-  },
-  {
-    when: "has a withdrawal in process",
-    opens: ["Complete withdrawal"],
-    closes: [
-      ["Start withdrawal", "one is already running"],
-      ["Opt out — either kind", "finish or cancel the withdrawal first"],
-      ["Transfer cohort", "same reason"],
-    ],
-  },
-  {
-    when: "has left — withdrew, or opted out",
-    opens: ["Reinstate student"],
-    closes: [["Everything else", "they are not in a cohort any more"]],
-  },
-  {
-    when: "is in the FINAL semester",
-    opens: ["Graduate student"],
-    closes: [],
-  },
-  {
-    when: "has graduated",
-    opens: [],
-    closes: [["Everything", "the record is finished"]],
-  },
-];
-
-function Chip({ tone, children }) {
-  return (
-    <span
-      className={[
-        "inline-flex items-center rounded-sm px-1.5 py-0.5 text-data",
-        tone === "open"
-          ? "bg-action-wash text-action"
-          : "bg-surface-alt text-ink-muted",
-      ].join(" ")}
-    >
-      {children}
-    </span>
-  );
-}
-
-function Offered() {
-  return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-      <div className="rounded-lg border border-action-edge bg-action-wash px-5 py-4">
-        <p className="text-label font-medium text-action">
-          Start here — an ordinary active student
-        </p>
-        <p className="mt-1 text-sm text-ink-2">
-          On a running cohort, nothing wrong, not in the final semester. Seven
-          of the twelve are live.
-        </p>
-
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {START_OPEN.map((e) => (
-            <Chip key={e} tone="open">
-              {e}
-            </Chip>
-          ))}
-        </div>
-
-        <p className="mt-4 text-data text-ink-2">
-          The other five are greyed, each with its reason written on the row —{" "}
-          <span className="italic">
-            &ldquo;They have no unresolved Incomplete to resolve.&rdquo;
-          </span>{" "}
-          <span className="italic">
-            &ldquo;They are in semester 2 of 5. Graduating happens from the last
-            one.&rdquo;
-          </span>
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <p className="text-data text-ink-muted">
-          The same student at four later moments. Only the difference is shown.
-        </p>
-
-        {MOMENTS.map((m) => (
-          <div
-            key={m.when}
-            className="rounded-md border border-line bg-surface px-4 py-3"
-          >
-            <p className="text-sm font-medium text-ink">Now he {m.when}</p>
-
-            {m.opens.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                <span className="text-micro uppercase text-action">Opens</span>
-                {m.opens.map((e) => (
-                  <Chip key={e} tone="open">
-                    {e}
-                  </Chip>
-                ))}
-              </div>
-            )}
-
-            {m.closes.length > 0 && (
-              <div className="mt-2 flex flex-col gap-1.5">
-                {m.closes.map(([e, why]) => (
-                  <div key={e} className="flex flex-wrap items-baseline gap-2">
-                    <span className="text-micro uppercase text-ink-muted">
-                      Closes
-                    </span>
-                    <Chip>{e}</Chip>
-                    <span className="text-data text-ink-muted">
-                      &mdash; {why}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── RECORDING ONE, START TO FINISH ──────────────────────────────────────
-   ⚠️ SECOND VERSION, and it replaces two sections rather than one. The first
-   pass put "recording takes three steps" beside "one event, five places
-   change" — two columns with nothing joining them, so the reader had to work
-   out for themselves that the second was the CONSEQUENCE of the first.
-
-   Now it is one story, using the student already on this page and the event
-   already on his journey. Five steps in order, ending in what moved. Every
-   line names a real thing on a real screen; nothing is abstract. */
-const STEPS = [
-  {
+    id: "s-list",
     n: 1,
-    title: "Open Record change from his profile",
-    body: "The twelve appear on the left in three groups. Nothing is selected and the right side is empty — on a screen where every event is permanent, a pre-filled form is the most dangerous thing that could be on it.",
+    label: "Student list",
+    items: [
+      ["s1-page", "The page"],
+      ["s1-tabs", "Four tabs"],
+      ["s1-filters", "Filters"],
+      ["s1-table", "The table"],
+      ["s1-values", "Special values"],
+      ["s1-qa", "Questions"],
+    ],
   },
   {
+    id: "s-profile",
     n: 2,
-    title: "The list is already built for him",
-    body: "He is active in a running cohort, so seven are live. Complete withdrawal is greyed and says why: no withdrawal is in process for this student.",
+    label: "Student profile",
+    items: [
+      ["s2-header", "Header"],
+      ["s2-cards", "Three cards"],
+      ["s2-overview", "Overview tab"],
+      ["s2-timeline", "Timeline & Cohort History"],
+      ["s2-grades", "Course & Grade Progress"],
+      ["s2-sources", "Where it comes from"],
+      ["s2-qa", "Questions"],
+    ],
   },
   {
+    id: "s-change",
     n: 3,
-    title: "Pick Start withdrawal — the form opens on the right",
-    body: "An effective date and a reason. The twelve stay on the left the whole time, so what he chose never leaves the screen while the rest is filled in.",
+    label: "Record a change",
+    items: [
+      ["s3-count", "“8 of 12”"],
+      ["s3-actions", "The twelve actions"],
+      ["s3-who", "Who can have what"],
+      ["s3-form", "Filling one in"],
+      ["s3-withdraw", "Example — a withdrawal"],
+      ["s3-qa", "Questions"],
+    ],
   },
   {
+    id: "s-add",
     n: 4,
-    title: "Review before anything is written",
-    body: "A dialog says it plainly: Active becomes Withdrawal in process. Still on the roster. Still counted. Nothing is saved yet, and this is the last moment it can be stopped.",
-    accent: true,
+    label: "Add student",
+    items: [
+      ["s4-what", "Person, not placement"],
+      ["s4-cards", "The four cards"],
+      ["s4-save", "Saving"],
+      ["s4-steps", "Betty's steps"],
+      ["s4-qa", "Questions"],
+    ],
   },
-  {
-    n: 5,
-    title: "Save — and land where it shows",
-    body: "The app goes to his Timeline tab, because that is where a withdrawal is visible. A grade event lands on Course & grade instead. Never Overview, which shows neither.",
-  },
+  { id: "s-words", n: 5, label: "Words", items: [] },
 ];
-
-const MOVED = [
-  ["His profile", "the status chip now reads Withdrawal in process"],
-  ["His timeline", "one new dated entry, naming who recorded it"],
-  [
-    "The students list",
-    "he appears in the In exception lens as well as Active",
-  ],
-  [
-    "0527 ADN's figures",
-    "in-exception count +1 — active students unchanged, because he has not actually left",
-  ],
-  [
-    "Advance cohort",
-    "0527 ADN can no longer be advanced past him until this is finished or cancelled",
-  ],
-  ["The Dashboard queue", "a withdrawals-awaiting-a-final-status row appears"],
-];
-
-function Walkthrough() {
-  return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <div className="flex flex-col">
-        {STEPS.map((s, i) => (
-          <div key={s.n}>
-            {i > 0 && (
-              <div className="py-1.5 pl-[13px]" aria-hidden="true">
-                <span className="block h-4 w-px bg-line-strong" />
-              </div>
-            )}
-
-            <div
-              className={[
-                "flex items-start gap-3 rounded-md border px-4 py-3",
-                s.accent
-                  ? "border-action-edge bg-action-wash"
-                  : "border-line bg-surface",
-              ].join(" ")}
-            >
-              <span
-                aria-hidden="true"
-                className="mt-0.5 inline-flex size-[26px] shrink-0 items-center justify-center rounded-full bg-action text-micro font-medium text-ink-invert"
-              >
-                {s.n}
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-ink">{s.title}</p>
-                <p className="mt-1 text-data text-ink-2">{s.body}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div>
-        <div className="rounded-lg border border-line bg-surface px-5 py-4">
-          <p className="text-label font-medium text-ink">
-            One save. Six places show it.
-          </p>
-          <p className="mt-1 text-data text-ink-muted">
-            Not one of them is written by this screen. They all read the same
-            record.
-          </p>
-          <dl className="mt-3 flex flex-col gap-2.5">
-            {MOVED.map(([where, what]) => (
-              <div key={where}>
-                <dt className="text-sm font-medium text-ink">{where}</dt>
-                <dd className="mt-0.5 text-data text-ink-2">{what}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="mt-4 rounded-lg border border-warn-500/30 bg-warn-50 px-5 py-4">
-          <p className="text-label font-medium text-warn-600">
-            And there is no undo
-          </p>
-          <p className="mt-2 text-sm text-ink-2">
-            Not on this screen, and not in the college. If Sep 1 turns out to be
-            the wrong date, somebody records a{" "}
-            <span className="font-medium">correcting event</span> — and the
-            original stays on the timeline beside it. That is the product
-            working, not a limitation of it.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── WIREFRAMES ───────────────────────────────────────────────────────── */
-
-const ListSketch = () => (
-  <Wire label="#/students">
-    <Zone
-      n={1}
-      label="Active | In exception | Graduated | Not studying"
-      sub="four lenses, with counts"
-    />
-    <Zone n={2} label="Program ▾ Cohort ▾ Site ▾ Status ▾  ·  Search" />
-    <Zone n={3} label="Student table" sub="surname order" lines={5} />
-  </Wire>
-);
-
-const ProfileSketch = () => (
-  <Wire label="#/students/:id">
-    <Zone
-      n={1}
-      label="Marcus Teague · 0527 ADN"
-      sub="identity + status + Record change"
-    />
-    <Row cols={3}>
-      <Zone n={2} label="Sem 3/5" />
-      <Zone label="Withdrew" sub="status" />
-      <Zone label="Aug 2027" sub="expected" />
-    </Row>
-    <Zone n={3} label="Overview | Timeline | Course & grade" sub="three tabs" />
-    <Zone n={4} label="the chosen tab" lines={5} />
-  </Wire>
-);
-
-const FormSketch = () => (
-  <Wire label="#/students/new">
-    <Zone n={1} label="Name · Student ID · contact" sub="who they are" />
-    <Zone
-      n={2}
-      label="Program ▾ Track ▾ Site ▾"
-      sub="what they are studying"
-    />
-    <Zone n={3} label="Cohort ▾   Start term ▾" sub="where they are placed" />
-    <Zone n={4} label="Save student" />
-  </Wire>
-);
-
-const RecordSketch = () => (
-  <Wire label="#/students/:id/record">
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-2">
-      <Zone
-        n={1}
-        label="The twelve events"
-        sub="grouped in three · greyed with reasons"
-        lines={6}
-      />
-      <div className="flex flex-col gap-2">
-        <Zone n={2} label="The form for the one you picked" lines={3} />
-        <Zone
-          n={3}
-          label="What this changes"
-          sub="timeline + cohort figures"
-          lines={2}
-        />
-      </div>
-    </div>
-  </Wire>
-);
 
 export default function StudentsGuide() {
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <Headline>
-          One person&rsquo;s whole record. Everything that ever happens to a
-          student is recorded here as a dated event — and no event is ever
-          erased, only added to.
-        </Headline>
+    <Guide groups={GROUPS}>
+      <OneLine
+        who={[
+          ["Who uses it", "Betty · Director · staff"],
+          ["When", "Admissions, and whenever something happens to a student"],
+          ["Changes anything?", "Yes — creates students, records every change to them"],
+        ]}
+      >
+        Every student in the college, and one student&rsquo;s whole story —
+        who they are, which cohort, where they are now, and everything that
+        has happened to them.
+      </OneLine>
 
-        <div className="mt-5">
-          <Facts
-            items={[
-              { label: "Who uses it", value: "Everybody — all four staff" },
-              {
-                label: "The critical screen",
-                value: "Record change — twelve events",
-              },
-              { label: "Undo", value: "None. A correction is a new event." },
-              { label: "Screens", value: "Four" },
-            ]}
-          />
-        </div>
-      </div>
+      {/* ══ 0 BASICS ═══════════════════════════════════════════════════ */}
+      <Chapter id="s-basics" n={0} title="Basics" lead="One idea runs this whole menu: the student's status." />
 
-      <div>
-        <Heading note="One real student. Watch which list he moves to after each event.">
-          A student&rsquo;s journey
-        </Heading>
-        <Journey />
-      </div>
-
-      <div>
-        <Heading note="Three groups. This is the screen the whole module is built around.">
-          The twelve things that can happen
-        </Heading>
-        <Twelve />
-      </div>
-
-      <div>
-        <Heading note="Same student, four different moments. The list is not fixed — it is built for whoever is on screen.">
-          Which of the twelve you actually see
-        </Heading>
-        <Offered />
-      </div>
-
-      <div>
-        <Heading note="Marcus Teague, Sep 1. Following the second row of the journey above, click by click.">
-          Recording one, start to finish
-        </Heading>
-        <Walkthrough />
-      </div>
-
-      <div>
-        <Heading note="Open the one you are building.">
-          The four screens
-        </Heading>
-
-        <div className="flex flex-col gap-3">
-          <Fold
-            n={1}
-            title="All students"
-            route="#/students"
-            line="Every student in the system. Where you find someone."
-            open
-          >
-            <Annotated sketch={<ListSketch />}>
-              <Part
-                n={1}
-                title="Four lenses, with counts"
-                sub="Active · In exception · Graduated · Not studying."
-                data="Active means on a running cohort's roster and has not completed an exit. In exception is a SUBSET of active, never a sibling — a student carrying an Incomplete, a course failure or a withdrawal-in-process appears in BOTH."
-                careful="The fourth lens is defined by subtraction — not active, not graduated — so nobody can fall through it however many statuses get added later. Do not read its name as 'has no cohort': two of the students standing in it show a cohort in their own row, the one they left. That row is kept on purpose, because the cohort still counts them in its denominator."
-              />
-              <Part
-                n={2}
-                title="Filters and search"
-                sub="Program, cohort, site, status, plus search by name or ID."
-                data="Options are built from the students who exist, never a hard-coded list."
-              />
-              <Part
-                n={3}
-                title="The table"
-                sub="Surname order, because that is how the college's own sheets are ordered and how people look someone up."
-                click="Opens that student."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={2}
-            title="One student"
-            route="#/students/:id/:tab"
-            line="Their whole record, in three tabs. Record change launches from here."
-          >
-            <Annotated sketch={<ProfileSketch />}>
-              <Part
-                n={1}
-                title="Identity, status, and the Record change button"
-                sub="Name, ID, the cohort they are in now, and their current status."
-                click="Record change opens the twelve-event screen."
-              />
-              <Part
-                n={2}
-                title="The key figures"
-                sub="Where they are in the program, their status, when they are expected to finish."
-              />
-              <Part
-                n={3}
-                title="Three tabs, and the tab is in the URL"
-                sub="Overview — the details. Timeline & cohort history — every dated event. Course & grade progress — every requirement, with repeat attempts side by side."
-                careful="The tab has to be in the URL because Record change navigates BACK here, to a specific tab. It cannot do that if the tab lives in a component's memory."
-              />
-              <Part
-                n={4}
-                title="Timeline is the history that must never be lost"
-                sub="Original cohort, current cohort, graduating cohort — all three linked, with the dated events between them."
-                careful="This is the tab that answers 'why is this student here?' two years later. It is the reason nothing in this product overwrites."
-              />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={3}
-            title="Create or edit a student"
-            route="#/students/new · #/students/:id/edit"
-            line="The record itself. Who they are and where they are placed."
-          >
-            <Annotated sketch={<FormSketch />}>
-              <Part
-                n={1}
-                title="Who they are"
-                sub="Name, student ID, contact details."
-                careful="The student ID is the college's own number and it stays with the person forever — through a withdrawal, through a reinstatement into a different cohort, through graduation."
-              />
-              <Part
-                n={2}
-                title="What they are studying"
-                sub="Program, track, site."
-              />
-              <Part
-                n={3}
-                title="Where they are placed"
-                sub="Cohort and start term."
-                careful="This form places a student. It does NOT change their status — that is what Record change is for. Editing a record and recording an event are two different acts, and only one of them belongs on a timeline."
-              />
-              <Part n={4} title="Save" />
-            </Annotated>
-          </Fold>
-
-          <Fold
-            n={4}
-            title="Record change"
-            route="#/students/:id/record"
-            line="The critical screen. Twelve events, every one of them permanent."
-          >
-            <div className="mb-5 rounded-md border border-action-edge bg-action-wash px-4 py-3">
-              <p className="text-sm text-ink">
-                Master–detail, not a form. The twelve stay on the left the whole
-                time and the form fills the right, so nothing you have already
-                decided leaves the screen while you work on what follows from
-                it. See the three sections above for the events themselves.
-              </p>
-            </div>
-
-            <Annotated sketch={<RecordSketch />}>
-              <Part
-                n={1}
-                title="The twelve, on the left"
-                sub="Grouped into grades, leaving, and moving between cohorts."
-                data="Which are available comes from the student's own record — the eight questions above."
-                careful="Unavailable ones are greyed with their reason, never hidden, and they are plain blocks rather than disabled buttons — a disabled button invites a click that does nothing."
-              />
-              <Part
-                n={2}
-                title="The form, on the right"
-                sub="Different fields per event: a course, a deadline, a return term, a cohort to reinstate into, a completion date."
-                data="Every event also takes an effective date and a reason."
-                careful="It starts empty. No event is pre-selected."
-              />
-              <Part
-                n={3}
-                title="What this changes"
-                sub="Two halves — what appears on the student's timeline, and which of their cohort's figures move."
-                careful="The second half is where a number that reaches a regulator can change. It is the last moment before that happens, so it must state the figures, not just say 'this will update the cohort'."
-              />
-            </Annotated>
-          </Fold>
-        </div>
-      </div>
-
-      <div>
-        <Heading note="Two pairs that look the same and are not.">
-          Two distinctions worth getting right
-        </Heading>
-
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="rounded-lg border border-line bg-surface px-5 py-4">
-            <p className="text-body font-medium text-ink">
-              Starting a withdrawal is not leaving
-            </p>
-            <p className="mt-2 text-sm text-ink-2">
-              Between the two events the student is still on the roster, still
-              counted, and still in the cohort. It is a state the college
-              genuinely has, not a UI step — and a cohort cannot be advanced
-              past someone sitting in it.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-line bg-surface px-5 py-4">
-            <p className="text-body font-medium text-ink">
-              Editing a record is not recording an event
-            </p>
-            <p className="mt-2 text-sm text-ink-2">
-              Fixing a misspelled name is an edit. Withdrawing is an event. One
-              corrects what was always true; the other says something happened
-              on a date. Only the second belongs on a timeline, and only the
-              second can move a cohort&rsquo;s figures.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <Heading>Things that will block you</Heading>
-
-        <Missing
+      <Section id="s0-status" n="0.1" title="Status" lead="Every student has exactly one status — where they stand right now.">
+        <Points
           items={[
-            "The grades table holds one attempt and overwrites it. A repeat attempt has to sit beside the original, and an appeal that changes a grade must not erase what it replaced — the Course & grade tab is built on showing both.",
-            "An Incomplete has no deadline field, so 'Record Incomplete' has nowhere to put the date it asks for.",
-            "Student statuses are an enum with no listed values, so there is no agreed list of what the twelve events can set.",
-            "Nothing yet says a student's ORIGINAL cohort separately from their current one. Both have to be kept, permanently, or the completion rate in the Cohorts guide cannot be produced.",
+            "It is set in one place: the student's profile → Record a change.",
+            "It decides which tab of the Student list they appear in, whether their row is coloured, and what Notes says in the Tracker.",
+            "Normal statuses (Active, Graduated, Awaiting placement) have no colour. Problem statuses have a coloured badge.",
           ]}
         />
+      </Section>
 
-        <p className="mt-4 max-w-3xl text-sm text-ink-muted">
-          These are questions for the PM. Where this guide and the real schema
-          disagree, the schema wins — several fields named here are what the
-          design assumes, not what has been agreed.
-        </p>
-      </div>
-    </div>
+      <Section id="s0-in" n="0.2" title="Still in class" lead="Studying in a running cohort. All of these are Active; the last four are also In exception.">
+        <Table
+          head={["Status", "Meaning", "Set with"]}
+          rows={[
+            ["Active", "Studying. Nothing wrong", "— (the default)"],
+            ["Incomplete", "Work in one course not finished yet; has a due date", "Record Incomplete"],
+            ["Unsuccessful — nursing", "Failed a nursing course; still in the cohort", "Mark unsuccessful — nursing course"],
+            ["Unsuccessful — academic", "Failed an academic course (English, SPH…); still in the cohort", "Mark unsuccessful — academic course"],
+            ["Withdrawal in process", "Has started withdrawing; still on the roster", "Start withdrawal"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s0-out" n="0.3" title="Left, finished, not started">
+        <Sub>Left</Sub>
+        <Table
+          head={["Status", "Meaning", "Can come back"]}
+          rows={[
+            ["Withdrew", "The withdrawal is complete; left the program", "Yes — reinstatement"],
+            ["Opted out — temporarily", "A break, with a return term (e.g. Returning Fall 2027)", "Yes — in the return term"],
+            ["Opted out — permanently", "Not coming back", "Not normally"],
+            ["Unsuccessful, and left", "Failed and is no longer on a cohort (e.g. Georgia)", "Yes — reinstatement exams"],
+          ]}
+        />
+        <Sub>Finished</Sub>
+        <P><B>Graduated</B> — the cohort has graduated.</P>
+        <Sub>Not started</Sub>
+        <P><B>Awaiting placement</B> — admitted, not yet put in a cohort.</P>
+      </Section>
+
+      <Section id="s0-same" n="0.4" title="Same status, two places" lead="Unsuccessful appears in two tabs. Where the student is decides which.">
+        <Table
+          head={["Student", "Status", "Still on a cohort?", "Tab"]}
+          rows={[
+            ["Beckett Lyle", "Unsuccessful — nursing", "Yes — 0527 ADN", "In exception"],
+            ["Georgia Pemberton", "Unsuccessful — nursing", "No — left 1226 ADN", "Not studying"],
+          ]}
+        />
+        <P>The Cohort column says which: <B>0527 ADN · Traditional…</B> or <B>Left 1226 ADN · Martin · Semester 4</B>.</P>
+      </Section>
+
+      <Section id="s0-grade" n="0.5" title="Grade and status" lead="Two different things.">
+        <Table
+          head={["", "Grade", "Status"]}
+          rows={[
+            ["About", "One course", "The whole student"],
+            ["Set on", "Progression Tracker", "Student profile → Record a change"],
+            ["Shows as", "A letter in a cell", "Badge, row colour, Notes"],
+          ]}
+        />
+        <P>Typing D in the Tracker does not change the status. Betty records the failure with Record a change.</P>
+      </Section>
+
+      <Section id="s0-qa" n="0.6" title="Questions">
+        <QA
+          items={[
+            { q: "Is a student with an Incomplete still Active?", a: <p>Yes. They are still in class; they just have a problem this semester. That is why In exception is part of Active.</p> },
+            { q: "Can a student have two statuses?", a: <p>No. One at a time. The history of earlier statuses is on their Timeline.</p> },
+            { q: "Is anything ever deleted?", a: <p>No. A student who leaves keeps their full record.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 1 STUDENT LIST ═════════════════════════════════════════════ */}
+      <Chapter id="s-list" n={1} title="Student list" lead="Every student in one list." where="Sidebar → Students · #/students" />
+
+      <Section id="s1-page" n="1.1" title="The page" lead="Header, tabs and filters, table.">
+        <Points
+          items={[
+            <><B>Students</B>, and under it <B>198 active · 12 in exception · 79 graduated</B>.</>,
+            <><B>+ Add student</B> on the right.</>,
+            "Clicking a row opens that student's profile.",
+          ]}
+        />
+      </Section>
+
+      <Section id="s1-tabs" n="1.2" title="Four tabs">
+        <Table
+          head={["Tab", "Count", "Who"]}
+          rows={[
+            ["Active", "198", "Studying in a running cohort — the default"],
+            ["In exception", "12", "Active, with a problem"],
+            ["Graduated", "79", "Finished"],
+            ["Not studying", "14", "8 awaiting placement + 6 who left"],
+          ]}
+        />
+        <Calc
+          lines={[
+            "Active 198  +  Graduated 79  +  Not studying 14  =  291   every student",
+            "In exception 12 is inside Active 198",
+          ]}
+        />
+        <Sub>In exception — the 12</Sub>
+        <Table
+          head={["Status", "Count", "Example"]}
+          rows={[
+            ["Incomplete", "5", "Talia Brennan · NUR 221 · due Oct 4"],
+            ["Unsuccessful — nursing", "4", "Beckett Lyle · NUR 211"],
+            ["Withdrawal in process", "2", "Cole Bassett · Started Sep 4"],
+            ["Unsuccessful — academic", "1", "Errol Mbeki · SPH 106"],
+          ]}
+        />
+        <P>The same 12 as the Dashboard&rsquo;s In exception card.</P>
+        <Sub>Not studying — the 14</Sub>
+        <Table
+          head={["Kind", "Count", "Example"]}
+          rows={[
+            ["Awaiting placement", "8", "Freya Lindengard · Admitted Spring 2027"],
+            ["Left", "6", "Georgia Pemberton · Left 1226 ADN · Martin · Semester 4"],
+          ]}
+        />
+        <P>There is no All tab: Active, Graduated and Not studying together hold everyone.</P>
+      </Section>
+
+      <Section id="s1-filters" n="1.3" title="Filters">
+        <Table
+          head={["Filter", "Options"]}
+          rows={[
+            ["Search name or ID", "e.g. Talia, 264007"],
+            ["Program", "Any · ADN · PN"],
+            ["Track", "Any · Embedded · Mobility/Transition · Stand-Alone · Traditional"],
+            ["Site", "Any · Bibb · Martin"],
+            ["Cohort", "Any · each of the 12 cohorts"],
+          ]}
+        />
+        <P>The tab counts are totals — they do not change with a filter.</P>
+      </Section>
+
+      <Section id="s1-table" n="1.4" title="The table">
+        <Table
+          head={["Column", "Shows", "Example"]}
+          rows={[
+            ["Student", "Surname, first name · ID", "Brennan, Talia · 264007"],
+            ["Program", "Program and track", "ADN · Traditional"],
+            ["Cohort", "The cohort", "1226 ADN · Traditional · Martin · p.m."],
+            ["Semester", "The college's semester number", "5 · Bridge · —"],
+            ["Entry", "How they joined", "Original intake · Reinstated Sem 2"],
+            ["Status", "Badge, and a short note", "Incomplete · NUR 221 · due Oct 4"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s1-values" n="1.5" title="Special values">
+        <Table
+          head={["Where", "Value", "Meaning"]}
+          rows={[
+            ["Cohort", "Admitted Fall 2026", "Not in a cohort yet"],
+            ["Cohort", "Left 0526 PN · Bibb · Semester 2", "Which cohort and semester they left"],
+            ["Semester", "Bridge", "Mobility/Transition, on NUR 209"],
+            ["Semester", "—", "Graduated, or no cohort"],
+            ["Entry", "Reinstated · Sem 2", "Came back from another cohort into semester 2"],
+            ["Status", "Awaiting placement", "Admitted, not placed"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s1-qa" n="1.6" title="Questions">
+        <QA
+          items={[
+            { q: "Why is the name surname first?", a: <p>The client&rsquo;s sheets are sorted by surname. The profile shows it the normal way.</p> },
+            { q: "Where do the Awaiting placement students go next?", a: <p>Into a cohort, through Cohorts → Add students → Original intake.</p> },
+            { q: "Where do the students who left go next?", a: <p>They appear in Cohorts → Add students → Reinstated joiner, ready to come back.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 2 STUDENT PROFILE ══════════════════════════════════════════ */}
+      <Chapter id="s-profile" n={2} title="Student profile" lead="One student's whole story." where="Student list → row · #/students/264007" />
+
+      <Section id="s2-header" n="2.1" title="Header" lead="Example: Talia Brennan.">
+        <Table
+          head={["Part", "Example"]}
+          rows={[
+            ["Initials", "TB"],
+            ["Name", "Talia Brennan"],
+            ["ID · program · track · site", "264007 · ADN · Traditional · Martin"],
+            ["Status badge", "Incomplete"],
+            ["Reinstated tag (when it applies)", "Reinstated Sem 2"],
+          ]}
+        />
+        <Points
+          items={[
+            <><B>Record a change</B> — the one main button.</>,
+            <><B>⋯</B> — Edit student details · Open in Progression Tracker · Print record.</>,
+          ]}
+        />
+      </Section>
+
+      <Section id="s2-cards" n="2.2" title="Three cards">
+        <Table
+          head={["Student", "Position", "Started", "Completion"]}
+          rows={[
+            ["Talia — active", "Semester 5 · 1226 ADN · Graduate", "Summer 2025 · first term in this cohort", "Expected Fall 2026"],
+            ["Corinne — reinstated", "Semester 4", "Spring 2026 · joined at semester 2", "Expected Spring 2027"],
+            ["Percival — graduated", "Complete", "Summer 2024", "Completed May 9, 2025 · actual"],
+            ["Left", "left in semester 4", "—", "no longer applies"],
+            ["Not placed", "no cohort yet", "not placed yet", "—"],
+          ]}
+        />
+        <P>Position links to the cohort. It turns orange when the student has a problem.</P>
+      </Section>
+
+      <Section id="s2-overview" n="2.3" title="Overview tab" lead="Four parts, top to bottom.">
+        <Steps
+          items={[
+            <><B>Problem banner</B> — only when there is one: Incomplete · NUR 221 · due Oct 4.</>,
+            <><B>Program journey</B> — one dot per semester, the current one marked NOW, the terms under each (Summer 2025 … Fall 2026). Mobility starts with the bridge.</>,
+            <><B>Student card</B> — ID, program, track, site, sitting, personal email (&ldquo;for the six-month employment survey&rdquo;).</>,
+            <><B>Cohort placement card</B> — current cohort, how they joined, original cohort (reinstated only), expected completion, census date.</>,
+          ]}
+        />
+        <Table
+          head={["Journey dot", "Meaning"]}
+          rows={[
+            ["Filled", "Done"],
+            ["Filled + NOW", "The semester they are in"],
+            ["Dashed, ahead", "Not reached yet"],
+            ["Dashed, before", "Reinstated — ran before they joined"],
+            ["Red-edged", "Where they left"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s2-timeline" n="2.4" title="Timeline & Cohort History" lead="What happened, and when — one card per cohort, oldest first.">
+        <Sub>A normal student — Talia</Sub>
+        <Calc
+          lines={[
+            "1226 ADN                               [ORIGINAL COHORT] [CURRENT COHORT]",
+            "Joined the cohort       Semester 1 · Summer 2025        Jun 3, 2025",
+            "Advanced to semester 2  Fall 2025                       Aug 27, 2025",
+            "…",
+            "Advanced to semester 5  Fall 2026                       Aug 27, 2026",
+            "Incomplete              NUR 221 · due Oct 4",
+          ]}
+        />
+        <Sub>A reinstated student — Corinne, two cards</Sub>
+        <Calc
+          lines={[
+            "0526 ADN · Martin                      [ORIGINAL COHORT]",
+            "  Ran before Easy Cohort, so the events inside it were never recorded.",
+            "",
+            "   ── Reinstated into semester 2 ──",
+            "",
+            "0527 ADN · Traditional                 [CURRENT COHORT]",
+            "Reinstated into this cohort  Entered at semester 2 · Spring 2026",
+            "Advanced to semester 3       Summer 2026",
+            "Advanced to semester 4       Fall 2026",
+          ]}
+        />
+        <Table
+          head={["Badge", "Meaning"]}
+          rows={[
+            ["Original cohort", "Where they started — their completion counts here"],
+            ["Current cohort", "Where they study now"],
+            ["Graduating cohort", "Where they graduated"],
+          ]}
+        />
+        <P>A Mobility student&rsquo;s first event reads &ldquo;The bridge · Summer 2024&rdquo;, then &ldquo;Advanced to semester 4&rdquo;.</P>
+      </Section>
+
+      <Section id="s2-grades" n="2.5" title="Course & Grade Progress" lead="Every course of their program, semester by semester.">
+        <Table
+          head={["At the top", "Talia"]}
+          rows={[
+            ["Credits earned", "56 / 66"],
+            ["Courses passed", "12 / 14"],
+            ["To resolve", "1"],
+          ]}
+        />
+        <Points
+          items={[
+            "One box per semester, with a summary on the right — “3/3 passed · 14 cr”, or a badge such as Incomplete.",
+            "The semester with a problem, or the one running, opens by itself.",
+            "Inside: Course · Credits · Pass mark (nursing 75%, academic 70%) · Grade.",
+          ]}
+        />
+        <Table
+          head={["Grade", "Meaning"]}
+          rows={[
+            ["A · B · C", "Passed"],
+            ["D (red row)", "Failed"],
+            ["I", "Incomplete"],
+            ["W", "Withdrew from the course"],
+            ["E", "Exempt — NUR 209"],
+            ["In progress", "The semester is running"],
+            ["Not yet taken", "Not reached"],
+            ["Completed before this cohort", "Reinstated — done in the earlier cohort"],
+          ]}
+        />
+        <P>When a student has withdrawn from courses in two different semesters, an orange note appears: &ldquo;Two course withdrawals, in separate semesters&rdquo; — the handbook calls this non-progression.</P>
+      </Section>
+
+      <Section id="s2-sources" n="2.6" title="Where it comes from">
+        <Table
+          head={["On the profile", "Written on"]}
+          rows={[
+            ["Name, ID, email", "Students → Add student / Edit student"],
+            ["Cohort, how they joined", "Cohorts → Add students"],
+            ["Status, banner, timeline events", "Record a change"],
+            ["Journey, cards", "The cohort's intake term and semester"],
+            ["Course list", "Setup → Programs"],
+            ["Grades", "Progression Tracker"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s2-qa" n="2.7" title="Questions">
+        <QA
+          items={[
+            { q: "Can grades be edited on the profile?", a: <p>No. Only in the Tracker. The profile shows them.</p> },
+            { q: "Why does a reinstated student have two cohort cards?", a: <p>They belonged to two cohorts. The first one still owns their completion.</p> },
+            { q: "Why is the original cohort card sometimes empty?", a: <p>That cohort ran before the app, so nothing was recorded inside it. The link is kept because it owns their completion.</p> },
+            { q: "Where do timeline dates come from?", a: <p>From the cohort&rsquo;s term calendar — Spring starts Jan 8, Summer Jun 3, Fall Aug 27 — and from each recorded change.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 3 RECORD A CHANGE ══════════════════════════════════════════ */}
+      <Chapter id="s-change" n={3} title="Record a change" lead="Where anything that happens to a student is written down." where="Student profile → Record a change · #/students/:id/record" />
+
+      <Section id="s3-count" n="3.1" title={'"8 of 12"'} lead="There are twelve things that can be recorded. Not every one applies to every student.">
+        <P>The page says, for this student: <B>&ldquo;8 of 12 can happen right now. The rest say why not.&rdquo;</B></P>
+        <Points
+          items={[
+            "The ones that apply can be clicked.",
+            "The others are grey, with the reason underneath — for example: “No withdrawal is in process for this student.”",
+          ]}
+        />
+      </Section>
+
+      <Section id="s3-actions" n="3.2" title="The twelve actions">
+        <Sub>Grades and coursework</Sub>
+        <Table
+          head={["Action", "When", "Status becomes"]}
+          rows={[
+            ["Mark unsuccessful — nursing course", "Failed a nursing course", "Unsuccessful — nursing"],
+            ["Mark unsuccessful — academic course", "Failed an academic course", "Unsuccessful — academic"],
+            ["Record Incomplete", "Work not finished; a due date is set", "Incomplete"],
+            ["Resolve Incomplete", "The work is done — Passed or Not passed", "Active, or Unsuccessful"],
+            ["Apply grade appeal outcome", "An appeal on a failing grade — Upheld or Denied", "—"],
+          ]}
+        />
+        <Sub>Leaving the program</Sub>
+        <Table
+          head={["Action", "When", "Status becomes"]}
+          rows={[
+            ["Start withdrawal", "The student says they are leaving", "Withdrawal in process"],
+            ["Complete withdrawal", "The paperwork is done", "Withdrew"],
+            ["Opt out — temporary", "A break, with a return term", "Opted out — temporarily"],
+            ["Opt out — permanent", "Not coming back", "Opted out — permanently"],
+          ]}
+        />
+        <Sub>Moving between cohorts</Sub>
+        <Table
+          head={["Action", "When", "Status becomes"]}
+          rows={[
+            ["Reinstate student", "Coming back — pick the cohort and semester", "Reinstated"],
+            ["Transfer cohort", "Move an active student to another cohort", "—"],
+            ["Graduate student", "Graduate one student, from the last semester", "Graduated"],
+          ]}
+        />
+      </Section>
+
+      <Section id="s3-who" n="3.3" title="Who can have what" lead="Worked out from the student, every time the page opens.">
+        <Table
+          head={["Student", "Where they are", "Count", "What they can have"]}
+          rows={[
+            ["Ferdinand Achebe", "Active, semester 5", "8 of 12", "Fail ×2 · Incomplete · Start withdrawal · Opt out ×2 · Transfer · Graduate"],
+            ["Talia Brennan", "Incomplete, semester 5", "8 of 12", "Same, with Resolve Incomplete instead of Record Incomplete"],
+            ["Beckett Lyle", "Failed nursing, semester 4", "8 of 12", "Adds Grade appeal; no Graduate (not the last semester)"],
+            ["Cole Bassett", "Withdrawal in process", "4 of 12", "Fail ×2 · Incomplete · Complete withdrawal"],
+            ["Marcus Teague", "Withdrew", "1 of 12", "Reinstate"],
+            ["Priya Nandan", "Opted out — temporarily", "1 of 12", "Reinstate"],
+            ["Georgia Pemberton", "Failed and left", "2 of 12", "Reinstate · Grade appeal"],
+            ["Freya Lindengard", "Awaiting placement", "0 of 12", "“Nothing applies until they are placed in a cohort.”"],
+            ["Nial Achebe", "Graduated", "0 of 12", "“Nothing more can be recorded — they have graduated.”"],
+          ]}
+        />
+        <Calc
+          lines={[
+            "In a cohort, studying      →  about 8",
+            "Withdrawal in process      →  4",
+            "Left                       →  1–2   (reinstate)",
+            "Not placed / graduated     →  0",
+          ]}
+        />
+      </Section>
+
+      <Section id="s3-form" n="3.4" title="Filling one in">
+        <Steps
+          items={[
+            "Click an action on the left. Its form opens on the right.",
+            <>Fill its own fields, plus <B>Effective date</B> and <B>Reason</B> — both are needed for every action.</>,
+            <>Read <B>What this will do</B> — the change to the student and to the cohort.</>,
+            <>Click <B>Record change</B>. A popup — &ldquo;Record this change?&rdquo; — shows before → after. Confirm.</>,
+            "The profile opens with a message naming what was recorded.",
+          ]}
+        />
+        <Table
+          head={["Action", "Its own fields"]}
+          rows={[
+            ["Mark unsuccessful", "Course — only this semester's"],
+            ["Record Incomplete", "Course · Resolution deadline"],
+            ["Resolve Incomplete", "Outcome — Passed / Not passed"],
+            ["Grade appeal", "Appeal outcome — Upheld / Denied"],
+            ["Opt out — temporary", "Intended return term"],
+            ["Reinstate student", "Reinstate into (cohort) · Entering at semester"],
+            ["Transfer cohort", "Transfer to (cohort)"],
+            ["Graduate student", "Completion date · On time / Late"],
+            ["Start / Complete withdrawal, Opt out — permanent", "None"],
+          ]}
+        />
+        <P>&ldquo;Nothing here can be undone — a correction afterwards is a new event.&rdquo;</P>
+      </Section>
+
+      <Section id="s3-withdraw" n="3.5" title="Example — a withdrawal" lead="Two steps on two days, because the paperwork takes time.">
+        <Calc
+          lines={[
+            "Step 1  START      →  Withdrawal in process   (still on the roster)",
+            "Step 2  COMPLETE   →  Withdrew                (off the roster)",
+          ]}
+        />
+        <Sub>Step 1 — Cole says he is leaving (Sep 4)</Sub>
+        <Steps
+          items={[
+            "Students → Cole Bassett → Record a change → Start withdrawal.",
+            "Effective date, reason → Record change.",
+          ]}
+        />
+        <Points
+          items={[
+            "Status: Withdrawal in process. Still Active, and In exception.",
+            "Dashboard → Needs attention: “2 withdrawals in process are awaiting a final status”.",
+            "Advance page → Not advancing: “Finish or cancel it first”.",
+          ]}
+        />
+        <Sub>Step 2 — the paperwork is done</Sub>
+        <Steps
+          items={["Cole → Record a change → Complete withdrawal → Record change."]}
+        />
+        <Points
+          items={[
+            "Status: Withdrew. Off the roster; Active −1.",
+            "Student list → Not studying.",
+            "Cohorts → Add students → Reinstated joiner lists him, ready to come back.",
+            "The census does not change — it was frozen.",
+          ]}
+        />
+        <P>Complete withdrawal is grey until a withdrawal has been started.</P>
+      </Section>
+
+      <Section id="s3-qa" n="3.6" title="Questions">
+        <QA
+          items={[
+            { q: "Why do some actions show as grey instead of being hidden?", a: <p>So staff can see every action exists, and learn why it does not apply right now.</p> },
+            { q: "Graduate student here, or Graduate cohort?", a: <p>Graduate cohort graduates the whole class at once. Graduate student is for one person.</p> },
+            { q: "Reinstate here, or Add students on the cohort?", a: <p>Both work. The profile is for one student; Add students can take several at once.</p> },
+            { q: "Does Transfer cohort change whose completion they count for?", a: <p>No. Completion stays with the cohort they started in.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 4 ADD STUDENT ══════════════════════════════════════════════ */}
+      <Chapter id="s-add" n={4} title="Add student" lead="Creates a new student — the person. Putting them in a cohort can come later." where="Students → + Add student · #/students/new" />
+
+      <Section id="s4-what" n="4.1" title="Person, not placement">
+        <Table
+          head={["Screen", "Does"]}
+          rows={[
+            ["Students → Add student", "Creates the person — name, number, email"],
+            ["Cohorts → Add students", "Puts people into a cohort"],
+          ]}
+        />
+        <P>The usual route: create the student with no cohort (&ldquo;Not placed yet&rdquo;), then place them from the cohort with Add students → Original intake.</P>
+      </Section>
+
+      <Section id="s4-cards" n="4.2" title="The four cards">
+        <Table
+          head={["Card", "Field", "Required", "Rule"]}
+          rows={[
+            ["Name", "Given name", "No", "—"],
+            ["", "Surname", "Yes", "Lists show “Lindengard, Freya”"],
+            ["Student number", "Student number", "Yes", "Six digits. A number already used is blocked — “Already used by Talia Brennan.” Another shape is allowed, with a note"],
+            ["Contact", "Personal email", "No", "Their own email, not the college one. A malformed address is blocked. Used for the six-month survey"],
+            ["Placement", "Cohort", "No", "Not placed yet, or one of the running cohorts"],
+            ["", "Program", "No", "Not decided · ADN · PN — only when no cohort is chosen"],
+          ]}
+        />
+        <Points
+          items={[
+            "Choosing a cohort locks the program to it (“Set by the cohort”) and shows its site, sitting, the semester they join at and its intake term.",
+            "The right side previews the student as it will be listed.",
+          ]}
+        />
+      </Section>
+
+      <Section id="s4-save" n="4.3" title="Saving">
+        <Steps
+          items={[
+            <>Click <B>Add student</B> — it needs a surname and a student number.</>,
+            <>Popup: <B>&ldquo;Add this student?&rdquo;</B> — &ldquo;A student number is typed once and lived with. Check it before the record is made.&rdquo;</>,
+            <>Confirm. With no cohort, they appear under <B>Not studying — Awaiting placement</B>.</>,
+          ]}
+        />
+        <P>Editing: profile → ⋯ → Edit student details. The same page; button Save changes.</P>
+      </Section>
+
+      <Section id="s4-steps" n="4.4" title="Betty's steps — a new admission">
+        <Steps
+          items={[
+            "Students → + Add student.",
+            "Given name, surname.",
+            "Student number.",
+            "Personal email, if known.",
+            "Cohort: Not placed yet · Program: ADN.",
+            "Add student → confirm.",
+            "When the cohort is ready: Cohorts → the cohort → Add students → Original intake → tick the student.",
+          ]}
+        />
+      </Section>
+
+      <Section id="s4-qa" n="4.5" title="Questions">
+        <QA
+          items={[
+            { q: "Can a student be created with no cohort?", a: <p>Yes. At go-live that is how everyone starts (client question 8).</p> },
+            { q: "What if two students are given the same number?", a: <p>It is blocked as it is typed. Two students sharing a number cannot be untangled later.</p> },
+            { q: "Why two name fields?", a: <p>Every list sorts by surname. Guessing the surname from one field would guess the sort order.</p> },
+            { q: "Is the personal email required?", a: <p>No — but the six-month employment survey after graduation needs it.</p> },
+          ]}
+        />
+      </Section>
+
+      {/* ══ 5 WORDS ═════════════════════════════════════════════════════ */}
+      <Section id="s-words" n={5} title="Words">
+        <Words
+          items={[
+            ["Status", "Where the whole student stands right now. One at a time."],
+            ["Active", "In a running cohort and has not left."],
+            ["In exception", "Active, with a problem — Incomplete, a failed course, or a withdrawal in process."],
+            ["Not studying", "Not active and not graduated — left, or not yet placed."],
+            ["Awaiting placement", "Admitted, not in a cohort yet."],
+            ["Original intake", "In the cohort from the start."],
+            ["Reinstated", "Came back from an earlier cohort."],
+            ["Record a change", "The one place a status is changed."],
+            ["Effective date", "The day a change takes effect."],
+          ]}
+        />
+      </Section>
+    </Guide>
   );
 }
