@@ -69,7 +69,8 @@ One entry per working day. Newest day at the top.
 > 10+. Vivaram keezhe **Day 22**.
 >
 > ```
-> 1   🔴 COMMIT — dev guide rewrite + explain.jsx + timeline.js + Students/Setup docs (innum commit aagala)
+> 0   🆕 BA REVIEW — docs/ba-changes-plan.md: 24 point (4 dev bug · 16 maathanum · 4 Dinesh mudivu). MUDHALLA IDHU
+> 1   ✅ Commit aayiduchu — bd2c91a (09-29 22:24). Pending: status.md · bachnages.md · ba-changes-plan.md
 > 2   🎤 Dev team call — #/dev open panni, kelvi vandhaa left rail-la andha section
 > 3   📤 Betty — design review badhil (Q2 archive, Q7) + Vercel link
 > 4   ❓ Betty-kitta: Repeats vs non-progression · academic fail rule (keezhe Day 22 Pagudhi 5)
@@ -135,7 +136,7 @@ One entry per working day. Newest day at the top.
 | 🎤 ✅ **Developer guide** | 🆕 **2026-09-29 — muzhusaa pudhu style.** 10 menu, English, `explain.jsx` · left rail "On this page" + Q&A. Map style (mapPieces) poachu |
 | 🔬 **Test** | Scratchpad-la, repo-la illa. 09-24 ABN **12 / 12**. 🆕 09-25 ACEN **36 check** + **headless Chrome screenshots** 9 page |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11. 🔴 **Innum odaikkala** |
-| ⚠️ **Commit** | `c55d496` (09-29 15:45). **Adhukku appuram-oda velai commit aagala** — Day 22 Pagudhi 6 |
+| ✅ **Commit** | `bd2c91a` (09-29 22:24) — dev guide rewrite. Pending: `status.md`, `docs/bachnages.md`, `docs/ba-changes-plan.md` |
 | 🧪 **QA sheet** | **299 case, ABN illa, ACEN 09-25 illa.** ABN badhil vandha appuram **orey thadavaiyaa** |
 | 📤 **Betty-kku** | ✅ ACEN Q15–19 badhil vandhu UI-la (09-25). ✅ **ACEN UI Vercel link anuppiyaachu** — comment-ku wait. ⏳ **ABN: 3 kelvi + 7 Yes/No** — badhil-ku wait |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
@@ -213,15 +214,15 @@ One entry per working day. Newest day at the top.
 
 ---
 
-# 📅 2026-09-29 (Day 22) — 📘 **Final-Explanation + Developer guide muzhusaa pudhu style**
+# 📅 2026-09-29 (Day 22) — 📘 **Final-Explanation + Developer guide muzhusaa pudhu style · 🧪 BA review plan**
 
 > Kaalaila Cohorts explanation-la aarambichu, maalaila **Developer guide
 > 10 menu-um English-la pudhu style**-la mudinjadhu. Naalai (09-30) client
 > share + dev team call — Dinesh-oda payam: *"dev team kelvi kettaa naan
 > Final-Explanation vechu solla mudiyaadhu"* → adhukku thaan dev guide rewrite.
 >
-> Dinesh 2 commit: `12bfe6c` (13:29) · `c55d496` (15:45). ⚠️ **Adhukku
-> appuram-oda velai innum commit aagala** (keezhe Pagudhi 6).
+> Dinesh 3 commit: `12bfe6c` (13:29) · `c55d496` (15:45) · `bd2c91a` (22:24).
+> Raathiri BA review vandhudhu → naalaikku plan ready (Pagudhi 7).
 
 ---
 
@@ -316,7 +317,7 @@ Mobility Prerequisites / Bridge fixed, UI-la edit illa · logo PNG "Tommarrow" s
 
 ---
 
-## PAGUDHI 6 — ⚠️ **Commit aagaadhadhu** *(c55d496-ku appuram)*
+## PAGUDHI 6 — ✅ **Commit** — `bd2c91a` (22:24) idhellaam serthu *(Dinesh)*. Pending: status.md + BA files
 
 ```
 src/screens/dev/explain.jsx                 🆕
@@ -332,13 +333,31 @@ status.md
 
 ---
 
+## PAGUDHI 7 — 🧪 **BA review — raathiri (22:03 → 22:33)**
+
+Jessica Mobley (BA) text-aa anuppina review → Dinesh [`docs/bachnages.md`](docs/bachnages.md)-la save.
+Analysis + plan → 🆕 [`docs/ba-changes-plan.md`](docs/ba-changes-plan.md).
+
+🔑 **BA paatha build = namma design-oda pazhaya copy + vera data** (17 courses,
+173 active, "Programme"). Adhanaala **wording point ellaam namma-kkum apply**,
+data bug mattum dev build.
+
+| Vagai | Count | Enna |
+|---|---|---|
+| 🔴 Dev build bug | 4 | Graduation summary duplicate · "Aggregate ADN" line · **"0 graduated of 0"** · Programme |
+| 🟢 Namma maathanum | 16 | **Course catalog** (US English) · catalog description / count / Used in tooltip / Weekly → Total · "2 cohorts graduate…" · 🔴 **"client's own rule" text eduthu** · **"With exceptions"** · Students header · Add student: **First / Last name**, right panel, helper texts, "Not yet assigned to a cohort" |
+| 🟡 Dinesh mudivu | 4 | New course → Create / Add? · Not studying → **Inactive**? · Withdrew → Withdrawn (Betty confirm) · First name required? |
+
+---
+
 ## ⏭️ Naalai *(2026-09-30)*
 
 ```
-🔴 Commit
-🎤 Dev team call — #/dev
-📤 Betty — design review badhil + Vercel link
-🧪 QA sheet update
+0  🆕 BA review — docs/ba-changes-plan.md: C-la 4 mudivu → B + C code → screenshot check
+   → Final-Explanation + dev guide-la adhe vaarthai → A list dev team-ku
+1  🎤 Dev team call — #/dev
+2  📤 Betty — design review badhil + Vercel link
+3  🧪 QA sheet update
 ```
 
 ---
