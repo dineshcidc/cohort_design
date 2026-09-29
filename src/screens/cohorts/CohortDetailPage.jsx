@@ -57,11 +57,10 @@ function peekTransition(cohortId) {
    without a tab still works.
 
    ── THREE TABS, NOT FOUR — decision D1 ──────────────────────────────────
-   The page list asks for a fourth, Planned reinstatements. It is a PANEL on
-   the Roster instead, because those students are next term's roster and
-   belong beside this term's, because a tab empty for most of the year reads as
-   broken, and because the PM's schema has nowhere to store future intent yet.
-   Full argument in COHORTS.md D1 and at the panel itself.
+   The page list asks for a fourth, Planned reinstatements. It was a panel on
+   the Roster instead, and on 2026-09-29 the panel went too: nothing in the
+   product can record a planned reinstatement, and the PM's schema has nowhere
+   to store future intent. Reinstated joiners appear on the Roster once added.
 
    ── THE HEADER IS OUTSIDE THE TABBED CARD ───────────────────────────────
    Identity and the four key figures belong to the COHORT, not to a view of it,

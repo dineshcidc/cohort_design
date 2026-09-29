@@ -540,7 +540,7 @@ export default function CohortsGuide() {
               <Part
                 n={3}
                 title="Everyone else is grouped and collapsed"
-                sub="Not advancing — already left, reported not chosen. Joining — reinstatements starting next term. Advancing — everyone with no exception."
+                sub="Not advancing — already left, reported not chosen. Joining — reinstated students coming in, ticked in or out. Advancing — everyone with no exception."
                 careful="Leaving the program is never a choice on this screen. It already happened somewhere else, with a date and a reason. Offering it here would create a withdrawal nobody can audit."
               />
               <Part
@@ -615,7 +615,6 @@ export default function CohortsGuide() {
             "A cohort has a start date and an end date, but no census date — and the census headcount has nowhere to live either. Both are the denominator of every rate in this module.",
             "A student's status is an enum with no listed values, so there is no way yet to say which statuses count as 'in an exception'.",
             "There is no sites table. Martin and Bibb are on every screen here and in neither database.",
-            "A planned reinstatement — someone expected to join next term — has nowhere to be stored. The database records what happened, not what is going to happen.",
             "An Incomplete has no deadline date, so nothing can tell when a closed term is about to be corrected.",
           ]}
         />

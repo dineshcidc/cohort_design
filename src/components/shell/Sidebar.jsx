@@ -263,7 +263,9 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
           /* Open, the full logo with its tagline needs more than the 64px
              the emblem does — Dinesh, 2026-09-28: the logo without its
              tagline "looks different". */
-          collapsed ? "h-16 justify-center" : "px-4 pb-3 pt-4",
+          /* Centred and 176px wide — Dinesh, 2026-09-29, for the new Easy
+             Cohort logo: "konjam big size and center align". */
+          collapsed ? "h-16 justify-center" : "justify-center px-4 pb-3 pt-5",
         ].join(" ")}
       >
         {/* 🆕 The Cohort logo — 2026-09-28. The C emblem alone on the 68px
@@ -272,7 +274,7 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
         {collapsed ? (
           <Mark size={38} className="drop-shadow-sm" />
         ) : (
-          <Wordmark width={112} className="drop-shadow-sm" />
+          <Wordmark width={176} className="drop-shadow-sm" />
         )}
       </div>
 

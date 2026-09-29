@@ -2,7 +2,7 @@ import Button from "../../components/ui/Button";
 import Menu, { MenuItem } from "../../components/ui/Menu";
 import CohortIdentity from "../../components/cohort/CohortIdentity";
 import SemesterTrack from "../../components/cohort/SemesterTrack";
-import { currentSemester, milestoneLabel } from "../tracker/trackerData";
+import { currentSemester, milestoneLabel, semesterAt } from "../tracker/trackerData";
 import { ChevronRightIcon } from "../../components/icons";
 
 /* ============================================================================
@@ -225,7 +225,10 @@ export default function CohortDetailHeader({
               ? "against original intake"
               : cohort.progression == null
                 ? "term still running"
-                : `semester ${cohort.semester}`
+                : /* The figure is the LAST CLOSED term — the running one has no
+                     rate yet. It said the running semester until 2026-09-29, so
+                     1226 ADN read "94%, semester 5" for its semester-4 figure. */
+                  `semester ${semesterAt(cohort, cohort.semester - 1) ?? "bridge"}`
           }
         />
 

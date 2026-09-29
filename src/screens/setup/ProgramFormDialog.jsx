@@ -61,6 +61,12 @@ const TYPES = [
 
 const BLANK = { type: "", track: "", length: "" };
 
+/* 🔴 FIVE, NOT TWELVE — Dinesh, 2026-09-29. The longest program the college
+   runs is ADN at five semesters (PN three, Mobility/Transition three), and the
+   field let anyone type 12. It is capped in the input itself, not only in the
+   error: a digit above 5 is never accepted, so there is nothing to correct. */
+const MAX_LENGTH = 5;
+
 export default function ProgramFormDialog({ open, programmeId, onClose }) {
   const editing = Boolean(programmeId);
   const existing = editing
@@ -127,8 +133,8 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
           ? `${programmeName(clash)} already exists.`
           : null,
     length:
-      length === null || !Number.isInteger(length) || length < 1 || length > 12
-        ? "Length is a whole number of semesters, 1 to 12."
+      length === null || !Number.isInteger(length) || length < 1 || length > MAX_LENGTH
+        ? `Length is a whole number of semesters, 1 to ${MAX_LENGTH}.`
         : null,
   };
   const firstError = Object.values(errors).find(Boolean) ?? null;
@@ -281,6 +287,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
                 label="Length"
                 htmlFor="programme-length"
                 required
+                hint={show("length") ? undefined : `1 to ${MAX_LENGTH} semesters`}
                 error={show("length")}
               >
                 <input
@@ -288,10 +295,16 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
                   type="text"
                   inputMode="numeric"
                   autoComplete="off"
+                  maxLength={1}
                   value={form.length}
-                  onChange={(e) =>
-                    set("length")(e.target.value.replace(/[^\d]/g, ""))
-                  }
+                  onChange={(e) => {
+                    /* Only 1–5. Typing 6, 7, 8, 9 or 0 leaves the box as it
+                       was, so a length over five can never be entered. */
+                    const digit = e.target.value.replace(/[^\d]/g, "").slice(-1);
+                    if (digit === "" || (Number(digit) >= 1 && Number(digit) <= MAX_LENGTH)) {
+                      set("length")(digit);
+                    }
+                  }}
                   className={[
                     fieldClass({
                       filled: form.length.trim() !== "",

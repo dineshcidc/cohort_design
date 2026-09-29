@@ -95,8 +95,9 @@ import { readAdds, commitAdds } from "./cohortAdds";
    2 enters at 3 while one who has not tested at all enters where the cohort is
    now. Two students reinstated on the same day routinely differ.
 
-   So every reinstated joiner gets their own control, defaulted from their own
-   `testedThrough`, and the row says where that default came from. Choosing a
+   So every reinstated joiner gets their own control, defaulted from the
+   semester they left (it was `testedThrough` until 2026-09-29 — see
+   `defaultEntry`), and the row says where that default came from. Choosing a
    semester ahead of their testing is allowed — the Director can decide it —
    but it is called out on the row rather than accepted in silence.
 
@@ -163,14 +164,15 @@ function censusHasPassed(censusDate) {
   return Number.isNaN(parsed) ? false : parsed < Date.parse(TODAY);
 }
 
-/* Q7's arithmetic, in one place. Passing the reinstatement exams for semesters
-   1–2 COMPLETES them, so testing through 2 lands you at 3. Never past where the
-   cohort actually is — you cannot enter a semester it has not reached — and
-   where there is no testing record at all, the cohort's current position is the
-   only defensible default. */
+/* 🔴 DEFAULTED FROM WHERE THEY LEFT — 2026-09-29, Dinesh. It defaulted from
+   `testedThrough` (a "Testing" column: "Through Sem 2", "Not yet tested"),
+   and nothing in the product records reinstatement testing — it was demo data
+   only, so the column went. The semester a student LEFT is real: it is on the
+   exit record. They re-enter there, never past where the cohort actually is.
+   Betty changes it in the row when the Director decides otherwise (Q7). */
 function defaultEntry(student, cohort) {
-  if (student.testedThrough == null) return cohort.semester;
-  return Math.min(student.testedThrough + 1, cohort.semester);
+  if (student.exitedFrom == null) return cohort.semester;
+  return Math.min(student.exitedFrom, cohort.semester);
 }
 
 /* Drawn inline rather than added to the icon family, the same call the detail
@@ -354,11 +356,26 @@ export default function AddStudentsPage({ cohortId }) {
     [cohort],
   );
 
+  /* 🔴 SAME PROGRAM ONLY — 2026-09-29. The reinstated pool used to offer
+     every exited student in the college, so a PN student could be reinstated
+     into an ADN cohort. The college's own handbook ("Progression and
+     Reinstatement"): students "are considered for the program option
+     (associate degree/practical nursing; day/evening) to which they
+     originally applied". `originalCohort` reads "0526 PN · Bibb", so the
+     program is its second token. */
+  const reinstatable = useMemo(
+    () =>
+      EXITED_STUDENTS.filter(
+        (s) => (s.originalCohort ?? "").split(" ")[1] === cohort?.program,
+      ),
+    [cohort],
+  );
+
   const pool = useMemo(() => {
     const taken = new Set(alreadyAdded.map((s) => s.id));
-    const source = door === "original" ? UNASSIGNED_STUDENTS : EXITED_STUDENTS;
+    const source = door === "original" ? UNASSIGNED_STUDENTS : reinstatable;
     return source.filter((s) => !taken.has(s.id));
-  }, [door, alreadyAdded]);
+  }, [door, alreadyAdded, reinstatable]);
 
   /* Both pool sizes, always — the door panels show them side by side, and a
      count that only appears for the door already chosen says nothing about the
@@ -367,9 +384,9 @@ export default function AddStudentsPage({ cohortId }) {
     const taken = new Set(alreadyAdded.map((s) => s.id));
     return {
       original: UNASSIGNED_STUDENTS.filter((s) => !taken.has(s.id)).length,
-      reinstated: EXITED_STUDENTS.filter((s) => !taken.has(s.id)).length,
+      reinstated: reinstatable.filter((s) => !taken.has(s.id)).length,
     };
-  }, [alreadyAdded]);
+  }, [alreadyAdded, reinstatable]);
 
   const candidates = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -654,12 +671,6 @@ export default function AddStudentsPage({ cohortId }) {
                           >
                             How they left
                           </th>
-                          <th
-                            scope="col"
-                            className="whitespace-nowrap py-3 pr-5 text-micro font-medium uppercase text-ink-muted"
-                          >
-                            Testing
-                          </th>
                         </>
                       )}
                     </tr>
@@ -725,17 +736,8 @@ export default function AddStudentsPage({ cohortId }) {
                                 </span>
                               </td>
 
-                              <td className="py-2.5 pr-4">
+                              <td className="py-2.5 pr-5">
                                 <StatusChip status={student.exitStatus} />
-                              </td>
-
-                              {/* Q7: passing the reinstatement exam means those
-                                  semesters COUNT AS COMPLETED — so this is not
-                                  trivia, it is what step 3 defaults from. */}
-                              <td className="py-2.5 pr-5 text-data text-ink-muted">
-                                {student.testedThrough
-                                  ? `Through Sem ${student.testedThrough}`
-                                  : "Not yet tested"}
                               </td>
                             </>
                           )}
@@ -763,7 +765,7 @@ export default function AddStudentsPage({ cohortId }) {
               note={
                 door === "original"
                   ? "Original intake starts at semester 1 — that is what the term means. Remove anyone who does not belong."
-                  : "Defaulted from each student's own testing. Q7: passing the reinstatement exams for earlier semesters counts them as completed."
+                  : "Defaulted to the semester each student left. Change it if the Director has placed them elsewhere."
               }
               done
             >
@@ -803,9 +805,6 @@ export default function AddStudentsPage({ cohortId }) {
                 <ul className="divide-y divide-line-soft">
                   {chosenStudents.map((s) => {
                     const value = entryFor(s);
-                    const reach =
-                      s.testedThrough != null ? s.testedThrough + 1 : null;
-                    const ahead = reach != null && value > reach;
 
                     return (
                       <li
@@ -822,21 +821,8 @@ export default function AddStudentsPage({ cohortId }) {
                             </span>
                           </span>
                           <span className="mt-0.5 block text-data text-ink-muted">
-                            from {s.originalCohort} · left Sem {s.exitedFrom} ·{" "}
-                            {s.testedThrough
-                              ? `tested through Sem ${s.testedThrough}`
-                              : "not yet tested"}
+                            from {s.originalCohort} · left Sem {s.exitedFrom}
                           </span>
-
-                          {/* Allowed, but never silent. Entering ahead of the
-                              testing record is the Director's call to make — it
-                              is not the screen's call to hide. */}
-                          {ahead && (
-                            <span className="mt-1 block text-data text-warn-600">
-                              Ahead of Sem {reach}, which is as far as their
-                              testing reaches.
-                            </span>
-                          )}
                         </div>
 
                         <div className="w-48 shrink-0">
@@ -864,8 +850,8 @@ export default function AddStudentsPage({ cohortId }) {
                               value: String(n),
                               label: `Semester ${n}`,
                               hint:
-                                n === reach
-                                  ? "their testing reaches here"
+                                n === s.exitedFrom
+                                  ? "where they left"
                                   : n === view.semester
                                     ? "where this cohort is now"
                                     : undefined,

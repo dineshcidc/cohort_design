@@ -78,7 +78,7 @@ const HEAD = "px-5 py-3 text-micro font-medium uppercase text-ink-muted";
 const MEASURE = {
   progression: {
     label: "Progression",
-    note: "Progression % is students who ended the term divided by students who started it, for the current semester.",
+    note: "Progression % is students who ended the term divided by students who started it, for the last semester that closed.",
     field: "progression",
   },
   completion: {

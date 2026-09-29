@@ -90,7 +90,6 @@ function StatusCell({ status, note }) {
 
 export default function RosterTab({
   cohort,
-  detail,
   roster,
   lastAdd,
   onDismissAdd,
@@ -98,7 +97,6 @@ export default function RosterTab({
   const graduated = cohort.status === "graduated";
   const reinstated = roster.filter((s) => s.membership === "reinstated").length;
   const original = roster.length - reinstated;
-  const planned = detail.planned ?? [];
 
   return (
     <div>
@@ -303,77 +301,13 @@ export default function RosterTab({
         </table>
       </div>
 
-      {/* ── PLANNED REINSTATEMENTS — decision D1 ────────────────────────────
-          A PANEL here rather than the fourth tab the page list asks for, and
-          the reasoning is worth keeping because it was a close call:
-
-            · These students ARE next term's roster. Reading them beside this
-              term's is the comparison; reading them in a separate tab means
-              holding one list in your head while looking at the other.
-            · A fourth tab would be empty for most of the year. An empty tab
-              reads as broken; an absent panel reads as "nobody is joining".
-            · It has NO SCHEMA HOME yet. The PM's model has no way to store
-              future intent — no "planned" state, and nothing saying a
-              future-dated `effective_date` is allowed. Committing a whole tab
-              to a shape that may have to move is a bigger bet than a panel.
-            · It feeds #12. Advance asks "who joins as a reinstatement", and
-              this is that list — so the reader has already seen it before
-              opening the modal.
-
-          Client Q7 made this materially heavier than the free-text note it
-          replaces ("4 will join as reinstaters"): there is a separate exam per
-          semester, eligibility is decided by the Director of Nursing Programs
-          and the Associate Dean of Health Services, and passing means those
-          semesters COUNT AS COMPLETED. So each row carries its testing state.
-
-          ⚠️ The process itself belongs to SC10 Reinstate Student, not here.
-          This panel is a roster forecast; it reports, it does not decide. */}
-      {planned.length > 0 && (
-        <section className="border-t border-line px-5 py-4">
-          <h3 className="text-h3 text-ink">Planned reinstatements</h3>
-          <p className="mt-1 text-sm text-ink-muted">
-            Expected to join next term. Not yet on the roster above, and not yet
-            in any headcount.
-          </p>
-
-          <ul className="mt-3.5 flex flex-col gap-2">
-            {planned.map((p) => (
-              <li
-                key={p.name}
-                className={[
-                  "flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md",
-                  "border border-dashed border-line-strong bg-surface-sunk px-3.5 py-2.5",
-                ].join(" ")}
-              >
-                {/* DASHED border, and it is the one place in the system that
-                    uses one. These students are not here yet: a solid card
-                    would put them on the roster visually while the sentence
-                    above says they are not on it. */}
-                <span className="min-w-0 flex-1 text-sm font-medium text-ink">
-                  {p.name}
-                </span>
-                <span className="text-sm text-ink-muted">from {p.from}</span>
-                <span className="font-mono text-data text-ink-2">
-                  Sem {p.entrySemester}
-                </span>
-                <span
-                  className={[
-                    "rounded-sm px-2 py-0.5 text-label",
-                    /* "Eligibility pending" is a decision two named people
-                       have not made yet — that is a hold, and it reads as one.
-                       A passed or in-progress test is simply information. */
-                    p.testing === "Eligibility pending"
-                      ? "bg-warn-50 text-warn-600"
-                      : "bg-surface-alt text-ink-2",
-                  ].join(" ")}
-                >
-                  {p.testing}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* 🔴 A "Planned reinstatements" panel sat here until 2026-09-29 —
+          students expected to join next term, each with a testing badge.
+          Removed with #12's Joining group, for the same reason: nothing in the
+          product can record a planned reinstatement, so the panel showed data
+          no screen could produce. A reinstated joiner appears in the table
+          above once they are added (#14, or Reinstate student on the
+          profile). */}
     </div>
   );
 }

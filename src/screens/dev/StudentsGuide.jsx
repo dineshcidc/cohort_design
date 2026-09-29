@@ -891,7 +891,6 @@ export default function StudentsGuide() {
             "The grades table holds one attempt and overwrites it. A repeat attempt has to sit beside the original, and an appeal that changes a grade must not erase what it replaced — the Course & grade tab is built on showing both.",
             "An Incomplete has no deadline field, so 'Record Incomplete' has nowhere to put the date it asks for.",
             "Student statuses are an enum with no listed values, so there is no agreed list of what the twelve events can set.",
-            "A planned reinstatement — someone expected back next term — has nowhere to be stored. The database records what happened, not what is going to happen.",
             "Nothing yet says a student's ORIGINAL cohort separately from their current one. Both have to be kept, permanently, or the completion rate in the Cohorts guide cannot be produced.",
           ]}
         />

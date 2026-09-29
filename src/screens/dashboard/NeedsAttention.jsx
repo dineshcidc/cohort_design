@@ -117,7 +117,7 @@ function EmptyState() {
       </span>
       <p className="text-h3 text-ink">Nothing needs your attention</p>
       <p className="max-w-[44ch] text-sm text-ink-muted">
-        Deadlines, withdrawals in process and planned reinstatements appear here
+        Deadlines, withdrawals in process and missing NCLEX results appear here
         on their own. There is nothing to go and check.
       </p>
     </div>

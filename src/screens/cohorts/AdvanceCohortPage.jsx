@@ -58,8 +58,17 @@ import { ruleFor, splitAtBoundary, closeTerm } from "./termBoundary";
                            Incomplete. Expanded, one control each.
      2  NOT ADVANCING      already exited, or a withdrawal mid-flight.
                            REPORTED, never chosen — see below.
-     3  JOINING            planned reinstatements, opt-in.
-     4  ADVANCING          everyone else. Collapsed, expandable to override.
+     3  ADVANCING          everyone else. Collapsed, expandable to override.
+
+     + JOINING            reinstated students coming in at this boundary,
+                           opt-in. Shown between 2 and 3.
+
+   🔴 JOINING KEEPS NAMES, LOSES ITS BADGE — 2026-09-29, Dinesh. Each row
+   carried a testing badge ("Eligibility pending", "Testing through Sem 1–2")
+   that nothing in the product records, so the badge went. The card stays:
+   Betty sees who is coming back, from which cohort and into which semester,
+   and ticks the ones who are. ⚠️ Where a planned reinstatement is stored is
+   still an open item for the PM — today it is demo data.
 
    ── THE DISPOSITIONS ARE ADVANCE OR REPEAT. NOTHING ELSE. ───────────────
    The page list asks this screen to show "who advances, who repeats, who has
@@ -401,7 +410,9 @@ export default function AdvanceCohortPage({ cohortId }) {
     { label: `To Semester ${nextShown}`, value: counts.advance, strong: true },
     { label: `Repeating ${nowShown == null ? "the bridge" : nowName}`, value: counts.repeat },
     { label: "Not advancing", value: counts.notAdvancing },
-    { label: "Joining", value: counts.joins },
+    ...((detail?.planned ?? []).length > 0
+      ? [{ label: "Joining", value: counts.joins }]
+      : []),
   ];
 
   return (
@@ -506,7 +517,7 @@ export default function AdvanceCohortPage({ cohortId }) {
             <Group
               title="Joining as reinstatement"
               count={(detail.planned ?? []).length}
-              note="Excluded from this cohort's completion rate — they count toward the cohort they originally started in. Opt each one in: eligibility is the Director's and the Associate Dean's decision."
+              note="Excluded from this cohort's completion rate — they count toward the cohort they originally started in. Untick anyone who is not joining."
             >
               <ul className="divide-y divide-line-soft">
                 {detail.planned.map((p) => (
@@ -534,17 +545,6 @@ export default function AdvanceCohortPage({ cohortId }) {
                         from {p.from} · entering Semester {p.entrySemester}
                       </span>
                     </label>
-
-                    <span
-                      className={[
-                        "shrink-0 rounded-sm px-2 py-0.5 text-label",
-                        p.testing === "Eligibility pending"
-                          ? "bg-warn-50 text-warn-600"
-                          : "bg-surface-alt text-ink-2",
-                      ].join(" ")}
-                    >
-                      {p.testing}
-                    </span>
 
                     <MembershipMarker
                       membership="reinstated"
@@ -646,12 +646,16 @@ export default function AdvanceCohortPage({ cohortId }) {
                   <Button
                     variant="action"
                     icon={null}
-                    disabled={!effective || ended === 0}
+                    disabled={!effective || counts.advance === 0}
                     loading={saving}
                     loadingLabel="Advancing…"
                     onClick={commit}
                   >
-                    Advance {ended} students
+                    {/* The number that MOVES, same as "To Semester N" above it.
+                        It read `ended` until 2026-09-29, which counts repeaters
+                        and leaves out a held Incomplete — so 0527 said "Advance
+                        33" beside "To Semester 5: 32". */}
+                    Advance {counts.advance} students
                   </Button>
                 </div>
 

@@ -262,19 +262,14 @@ export const COHORT_DETAIL = {
       { name: "Silas Whitcomb", membership: "reinstated", entrySemester: 2, originalCohort: "1225 ADN · Martin" },
       { name: "Fenella Drake", membership: "reinstated", entrySemester: 3, originalCohort: "0526 ADN · Martin" },
     ],
+    /* Reinstated students joining when this cohort advances. Name, where
+       they came from and the semester they enter — no testing badge
+       (removed 2026-09-29, Dinesh: nothing records testing). Enter at 5,
+       because that is the semester 0527 moves INTO; this said 3 until
+       2026-09-29, a semester the cohort left long ago. */
     planned: [
-      {
-        name: "Jonah Pruitt",
-        from: "0526 ADN · Martin",
-        entrySemester: 3,
-        testing: "Testing through Sem 1–2",
-      },
-      {
-        name: "Maribel Ocasio",
-        from: "0526 ADN · Martin",
-        entrySemester: 3,
-        testing: "Eligibility pending",
-      },
+      { name: "Jonah Pruitt", from: "0526 ADN · Martin", entrySemester: 5 },
+      { name: "Maribel Ocasio", from: "0526 ADN · Martin", entrySemester: 5 },
     ],
   },
   /* ⚠️ WAS `{ incomplete: 1, withdrew: 1 }`, corrected 2026-09-07 while
@@ -325,12 +320,7 @@ export const COHORT_DETAIL = {
       { name: "Wren Halloway", status: "incomplete", note: "NUR 114 · due Oct 16" },
     ],
     planned: [
-      {
-        name: "Tobias Renner",
-        from: "0527 ADN · Martin",
-        entrySemester: 4,
-        testing: "Passed Sem 1–3 · joins January",
-      },
+      { name: "Tobias Renner", from: "0527 ADN · Martin", entrySemester: 4 },
     ],
   },
   "0827-adn-emb": {

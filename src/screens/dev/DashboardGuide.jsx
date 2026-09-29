@@ -98,7 +98,7 @@ export default function DashboardGuide() {
           <Part
             n={3}
             title="Needs attention — the work queue"
-            sub="Unresolved Incompletes, withdrawals in progress, reinstatements to decide, missing NCLEX results."
+            sub="Unresolved Incompletes, withdrawals in progress, missing NCLEX results."
             data="Every row is worked out on the fly. There is no notifications table — nothing here is stored as a row anywhere."
             click="Each row opens the screen where that work is actually done."
             careful="This queue is the only way the app tells anyone anything. There is no email, no bell, no notification centre — by design. If a row is missing from here, that work is invisible everywhere in the product."
@@ -150,7 +150,6 @@ export default function DashboardGuide() {
             "There is no census date on a cohort. Two of the four cards divide by it, and both regulators measure the headcount on a fixed day — so it has to be stored, not guessed.",
             "An Incomplete has no deadline field. The queue's biggest row is 'these Incompletes are running out of time', and right now there is nothing to compare against.",
             "There is no sites table. The cohort table shows Martin and Bibb, and neither exists in the database.",
-            "A planned reinstatement has nowhere to live. The database records what happened, not what is going to happen.",
             "Statuses are an enum with no listed values, so 'in exception' cannot be defined yet.",
           ]}
         />

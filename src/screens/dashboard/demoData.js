@@ -160,8 +160,9 @@ export const STATS = [
 
 /* ── the Needs Attention queue ───────────────────────────────────────────
    Scope comes straight from the page list: unresolved Incompletes approaching
-   their deadline, withdrawals in process, planned reinstatements for next
-   term, graduated cohorts missing licensure data.
+   their deadline, withdrawals in process, graduated cohorts missing licensure
+   data. (Planned reinstatements were on the page list too; that row went on
+   2026-09-29 — nothing in the product can record one.)
 
    Ordered by urgency, not grouped by type: a queue sorted by category makes
    you read all of it to find the thing that is due on Friday. */
@@ -195,7 +196,7 @@ export const STATS = [
        there is no "0825 RN". It is 0825 PN twice (a.m. and p.m.) and 0525 RN
        twice (Traditional and Mobility).
 
-   Only the planned-reinstatement row was already correct.
+   Only the planned-reinstatement row was already correct (removed 2026-09-29).
 
    👉 The rosters are now the source of truth for who is in what state. Anything
    added here has to be checked against `rosterFor()` in cohorts/demoData.js. */
@@ -237,14 +238,6 @@ export const NEEDS_ATTENTION = [
     detail: "Iris Kovacs · Cole Bassett",
     due: "opened Sep 1",
     urgent: true,
-    href: "#/students",
-  },
-  {
-    id: "reinstatements",
-    status: "reinstated",
-    headline: "3 planned reinstatements for Spring 2027 need a decision",
-    detail: "Each must test through the semesters already passed",
-    due: "before Jan 5",
     href: "#/students",
   },
   {
