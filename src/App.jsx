@@ -153,7 +153,7 @@ const ROUTES = [
   },
 
   /* ── Students #15–#18 ───────────────────────────────────────────────── */
-  { path: "/students", shell: "students", render: () => <StudentsListPage /> },
+  { path: "/students", shell: "students", render: (p, ctx) => <StudentsListPage tab={ctx.query.get("tab")} /> },
   { path: "/students/new", shell: "students", render: () => <StudentFormPage /> },
   {
     path: "/students/:id/edit",

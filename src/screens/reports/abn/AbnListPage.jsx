@@ -1,9 +1,7 @@
 import {
   CheckCircleIcon,
   ChevronRightIcon,
-  ClockIcon,
 } from "../../../components/icons";
-import { ABN_DUE } from "../../../config/abn";
 import { abnYearRows } from "./abnYears";
 import { WORK_MODULES } from "./abnModules";
 import { moduleState, peekAbnState, useAbnState } from "./abnStore";
@@ -158,7 +156,6 @@ const LINK =
   "group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-action underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 function YearCard({ row }) {
-  const sent = row.state === "sent";
   const unsent = row.reports.filter((r) => r.state !== "sent");
 
   return (
@@ -174,22 +171,9 @@ function YearCard({ row }) {
           <span className="mt-0.5 block font-mono text-h1 tabular-nums text-ink">
             FY {row.year}
           </span>
-          {/* Both ends of the year, always. "FY 2026" alone reads as the
-              calendar year to anybody who has just come from ACEN. */}
-          <span className="mt-0.5 block text-sm text-ink-muted">
-            {row.period.label}
-          </span>
-          {/* ── WHEN IT IS DUE — only while there is work left ─────────────
-              A sent year's chip already carries its date, and a deadline
-              beside "Sent" is a deadline that no longer applies. */}
-          {!sent && (
-            <span className="mt-1.5 flex items-center gap-1.5 text-data text-ink-2">
-              <span aria-hidden="true" className="shrink-0 text-ink-faint">
-                <ClockIcon size={13} />
-              </span>
-              Due in {row.period.due} · ABN gives {ABN_DUE.window} to complete and submit
-            </span>
-          )}
+          {/* 🗑️ 2026-09-30, Dinesh — the period line ("October 1, 2025 –
+              September 30, 2026") and the due line ("Due in April 2027 · ABN
+              gives two weeks…") were removed from the card: "no need". */}
         </div>
         <span className="ml-auto shrink-0">
           <YearChip row={row} />

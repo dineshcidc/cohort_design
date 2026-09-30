@@ -12,7 +12,6 @@ import {
   SearchIcon,
 } from "../../../components/icons";
 import { acenYearRows } from "./acenYears";
-import { acenPeriods } from "./acenFigures";
 /* Demo data, and it announces itself: `acenSeed.js` states what it is and how
    it is removed. Called here because screen 1 is the way into the module, so
    the archive exists before anything can link to it. */
@@ -279,8 +278,6 @@ function GeneralRow({ year, general }) {
 }
 
 function YearCard({ row }) {
-  const { submission } = acenPeriods(row.year);
-
   return (
     <article
       aria-label={`${row.year} annual report`}
@@ -317,12 +314,9 @@ function YearCard({ row }) {
               🔑 Only on an unsent year with a window in `config/acen.js`. A
               sent year already carries its own date on the chip, and a
               deadline beside "Sent" is a deadline that no longer applies. */}
-          {row.state !== "sent" && submission && (
-            <span className="mt-1 block text-data text-ink-muted">
-              ACEN’s form is open {submission.opens} – {submission.due} · due
-              by {submission.dueTime}
-            </span>
-          )}
+          {/* 🗑️ 2026-09-30, Dinesh — the "ACEN's form is open October 12 –
+              October 23 · due by 11:59 pm ET" line was removed: "no need".
+              The window stays in `config/acen.js`. */}
         </div>
 
         <span className="ml-auto shrink-0">

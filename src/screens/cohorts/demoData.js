@@ -696,11 +696,24 @@ export const NO_HISTORY_REASON = {
 };
 
 
+/* 🆕 2026-09-30 — students added from #17 (Add student) with a cohort, for
+   this session only. `rosterFor` appends them, so the cohort's Roster tab
+   shows them. A reload clears it: the prototype has no database. */
+const ADDED_TO_ROSTER = {};
+
+export function addToRoster(cohortId, row) {
+  (ADDED_TO_ROSTER[cohortId] ??= []).push(row);
+}
+
 export function rosterFor(cohort) {
   const detail = COHORT_DETAIL[cohort.id];
   if (!detail) return [];
 
-  const size = rosterSize(cohort);
+  /* Added students are already inside `cohort.students` (addStudent bumps
+     it), so the generated part is that much smaller — otherwise each one
+     would be counted twice. */
+  const added = ADDED_TO_ROSTER[cohort.id] ?? [];
+  const size = rosterSize(cohort) - added.length;
   const offset = ID_OFFSETS[cohort.id] ?? 0;
 
   const rows = [];
@@ -723,6 +736,7 @@ export function rosterFor(cohort) {
       note: seed?.note ?? null,
     });
   }
+  rows.push(...added);
 
   /* Surname order, which is how every one of the client's worksheets is
      sorted — so a secretary looking for a student looks where she already

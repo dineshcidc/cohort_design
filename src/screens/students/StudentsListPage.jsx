@@ -58,8 +58,12 @@ const NO_FILTERS = {
   cohortId: null,
 };
 
-export default function StudentsListPage() {
-  const [lens, setLens] = useState("active");
+/* `tab` — 🆕 2026-09-30: Add student opens the list on the tab the new
+   student landed in (`?tab=nocohort` or `?tab=active`). */
+export default function StudentsListPage({ tab }) {
+  const [lens, setLens] = useState(
+    STUDENT_LENSES.some((l) => l.key === tab) ? tab : "active",
+  );
   const [values, setValues] = useState(NO_FILTERS);
   const [query, setQuery] = useState("");
 

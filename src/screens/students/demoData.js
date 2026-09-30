@@ -1,5 +1,6 @@
 import { sortKey } from "../../components/cohort/StudentIdentity";
 import {
+  addToRoster,
   allRosterStudents,
   EXITED_STUDENTS,
   UNASSIGNED_STUDENTS,
@@ -150,6 +151,50 @@ export const ALL_STUDENTS = [
   ...unassignedStudents(),
   ...exitedElsewhere(),
 ].sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
+
+/* 🆕 2026-09-30, Dinesh — Add student (#17) now lands in the list.
+
+     no cohort  → Not studying tab, status "Awaiting placement"
+     a cohort   → Active tab, at the semester the cohort is in now, AND on
+                  that cohort's Roster tab. The census figure does not move —
+                  it was frozen on the census date.
+
+   Session only: a reload brings back the demo set. The list stays in surname
+   order, so the new row sits where a secretary would look for it. */
+export function addStudent({ id, name, email, cohort, program }) {
+  const row = {
+    id,
+    name,
+    personalEmail: email || null,
+    membership: "original",
+    entrySemester: cohort ? cohort.semester : null,
+    originalCohort: null,
+    note: null,
+    cohort: cohort ?? null,
+    program: cohort?.program ?? (program || null),
+    track: cohort?.track ?? null,
+    site: cohort?.site ?? null,
+    semester: cohort ? cohort.semester : null,
+    status: cohort ? "active" : "unassigned",
+  };
+  ALL_STUDENTS.push(row);
+  ALL_STUDENTS.sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
+  if (cohort) {
+    /* The cohort's "Active students" figure (header + cohort list) moves
+       with the roster. Its census figure does not. */
+    cohort.students = (cohort.students ?? 0) + 1;
+    addToRoster(cohort.id, {
+      id,
+      name,
+      membership: "original",
+      entrySemester: cohort.semester,
+      originalCohort: null,
+      status: "active",
+      note: null,
+    });
+  }
+  return row;
+}
 
 /* ── THE LENSES ──────────────────────────────────────────────────────────
    Same pattern as #9's cohort lens, and for the same reason: 251 students is

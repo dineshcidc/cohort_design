@@ -178,8 +178,12 @@ export default function StudentsTable({ students }) {
                      placement, or which cohort they left. Without it a dash
                      here would be the most common cell on the `Not studying`
                      lens and the least informative. */
+                  /* 🔴 2026-09-30, dev team via Dinesh — an awaiting-placement
+                     student shows "—". "Admitted Fall 2026" read as a cohort,
+                     and Add student has no admitted-term field, so a student
+                     added there could never show one. */
                   <span className="text-data text-ink-muted">
-                    {student.note ?? "—"}
+                    {student.status === "unassigned" ? "—" : (student.note ?? "—")}
                   </span>
                 )}
               </td>

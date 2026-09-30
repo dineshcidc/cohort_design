@@ -7,7 +7,7 @@ import Field, { fieldClass } from "../../components/ui/Field";
 import Select from "../../components/ui/Select";
 import StudentIdentity from "../../components/cohort/StudentIdentity";
 import CohortIdentity from "../../components/cohort/CohortIdentity";
-import { ALL_STUDENTS } from "./demoData";
+import { ALL_STUDENTS, addStudent } from "./demoData";
 import { ALL_COHORTS, COHORT_DETAIL } from "../cohorts/demoData";
 import { CheckCircleIcon } from "../../components/icons";
 
@@ -209,9 +209,24 @@ export default function StudentFormPage({ studentId }) {
        the transition: the validation, the derived placement, and the record of
        what was committed. */
     window.setTimeout(() => {
+      /* 🆕 2026-09-30 — a new student is now added to the list (session
+         only), and the list opens on the tab they landed in. Editing still
+         saves nothing. */
+      if (!editing && pending) {
+        addStudent({
+          id: pending.number,
+          name: pending.name,
+          email: pending.email,
+          cohort: pending.cohort,
+          program: pending.program,
+        });
+      }
       setSaving(false);
       setPending(null);
-      window.location.hash = "#/students";
+      window.location.hash =
+        !editing && pending
+          ? `#/students?tab=${pending.cohort ? "active" : "nocohort"}`
+          : "#/students";
     }, 420);
   }
 
