@@ -68,7 +68,18 @@ export default function CourseCataloguePage() {
      have allowed the state where both are true. */
   const [editing, setEditing] = useState(null);
 
-  const all = useMemo(() => courseRows(), []);
+  /* Bumped when the dialog saves, so the table re-reads `COURSES`. */
+  const [version, setVersion] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const all = useMemo(() => courseRows(), [version]);
+
+  /* A saved course shows up at once, in the tab its prefix decides — the
+     lens follows it there, so nobody has to go looking. */
+  function saved(savedCode) {
+    setVersion((v) => v + 1);
+    setQuery("");
+    setLens(savedCode.startsWith("NUR") ? "nursing" : "academic");
+  }
 
   /* Counts come from the lens rule itself, never from a second list. The
      segment saying 7 above a table of 6 is the failure #7's queue already
@@ -231,6 +242,7 @@ export default function CourseCataloguePage() {
         open={editing !== null}
         code={editing || null}
         onClose={() => setEditing(null)}
+        onSaved={saved}
       />
     </div>
   );

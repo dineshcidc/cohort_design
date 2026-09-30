@@ -159,7 +159,7 @@ function Figure({ label, value, strong = false, derived = false }) {
   );
 }
 
-export default function CourseFormDialog({ open, code, onClose }) {
+export default function CourseFormDialog({ open, code, onClose, onSaved }) {
   const editing = Boolean(code);
   const existing = editing ? COURSES[code] : null;
 
@@ -302,10 +302,43 @@ export default function CourseFormDialog({ open, code, onClose }) {
   /* Step two. No persistence — see the note at the top of the file. The
      delay is there so the button's own busy state is visible, rather than
      the panel changing under the cursor. */
+  /* 🆕 2026-09-30, Dinesh — "popup la add panna table la add aagura maari
+     panu, apo thaan team-ku puriyum". The course now goes into `COURSES`
+     for this session (a reload brings back the fifteen), so the row lands on
+     the table, in the tab its NUR prefix decides, with its 75% / 70% chip.
+
+     `nursing` is WORKED OUT from the prefix here, never asked — the same
+     rule the dev build must follow when it saves the record.
+
+     A rename of a course some semester already requires is not carried
+     through: the curriculum points at the old code, so the fields update
+     under that code and the number stays. */
+  function saveCourse() {
+    const record = {
+      ...(existing ?? {}),
+      name: form.name.trim(),
+      credits: num(form.credits) ?? 0,
+      nursing,
+      theory: num(form.theory) ?? 0,
+      lab: num(form.lab) ?? 0,
+      clinical: num(form.clinical) ?? 0,
+      description: form.description.trim(),
+    };
+    if (editing && codeValue !== code && where.length > 0) {
+      COURSES[code] = { ...record, nursing: code.startsWith("NUR") };
+      return code;
+    }
+    if (editing && codeValue !== code) delete COURSES[code];
+    COURSES[codeValue] = record;
+    return codeValue;
+  }
+
   function commit() {
     if (saving) return;
     setSaving(true);
     timerRef.current = setTimeout(() => {
+      const saved = saveCourse();
+      onSaved?.(saved);
       setSaving(false);
       setStep("done");
     }, 420);
