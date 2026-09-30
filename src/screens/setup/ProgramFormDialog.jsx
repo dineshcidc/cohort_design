@@ -198,7 +198,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
       onClose={onClose}
       size="lg"
       showClose={false}
-      title={editing ? `Edit ${programmeName(existing ?? {})}` : "New program"}
+      title={editing ? `Edit ${programmeName(existing ?? {})}` : "Create program"}
       subtitle={
         editing
           ? "Changing the length changes what on-time graduation means for every cohort on it."

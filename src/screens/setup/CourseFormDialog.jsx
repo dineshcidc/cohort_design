@@ -350,7 +350,7 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
         size="lg"
         showClose={false}
         icon={CheckCircleIcon}
-        title={`${codeValue} ${editing ? "updated" : "added"}`}
+        title={`${codeValue} ${editing ? "updated" : "created"}`}
         subtitle={
           editing
             ? where.length === 0
@@ -362,7 +362,7 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
           <>
             {!editing && (
               <Button variant="create" icon={null} onClick={addAnother}>
-                Add another
+                Create another
               </Button>
             )}
             <Button variant="action" icon={null} onClick={onClose}>
@@ -398,7 +398,7 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
         onClose={onClose}
         size="lg"
         showClose={false}
-        title={editing ? `Save ${codeValue}?` : `Add ${codeValue}?`}
+        title={editing ? `Save ${codeValue}?` : `Create ${codeValue}?`}
         subtitle="This is what gets filed. Three of these were worked out rather than typed."
         footer={
           <>
@@ -414,10 +414,10 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
               variant="action"
               icon={null}
               loading={saving}
-              loadingLabel={editing ? "Updating…" : "Adding…"}
+              loadingLabel={editing ? "Updating…" : "Creating…"}
               onClick={commit}
             >
-              {editing ? "Update course" : "Add course"}
+              {editing ? "Update course" : "Create course"}
             </Button>
           </>
         }
@@ -496,7 +496,7 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
       onClose={onClose}
       size="lg"
       showClose={false}
-      title={editing ? `Edit ${code}` : "Add a course"}
+      title={editing ? `Edit ${code}` : "Create a course"}
       subtitle={
         editing
           ? "Every field here goes to the Alabama Board of Nursing."
@@ -515,18 +515,18 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
             variant="action"
             icon={null}
             loading={saving}
-            loadingLabel={editing ? "Updating…" : "Adding…"}
+            loadingLabel={editing ? "Updating…" : "Creating…"}
             disabled={!dirty}
             onClick={handleSubmit}
           >
-            {editing ? "Update course" : "Add course"}
+            {editing ? "Update course" : "Create course"}
           </Button>
         </>
       }
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         {submitted && firstError && (
-          <Alert tone="danger" title={editing ? "Not updated" : "Not added"}>
+          <Alert tone="danger" title={editing ? "Not updated" : "Not created"}>
             {firstError}
           </Alert>
         )}
@@ -729,7 +729,7 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
         {/* Submits on Enter without a second visible button beside the
             footer's. */}
         <button type="submit" className="sr-only" tabIndex={-1} aria-hidden="true">
-          {editing ? "Update course" : "Add course"}
+          {editing ? "Update course" : "Create course"}
         </button>
       </form>
     </Dialog>

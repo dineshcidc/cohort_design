@@ -152,7 +152,8 @@ export default function ProgramsListPage() {
             `navigation.js` — so the link is gone and this header carries only
             what this screen DOES. */}
         <Button variant="create" onClick={() => setEditing("")}>
-          New program
+          {/* BA review #31, 2026-09-30 — "Create", same as Create cohort. */}
+          Create program
         </Button>
       </div>
 

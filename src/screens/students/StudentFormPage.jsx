@@ -168,7 +168,9 @@ export default function StudentFormPage({ studentId }) {
   const email = form.personalEmail.trim();
   const badEmail = email !== "" && !EMAIL_SHAPE.test(email);
 
+  /* BA review #19, 2026-09-30 — first name is required as well. */
   const valid =
+    form.firstName.trim() !== "" &&
     form.lastName.trim() !== "" &&
     form.studentNumber.trim() !== "" &&
     !clash &&
@@ -285,7 +287,7 @@ export default function StudentFormPage({ studentId }) {
             note="As it should appear on their record. Lists are sorted by last name."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="First name" htmlFor="f-first">
+              <Field label="First name" htmlFor="f-first" required>
                 <input
                   id="f-first"
                   type="text"
@@ -296,9 +298,8 @@ export default function StudentFormPage({ studentId }) {
                 />
               </Field>
 
-              {/* Required, where the given name is not. A record with only a
-                  surname is filable and findable; one with only a given name
-                  sorts nowhere. */}
+              {/* Both names are required since 2026-09-30 (BA review #19).
+                  Lists sort by last name, so it is the one that matters most. */}
               <Field label="Last name" htmlFor="f-last" required>
                 <input
                   id="f-last"
@@ -625,10 +626,11 @@ export default function StudentFormPage({ studentId }) {
               {!valid && !clash && (
                 <p className="border-t border-line-soft px-5 py-2.5 text-data text-ink-muted">
                   {badEmail &&
+                  form.firstName.trim() !== "" &&
                   form.lastName.trim() !== "" &&
                   form.studentNumber.trim() !== ""
                     ? "Fix the personal email, or leave it empty."
-                    : "Last name and student number are required."}
+                    : "First name, last name and student number are required."}
                 </p>
               )}
             </section>

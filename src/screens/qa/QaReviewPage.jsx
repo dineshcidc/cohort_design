@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "../../components/icons";
+import { CheckIcon, ChevronRightIcon } from "../../components/icons";
 import { Guide, OneLine, Section } from "../dev/explain";
 
 /* ============================================================================
@@ -42,7 +42,7 @@ const SCREENS = [
       { n: 1, kind: "ours", path: "Setup › Course catalog › Sidebar + page title · also Reports › Analytics › Enrollment · Reports › ACEN", point: "Use US English", now: "Course catalogue · programme · Enrolment", to: "Course catalog · program · Enrollment" },
       { n: 2, kind: "ours", path: "Setup › Course catalog › Page header › Description", point: "Rewrite the description", now: "Every course the college teaches. A semester can only require a course that exists here…", to: "All courses offered by the college. Courses must be added here before they can be assigned to a semester." },
       { n: 3, kind: "ours", path: "Setup › Course catalog › Table › Count line above the table", point: "Rewrite the count", now: "8 of 8 academic, 15 in the catalogue", to: "8 academic courses · 15 total courses" },
-      { n: 4, kind: "decision", path: "Setup › Course catalog › Page header › New course button", point: "Button name", now: "New course", to: "Add course (BA) — suggestion: Create course" },
+      { n: 4, kind: "decision", path: "Setup › Course catalog › Page header › New course button", point: "Button name", now: "New course", to: "✅ Decided 30 Sep — Create course (dialog: Create a course / Create course / created)" },
       { n: 5, kind: "ours", path: "Setup › Course catalog › Table › Used in column", point: "Explain the “Used in” chips", now: "ADN 1 · PN 1 · TR 2", to: "Hover shows the full name — e.g. “ADN · Semester 1”" },
       { n: 6, kind: "ours", path: "Setup › Course catalog › Table › Contact hours per week › Weekly · also Setup › Programs › Program page › Semester table · New course form", point: "Last hours column", now: "Weekly", to: "Total → Theory | Lab | Clinical | Total" },
     ],
@@ -75,7 +75,7 @@ const SCREENS = [
     items: [
       { n: 17, kind: "dev", point: "Programme wording", now: "Filter cohorts by programme · All programmes", to: "Filter cohorts by program · All programs" },
       { n: 18, kind: "ours", path: "Students › Add student › Right panel › Status note", point: "Right panel must match the Students tab", now: "…under the roster's Not studying tab", to: "Same word as #14" },
-      { n: 19, kind: "decision", path: "Students › Add student › Name card", point: "Is first name optional?", now: "Given name is optional; surname is required.", to: "Suggestion: First name required" },
+      { n: 19, kind: "decision", path: "Students › Add student › Name card", point: "Is first name optional?", now: "Given name is optional; surname is required.", to: "✅ Decided 30 Sep — First name required" },
       { n: 20, kind: "ours", path: "Students › Add student › Name card › Field labels", point: "US terms", now: "Given name · Surname", to: "First name · Last name" },
       { n: 21, kind: "ours", path: "Students › Add student › Right panel › Top card", point: "Right panel card", now: "This student will be · New student", to: "Student status · Not yet assigned to a cohort — “This student will remain unassigned until they are added to a cohort.”" },
       { n: 22, kind: "ours", path: "Students › Add student › Student number card › Helper text", point: "Student number helper", now: "Six digits. No two students can share one.", to: "Must be 6 digits and unique to each student." },
@@ -93,13 +93,36 @@ const SCREENS = [
       { n: 28, kind: "ours", path: "Setup › Programs › Page header › Description", point: "Rewrite the description", now: "What the college teaches, and how long each one takes…", to: "Programs offered by the college, including their semester structure, courses, and credit requirements." },
       { n: 29, kind: "ours", path: "Setup › Programs › Table › In progress column", point: "“2 ever” does not read naturally", now: "2 · 2 ever", to: "2 active / 2 total" },
       { n: 30, kind: "dev", point: "PN Traditional looks incomplete", now: "Courses — · Credits — · Students — · 574 semesters", to: "Data issue in the dev build — our PN has courses" },
-      { n: 31, kind: "decision", path: "Setup › Programs › Page header › New program button", point: "Button name", now: "New program", to: "Create program — same rule as #4" },
+      { n: 31, kind: "decision", path: "Setup › Programs › Page header › New program button", point: "Button name", now: "New program", to: "✅ Decided 30 Sep — Create program (button + dialog title)" },
       { n: 32, kind: "ours", path: "Setup › Programs › Table › Semesters column (boxes)", point: "Semester boxes need a label", now: "3 | 4 | 3 | 2 | 2 (hover only)", to: "Visible label: Courses per semester" },
     ],
   },
 ];
 
+/* 🆕 2026-09-30 — status, checked in the running app the same day. Every
+   "Our design" point and three decisions (#4, #19, #31) are in; #14 and #15
+   wait on Dinesh / Betty. Dev build points belong to the dev team. */
+const PENDING = new Set([14, 15]);
+const statusOf = (item) =>
+  item.kind === "dev" ? "dev" : PENDING.has(item.n) ? "pending" : "done";
+
 const ALL = SCREENS.flatMap((s) => s.items);
+const countStatus = (st) => ALL.filter((i) => statusOf(i) === st).length;
+
+function Status({ item }) {
+  const st = statusOf(item);
+  if (st === "dev") return null;
+  return st === "done" ? (
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-action bg-action px-2.5 py-0.5 text-micro font-medium text-ink-invert">
+      <CheckIcon size={12} />
+      Done
+    </span>
+  ) : (
+    <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-surface-alt px-2.5 py-0.5 text-micro font-medium text-ink-2">
+      Pending
+    </span>
+  );
+}
 const count = (kind) => ALL.filter((i) => i.kind === kind).length;
 
 function Chip({ kind }) {
@@ -126,6 +149,7 @@ function Item({ item }) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <p className="text-body font-semibold text-ink">{item.point}</p>
           <Chip kind={item.kind} />
+          <Status item={item} />
         </div>
         <dl className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
           <dt className="text-micro uppercase text-ink-muted sm:pt-0.5">Now</dt>
@@ -174,6 +198,8 @@ export default function QaReviewPage() {
               [KIND.ours.label, `${count("ours")} — we change`],
               [KIND.dev.label, `${count("dev")} — dev team fixes`],
               [KIND.decision.label, `${count("decision")} — Dinesh / Betty decide`],
+              ["✓ Done", `${countStatus("done")} of ${countStatus("done") + countStatus("pending")}`],
+              ["Pending", `${countStatus("pending")} — #14, #15`],
             ]}
           >
             Every point from the BA review, screen by screen, in the order it

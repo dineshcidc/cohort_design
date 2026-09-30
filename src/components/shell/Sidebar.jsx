@@ -264,8 +264,10 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
              the emblem does — Dinesh, 2026-09-28: the logo without its
              tagline "looks different". */
           /* Centred and 176px wide — Dinesh, 2026-09-29, for the new Easy
-             Cohort logo: "konjam big size and center align". */
-          collapsed ? "h-16 justify-center" : "justify-center px-4 pb-3 pt-5",
+             Cohort logo: "konjam big size and center align".
+             128px, tighter padding and left-aligned (ml-9) since 2026-09-30 —
+             Dinesh: 176 "looks big", then "move logo to left side". */
+          collapsed ? "h-16 justify-center" : "justify-start px-3 pb-2 pt-3",
         ].join(" ")}
       >
         {/* 🆕 The Cohort logo — 2026-09-28. The C emblem alone on the 68px
@@ -274,7 +276,7 @@ export default function Sidebar({ collapsed, activeId, activeChildId }) {
         {collapsed ? (
           <Mark size={38} className="drop-shadow-sm" />
         ) : (
-          <Wordmark width={176} className="drop-shadow-sm" />
+          <Wordmark width={128} className="ml-9 drop-shadow-sm" />
         )}
       </div>
 

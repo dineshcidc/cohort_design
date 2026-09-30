@@ -141,7 +141,8 @@ export default function CourseCataloguePage() {
         </div>
 
           <Button variant="create" onClick={() => setEditing("")}>
-            New course
+            {/* BA review #4, 2026-09-30 — "Create" for a new record. */}
+            Create course
           </Button>
         </div>
       </div>
