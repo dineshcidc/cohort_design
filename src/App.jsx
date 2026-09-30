@@ -37,6 +37,7 @@ import AbnListPage from "./screens/reports/abn/AbnListPage";
 import AbnWorksheetPage from "./screens/reports/abn/AbnWorksheetPage";
 import AbnSheetPage from "./screens/reports/abn/AbnSheetPage";
 import DevGuidePage from "./screens/dev/DevGuidePage";
+import QaReviewPage from "./screens/qa/QaReviewPage";
 import SurveyTimelinePage from "./screens/guides/SurveyTimelinePage";
 import { matchRoute } from "./router";
 import { NAV, activeChildId, activeNavId, navItem } from "./config/navigation";
@@ -446,6 +447,15 @@ const ROUTES = [
     path: "/dev/:topic?",
     bare: true,
     render: (p) => <DevGuidePage topic={p.topic} />,
+  },
+
+  /* ── 🆕 QA BUGS REVIEW — 2026-09-30, NOT part of the product ─────────
+     The BA review as one page for the QA call. Same `bare` reasoning as the
+     guide; reached from the account menu, under Developer guide. */
+  {
+    path: "/qa-review",
+    bare: true,
+    render: () => <QaReviewPage />,
   },
 ];
 

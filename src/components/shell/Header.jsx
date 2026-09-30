@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import ProfilePhoto from "../ui/ProfilePhoto";
 import Menu, { MenuItem, MenuSeparator } from "../ui/Menu";
 import {
+  CheckCircleIcon,
   FlowIcon,
   KeyIcon,
   PanelToggleIcon,
@@ -259,6 +260,10 @@ function UserChip() {
       <MenuSeparator />
       <MenuItem icon={FlowIcon} href="#/dev" hint="Internal">
         Developer guide
+      </MenuItem>
+      {/* 🆕 2026-09-30 — the BA review list for the QA bug review call. */}
+      <MenuItem icon={CheckCircleIcon} href="#/qa-review" hint="Internal">
+        QA Bugs Review
       </MenuItem>
     </Menu>
   );
