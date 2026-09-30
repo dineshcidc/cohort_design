@@ -78,23 +78,6 @@ import { usedIn } from "./courseCatalogue";
    question, not this form's.
    ========================================================================= */
 
-/* Three letters, a space, three DIGITS — the shape of every real course code
-   in their document: NUR 112, MTH 100, BIO 201, ENG 101, PSY 210, SPH 106.
-
-   ⚠️ DIGITS, NOT "THREE CHARACTERS". The first version allowed letters in the
-   second group, which let `HUM ELE` through silently — and `HUM ELE` is the
-   one code in the catalogue that SHOULD be flagged, because it is not a
-   course number at all. Their tables print "Humanity Elective (Ethics
-   Preferred)" with no number; we invented the code so the Tracker had a
-   column. A shape loose enough to accept our own invention is a shape that
-   checks nothing.
-
-   It is still a WARNING rather than a rule. The page list is explicit that
-   this form "also handles the electives aggregate row", so a code that is not
-   a course number has to be allowed — the form lets it through and says what
-   it noticed. */
-const CODE_SHAPE = /^[A-Z]{3} \d{3}$/;
-
 const BLANK = {
   code: "",
   name: "",
@@ -245,7 +228,6 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
 
   const codeValue = form.code.trim().toUpperCase();
   const nursing = codeValue.startsWith("NUR");
-  const oddShape = codeValue !== "" && !CODE_SHAPE.test(codeValue);
 
   /* Live, from the three fields — the same sum the table prints, computed the
      same way. A course whose hours are half-entered shows the running total
@@ -460,6 +442,14 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
                 ? "Failing it repeats the semester. Read the number above — it came from the NUR prefix, not from a choice."
                 : "Failing it does not repeat the semester, because academic courses are taken out of sequence. That came from the prefix, not from a choice."}
             </p>
+            {/* 🆕 2026-09-30, Dinesh — say where the row will land. */}
+            <p className="mt-2.5 border-t border-action-edge pt-2.5 text-sm text-ink">
+              {editing ? "It stays in the " : "It will be added to the "}
+              <span className="font-semibold">
+                {nursing ? "Nursing" : "Academic"}
+              </span>{" "}
+              tab of the course catalog.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-stretch gap-2">
@@ -625,14 +615,9 @@ export default function CourseFormDialog({ open, code, onClose, onSaved }) {
           </div>
         )}
 
-        {oddShape && (
-          <Alert tone="info" title="Not a standard course number" live={false}>
-            Their codes read like <span className="font-mono">NUR 112</span> —
-            three letters, then three characters. Kept as typed, because the
-            humanities elective has no course number in their tables either: it
-            stands for whichever course the student takes.
-          </Alert>
-        )}
+        {/* 🗑️ 2026-09-30, Dinesh — the "Not a standard course number" info
+            box is gone. Any prefix is accepted: NUR goes to Nursing, anything
+            else to Academic, and the confirm step says which tab. */}
 
         {/* ── THE NUMBERS ──────────────────────────────────────────────────
             One row, because their own six curriculum tables put credits and
