@@ -60,6 +60,13 @@ function Hours({ value, strong = false }) {
 /* Where the course is taught. Quiet on purpose — fifteen rows carrying up to
    three of these each would shout if they were coloured, and the program a
    course belongs to is context, not a status. */
+/* BA review #5, 2026-09-30 — hover names the chip in full. */
+const USED_IN_PROGRAM = { ADN: "ADN", PN: "PN", TR: "Mobility/Transition" };
+const usedInTitle = (r) =>
+  `${USED_IN_PROGRAM[r.programme] ?? r.programme} · ${
+    r.semester === "pre" ? "Prerequisite" : r.semester === "bridge" ? "Bridge" : `Semester ${r.semester}`
+  }`;
+
 function UsedIn({ rows }) {
   if (rows.length === 0) {
     return (
@@ -72,6 +79,7 @@ function UsedIn({ rows }) {
       {rows.map((r) => (
         <span
           key={r.key}
+          title={usedInTitle(r)}
           className="inline-flex items-center gap-1 rounded-[5px] bg-surface-alt px-1.5 py-0.5 font-mono text-micro text-ink-2"
         >
           <span className="font-medium">{r.programme}</span>
@@ -141,7 +149,7 @@ export default function CoursesTable({
           <>
             <p className="mt-4 text-h3 text-ink">No courses match</p>
             <p className="mt-1.5 max-w-sm text-sm text-ink-muted">
-              Nothing in the catalogue is called &ldquo;{query.trim()}&rdquo; —
+              Nothing in the catalog is called &ldquo;{query.trim()}&rdquo; —
               on either side.
             </p>
             {searching && (
@@ -205,7 +213,7 @@ export default function CoursesTable({
               scope="col"
               className={[HEAD, "border-r border-line-soft text-right"].join(" ")}
             >
-              Weekly
+              Total
             </th>
             <th scope="col" className={HEAD}>
               Used in

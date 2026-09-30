@@ -62,7 +62,8 @@ function horizon() {
 
   const parts = [];
   if (graduating.length > 0) {
-    parts.push(`${graduating.length} graduate in ${month(graduating)}`);
+    /* BA review #8, 2026-09-30 — "2 cohorts graduate in December". */
+    parts.push(`${graduating.length} ${graduating.length === 1 ? "cohort graduates" : "cohorts graduate"} in ${month(graduating)}`);
   }
   if (advancing.length > 0) {
     parts.push(`${advancing.length} advance in ${month(advancing)}`);

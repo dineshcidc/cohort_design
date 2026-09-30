@@ -462,8 +462,7 @@ export default function OverviewTab({
               <span className="font-mono">
                 {cohort.graduates + detail.reinstated}/{cohort.census}
               </span>
-              . This is the client&rsquo;s own rule, taken from their Program
-              Data workbook.
+              . Students reinstated after the census date are excluded.
             </p>
           )}
         </Card>

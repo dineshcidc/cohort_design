@@ -184,7 +184,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
         {!editing && (
           <p className="text-sm text-ink-muted">
             A program with no courses in it teaches nobody. Open it and fill
-            each semester from the course catalogue — until then it has a
+            each semester from the course catalog — until then it has a
             length and a name and nothing else.
           </p>
         )}
@@ -336,7 +336,7 @@ export default function ProgramFormDialog({ open, programmeId, onClose }) {
             Creating this makes{" "}
             <span className="font-medium">{length} empty semesters</span>.
             Nothing is taught until each one is given its courses from the
-            catalogue, and no cohort can start on it before then.
+            catalog, and no cohort can start on it before then.
           </Alert>
         ) : null}
 

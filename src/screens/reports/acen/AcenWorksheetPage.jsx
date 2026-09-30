@@ -987,7 +987,7 @@ export default function AcenWorksheetPage({ year, programme }) {
       </div>
 
       <div className="flex flex-col gap-shell">
-        <Card index="1" title="Enrolment">
+        <Card index="1" title="Enrollment">
           <CountedFigure
             question="How many students are enrolled in the program?"
             period={enrolment.period}

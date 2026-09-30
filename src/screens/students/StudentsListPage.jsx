@@ -150,15 +150,14 @@ export default function StudentsListPage() {
    its cohort stat carried a hand-typed note that disagreed with the array it
    described. Anything countable gets counted.
    -------------------------------------------------------------------------- */
-function StudentsHeader({ counts }) {
+/* 🗑️ BA review #16, 2026-09-30 — the "198 active · 12 in exception · 79
+   graduated" line under the title is gone. The tabs below carry the same
+   counts, and the line left out Not studying. */
+function StudentsHeader() {
   return (
     <header className="flex items-start justify-between gap-6">
       <div className="min-w-0">
         <h1 className="text-h1 font-bold text-ink">Students</h1>
-        <p className="mt-1 text-label text-ink-muted">
-          {counts.active} active · {counts.exception} in exception ·{" "}
-          {counts.graduated} graduated
-        </p>
       </div>
 
       {/* ✅ Wired to #17 on 2026-09-08, which is a PAGE per decision S1. */}

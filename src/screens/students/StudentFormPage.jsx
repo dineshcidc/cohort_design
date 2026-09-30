@@ -267,10 +267,10 @@ export default function StudentFormPage({ studentId }) {
         <div className="flex min-w-0 flex-col gap-shell">
           <Card
             title="Name"
-            note="As it should appear on their record. Lists are sorted by surname."
+            note="As it should appear on their record. Lists are sorted by last name."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Given name" htmlFor="f-first">
+              <Field label="First name" htmlFor="f-first">
                 <input
                   id="f-first"
                   type="text"
@@ -284,7 +284,7 @@ export default function StudentFormPage({ studentId }) {
               {/* Required, where the given name is not. A record with only a
                   surname is filable and findable; one with only a given name
                   sorts nowhere. */}
-              <Field label="Surname" htmlFor="f-last" required>
+              <Field label="Last name" htmlFor="f-last" required>
                 <input
                   id="f-last"
                   type="text"
@@ -310,13 +310,13 @@ export default function StudentFormPage({ studentId }) {
 
           <Card
             title="Student number"
-            note="The college's own number for this student. No two students can share one."
+            note="The college's own number for this student."
           >
             <Field
               label="Student number"
               htmlFor="f-number"
               required
-              hint={clash ? undefined : "Six digits, as on their record."}
+              hint={clash ? undefined : "Must be 6 digits and unique to each student."}
               error={clash ? `Already used by ${clash.name}.` : undefined}
             >
               <input
@@ -385,7 +385,7 @@ export default function StudentFormPage({ studentId }) {
               Dinesh could not read it. Card note = why; hint = which address. */}
           <Card
             title="Contact"
-            note="Optional. Used to reach them after they graduate, for the six-month employment survey."
+            note="Optional. Used for post-graduation communication, including the six-month employment survey."
           >
             <Field
               label="Personal email"
@@ -393,7 +393,7 @@ export default function StudentFormPage({ studentId }) {
               hint={
                 badEmail
                   ? undefined
-                  : "Their own email, not the college one — that stops working when they leave."
+                  : "Enter the student's personal email address rather than their college email."
               }
               error={
                 badEmail
@@ -418,7 +418,7 @@ export default function StudentFormPage({ studentId }) {
 
           <Card
             title="Placement"
-            note="Optional. Place them in a cohort now, or leave it and do it later."
+            note="Cohort assignment is optional. Students can be assigned to a cohort later."
           >
             {/* ── TWO CONTROLS, ONE ROW, AND PROGRAM NEVER DISAPPEARS ──
                 Dinesh asked why "Intended program" vanishes the moment a
@@ -445,13 +445,12 @@ export default function StudentFormPage({ studentId }) {
                   id="f-cohort"
                   value={form.cohortId}
                   showHint
-                  placeholder="Not placed yet"
+                  placeholder="Not yet assigned to a cohort"
                   onChange={(v) => set("cohortId", v)}
                   options={[
                     {
                       value: "",
-                      label: "Not placed yet",
-                      hint: "admitted, awaiting a cohort",
+                      label: "Not yet assigned to a cohort",
                     },
                     ...PLACEABLE.map((c) => ({
                       value: c.id,
@@ -543,10 +542,13 @@ export default function StudentFormPage({ studentId }) {
           <div className="flex flex-col gap-shell xl:sticky xl:top-shell">
             <section className="rounded-lg border border-line bg-surface">
               <p className="border-b border-line-soft px-5 py-3 text-micro uppercase text-ink-muted">
-                {editing ? "Record" : "This student will be"}
+                {editing ? "Record" : "Student status"}
               </p>
 
               <div className="px-5 py-4">
+                {/* BA review #21 — no "New student" placeholder card; the
+                    preview appears once there is a name to preview. */}
+                {(editing || name) && (
                 <StudentIdentity
                   student={preview}
                   variant="lead"
@@ -556,12 +558,13 @@ export default function StudentFormPage({ studentId }) {
                           .filter(Boolean)
                           .join(" · ")
                       : form.program
-                        ? `${form.program} · not placed`
+                        ? `${form.program} · not yet assigned`
                         : "No program yet"
                   }
                 />
+                )}
 
-                <div className="mt-3 border-t border-line-soft pt-3">
+                <div className={editing || name ? "mt-3 border-t border-line-soft pt-3" : ""}>
                   {cohort ? (
                     <div className="flex flex-col gap-2">
                       <CohortIdentity cohort={cohort} inline />
@@ -572,12 +575,16 @@ export default function StudentFormPage({ studentId }) {
                       </p>
                     </div>
                   ) : (
-                    <p className="text-data text-ink-muted">
-                      No cohort yet. They appear under{" "}
-                      <span className="text-ink-2">Not studying</span> on the
-                      students list until someone places them, on this screen or
-                      on a cohort&rsquo;s own Add students.
-                    </p>
+                    /* BA review #21, 2026-09-30. */
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm font-medium text-ink">
+                        Not yet assigned to a cohort
+                      </p>
+                      <p className="text-data text-ink-muted">
+                        This student will remain unassigned until they are
+                        added to a cohort.
+                      </p>
+                    </div>
                   )}
                 </div>
               </div>
@@ -606,7 +613,7 @@ export default function StudentFormPage({ studentId }) {
                   form.lastName.trim() !== "" &&
                   form.studentNumber.trim() !== ""
                     ? "Fix the personal email, or leave it empty."
-                    : "A surname and a student number are needed."}
+                    : "Last name and student number are required."}
                 </p>
               )}
             </section>
@@ -701,7 +708,7 @@ export default function StudentFormPage({ studentId }) {
                     .filter(Boolean)
                     .join(" · ")
                 : pending?.program
-                  ? `${pending.program} · not placed`
+                  ? `${pending.program} · not yet assigned`
                   : "No program yet"
             }
           />
@@ -718,7 +725,7 @@ export default function StudentFormPage({ studentId }) {
               </>
             ) : (
               <>
-                Not placed in a cohort, so they will show under{" "}
+                Not yet assigned to a cohort, so they will show under{" "}
                 <span className="font-medium text-ink">Not studying</span> until
                 someone places them.
               </>

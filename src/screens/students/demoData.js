@@ -212,7 +212,7 @@ export const EXCEPTION_STATUSES = [
    label would put a rename through six files to change nothing on screen. */
 export const STUDENT_LENSES = [
   { key: "active", label: "Active" },
-  { key: "exception", label: "In exception" },
+  { key: "exception", label: "With exceptions" },
   { key: "graduated", label: "Graduated" },
   { key: "nocohort", label: "Not studying" },
 ];

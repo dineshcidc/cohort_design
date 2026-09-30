@@ -115,7 +115,7 @@ export default function CourseCataloguePage() {
       <div>
         <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-h1 font-bold text-ink">Course catalogue</h1>
+          <h1 className="text-h1 font-bold text-ink">Course catalog</h1>
           {/* ONE LINE, AND A STEP UP THE SCALE — Dinesh, 2026-09-11.
               `max-w-[70ch]` broke it across two lines under a one-line title,
               which read as a paragraph rather than as the title's own second
@@ -124,8 +124,8 @@ export default function CourseCataloguePage() {
               `text-sm` (13.5px), the scale's own next step rather than an
               invented 14. */}
           <p className="mt-1 text-sm text-ink-muted">
-            Every course the college teaches. A semester can only require a
-            course that exists here, so this is where a new program starts.
+            All courses offered by the college. Courses must be added here
+            before they can be assigned to a semester.
           </p>
         </div>
 
@@ -144,16 +144,23 @@ export default function CourseCataloguePage() {
         <div className="flex flex-wrap items-center gap-3 border-b border-line-soft px-4 py-3">
           <Lens lens={lens} counts={counts} onChange={setLens} />
 
+          {/* BA review #3, 2026-09-30 — "8 academic courses · 15 total
+              courses". A search shows "3 of 8" in front, so a filtered list
+              still says what it is a count of. */}
           <p className="text-data text-ink-muted">
-            <span className="font-mono tabular-nums text-ink-2">
-              {rows.length}
-            </span>
-            {" of "}
-            <span className="font-mono tabular-nums">{inLens}</span>
-            {lens === "nursing" ? " nursing" : " academic"}
-            {", "}
+            {searching && (
+              <>
+                <span className="font-mono tabular-nums text-ink-2">
+                  {rows.length}
+                </span>
+                {" of "}
+              </>
+            )}
+            <span className="font-mono tabular-nums text-ink-2">{inLens}</span>
+            {lens === "nursing" ? " nursing courses" : " academic courses"}
+            {" · "}
             <span className="font-mono tabular-nums">{all.length}</span>
-            {" in the catalogue"}
+            {" total courses"}
           </p>
 
           <label className="relative ml-auto w-full min-w-[200px] sm:w-64">

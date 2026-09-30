@@ -127,7 +127,7 @@ export default function SemesterTable({ courses, totals, edit = null }) {
               scope="col"
               className={[HEAD, "border-r border-line-soft text-right"].join(" ")}
             >
-              Weekly
+              Total
             </th>
             {edit && (
               <th scope="col" className={HEAD}>

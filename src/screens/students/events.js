@@ -227,7 +227,7 @@ const EVENTS = [
     impact: (s) => ({
       timeline: "Recorded as unsuccessful in a nursing course.",
       cohort: [
-        ["In exception", "+1"],
+        ["With exceptions", "+1"],
         ["At term close", "REPEATS the semester — still counted in Ended"],
       ],
       note: "A nursing failure gates the sequence, so #12 Advance will default them to repeating rather than moving on.",
@@ -256,7 +256,7 @@ const EVENTS = [
     impact: () => ({
       timeline: "Recorded as unsuccessful in an academic course.",
       cohort: [
-        ["In exception", "+1"],
+        ["With exceptions", "+1"],
         ["At term close", "ADVANCES — academic courses are taken out of order"],
       ],
       note: "Tracked separately from a nursing failure because the consequence differs — this one does not hold up the nursing sequence.",
@@ -289,7 +289,7 @@ const EVENTS = [
     impact: () => ({
       timeline: "An Incomplete is recorded, with its deadline.",
       cohort: [
-        ["In exception", "+1"],
+        ["With exceptions", "+1"],
         ["This term's Ended", "−1 until it resolves"],
       ],
       note: "Client Q14: a student carrying an unresolved Incomplete is not counted in Ended until it is finished. They still advance — the figure is provisional, not the student. Q18 = A completes it: when the work is done they go back into THIS term's Ended, even if it has closed by then, and the term is restated.",
@@ -364,7 +364,7 @@ const EVENTS = [
            student passed, and that was the defect: being counted is not the
            same as passing. What the outcome changes is the LAST row. */
         cohort: [
-          ["In exception", failed ? "unchanged — it becomes a course failure" : "−1"],
+          ["With exceptions", failed ? "unchanged — it becomes a course failure" : "−1"],
           [where, "+1 — they are counted again"],
           ...(closed
             ? [["That term's progression %", "restated — it goes up"]]
@@ -422,8 +422,8 @@ const EVENTS = [
           : "The appeal is denied and the grade stands.",
       cohort:
         v.outcome === "upheld"
-          ? [["In exception", "−1"]]
-          : [["In exception", "unchanged"]],
+          ? [["With exceptions", "−1"]]
+          : [["With exceptions", "unchanged"]],
       note: "Client Q3: the new grade replaces the old one, but both attempts stay visible on their record.",
     }),
   },
@@ -453,7 +453,7 @@ const EVENTS = [
     impact: () => ({
       timeline: "A withdrawal is started.",
       cohort: [
-        ["In exception", "+1"],
+        ["With exceptions", "+1"],
         ["Active students", "unchanged — they are still on the roster"],
         ["At term close", "CANNOT advance until this is finished or cancelled"],
       ],
@@ -480,7 +480,7 @@ const EVENTS = [
       timeline: "The withdrawal completes. They have left the cohort.",
       cohort: [
         ["Active students", "−1"],
-        ["In exception", "−1"],
+        ["With exceptions", "−1"],
         ["This term's Ended", "−1"],
         ["Census denominator", "unchanged — it was frozen at the census date"],
       ],

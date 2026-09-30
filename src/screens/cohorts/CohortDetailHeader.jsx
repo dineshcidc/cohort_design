@@ -233,7 +233,7 @@ export default function CohortDetailHeader({
         />
 
         <Stat
-          label="In exception"
+          label="With exceptions"
           value={
             <span className={FIGURE}>{graduated ? "—" : exceptions}</span>
           }

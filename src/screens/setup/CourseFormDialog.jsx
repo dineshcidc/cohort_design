@@ -341,7 +341,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
             ? where.length === 0
               ? "Nothing is using this course yet, so nothing else changed."
               : `${where.map((w) => `${w.programme} ${w.semester}`).join(" and ")} will show the change.`
-            : "It is in the catalogue. Nobody is taking it yet — a semester has to require it first."
+            : "It is in the catalog. Nobody is taking it yet — a semester has to require it first."
         }
         footer={
           <>
@@ -434,7 +434,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
             <Figure label="Theory" value={num(form.theory) ?? 0} />
             <Figure label="Lab" value={num(form.lab) ?? 0} />
             <Figure label="Clinical" value={num(form.clinical) ?? 0} />
-            <Figure label="Weekly" value={weekly} strong derived />
+            <Figure label="Total" value={weekly} strong derived />
           </div>
 
           <p className="text-data text-ink-muted">
@@ -451,7 +451,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
                 </>
               )
             ) : (
-              "It joins the catalogue only. No semester requires it until somebody says so."
+              "It joins the catalog only. No semester requires it until somebody says so."
             )}
           </p>
 
@@ -477,7 +477,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
       subtitle={
         editing
           ? "Every field here goes to the Alabama Board of Nursing."
-          : "A semester can only require a course that exists in the catalogue."
+          : "A semester can only require a course that exists in the catalog."
       }
       footer={
         <>
@@ -669,7 +669,7 @@ export default function CourseFormDialog({ open, code, onClose }) {
                     number that is always the sum of three others beside it is
                     how the four disagree later. */}
                 <div className="flex h-11 items-center gap-2 rounded-field bg-surface-sunk px-3.5">
-                  <span className="text-label text-ink-muted">Weekly</span>
+                  <span className="text-label text-ink-muted">Total</span>
                   <span className="font-mono text-h3 tabular-nums text-ink">
                     {weekly}
                   </span>

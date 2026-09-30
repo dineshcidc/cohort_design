@@ -161,7 +161,7 @@ export const NAV = [
        trail, it has outgrown this menu and should take its own line back. */
     children: [
       { id: "setup-programs", label: "Programs", href: "#/setup" },
-      { id: "setup-courses", label: "Course catalogue", href: "#/setup/courses" },
+      { id: "setup-courses", label: "Course catalog", href: "#/setup/courses" },
       { id: "setup-sites", label: "Sites", href: "#/setup/sites" },
       { id: "setup-users", label: "Users & Access", href: "#/setup/users" },
     ],

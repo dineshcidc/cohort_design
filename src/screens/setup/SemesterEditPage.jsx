@@ -475,11 +475,11 @@ export default function SemesterEditPage({ programmeId, semester }) {
             {stillUsed.length === 0 ? (
               <p className="text-sm text-ink-2">
                 No other program teaches {pendingCourse.code}, so it would be
-                left in the course catalogue and taught by nobody.
+                left in the course catalog and taught by nobody.
               </p>
             ) : (
               <p className="text-sm text-ink-2">
-                It stays in the catalogue and is still taught in{" "}
+                It stays in the catalog and is still taught in{" "}
                 {stillUsed.map((u) => `${u.programme} semester ${u.semester}`).join(", ")}.
               </p>
             )}

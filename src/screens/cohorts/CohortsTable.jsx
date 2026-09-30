@@ -83,7 +83,8 @@ const MEASURE = {
   },
   completion: {
     label: "Completion",
-    note: "Completion % is graduates from the cohort's original intake divided by its census-date headcount. Students who joined later by reinstatement are excluded, which is the client's own rule.",
+    /* BA review #11, 2026-09-30 — no internal wording on a client screen. */
+    note: "Completion rate = graduates from the original cohort intake ÷ census-date headcount. Students reinstated after the census date are excluded.",
     field: "completion",
   },
 };

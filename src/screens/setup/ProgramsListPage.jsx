@@ -141,8 +141,8 @@ export default function ProgramsListPage() {
         <div className="min-w-0">
           <h1 className="text-h1 font-bold text-ink">Programs</h1>
           <p className="mt-1 text-sm text-ink-muted">
-            What the college teaches, and how long each one takes. Everything
-            else in the product is measured against these.
+            Programs offered by the college, including their semester
+            structure, courses, and credit requirements.
           </p>
         </div>
 
@@ -164,8 +164,13 @@ export default function ProgramsListPage() {
                 <th scope="col" className={HEAD}>
                   Program
                 </th>
+                {/* BA review #32, 2026-09-30 — the numbers in the boxes are
+                    courses, and now the header says so. */}
                 <th scope="col" className={HEAD}>
                   Semesters
+                  <span className="ml-1.5 normal-case text-ink-faint">
+                    · courses per semester
+                  </span>
                 </th>
                 <th scope="col" className={[HEAD, "text-right"].join(" ")}>
                   Courses
@@ -268,7 +273,7 @@ export default function ProgramsListPage() {
                     <Figure value={row.inFlight} />
                     {row.cohorts > row.inFlight && (
                       <span className="mt-0.5 block font-mono text-micro text-ink-faint">
-                        {row.cohorts} ever
+                        {row.cohorts} total
                       </span>
                     )}
                   </td>

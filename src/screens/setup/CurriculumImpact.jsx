@@ -90,7 +90,7 @@ export function findingsOf(impact) {
   if (impact.orphans.length > 0) {
     out.push({
       key: "orphans",
-      text: `${impact.orphans.join(", ")} would be left in no program — still in the catalogue, taught by nobody.`,
+      text: `${impact.orphans.join(", ")} would be left in no program — still in the catalog, taught by nobody.`,
       note: null,
     });
   }

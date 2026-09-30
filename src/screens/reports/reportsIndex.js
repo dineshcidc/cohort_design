@@ -76,7 +76,7 @@ export function reportCards() {
       id: "enrolment",
       href: "#/reports/enrolment",
       icon: StudentsIcon,
-      title: "Enrolment snapshot",
+      title: "Enrollment snapshot",
       line: "How many students are studying today, in which program and at which site.",
     },
   ];

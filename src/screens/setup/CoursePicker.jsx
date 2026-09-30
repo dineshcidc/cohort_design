@@ -139,7 +139,7 @@ export default function CoursePicker({ courses, semester, onAdd, onClose }) {
         </p>
 
         <label className="relative ml-auto w-full min-w-[180px] sm:w-64">
-          <span className="sr-only">Search the catalogue</span>
+          <span className="sr-only">Search the catalog</span>
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"
@@ -182,9 +182,9 @@ export default function CoursePicker({ courses, semester, onAdd, onClose }) {
              means the course does not exist — and the only place to make one
              is #48. Saying so beats an empty box. */
           <p className="px-3.5 py-6 text-center text-sm text-ink-muted">
-            No course matches &ldquo;{query.trim()}&rdquo;. The catalogue holds{" "}
+            No course matches &ldquo;{query.trim()}&rdquo;. The catalog holds{" "}
             {courses.length} courses — a new one is added on the Course
-            catalogue screen.
+            catalog screen.
           </p>
         ) : (
           <>

@@ -105,13 +105,13 @@ export const STATS = [
        array, so the Dashboard would have said three and the next screen would
        have shown two. Exactly the arithmetic-auditing this file's header
        comment exists to prevent. */
-    note: "2 graduate in December",
+    note: "2 cohorts graduate in December",
     href: "#/cohorts",
   },
   {
     id: "exceptions",
     icon: "alert",
-    label: "In exception",
+    label: "With exceptions",
     value: "12",
     note: "delayed, withdrawing or repeating",
     href: "#/students",

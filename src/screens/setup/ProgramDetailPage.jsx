@@ -637,7 +637,7 @@ export default function ProgramDetailPage({ programmeId, tab }) {
                 <Alert tone="info" title="This program has no courses yet" live={false}>
                   Its {row.length} semesters exist and are numbered, but
                   nothing is taught in them. Open a semester with the pencil
-                  on its header and add courses from the catalogue. No cohort
+                  on its header and add courses from the catalog. No cohort
                   can start on this program until every semester has some.
                 </Alert>
               )}
