@@ -298,13 +298,13 @@ export const PRIOR_ATTEMPTS = {
      each one is a course in or before their entry semester, which is the only
      kind of repeat the roster can support.
 
-     ⚠️ A fourth entry, `264220`, was here until the render pass: no student
+     ⚠️ A fourth entry, `20264220`, was here until the render pass: no student
      has that id. Dead demo data is worse than none, because the shape it was
      meant to prove goes untested while looking tested. Every id below is
      checked against ALL_STUDENTS by the render test. */
-  274378: { "NUR 113": { grade: "D", term: "Fall 2025" } }, // Corinne Adebayo, RN
-  255309: { "NUR 211": { grade: "F", term: "Spring 2024" } }, // Lucinda Ashcombe, RN
-  264231: { "BIO 202": { grade: "D", term: "Spring 2026" } }, // Marguerite Pell, PN
+  20274378: { "NUR 113": { grade: "D", term: "Fall 2025" } }, // Corinne Adebayo, RN
+  20255309: { "NUR 211": { grade: "F", term: "Spring 2024" } }, // Lucinda Ashcombe, RN
+  20264231: { "BIO 202": { grade: "D", term: "Spring 2026" } }, // Marguerite Pell, PN
 };
 
 /* ── COURSE WITHDRAWALS, AND THE RULE THAT READS ACROSS THEM ─────────────
@@ -361,16 +361,16 @@ export const PRIOR_ATTEMPTS = {
    ⚠️ DEMO — which students are exempt is invented. Two in 0527 Mobility/
    Transition (on the bridge now), three in 0525, which has graduated. */
 export const NUR209_EXEMPT = new Set([
-  "274630", // Amara Falkenrath, 0527
-  "274658", // Eloise Whitlock, 0527
-  "255589", // Rosalind Ibori, 0525
-  "255617", // Verity Falkenrath, 0525
-  "255645", // Zora Whitlock, 0525
+  "20274630", // Amara Falkenrath, 0527
+  "20274658", // Eloise Whitlock, 0527
+  "20255589", // Rosalind Ibori, 0525
+  "20255617", // Verity Falkenrath, 0525
+  "20255645", // Zora Whitlock, 0525
 ]);
 
 export const COURSE_WITHDRAWALS = {
   /* TRIGGERS — two courses, two different semesters. */
-  274427: {
+  20274427: {
     name: "Bennett Reyes",
     courses: {
       "MTH 100": { semester: 1, term: "Fall 2025" },
@@ -379,7 +379,7 @@ export const COURSE_WITHDRAWALS = {
   },
   /* TRIGGERS — the second program, so the Dashboard row is never a
      one-name row that only proves the singular case. */
-  264287: {
+  20264287: {
     name: "Lorne Yates",
     courses: {
       "MTH 100": { semester: 1, term: "Spring 2026" },
@@ -389,7 +389,7 @@ export const COURSE_WITHDRAWALS = {
   /* DOES NOT TRIGGER — two withdrawals, ONE semester. The handbook's rule is
      about separate semesters and she is the proof that this code reads it that
      way. Delete her and the rule still looks correct while being wrong. */
-  274476: {
+  20274476: {
     name: "Imogen Castellanos",
     courses: {
       "ENG 101": { semester: 2, term: "Spring 2026" },
@@ -399,7 +399,7 @@ export const COURSE_WITHDRAWALS = {
   /* DOES NOT TRIGGER — one withdrawal. The ordinary case, and the one that
      must stay silent: a single withdrawal is not a problem and warning about
      it would train everyone to ignore the warning that matters. */
-  274434: {
+  20274434: {
     name: "Carys Nakamura",
     courses: { "SPH 106": { semester: 3, term: "Summer 2026" } },
   },

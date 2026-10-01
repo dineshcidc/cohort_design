@@ -182,7 +182,7 @@ export default function ReportsAbnGuide() {
           items={[
             <>The ABN year runs <B>October 1 – September 30</B>. FY 2026 = October 1, 2025 – September 30, 2026.</>,
             <>It is due the <B>following April</B>, and ABN gives <B>two weeks</B> to complete and submit (Betty, 2026-09-28).</>,
-            "FY 2026 shows: “Due in April 2027 · ABN gives two weeks to complete and submit.” No exact date — ABN announces it.",
+            "The report list card shows neither the period nor the due date — only FY 2026 and its status. No exact due date is kept — ABN announces it.",
           ]}
         />
       </Section>
@@ -192,7 +192,7 @@ export default function ReportsAbnGuide() {
           head={["Kind", "Badge", "Modules", "Who fills it"]}
           rows={[
             ["Counted", "Counted here", "3 Sites · 9 Nursing students · 13 Graduation · 14 Job placement", "The app, from student data"],
-            ["From Setup", "From Setup", "10 Curriculum", "The app, from the course catalogue"],
+            ["From Setup", "From Setup", "10 Curriculum", "The app, from the course catalog"],
             ["College facts", "From the college", "1, 2, 4, 5, 6, 7, 8, 11, 12", "Betty"],
             ["Writing", "From the college", "15 Substantive changes · 16 Attestation", "Betty"],
           ]}
@@ -220,17 +220,18 @@ export default function ReportsAbnGuide() {
         <Table
           head={["Row", "Status"]}
           rows={[
-            ["FY 2026 · October 1, 2025 – September 30, 2026 · Due in April 2027 · two weeks", "Not started"],
+            ["Open report year · FY 2026", "Not started"],
             ["ADN · ADN, with the Embedded PN", "Not started"],
             ["PN · PN Stand-Alone, Martin", "Not started"],
             ["PN · PN Stand-Alone, Bibb", "Not started"],
           ]}
         />
         <P>Each report row opens its worksheet. <B>Sheet to copy into ABN&rsquo;s form</B> has a link per report: ADN · PN Martin · PN Bibb.</P>
+        <P>🆕 <B>Download PDF</B> at the right of each year card&rsquo;s foot, the same button as ACEN (Betty, 2026-10-01). One file holds the year&rsquo;s three reports — ADN · PN Martin · PN Bibb — each on a new page with its own band: an unsent report shows today&rsquo;s answers marked <B>Draft</B>, a sent one what was sent.</P>
       </Section>
 
       <Section id="b1-older" n="1.2" title="Older years">
-        <P>FY 2025 · October 1, 2024 – September 30, 2025 · <B>Sent April 15, 2026</B> — ADN sent Apr 14, PN Martin Apr 15, PN Bibb Apr 15. Each opens what was sent.</P>
+        <P>Report year · FY 2025 · <B>Sent April 15, 2026</B> — ADN sent Apr 14, PN Martin Apr 15, PN Bibb Apr 15. Each opens what was sent.</P>
       </Section>
 
       {/* ══ 2 WORKSHEET ════════════════════════════════════════════════ */}
@@ -345,7 +346,7 @@ export default function ReportsAbnGuide() {
       </Section>
 
       {/* ══ 4 SETUP ════════════════════════════════════════════════════ */}
-      <Chapter id="b-setup" n={4} title="Curriculum (from Setup)" lead="Module 10 — every course, read from the course catalogue." />
+      <Chapter id="b-setup" n={4} title="Curriculum (from Setup)" lead="Module 10 — every course, read from the course catalog." />
 
       <Section id="b4-table" n="4.1" title="Module 10">
         <Table
@@ -416,6 +417,7 @@ export default function ReportsAbnGuide() {
             "Left: the 17 modules. Right: one module's answers, each with Copy, and Edit in the worksheet.",
             "At the top, what is not ready: “16 of 16 modules are not confirmed yet, and 42 answers are blank” — with Continue with module 1.",
             "Module 1 notes: “The institution's name and address fill in by themselves on ABN's form. Only these answers are typed.”",
+            "🆕 Download PDF, top right beside Back to the worksheet — all modules in one file, not just the one on screen (Betty, 2026-10-01).",
           ]}
         />
         <Calc lines={["Betty's screen:   [ this app — one module ]   [ ABN's website — the same module ]", "                  Copy → paste … SAVE & CONTINUE on ABN … next module"]} />
@@ -442,6 +444,7 @@ export default function ReportsAbnGuide() {
             "“FY 2025 · ADN, with the Embedded PN — what was sent. October 1, 2024 – September 30, 2025 — exactly as it went to ABN.”",
             "“Sent April 14, 2026 by …”",
             "The same 17 modules, read only. Module 1: accredited Yes · SACSCOC · Full accreditation · last visit 2019 · next visit 2029.",
+            "🆕 Download PDF, top right — the frozen answers, marked Sent with the date.",
           ]}
         />
         <Key>ABN cannot be changed after submit, so the app keeps exactly what went — and never recalculates it.</Key>
@@ -473,7 +476,7 @@ export default function ReportsAbnGuide() {
             { q: "Why can the graduation rate differ from ACEN's?", a: <p>ABN lets the college state its method; ACEN fixes on-time completion. Both are right.</p> },
             { q: "Which survey is job placement from?", a: <p>For ABN, the graduation-day survey. For ACEN, the six-month survey.</p> },
             { q: "Why is the curriculum description column empty?", a: <p>ABN keeps last year&rsquo;s descriptions on its own form.</p> },
-            { q: "Why 60 hours for NUR 112 theory, when the catalogue says 4?", a: <p>The catalogue holds hours a week; ABN wants hours for the course — 4 × 15.</p> },
+            { q: "Why 60 hours for NUR 112 theory, when the catalog says 4?", a: <p>The catalog holds hours a week; ABN wants hours for the course — 4 × 15.</p> },
             { q: "Why Confirm instead of Save?", a: <p>Typing is kept as it is typed. Confirm records that someone checked the module — like ABN&rsquo;s own Save &amp; Continue.</p> },
             { q: "Does next year start empty?", a: <p>No. Each report opens with its own last year&rsquo;s answers as a draft — except one-year counts. Only the first year is empty.</p> },
             { q: "When is it due?", a: <p>The April after the year ends; ABN gives two weeks.</p> },

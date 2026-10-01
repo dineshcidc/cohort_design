@@ -12,7 +12,7 @@
    is just two things:
 
        Achebe, Ferdinand          ← the name
-       264014                     ← the student ID
+       20264014                     ← the student ID
 
    Program, cohort and semester are CONTEXT, not identity. They get their own
    columns on #15 and their own strip on #16. Folding them in here would repeat

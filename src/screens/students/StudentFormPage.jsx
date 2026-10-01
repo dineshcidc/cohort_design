@@ -10,6 +10,14 @@ import CohortIdentity from "../../components/cohort/CohortIdentity";
 import { ALL_STUDENTS, addStudent } from "./demoData";
 import { ALL_COHORTS, COHORT_DETAIL } from "../cohorts/demoData";
 import { CheckCircleIcon } from "../../components/icons";
+import { TODAY } from "./timeline";
+
+/* Same rule as #14's Original intake door: past the census date it warns, it
+   does not block (Client Q8 — go-live loads existing students in). */
+function censusHasPassed(censusDate) {
+  const parsed = Date.parse(censusDate);
+  return Number.isNaN(parsed) ? false : parsed < Date.parse(TODAY);
+}
 
 /* ⚠️ ALL_COHORTS FILTERED, NOT `COHORTS_IN_FLIGHT` DIRECTLY — and the
    difference is invisible until it is not.
@@ -45,7 +53,7 @@ const PLACEABLE = ALL_COHORTS.filter((c) => c.status === "flight");
 
    ── THREE THINGS THIS FORM REFUSES TO LET YOU DO ────────────────────────
 
-   1  TYPE A DUPLICATE STUDENT NUMBER. Two students shared `274100` until #15
+   1  TYPE A DUPLICATE STUDENT NUMBER. Two students shared `20274100` until #15
       put all 251 in one list and found it. That was a data bug then; here it
       would be a data-ENTRY bug, and the only place to stop it is the moment
       it is typed. The check runs live against every existing student.
@@ -89,11 +97,13 @@ const BLANK = {
    broken address blocks the save; an empty one never does. */
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/* The client's own format: six digits, no prefix — every id in the demo set,
-   and in their worksheets, looks like `274378`. Stated as guidance rather than
-   enforced as a mask, because a college that changes its numbering should not
-   need a developer. */
-const NUMBER_SHAPE = /^\d{6}$/;
+/* 🆕 2026-10-01, Betty — student numbers are EIGHT digits, and the form now
+   enforces it. Until today it was six and only advised (an info Alert, save
+   still enabled). Every id in the demo set moved with it: the old six-digit
+   ids got "20" in front (264007 → 20264007), so they read as the four-digit
+   intake year plus four. */
+const NUMBER_DIGITS = 8;
+const NUMBER_SHAPE = /^\d{8}$/;
 
 function Card({ title, note, children }) {
   return (
@@ -160,6 +170,15 @@ export default function StudentFormPage({ studentId }) {
   }, [form.studentNumber, studentId]);
 
   const badShape = form.studentNumber.trim() !== "" && !NUMBER_SHAPE.test(form.studentNumber.trim());
+  /* Said once the field is left, or the moment it can no longer become
+     right (a letter, or a ninth digit) — not on every keystroke of a number
+     still being typed. */
+  const [numberTouched, setNumberTouched] = useState(false);
+  const numberN = form.studentNumber.trim();
+  const numberError =
+    badShape && (numberTouched || /\D/.test(numberN) || numberN.length > NUMBER_DIGITS)
+      ? `Must be ${NUMBER_DIGITS} digits, numbers only.`
+      : null;
 
   const name = [form.firstName.trim(), form.lastName.trim()]
     .filter(Boolean)
@@ -173,6 +192,7 @@ export default function StudentFormPage({ studentId }) {
     form.firstName.trim() !== "" &&
     form.lastName.trim() !== "" &&
     form.studentNumber.trim() !== "" &&
+    !badShape &&
     !clash &&
     !badEmail;
 
@@ -332,61 +352,33 @@ export default function StudentFormPage({ studentId }) {
               label="Student number"
               htmlFor="f-number"
               required
-              hint={clash ? undefined : "Must be 6 digits and unique to each student."}
-              error={clash ? `Already used by ${clash.name}.` : undefined}
+              hint={
+                clash || numberError
+                  ? undefined
+                  : `Must be ${NUMBER_DIGITS} digits and unique to each student.`
+              }
+              error={clash ? `Already used by ${clash.name}.` : (numberError ?? undefined)}
             >
               <input
                 id="f-number"
                 type="text"
                 inputMode="numeric"
                 autoComplete="off"
-                aria-invalid={Boolean(clash)}
+                aria-invalid={Boolean(clash || numberError)}
                 className={[
                   fieldClass({ filled: !!form.studentNumber }),
                   "font-mono",
                 ].join(" ")}
                 value={form.studentNumber}
                 onChange={(e) => set("studentNumber", e.target.value)}
+                onBlur={() => setNumberTouched(true)}
               />
             </Field>
 
-            {/* ── 🔴 THE SHAPE IS GUIDANCE, SO IT NOW LOOKS LIKE GUIDANCE ───
-                Found in the QA pass, 2026-09-22. `NUMBER_SHAPE` is
-                deliberately not enforced — the note on it says so, and the
-                reason is the white-label one: a college that renumbers its
-                students should not need a developer.
-
-                But the message was a `danger` field error sitting above an
-                ENABLED save button. Red is this form's word for "cannot be
-                saved" — it is what the duplicate-number check uses — so the
-                field said refused and the button said fine. The input's own
-                `aria-invalid` was already `Boolean(clash)` alone, which is
-                the honest reading; only the colour disagreed.
-
-                It now takes the shape the course catalogue already uses for
-                exactly this case (`oddShape` at #45): an info Alert naming
-                what is unusual and why it is kept anyway. Red is left to the
-                one rule that IS enforced — two students cannot share a
-                number, and that is the thing that cannot be untangled
-                afterwards.
-
-                ⚠️ If the college ever DOES want the shape enforced, the change
-                is one clause in `valid` plus a line in the panel note below
-                the save button — not this Alert. */}
-            {badShape && !clash && (
-              <Alert
-                tone="info"
-                title="Not the college's usual student number"
-                live={false}
-                className="mt-4"
-              >
-                Theirs read like <span className="font-mono">274378</span> —
-                six digits, no letters. This one is kept as typed: how the
-                college numbers its students is theirs to change, and it should
-                not need a developer. Worth a second look before saving, since
-                a number is typed once and lived with.
-              </Alert>
-            )}
+            {/* The shape was guidance — an info Alert beside an enabled save —
+                until 2026-10-01. Betty made it a rule, so it now speaks as a
+                field error, the same red as the duplicate check, and the save
+                button agrees with it. */}
           </Card>
 
           {/* ── 🆕 CONTACT — ACEN question 17, 2026-09-25 ────────────────────
@@ -584,11 +576,32 @@ export default function StudentFormPage({ studentId }) {
                   {cohort ? (
                     <div className="flex flex-col gap-2">
                       <CohortIdentity cohort={cohort} inline />
-                      <p className="text-data text-ink-muted">
-                        Added to the roster at semester {cohort.semester}. The
-                        census figure this cohort is measured against does not
-                        move &mdash; it was frozen on its census date.
-                      </p>
+                      {editing ? (
+                        <p className="text-data text-ink-muted">
+                          On the roster at semester {cohort.semester}.
+                        </p>
+                      ) : (
+                        <>
+                          <p className="text-data text-ink-muted">
+                            Added to the roster at semester {cohort.semester} as
+                            original intake, so census goes from{" "}
+                            {cohort.census} to {cohort.census + 1}.
+                          </p>
+                          {censusHasPassed(COHORT_DETAIL[cohort.id]?.censusDate) && (
+                            <p className="flex items-start gap-1.5 rounded-md bg-warn-50 px-3 py-2 text-data text-warn-600">
+                              <span className="mt-px shrink-0">⚠</span>
+                              <span>
+                                Census closed on{" "}
+                                {COHORT_DETAIL[cohort.id].censusDate}, so this
+                                raises a frozen figure by 1. Correct while
+                                loading existing students in — check twice
+                                otherwise, because every completion rate for
+                                this cohort divides by it.
+                              </span>
+                            </p>
+                          )}
+                        </>
+                      )}
                     </div>
                   ) : (
                     /* BA review #21, 2026-09-30. */
@@ -629,7 +642,9 @@ export default function StudentFormPage({ studentId }) {
                   form.firstName.trim() !== "" &&
                   form.lastName.trim() !== "" &&
                   form.studentNumber.trim() !== ""
-                    ? "Fix the personal email, or leave it empty."
+                    ? badShape
+                      ? `The student number must be ${NUMBER_DIGITS} digits.`
+                      : "Fix the personal email, or leave it empty."
                     : "First name, last name and student number are required."}
                 </p>
               )}
@@ -737,8 +752,10 @@ export default function StudentFormPage({ studentId }) {
                 <span className="font-medium text-ink">
                   {pending.cohort.code} {pending.cohort.program}
                 </span>{" "}
-                at semester {pending.cohort.semester}, and will show under{" "}
-                <span className="font-medium text-ink">Active</span>.
+                at semester {pending.cohort.semester} as original intake, and
+                will show under{" "}
+                <span className="font-medium text-ink">Active</span>. Census{" "}
+                {pending.cohort.census} → {pending.cohort.census + 1}.
               </>
             ) : (
               <>

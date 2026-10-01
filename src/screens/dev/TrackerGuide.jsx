@@ -133,7 +133,7 @@ export default function TrackerGuide() {
         <Table
           head={["Part", "What it shows", "Example"]}
           rows={[
-            ["Student column", "ID and name, surname first", "274588 · Achterberg, Yannick"],
+            ["Student column", "ID and name, last name first", "20274588 · Achterberg, Yannick"],
             ["Semester groups", "Courses grouped under their semester", "SEM 1 · SEM 2 · … · SEM 5"],
             ["Current semester", "Highlighted, marked NOW", "SEM 4 · NOW"],
             ["Course heading", "Code, and the pass mark under it", "NUR 112 · 75%  /  BIO 201 · 70%"],

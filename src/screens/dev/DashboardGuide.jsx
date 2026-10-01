@@ -98,8 +98,8 @@ export default function DashboardGuide() {
           head={["Card", "Shows", "Small line", "Click opens"]}
           rows={[
             ["Active students", "198", "of 215 at census", "Students"],
-            ["Cohorts in progress", "8", "2 graduate in December", "Cohorts"],
-            ["In exception", "12", "delayed, withdrawing or repeating", "Students"],
+            ["Cohorts in progress", "8", "2 cohorts graduate in December", "Cohorts"],
+            ["With exceptions", "12", "delayed, withdrawing or repeating", "Students"],
             ["On-time completion", "77%", "ACEN definition · 2025 cohorts", "Reports"],
           ]}
         />
@@ -130,7 +130,7 @@ export default function DashboardGuide() {
           ]}
         />
 
-        <Sub>In exception — 12</Sub>
+        <Sub>With exceptions — 12</Sub>
         <P>Students who are still studying, but have a problem this semester.</P>
         <Table
           head={["Problem", "Students"]}
@@ -267,7 +267,7 @@ export default function DashboardGuide() {
           rows={[
             ["Active students, census", "Cohorts — Create cohort, Add students"],
             ["Cohorts in progress", "Cohorts — Create, Advance, Graduate"],
-            ["In exception", "Students — Record a change"],
+            ["With exceptions", "Students — Record a change"],
             ["On-time completion", "Cohorts — Graduate cohort"],
             ["Needs attention", "Tracker grades, Record a change, NCLEX results"],
             ["Recent changes", "Students — Record a change"],
@@ -326,7 +326,7 @@ export default function DashboardGuide() {
               a: <p>Two students on those rosters have left — Marcus Teague withdrew and Priya Nandan opted out. A student who leaves stays on the roster so their history is kept, but they are not active. Count the student's state, not the rows.</p>,
             },
             {
-              q: "Are the 12 in exception extra students on top of the 198?",
+              q: "Are the 12 with exceptions extra students on top of the 198?",
               a: <p>No. They are inside the 198. They are still studying — they just have a problem this semester.</p>,
             },
             {
@@ -350,8 +350,8 @@ export default function DashboardGuide() {
               a: <p>These numbers move once a semester, not every day. A chart of a number that barely moves adds nothing the card does not already say.</p>,
             },
             {
-              q: "Where does 'In exception' click to?",
-              a: <p>The Students list. Switch to its In exception tab to see the same 12 students.</p>,
+              q: "Where does 'With exceptions' click to?",
+              a: <p>The Students list. Switch to its With exceptions tab to see the same 12 students.</p>,
             },
           ]}
         />

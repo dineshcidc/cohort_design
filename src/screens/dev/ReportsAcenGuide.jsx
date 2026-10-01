@@ -69,7 +69,7 @@ const GROUPS = [
     label: "Program worksheet",
     items: [
       ["a3-shape", "Four cards, two programs"],
-      ["a3-enrol", "1 Enrolment"],
+      ["a3-enrol", "1 Enrollment"],
       ["a3-completion", "2 Program completion"],
       ["a3-nclex", "3 NCLEX first-time pass rate"],
       ["a3-placement", "4 Job placement"],
@@ -142,7 +142,7 @@ export default function ReportsAcenGuide() {
         <Table
           head={["", "Question"]}
           rows={[
-            ["Enrolment", "How many students are enrolled? (a headcount, not an outcome)"],
+            ["Enrollment", "How many students are enrolled? (a headcount, not an outcome)"],
             ["1 · Completion", "How many finished the program on time?"],
             ["2 · Licensure", "What share passed NCLEX at the first attempt?"],
             ["3 · Placement", "How many graduates are working in nursing?"],
@@ -181,7 +181,7 @@ export default function ReportsAcenGuide() {
           ]}
         />
         <Key>
-          Only three figures are the app&rsquo;s own: enrolment, completion and
+          Only three figures are the app&rsquo;s own: enrollment, completion and
           number of graduates. The badge says which file to open — Betty types
           everything.
         </Key>
@@ -192,7 +192,7 @@ export default function ReportsAcenGuide() {
           head={["Figure", "Period in the 2026 report"]}
           rows={[
             ["Completion, graduates", "Academic year · July 1, 2025 – June 30, 2026"],
-            ["Enrolment", "Census date · October 2026"],
+            ["Enrollment", "Census date · October 2026"],
             ["NCLEX", "Calendar year · January 1 – December 31, 2025"],
           ]}
         />
@@ -207,7 +207,7 @@ export default function ReportsAcenGuide() {
         <Points
           items={[
             <>ACEN&rsquo;s form is open <B>October 12 – October 23, 2026</B>, due by <B>11:59 pm ET</B> (Betty, question 15).</>,
-            "The window is kept per year in the app's ACEN settings.",
+            "The window is kept per year in the app's ACEN settings. The report list card no longer shows it; the copy sheet still says when the form closes.",
           ]}
         />
       </Section>
@@ -220,13 +220,14 @@ export default function ReportsAcenGuide() {
         <Table
           head={["Row", "What it is", "Status"]}
           rows={[
-            ["2026", "ACEN's form is open October 12 – October 23, 2026 · due by 11:59 pm ET", "Not sent yet"],
+            ["Open report · 2026", "The year ACEN is asking for now", "Not sent yet"],
             ["S1 · General information", "The college — once for both program types", "Not started"],
             ["ADN · Associate Degree Nursing", "ADN Traditional · ADN Embedded · ADN Mobility/Transition", "Not started"],
             ["PN · Practical Nursing", "PN Stand-Alone", "Not started"],
           ]}
         />
         <P>Each row opens its worksheet. <B>Sheet to send to ACEN</B> opens the copy sheet.</P>
+        <P>🆕 <B>Download PDF</B> sits at the right of each year card&rsquo;s foot (Betty, 2026-10-01). An unsent year downloads today&rsquo;s sheet marked <B>Draft</B>; a sent year downloads what was sent.</P>
         <P>The row is a year, not a program, because ACEN takes one submission a year covering both.</P>
       </Section>
 
@@ -284,7 +285,7 @@ export default function ReportsAcenGuide() {
         <P>Every counted figure has <B>Show working</B>: it opens the sum right there on the page, not on a new screen, so Betty can check each number as she goes.</P>
       </Section>
 
-      <Section id="a3-enrol" n="3.2" title="1 Enrolment" lead="How many students are enrolled in the program? · Census date · October 2026 · Counted here.">
+      <Section id="a3-enrol" n="3.2" title="1 Enrollment" lead="How many students are enrolled in the program? · Census date · October 2026 · Counted here.">
         <Table
           head={["ADN — 164 across 6 cohorts", "Studying"]}
           rows={[
@@ -370,6 +371,7 @@ export default function ReportsAcenGuide() {
             "One row per ACEN field, each with a Copy button.",
             "“The per cent signs are left off on purpose, because ACEN's form does not want them.”",
             "Anything still blank says so, with a link back to the worksheet.",
+            "🆕 Download PDF, top right beside the title — every tab in one file (Betty, 2026-10-01).",
           ]}
         />
         <Calc
@@ -395,6 +397,7 @@ export default function ReportsAcenGuide() {
           items={[
             "“Sent October 20, 2025 by …” — the date and who marked it.",
             "The same three tabs, no Copy, nothing editable.",
+            "🆕 Download PDF, top right — the frozen rows, marked Sent with the date.",
           ]}
         />
         <Key>
@@ -428,7 +431,7 @@ export default function ReportsAcenGuide() {
             ["Faculty", "The college's own nursing teachers. Set the targets."],
             ["Outcome", "Completion, licensure or placement."],
             ["ELA", "Expected level of achievement — the faculty's target."],
-            ["Census date", "The day enrolment is counted."],
+            ["Census date", "The day enrollment is counted."],
             ["First-time pass rate", "Passed NCLEX at the first attempt ÷ those who sat."],
             ["Six-month survey", "The Director's email to graduates, six months after they leave."],
             ["Section 1", "General information about the college."],
@@ -441,9 +444,9 @@ export default function ReportsAcenGuide() {
         <QA
           items={[
             { q: "Does the app send the report to ACEN?", a: <p>No. Betty types the figures into ACEN&rsquo;s website. The app gathers them and gives her a sheet to copy from.</p> },
-            { q: "Which figures does the app work out itself?", a: <p>Enrolment, on-time completion and the number of graduates. Placement rate and the verdicts are calculated from figures on the page. The rest are typed from their source.</p> },
+            { q: "Which figures does the app work out itself?", a: <p>Enrollment, on-time completion and the number of graduates. Placement rate and the verdicts are calculated from figures on the page. The rest are typed from their source.</p> },
             { q: "Who sets the 50 / 80 / 85 targets?", a: <p>The faculty. They are defaults Betty can change on the worksheet.</p> },
-            { q: "Why is there no date range to pick?", a: <p>Completion, enrolment and NCLEX each have a different period. One range would be wrong for two of them without anyone noticing.</p> },
+            { q: "Why is there no date range to pick?", a: <p>Completion, enrollment and NCLEX each have a different period. One range would be wrong for two of them without anyone noticing.</p> },
             { q: "Why is ADN completion empty for 2026?", a: <p>No ADN cohort finished between July 1, 2025 and June 30, 2026. The 0525 cohorts finished in May 2025 — they are in the 2025 report.</p> },
             { q: "Why do graduates (27) and on-time completers (25) differ?", a: <p>Two graduates joined by reinstatement. They count as graduates, but not toward this cohort&rsquo;s on-time completion.</p> },
             { q: "Which survey is placement from?", a: <p>The six-month employment survey — not the graduation-day survey, which records job offers, not jobs.</p> },

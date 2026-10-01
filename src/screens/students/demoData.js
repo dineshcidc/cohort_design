@@ -16,7 +16,7 @@ import {
    per-cohort roster was enough — and it hid a defect for three screens:
    the filler-name pool was shared across all ten cohorts, so "Ferdinand
    Achebe" existed NINE times and two different students shared the id
-   `274100`. #15 is the first screen that puts all 239 people in one list, and
+   `20274100`. #15 is the first screen that puts all 239 people in one list, and
    it surfaced immediately. Fixed in cohorts/demoData.js by making the whole
    system the unit of uniqueness rather than one cohort.
 
@@ -156,8 +156,13 @@ export const ALL_STUDENTS = [
 
      no cohort  → Not studying tab, status "Awaiting placement"
      a cohort   → Active tab, at the semester the cohort is in now, AND on
-                  that cohort's Roster tab. The census figure does not move —
-                  it was frozen on the census date.
+                  that cohort's Roster tab, as ORIGINAL INTAKE — so census
+                  moves by one, the same as #14's Original intake door.
+
+   2026-10-01: census did not move until today, which left a student labelled
+   "Original intake" outside the denominator that label promises. Client Q8 is
+   why +1 is right: on go-live they load existing students into cohorts
+   already in semester 3, and those ARE original members.
 
    Session only: a reload brings back the demo set. The list stays in surname
    order, so the new row sits where a secretary would look for it. */
@@ -178,11 +183,17 @@ export function addStudent({ id, name, email, cohort, program }) {
     status: cohort ? "active" : "unassigned",
   };
   ALL_STUDENTS.push(row);
+  /* 🆕 2026-10-01 — no cohort yet, so they join the pool a cohort's Add
+     students → Original intake picks from. Until today that pool was the
+     fixed eight, and a student created here could never be placed. No
+     admitted term: the form has no field for one, so the pool shows "—". */
+  if (!cohort) UNASSIGNED_STUDENTS.push({ id, name, enteredTerm: null });
   ALL_STUDENTS.sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
   if (cohort) {
-    /* The cohort's "Active students" figure (header + cohort list) moves
-       with the roster. Its census figure does not. */
+    /* Both figures move: "Active students" because the roster grew, census
+       because this student is original intake. */
     cohort.students = (cohort.students ?? 0) + 1;
+    cohort.census = (cohort.census ?? 0) + 1;
     addToRoster(cohort.id, {
       id,
       name,

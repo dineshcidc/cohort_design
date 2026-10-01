@@ -4,9 +4,35 @@ import {
 } from "../../../components/icons";
 import { abnYearRows } from "./abnYears";
 import { WORK_MODULES } from "./abnModules";
-import { moduleState, peekAbnState, useAbnState } from "./abnStore";
+import { moduleState, peekAbnState, submissionFor, useAbnState } from "./abnStore";
 /* ⚠️ Demo — the one completed year. `abnSeed.js` says how it is removed. */
 import { seedAbn } from "./abnSeed";
+import { abnSheet } from "./abnSheet";
+import { abnPeriod } from "./abnYears";
+import { abnReportById } from "../../../config/abn";
+import DownloadPdfButton from "../DownloadPdfButton";
+import { downloadAbnYearPdf } from "../reportPdf";
+
+/* 🆕 Betty, 2026-10-01 — one Download PDF per year card, the ACEN list's
+   button (Dinesh: same style on both reports). The year's three reports go
+   into one file; a sent report gives what WENT, an unsent one today's sheet
+   marked Draft. Read at the click, like the ACEN list. */
+function downloadYear(row) {
+  const state = peekAbnState();
+  return downloadAbnYearPdf({
+    year: row.year,
+    period: abnPeriod(row.year).label,
+    entries: row.reports.map((r) => {
+      const submission = submissionFor(state, row.year, r.id);
+      return {
+        report: abnReportById(r.id),
+        sections: submission ? submission.sheet ?? [] : abnSheet(row.year, r.id, state),
+        submission,
+        frozen: Boolean(submission),
+      };
+    }),
+  });
+}
 
 /* ============================================================================
    ABN SCREEN 1 — THE YEAR LIST
@@ -147,7 +173,6 @@ function ReportRow({ year, report }) {
           <ChevronRightIcon size={16} />
         </span>
       </a>
-
     </li>
   );
 }
@@ -194,8 +219,9 @@ function YearCard({ row }) {
           The rows are the worksheets; these are what Betty keeps open beside
           ABN's portal. A sent report's row already opens what was sent, so
           it has no link here. */}
-      {unsent.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line-soft bg-surface-sunk px-5 py-3.5">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line-soft bg-surface-sunk px-5 py-3">
+        {unsent.length > 0 && (
+          <>
           <span className="text-sm text-ink-muted">Sheet to copy into ABN’s form</span>
           {unsent.map((report) => (
             <a key={report.id} href={`#/reports/abn/${row.year}/${report.id}/preview`} className={LINK}>
@@ -208,8 +234,10 @@ function YearCard({ row }) {
               </span>
             </a>
           ))}
-        </div>
-      )}
+          </>
+        )}
+        <DownloadPdfButton className="ml-auto" build={() => downloadYear(row)} />
+      </div>
     </article>
   );
 }

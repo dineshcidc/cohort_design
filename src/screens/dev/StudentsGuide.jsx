@@ -130,7 +130,7 @@ export default function StudentsGuide() {
         />
       </Section>
 
-      <Section id="s0-in" n="0.2" title="Still in class" lead="Studying in a running cohort. All of these are Active; the last four are also In exception.">
+      <Section id="s0-in" n="0.2" title="Still in class" lead="Studying in a running cohort. All of these are Active; the last four also count under With exceptions.">
         <Table
           head={["Status", "Meaning", "Set with"]}
           rows={[
@@ -164,7 +164,7 @@ export default function StudentsGuide() {
         <Table
           head={["Student", "Status", "Still on a cohort?", "Tab"]}
           rows={[
-            ["Beckett Lyle", "Unsuccessful — nursing", "Yes — 0527 ADN", "In exception"],
+            ["Beckett Lyle", "Unsuccessful — nursing", "Yes — 0527 ADN", "With exceptions"],
             ["Georgia Pemberton", "Unsuccessful — nursing", "No — left 1226 ADN", "Not studying"],
           ]}
         />
@@ -186,7 +186,7 @@ export default function StudentsGuide() {
       <Section id="s0-qa" n="0.6" title="Questions">
         <QA
           items={[
-            { q: "Is a student with an Incomplete still Active?", a: <p>Yes. They are still in class; they just have a problem this semester. That is why In exception is part of Active.</p> },
+            { q: "Is a student with an Incomplete still Active?", a: <p>Yes. They are still in class; they just have a problem this semester. That is why With exceptions is part of Active.</p> },
             { q: "Can a student have two statuses?", a: <p>No. One at a time. The history of earlier statuses is on their Timeline.</p> },
             { q: "Is anything ever deleted?", a: <p>No. A student who leaves keeps their full record.</p> },
           ]}
@@ -199,7 +199,7 @@ export default function StudentsGuide() {
       <Section id="s1-page" n="1.1" title="The page" lead="Header, tabs and filters, table.">
         <Points
           items={[
-            <><B>Students</B>, and under it <B>198 active · 12 in exception · 79 graduated</B>.</>,
+            <><B>Students</B> — no summary line under it; the tabs already show the counts.</>,
             <><B>+ Add student</B> on the right.</>,
             "Clicking a row opens that student's profile.",
           ]}
@@ -211,7 +211,7 @@ export default function StudentsGuide() {
           head={["Tab", "Count", "Who"]}
           rows={[
             ["Active", "198", "Studying in a running cohort — the default"],
-            ["In exception", "12", "Active, with a problem"],
+            ["With exceptions", "12", "Active, with a problem"],
             ["Graduated", "79", "Finished"],
             ["Not studying", "14", "8 awaiting placement + 6 who left"],
           ]}
@@ -219,10 +219,10 @@ export default function StudentsGuide() {
         <Calc
           lines={[
             "Active 198  +  Graduated 79  +  Not studying 14  =  291   every student",
-            "In exception 12 is inside Active 198",
+            "With exceptions 12 is inside Active 198",
           ]}
         />
-        <Sub>In exception — the 12</Sub>
+        <Sub>With exceptions — the 12</Sub>
         <Table
           head={["Status", "Count", "Example"]}
           rows={[
@@ -232,12 +232,12 @@ export default function StudentsGuide() {
             ["Unsuccessful — academic", "1", "Errol Mbeki · SPH 106"],
           ]}
         />
-        <P>The same 12 as the Dashboard&rsquo;s In exception card.</P>
+        <P>The same 12 as the Dashboard&rsquo;s With exceptions card.</P>
         <Sub>Not studying — the 14</Sub>
         <Table
           head={["Kind", "Count", "Example"]}
           rows={[
-            ["Awaiting placement", "8", "Freya Lindengard · Admitted Spring 2027"],
+            ["Awaiting placement", "8", "Freya Lindengard · Cohort —"],
             ["Left", "6", "Georgia Pemberton · Left 1226 ADN · Martin · Semester 4"],
           ]}
         />
@@ -248,7 +248,7 @@ export default function StudentsGuide() {
         <Table
           head={["Filter", "Options"]}
           rows={[
-            ["Search name or ID", "e.g. Talia, 264007"],
+            ["Search name or ID", "e.g. Talia, 20264007"],
             ["Program", "Any · ADN · PN"],
             ["Track", "Any · Embedded · Mobility/Transition · Stand-Alone · Traditional"],
             ["Site", "Any · Bibb · Martin"],
@@ -262,7 +262,7 @@ export default function StudentsGuide() {
         <Table
           head={["Column", "Shows", "Example"]}
           rows={[
-            ["Student", "Surname, first name · ID", "Brennan, Talia · 264007"],
+            ["Student", "Last name, first name · ID", "Brennan, Talia · 20264007"],
             ["Program", "Program and track", "ADN · Traditional"],
             ["Cohort", "The cohort", "1226 ADN · Traditional · Martin · p.m."],
             ["Semester", "The college's semester number", "5 · Bridge · —"],
@@ -276,7 +276,7 @@ export default function StudentsGuide() {
         <Table
           head={["Where", "Value", "Meaning"]}
           rows={[
-            ["Cohort", "Admitted Fall 2026", "Not in a cohort yet"],
+            ["Cohort", "—", "Awaiting placement — not in a cohort yet"],
             ["Cohort", "Left 0526 PN · Bibb · Semester 2", "Which cohort and semester they left"],
             ["Semester", "Bridge", "Mobility/Transition, on NUR 209"],
             ["Semester", "—", "Graduated, or no cohort"],
@@ -289,7 +289,7 @@ export default function StudentsGuide() {
       <Section id="s1-qa" n="1.6" title="Questions">
         <QA
           items={[
-            { q: "Why is the name surname first?", a: <p>The client&rsquo;s sheets are sorted by surname. The profile shows it the normal way.</p> },
+            { q: "Why is the name last name first?", a: <p>The client&rsquo;s sheets are sorted by last name. The profile shows it the normal way.</p> },
             { q: "Where do the Awaiting placement students go next?", a: <p>Into a cohort, through Cohorts → Add students → Original intake.</p> },
             { q: "Where do the students who left go next?", a: <p>They appear in Cohorts → Add students → Reinstated joiner, ready to come back.</p> },
           ]}
@@ -297,7 +297,7 @@ export default function StudentsGuide() {
       </Section>
 
       {/* ══ 2 STUDENT PROFILE ══════════════════════════════════════════ */}
-      <Chapter id="s-profile" n={2} title="Student profile" lead="One student's whole story." where="Student list → row · #/students/264007" />
+      <Chapter id="s-profile" n={2} title="Student profile" lead="One student's whole story." where="Student list → row · #/students/20264007" />
 
       <Section id="s2-header" n="2.1" title="Header" lead="Example: Talia Brennan.">
         <Table
@@ -305,7 +305,7 @@ export default function StudentsGuide() {
           rows={[
             ["Initials", "TB"],
             ["Name", "Talia Brennan"],
-            ["ID · program · track · site", "264007 · ADN · Traditional · Martin"],
+            ["ID · program · track · site", "20264007 · ADN · Traditional · Martin"],
             ["Status badge", "Incomplete"],
             ["Reinstated tag (when it applies)", "Reinstated Sem 2"],
           ]}
@@ -326,7 +326,7 @@ export default function StudentsGuide() {
             ["Corinne — reinstated", "Semester 4", "Spring 2026 · joined at semester 2", "Expected Spring 2027"],
             ["Percival — graduated", "Complete", "Summer 2024", "Completed May 9, 2025 · actual"],
             ["Left", "left in semester 4", "—", "no longer applies"],
-            ["Not placed", "no cohort yet", "not placed yet", "—"],
+            ["Not yet assigned", "Not assigned · not yet assigned to a cohort", "not yet assigned", "—"],
           ]}
         />
         <P>Position links to the cohort. It turns orange when the student has a problem.</P>
@@ -561,7 +561,7 @@ export default function StudentsGuide() {
         />
         <Points
           items={[
-            "Status: Withdrawal in process. Still Active, and In exception.",
+            "Status: Withdrawal in process. Still Active, and counted under With exceptions.",
             "Dashboard → Needs attention: “2 withdrawals in process are awaiting a final status”.",
             "Advance page → Not advancing: “Finish or cancel it first”.",
           ]}
@@ -603,25 +603,27 @@ export default function StudentsGuide() {
             ["Cohorts → Add students", "Puts people into a cohort"],
           ]}
         />
-        <P>The usual route: create the student with no cohort (&ldquo;Not placed yet&rdquo;), then place them from the cohort with Add students → Original intake.</P>
+        <P>The usual route: create the student with no cohort (&ldquo;Not yet assigned to a cohort&rdquo;), then place them from the cohort with Add students → Original intake.</P>
       </Section>
 
       <Section id="s4-cards" n="4.2" title="The four cards">
         <Table
           head={["Card", "Field", "Required", "Rule"]}
           rows={[
-            ["Name", "Given name", "No", "—"],
-            ["", "Surname", "Yes", "Lists show “Lindengard, Freya”"],
-            ["Student number", "Student number", "Yes", "Six digits. A number already used is blocked — “Already used by Talia Brennan.” Another shape is allowed, with a note"],
+            ["Name", "First name", "Yes", "—"],
+            ["", "Last name", "Yes", "Lists show “Lindengard, Freya” — sorted by last name"],
+            ["Student number", "Student number", "Yes", "Eight digits, numbers only (Betty, 2026-10-01). Anything else is blocked — “Must be 8 digits, numbers only.” A number already used is blocked too — “Already used by Talia Brennan.”"],
             ["Contact", "Personal email", "No", "Their own email, not the college one. A malformed address is blocked. Used for the six-month survey"],
-            ["Placement", "Cohort", "No", "Not placed yet, or one of the running cohorts"],
+            ["Placement", "Cohort", "No", "Not yet assigned to a cohort, or one of the running cohorts"],
             ["", "Program", "No", "Not decided · ADN · PN — only when no cohort is chosen"],
           ]}
         />
         <Points
           items={[
             "Choosing a cohort locks the program to it (“Set by the cohort”) and shows its site, sitting, the semester they join at and its intake term.",
-            "The right side previews the student as it will be listed.",
+            <>The right side is headed <B>Student status</B>. The student preview appears once a name is typed — there is no &ldquo;New student&rdquo; placeholder card.</>,
+            <>No cohort: &ldquo;Not yet assigned to a cohort — This student will remain unassigned until they are added to a cohort.&rdquo;</>,
+            <>A cohort: &ldquo;Added to the roster at semester 1 as original intake, so census goes from 16 to 17.&rdquo; Past that cohort&rsquo;s census date an orange warning says it raises a frozen figure — it warns, it does not block, same as Cohorts → Add students → Original intake.</>,
           ]}
         />
       </Section>
@@ -629,9 +631,11 @@ export default function StudentsGuide() {
       <Section id="s4-save" n="4.3" title="Saving">
         <Steps
           items={[
-            <>Click <B>Add student</B> — it needs a surname and a student number.</>,
+            <>Click <B>Add student</B> — it stays grey until it has them: &ldquo;First name, last name and student number are required.&rdquo;</>,
             <>Popup: <B>&ldquo;Add this student?&rdquo;</B> — &ldquo;A student number is typed once and lived with. Check it before the record is made.&rdquo;</>,
-            <>Confirm. With no cohort, they appear under <B>Not studying — Awaiting placement</B>.</>,
+            <>Confirm. The student is really added (this session only — a reload brings back the demo set), and the list opens on their tab.</>,
+            <>No cohort: <B>Not studying</B> tab, status <B>Awaiting placement</B>, Cohort cell &ldquo;—&rdquo;.</>,
+            <>A cohort: <B>Active</B> tab and that cohort&rsquo;s Roster, as <B>Original intake</B>. The cohort&rsquo;s census goes +1 and its Active students +1.</>,
           ]}
         />
         <P>Editing: profile → ⋯ → Edit student details. The same page; button Save changes.</P>
@@ -641,10 +645,10 @@ export default function StudentsGuide() {
         <Steps
           items={[
             "Students → + Add student.",
-            "Given name, surname.",
+            "First name, last name.",
             "Student number.",
             "Personal email, if known.",
-            "Cohort: Not placed yet · Program: ADN.",
+            "Cohort: Not yet assigned to a cohort · Program: ADN.",
             "Add student → confirm.",
             "When the cohort is ready: Cohorts → the cohort → Add students → Original intake → tick the student.",
           ]}
@@ -656,7 +660,7 @@ export default function StudentsGuide() {
           items={[
             { q: "Can a student be created with no cohort?", a: <p>Yes. At go-live that is how everyone starts (client question 8).</p> },
             { q: "What if two students are given the same number?", a: <p>It is blocked as it is typed. Two students sharing a number cannot be untangled later.</p> },
-            { q: "Why two name fields?", a: <p>Every list sorts by surname. Guessing the surname from one field would guess the sort order.</p> },
+            { q: "Why two name fields?", a: <p>Every list sorts by last name. Guessing the last name from one field would guess the sort order.</p> },
             { q: "Is the personal email required?", a: <p>No — but the six-month employment survey after graduation needs it.</p> },
           ]}
         />
@@ -668,7 +672,7 @@ export default function StudentsGuide() {
           items={[
             ["Status", "Where the whole student stands right now. One at a time."],
             ["Active", "In a running cohort and has not left."],
-            ["In exception", "Active, with a problem — Incomplete, a failed course, or a withdrawal in process."],
+            ["With exceptions", "Active, with a problem — Incomplete, a failed course, or a withdrawal in process."],
             ["Not studying", "Not active and not graduated — left, or not yet placed."],
             ["Awaiting placement", "Admitted, not in a cohort yet."],
             ["Original intake", "In the cohort from the start."],

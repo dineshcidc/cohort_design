@@ -4,6 +4,8 @@ import Tabs, { TabPanel } from "../../../components/ui/Tabs";
 import { AlertIcon, CheckCircleIcon } from "../../../components/icons";
 import { acenSheet } from "./acenSheet";
 import { useAcenState, submissionFor } from "./acenStore";
+import DownloadPdfButton from "../DownloadPdfButton";
+import { downloadAcenPdf } from "../reportPdf";
 
 /* ============================================================================
    ACEN SCREEN 3 — THE SHEET, FROZEN
@@ -196,9 +198,22 @@ export default function AcenArchivePage({ year }) {
           ]}
         />
 
-        <h1 className="mt-3 text-h1 font-bold text-ink">
-          {reportYear} Annual Report — what was sent
-        </h1>
+        {/* 🆕 DOWNLOAD PDF — Betty, 2026-10-01. What was sent, frozen. */}
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h1 className="text-h1 font-bold text-ink">
+            {reportYear} Annual Report — what was sent
+          </h1>
+          <DownloadPdfButton
+            build={() =>
+              downloadAcenPdf({
+                year: reportYear,
+                sections,
+                submission,
+                frozen: true,
+              })
+            }
+          />
+        </div>
       </div>
 
       {/* ── THE BAND THAT SAYS WHAT THIS PAGE IS ──────────────────────────

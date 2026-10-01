@@ -19,7 +19,7 @@ Page-la **5 part** irukku 👇
 |---|---|
 | **Active students — 198** | Ippo padikkura students |
 | **Cohorts in progress — 8** | Ippo odura batch |
-| **In exception — 12** 🟠 | Problem-la irukkura students |
+| **With exceptions — 12** 🟠 | Problem-la irukkura students |
 | **On-time completion — 77%** | Time-kulla mudichavanga |
 
 👉 Card click pannaa → details page

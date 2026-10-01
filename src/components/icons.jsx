@@ -325,6 +325,16 @@ export const CheckCircleIcon = (p) => (
   </Icon>
 );
 
+/* Download PDF on the ACEN and ABN reports (Betty, 2026-10-01). An arrow
+   into a tray: the file lands somewhere, it does not open a page. */
+export const DownloadIcon = (p) => (
+  <Icon {...p}>
+    <path d="M10 3.5v9" />
+    <path d="M6.25 9 10 12.75 13.75 9" />
+    <path d="M3.75 13.5v1.75c0 .69.56 1.25 1.25 1.25h10c.69 0 1.25-.56 1.25-1.25V13.5" />
+  </Icon>
+);
+
 /* An exception, not an emergency. A triangle is the only glyph that reads as
    "look at this" at 18px without the shouting of a filled circle-bang, and the
    Dashboard's exception stat is a number to notice, not an alarm. */

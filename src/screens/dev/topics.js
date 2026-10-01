@@ -163,7 +163,7 @@ export const TOPICS = [
       },
       {
         id: "setup-courses",
-        label: "Course catalogue",
+        label: "Course catalog",
         icon: EditIcon,
         app: "#/setup/courses",
         line: "Fifteen courses, one college-wide list. A program points at them, it does not own them.",

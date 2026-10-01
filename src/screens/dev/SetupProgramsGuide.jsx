@@ -116,7 +116,7 @@ export default function SetupProgramsGuide() {
           items={[
             <>A <B>program</B> is a program + track — for example <B>ADN Traditional</B>.</>,
             <>It has a <B>length</B> in semesters, and a <B>curriculum</B>: which courses are taught in each semester.</>,
-            <>Courses are not created here. They come from <B>Setup → Course catalogue</B>; a program only points at them.</>,
+            <>Courses are not created here. They come from <B>Setup → Course catalog</B>; a program only points at them.</>,
           ]}
         />
         <Key>
@@ -130,10 +130,10 @@ export default function SetupProgramsGuide() {
         <Table
           head={["Program", "Length", "Courses", "Credits", "Cohorts in progress", "Students"]}
           rows={[
-            ["ADN Traditional", "5 semesters", "14", "66", "3 (4 ever)", "108"],
+            ["ADN Traditional", "5 semesters", "14", "66", "3 (4 total)", "108"],
             ["ADN Embedded", "5 semesters", "14", "66", "2", "46"],
-            ["PN Stand-Alone", "3 semesters", "10", "45", "2 (4 ever)", "34"],
-            ["ADN Mobility/Transition", "3 semesters, after 6 prerequisites", "4", "21 (+20 pre)", "1 (2 ever)", "10"],
+            ["PN Stand-Alone", "3 semesters", "10", "45", "2 (4 total)", "34"],
+            ["ADN Mobility/Transition", "3 semesters, after 6 prerequisites", "4", "21 (+20 pre)", "1 (2 total)", "10"],
             ["Example program", "3 semesters, none taught yet", "0", "—", "—", "—"],
           ]}
         />
@@ -207,15 +207,15 @@ export default function SetupProgramsGuide() {
       {/* ══ 1 LIST ═════════════════════════════════════════════════════ */}
       <Chapter id="p-list" n={1} title="Programs list" lead="Every program in one table." where="Setup → Programs · #/setup" />
 
-      <Section id="p1-columns" n="1.1" title="The table" lead={'Title: "What the college teaches, and how long each one takes." Right: + New program.'}>
+      <Section id="p1-columns" n="1.1" title="The table" lead={'Under the title: "Programs offered by the college, including their semester structure, courses, and credit requirements." Right: + Create program.'}>
         <Table
           head={["Column", "Shows", "Example"]}
           rows={[
             ["Program", "Name, and program · track", "ADN Traditional · ADN · Traditional"],
-            ["Semesters", "One chip per semester, with its course count; the length under it", "3 4 3 2 2 · 5 semesters"],
+            ["Semesters · courses per semester", "One chip per semester, with its course count; the length under it", "3 4 3 2 2 · 5 semesters"],
             ["Courses", "Courses in the program", "14"],
             ["Credits", "Credits to graduate (+ prerequisites)", "66  ·  21 +20 pre"],
-            ["In progress", "Cohorts running now (and ever)", "3 · 4 ever"],
+            ["In progress", "Cohorts running now (and in total)", "3 · 4 total"],
             ["Students", "Active students on it", "108"],
           ]}
         />
@@ -238,7 +238,7 @@ export default function SetupProgramsGuide() {
       <Section id="p1-qa" n="1.3" title="Questions">
         <QA
           items={[
-            { q: "What does “4 ever” mean?", a: <p>3 cohorts are running now; 4 have ever been on this program, including one that has graduated.</p> },
+            { q: "What does “4 total” mean?", a: <p>3 cohorts are running now; 4 have ever been on this program, including one that has graduated.</p> },
             { q: "Why +20 pre on Mobility?", a: <p>Its 6 prerequisites carry 20 credits. They are required, but taken before the program, so they are shown apart.</p> },
           ]}
         />
@@ -272,7 +272,7 @@ export default function SetupProgramsGuide() {
           head={["Part", "Example — Semester 1"]}
           rows={[
             ["Header", "Semester 1 of 5 · 3 courses · 14 credits · 21 hours a week · ✏️"],
-            ["Table", "Course · Credits · Theory · Lab · Clinical · Weekly"],
+            ["Table", "Course · Credits · Theory · Lab · Clinical · Total"],
             ["Rows", "NUR 112 7 4 6 3 13 · MTH 100 3 3 0 0 3 · BIO 201 4 3 2 0 5"],
             ["Total", "14 · 10 · 8 · 3 · 21"],
             ["Note", "Eligible for the Nursing Assistant Certification Exam after this semester."],
@@ -301,7 +301,7 @@ export default function SetupProgramsGuide() {
       <Section id="p2-empty" n="2.4" title="A program with no courses" lead="Example program — what a newly created program looks like.">
         <Points
           items={[
-            <>Alert: <B>&ldquo;This program has no courses yet.&rdquo;</B> — its semesters exist and are numbered, but nothing is taught in them. Open a semester with the pencil and add courses from the catalogue.</>,
+            <>Alert: <B>&ldquo;This program has no courses yet.&rdquo;</B> — its semesters exist and are numbered, but nothing is taught in them. Open a semester with the pencil and add courses from the catalog.</>,
             "Each semester reads “No courses in this semester.”",
             "No cohort can start on it until every semester has some.",
           ]}
@@ -353,13 +353,13 @@ export default function SetupProgramsGuide() {
         <Steps
           items={[
             <>Click <B>+ Add course</B>. A panel opens: &ldquo;Add a course to semester 3&rdquo;, with a search box.</>,
-            "Every catalogue course, grouped Nursing / Academic. Each says where it already is — “Already in semester 1”, “Already in this semester” — or offers + Add.",
+            "Every catalog course, grouped Nursing / Academic. Each says where it already is — “Already in semester 1”, “Already in this semester” — or offers + Add.",
             <>Click <B>+ Add</B>. <B>Done</B> closes the panel.</>,
           ]}
         />
         <Sub>Remove</Sub>
         <P>
-          ✕ asks first: <B>&ldquo;Remove SPH 106 from semester 3?&rdquo;</B> — &ldquo;It stays in the catalogue and is still taught in PN semester 3, TR semester pre. Nothing changes until you save.&rdquo; · Keep it · Remove.
+          ✕ asks first: <B>&ldquo;Remove SPH 106 from semester 3?&rdquo;</B> — &ldquo;It stays in the catalog and is still taught in PN semester 3, TR semester pre. Nothing changes until you save.&rdquo; · Keep it · Remove.
         </P>
         <Sub>Reorder</Sub>
         <P>↑ and ↓ move a course. The order is the column order in the Tracker.</P>
@@ -392,7 +392,7 @@ export default function SetupProgramsGuide() {
           head={["Warning", "When"]}
           rows={[
             ["An exit point is lost, gained or moves", "The first semesters stop (or start) matching another whole program"],
-            ["A course is left in no program", "The last semester using it lets it go — still in the catalogue, taught by nobody"],
+            ["A course is left in no program", "The last semester using it lets it go — still in the catalog, taught by nobody"],
             ["A semester would be empty", "It still counts toward the advertised length"],
           ]}
         />
@@ -419,7 +419,7 @@ export default function SetupProgramsGuide() {
       <Section id="p3-qa" n="3.5" title="Questions">
         <QA
           items={[
-            { q: "Does removing a course delete it?", a: <p>No. It stays in the catalogue. Only this semester stops requiring it.</p> },
+            { q: "Does removing a course delete it?", a: <p>No. It stays in the catalog. Only this semester stops requiring it.</p> },
             { q: "Does a change reach graduated cohorts?", a: <p>No. They stay on the version they took.</p> },
             { q: "Why ask before saving if the change is already on screen?", a: <p>Because its effects are elsewhere — the Tracker, credits, exit points, another program. The check shows those before anything moves.</p> },
             { q: "Can I edit a semester that belongs to two programs?", a: <p>Yes. The page says so in the footer, and saving changes both.</p> },
@@ -428,7 +428,7 @@ export default function SetupProgramsGuide() {
       </Section>
 
       {/* ══ 4 NEW / EDIT PROGRAM ═══════════════════════════════════════ */}
-      <Chapter id="p-form" n={4} title="New / Edit program" lead="Name and length. Courses come afterwards." where="Programs → + New program · Program page → Edit program" />
+      <Chapter id="p-form" n={4} title="Create / Edit program" lead="Name and length. Courses come afterwards." where="Programs → + Create program · Program page → Edit program" />
 
       <Section id="p4-fields" n="4.1" title="The form">
         <Table
@@ -451,7 +451,7 @@ export default function SetupProgramsGuide() {
       <Section id="p4-new" n="4.2" title="Creating one">
         <Steps
           items={[
-            "Programs → + New program.",
+            "Programs → + Create program (the popup is titled Create program).",
             "Choose program, track, length.",
             <>An info box: <B>&ldquo;Courses come next — creating this makes 3 empty semesters.&rdquo;</B></>,
             <><B>Create program</B> → &ldquo;ADN … created — 3 empty semesters, waiting for their courses.&rdquo;</>,
@@ -491,7 +491,7 @@ export default function SetupProgramsGuide() {
             ["Advance / Graduate", "Which semester is the last one"],
             ["Reports → ACEN", "The advertised length for on-time completion"],
             ["Reports → ABN", "Credits and total clock hours per course"],
-            ["Course catalogue → Used in", "Which program and semester each course is in"],
+            ["Course catalog → Used in", "Which program and semester each course is in"],
           ]}
         />
       </Section>

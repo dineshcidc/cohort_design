@@ -177,7 +177,7 @@ const STATUS_WORDS = {
   optedtemp: "Opted out — temporarily",
   optedperm: "Opted out — permanently",
   graduated: "Graduated",
-  unassigned: "Not placed",
+  unassigned: "Not yet assigned",
 };
 const statusLabel = (key) => STATUS_WORDS[key] ?? "—";
 

@@ -1,8 +1,12 @@
-# Setup — Course catalogue
+# Setup — Course catalog
 
 **Oru vari:** College **teach panra ellaa course-um** oru list-la — oru "menu card" maadhiri.
 
-**Enga:** Setup → **Course catalogue**
+**Enga:** Setup → **Course catalog**
+
+**Page-la description:** *"All courses offered by the college. Courses must be added here before they can be assigned to a semester."*
+
+**Count vari:** *"8 academic courses · 15 total courses"* *(Nursing tab-la "7 nursing courses · 15 total courses"; search pottaa "3 of 8 …")*
 
 🍽️ **Hotel example:** Menu card-la ellaa dish-um irukkum. Oru meal *(program)* ready panna, menu-la irundhu thaan dish edukkanum. Menu-la illaadha dish-a meal-la poda mudiyaadhu.
 
@@ -87,7 +91,7 @@ Lab    2 mani  →  1 credit   (2 ÷ 2)
 | **Theory** | Vaarathukku class-room mani |
 | **Lab** | Vaarathukku lab mani |
 | **Clinical** | Vaarathukku hospital mani |
-| **Weekly** | Theory + Lab + Clinical |
+| **Total** | Theory + Lab + Clinical |
 | **Used in** | Endha program, endha semester *(keezhe)* |
 
 ---
@@ -174,17 +178,19 @@ Chip-la idhu theriyum: NUR 112 → **ADN 1 · PN 1** — rendu program-um orey c
 
 **Row click → Edit popup:**
 - Course number · Course title · **Credits** *(kattaayam)*
-- Theory · Lab · Clinical → **Weekly** thaane kanakku
+- Theory · Lab · Clinical → **Total** thaane kanakku
 - Course description *(ABN report kekkum)*
 - Mela: *"Used in ADN 1 · PN 1 · TR pre — what you change here changes what those cohorts see."*
 
-**+ New course** → adhe popup, kaali.
+**+ Create course** → **"Create a course"** popup, kaali. Button **Create course** → *"NUR 112 created"* · **Create another**
+- Pudhu course **nejamaave table-la varum** *(session mattum)* — code **NUR**-la start aanaa **Nursing** tab *(75%)*, illaati **Academic** tab *(70%)*. Andha tab thaane open aagum
+- Pazhaya *"Not a standard course number"* info box **illa** — endha prefix-um ok
 
 ---
 
 ## Testing team — prototype
 
-- **Save aagaadhu** — New course / Update course
+- **Create course / Update course save aagum — session mattum.** Refresh pannaa poayidum *(database illa)*
 - Ellaa course-kkum **description kaali**
 - Vari 2 *(nursing fail = repeat)* handbook-oda match aagala — Betty confirm
 
@@ -195,13 +201,13 @@ Chip-la idhu theriyum: NUR 112 → **ADN 1 · PN 1** — rendu program-um orey c
 ### Flow — Betty course-a program-la epdi podraanga
 
 ```
-1. Setup → Course catalogue → + New course      (course create)
+1. Setup → Course catalog → + Create course     (course create)
 2. Setup → Programs → program open              (ex: ADN Traditional)
 3. Semester card → ✏️ edit                        (Semester 1)
-4. Catalogue-la irundhu course add               (NUR 112, BIO 201, MTH 100)
+4. Catalog-la irundhu course add                 (NUR 112, BIO 201, MTH 100)
 5. Save
       ↓
-Course catalogue-la "Used in" chip thaane varum → ADN 1
+Course catalog-la "Used in" chip thaane varum → ADN 1
 ```
 
 👉 **"Used in" type panradhu illa.** Programs-la endha semester-la course pottirukko, adha paathu app **thaane** kaattum.
@@ -251,7 +257,7 @@ Programs → ADN Traditional → Semester 1   has BIO 201   →  chip ADN 1
 Programs → PN Stand-Alone  → Semester 1   has BIO 201   →  chip PN 1
 Programs → Mobility/Trans. → Prerequisites has BIO 201  →  chip TR pre
 
-Course catalogue → BIO 201 → Used in:  ADN 1 · PN 1 · TR pre
+Course catalog → BIO 201 → Used in:  ADN 1 · PN 1 · TR pre
 ```
 
 ### Dev team-ku sollanum — 3 point
@@ -263,5 +269,5 @@ Course catalogue → BIO 201 → Used in:  ADN 1 · PN 1 · TR pre
 ### ⚠️ Open item — dev team / PM
 
 - Prerequisites-o Bridge-o **maathanum-na** ippo UI-la vazhi illa → developer thaan maathanum
-- **Pudhu program** create pannaa *(Programs → New program)* adhukku Prerequisites / Bridge block **varaadhu** — semester mattum
+- **Pudhu program** create pannaa *(Programs → Create program)* adhukku Prerequisites / Bridge block **varaadhu** — semester mattum
 - Chip **"TR"** — Programs menu-la peru **"ADN Mobility/Transition"**. Betty-ku "TR" puriyaama poagalaam. **"MOB"** illa **"Mobility"** nu maathalaamaa nu mudivu pannanum

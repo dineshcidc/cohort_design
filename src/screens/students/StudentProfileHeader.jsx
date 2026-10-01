@@ -301,7 +301,7 @@ export default function StudentProfileHeader({
           href={cohort ? `#/cohorts/${cohort.id}` : undefined}
           note={
             !cohort
-              ? "no cohort yet"
+              ? "not yet assigned to a cohort"
               : graduated
                 ? `${cohort.code} ${cohort.program} · ${cohort.when}`
                 : gone
@@ -317,7 +317,7 @@ export default function StudentProfileHeader({
           tone={exception ? "attention" : undefined}
         >
           {!cohort ? (
-            <span className="text-h3 text-ink-2">Not placed</span>
+            <span className="text-h3 text-ink-2">Not assigned</span>
           ) : graduated ? (
             <span className="text-h3 font-medium text-ink">Complete</span>
           ) : gone ? (
@@ -340,7 +340,7 @@ export default function StudentProfileHeader({
               ? `joined at semester ${student.entrySemester}`
               : started
                 ? "first term in this cohort"
-                : "not placed yet"
+                : "not yet assigned"
           }
         />
 

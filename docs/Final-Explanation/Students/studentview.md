@@ -2,7 +2,7 @@
 
 **Oru vari:** Oru student-oda **muzhu kadha** — yaaru, endha batch, ippo enga, enna grade.
 
-**Enga:** Students list → student row click → `#/students/264007`
+**Enga:** Students list → student row click → `#/students/20264007`
 
 Example: **Talia Brennan** · 1226 ADN · Incomplete
 
@@ -13,7 +13,7 @@ Example: **Talia Brennan** · 1226 ADN · Incomplete
 ```
 ← All students
 (TB) Talia Brennan                                  [Record a change] [⋯]
-     264007 · ADN · Traditional · Martin
+     20264007 · ADN · Traditional · Martin
      [Incomplete]
 
 POSITION              STARTED               EXPECTED COMPLETION
@@ -33,7 +33,7 @@ POSITION              STARTED               EXPECTED COMPLETION
 |---|---|---|
 | Initials | **TB** | Peru-la irundhu |
 | Peru | Talia Brennan | Add student form |
-| ID · Program · Track · Site | 264007 · ADN · Traditional · Martin | Form + batch |
+| ID · Program · Track · Site | 20264007 · ADN · Traditional · Martin | Form + batch |
 | Status badge | **Incomplete** | Record a change |
 | Reinstated tag *(irundhaa)* | **Reinstated Sem 2** | Add students |
 
@@ -58,7 +58,7 @@ POSITION              STARTED               EXPECTED COMPLETION
 | Reinstated *(Corinne)* | Semester 4 | Spring 2026 · *joined at semester 2* | Spring 2027 |
 | Graduated *(Percival)* | **Complete** | Summer 2024 | **Completed** May 9, 2025 · *actual* |
 | Poanavanga | *left in semester 4* | — | *no longer applies* |
-| Batch illaadhavanga | *no cohort yet* | *not placed yet* | — |
+| Batch illaadhavanga | **Not assigned** · *not yet assigned to a cohort* | *not yet assigned* | — |
 
 Problem-la irundhaa Position card icon **orange** aagum.
 
@@ -94,7 +94,7 @@ Mela irundhu keezhe **4 section**:
 
 | Row | Talia |
 |---|---|
-| Student ID | 264007 |
+| Student ID | 20264007 |
 | Program | ADN |
 | Track | Traditional |
 | Site | Martin |

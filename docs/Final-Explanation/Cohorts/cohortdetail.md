@@ -23,7 +23,7 @@ Example: **1226 ADN · Traditional · Martin · p.m.** *(Dec 12-la graduate aagu
 │ 1226 ADN                  [+ Add students] [Graduate cohort] [⋯] │
 │ Traditional · Martin · p.m.                                  │
 ├──────────────┬──────────────┬──────────────┬─────────────────┤
-│ SEMESTER     │ ACTIVE       │ PROGRESSION  │ IN EXCEPTION    │
+│ SEMESTER     │ ACTIVE       │ PROGRESSION  │ WITH EXCEPTIONS │
 │ ▮▮▮▮▮ Sem 5  │ 31           │ 94%          │ 3               │
 │ Graduate·Dec12│ of 34 census│              │ delayed, ...    │
 ├──────────────┴──────────────┴──────────────┴─────────────────┤
@@ -60,7 +60,7 @@ Page-la **3 part**: Header · 4 number strip · 3 tab
 | **Semester** | ▮▮▮▮▮ Semester 5 · *Graduate · Dec 12* | Ippo endha semester + adutha step |
 | **Active students** | **31** · *of 34 at census* | Ippo 31 per. Start-la 34 |
 | **Progression** | **94%** | Kadaisi mudinja semester pass rate *(Sem 4: 31 ÷ 33)* |
-| **In exception** | **3** 🟠 | Problem-la irukkura students |
+| **With exceptions** | **3** 🟠 | Problem-la irukkura students |
 
 👉 Idhu **list page row-la irundha adhe number** — konjam perusaa.
 
@@ -177,7 +177,7 @@ Example: **0525 ADN · Traditional · Martin · a.m.** *(May 9, 2025-la graduate
 │ 0525 ADN                                                 [⋯] │
 │ Traditional · Martin · a.m.                                  │
 ├──────────────┬──────────────┬──────────────┬─────────────────┤
-│ SEMESTER     │ GRADUATES    │ COMPLETION   │ IN EXCEPTION    │
+│ SEMESTER     │ GRADUATES    │ COMPLETION   │ WITH EXCEPTIONS │
 │ Complete     │ 36           │ 67%          │ —               │
 │ May 9, 2025  │ of 54 census │ vs original  │                 │
 ├──────────────┴──────────────┴──────────────┴─────────────────┤
@@ -193,7 +193,7 @@ Example: **0525 ADN · Traditional · Martin · a.m.** *(May 9, 2025-la graduate
 | **Box 1** | ▮▮▮▮▮ Semester 5 | **Complete** · May 9, 2025 |
 | **Box 2** | Active students **31** | **Graduates 36** of 54 |
 | **Box 3** | Progression **94%** | **Completion 67%** |
-| **Box 4** | In exception **3** | **—** |
+| **Box 4** | With exceptions **3** | **—** |
 | **Overview** | Exceptions + Census record | **Completion + NCLEX + Survey** + Census record |
 | **Roster** | Still active | **Graduated** |
 | **Progress** | Kadaisi row "Running now" | **Ellaa row-um mudinjadhu** |

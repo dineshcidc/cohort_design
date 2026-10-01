@@ -423,7 +423,7 @@ export const COHORT_DETAIL = {
 
      · "Ferdinand Achebe" appeared in NINE different cohorts
      · IDs were `<code prefix> + index`, so `Marcus Teague` in 0527 RN and
-       `Amara Whitlock` in 0527 PN were BOTH `274100` — same id, two people
+       `Amara Whitlock` in 0527 PN were BOTH `20274100` — same id, two people
      · and the same name in two cohorts sharing a code got the same id too
 
    Two fixes, both about making the whole SYSTEM the unit of uniqueness rather
@@ -437,7 +437,7 @@ export const COHORT_DETAIL = {
       would have given 60 people called Amara.
 
    2. IDS COME FROM THE GLOBAL COUNTER. Every student in the system gets one
-      number, allocated in a fixed cohort order. Six digits, still opening with
+      number, allocated in a fixed cohort order. Eight digits, still opening with
       the intake year so an id carries a hint of when the student started —
       which is how the client's own sheets are ordered.
 
@@ -538,13 +538,13 @@ const ID_OFFSETS = (() => {
   return out;
 })();
 
-/* Six digits: intake year, then a stride of 7 off a 4000 base so consecutive
+/* Eight digits: four-digit intake year, then a stride of 7 off a 4000 base so consecutive
    students are not consecutive numbers — real student numbers never are, and
-   a reviewer reading 264101, 264102, 264103 starts wondering if they are row
+   a reviewer reading 20264101, 20264102, 20264103 starts wondering if they are row
    indices rather than identifiers. */
 function studentId(cohort, globalIndex) {
-  const year = `20${cohort.code.slice(2)}`.slice(2);
-  return `${year}${String(4000 + globalIndex * 7).padStart(4, "0")}`;
+  const year = cohort.code.slice(2);
+  return `20${year}${String(4000 + globalIndex * 7).padStart(4, "0")}`;
 }
 
 /* ============================================================================
@@ -795,19 +795,19 @@ export function allRosterStudents() {
    states, which matches what their sheets actually contain. */
 
 export const UNASSIGNED_STUDENTS = [
-  { id: "264117", name: "Adaeze Okonkwo", enteredTerm: "Fall 2026" },
-  { id: "264124", name: "Bram Sutcliffe", enteredTerm: "Fall 2026" },
-  { id: "264131", name: "Clementine Roux", enteredTerm: "Fall 2026" },
-  { id: "264138", name: "Desmond Ilunga", enteredTerm: "Fall 2026" },
-  { id: "264145", name: "Etienne Salvatore", enteredTerm: "Fall 2026" },
-  { id: "264152", name: "Freya Lindengard", enteredTerm: "Spring 2027" },
-  { id: "264159", name: "Gaspard Mwangi", enteredTerm: "Spring 2027" },
-  { id: "264166", name: "Hermione Vasquez", enteredTerm: "Spring 2027" },
+  { id: "20264117", name: "Adaeze Okonkwo", enteredTerm: "Fall 2026" },
+  { id: "20264124", name: "Bram Sutcliffe", enteredTerm: "Fall 2026" },
+  { id: "20264131", name: "Clementine Roux", enteredTerm: "Fall 2026" },
+  { id: "20264138", name: "Desmond Ilunga", enteredTerm: "Fall 2026" },
+  { id: "20264145", name: "Etienne Salvatore", enteredTerm: "Fall 2026" },
+  { id: "20264152", name: "Freya Lindengard", enteredTerm: "Spring 2027" },
+  { id: "20264159", name: "Gaspard Mwangi", enteredTerm: "Spring 2027" },
+  { id: "20264166", name: "Hermione Vasquez", enteredTerm: "Spring 2027" },
 ];
 
 /* ⚠️ MARCUS TEAGUE IS DERIVED, NOT LISTED — corrected 2026-09-07.
 
-   He was hand-written here with id `244103` while ALSO appearing in 0527 RN's
+   He was hand-written here with id `20244103` while ALSO appearing in 0527 RN's
    roster with a generated id. One person, two ids, two records. #10 never
    showed it (the drawer and the roster are different screens) but #15 lists
    every student in the system, and he would have appeared twice.
@@ -834,25 +834,25 @@ const REINSTATEMENT_META = {
 
 const EXITED_ELSEWHERE = [
   {
-    id: "249110", name: "Georgia Pemberton",
+    id: "20249110", name: "Georgia Pemberton",
     originalCohort: "1226 ADN · Martin", exitStatus: "nursing",
     exitedFrom: 4, exitedOn: "May 15, 2026",
     testedThrough: 3,
   },
   {
-    id: "249117", name: "Anwar Bendjelloul",
+    id: "20249117", name: "Anwar Bendjelloul",
     originalCohort: "0526 PN · Bibb", exitStatus: "withdrew",
     exitedFrom: 2, exitedOn: "Jan 20, 2026",
     testedThrough: 1,
   },
   {
-    id: "249124", name: "Perpetua Nightingale",
+    id: "20249124", name: "Perpetua Nightingale",
     originalCohort: "0826 PN · Bibb", exitStatus: "academic",
     exitedFrom: 2, exitedOn: "Dec 18, 2025",
     testedThrough: null,
   },
   {
-    id: "249131", name: "Rufus Oyelowo",
+    id: "20249131", name: "Rufus Oyelowo",
     originalCohort: "0527 ADN · Martin", exitStatus: "optedtemp",
     exitedFrom: 2, exitedOn: "Aug 30, 2026",
     testedThrough: 1,

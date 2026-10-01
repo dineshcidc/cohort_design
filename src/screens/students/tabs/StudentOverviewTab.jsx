@@ -466,7 +466,7 @@ export default function StudentOverviewTab({ student }) {
           <div className="mt-4 border-t border-line-soft pt-4">
             <p className="text-sm font-medium text-ink">
               {student.status === "unassigned"
-                ? "Not placed in a cohort yet"
+                ? "Not yet assigned to a cohort"
                 : "No current cohort"}
             </p>
             <p className="mt-1.5 text-sm text-ink-muted">

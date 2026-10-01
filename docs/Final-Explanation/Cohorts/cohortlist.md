@@ -9,7 +9,7 @@ Page-la **3 part** irukku 👇
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ 1  Cohorts                                [+ Create cohort] │
-│    2 graduate in December · 6 advance in January           │
+│    2 cohorts graduate in December · 6 advance in January   │
 ├──────────────────────────────────────────────────────────┤
 │ 2  [In progress 8 | Graduated 4]   🔍 Find  Program Track Site Sitting │
 ├──────────────────────────────────────────────────────────┤
@@ -74,7 +74,7 @@ Ex: **1226 ADN** · Traditional · Martin · p.m.
 ## 1. Header
 
 - **"Cohorts"** title
-- Keezhe oru vari: **"2 graduate in December · 6 advance in January"**
+- Keezhe oru vari: **"2 cohorts graduate in December · 6 advance in January"**
   - Adutha varra periya event enna nu solludhu
   - Type panninadhu illa — table row-la irundhu **count pannudhu**
 - Right side: **Create cohort** button → pudhu batch create panra page
@@ -178,6 +178,7 @@ Oru row = oru batch. **Row-la engayum click** → andha cohort page.
 | **Enga varum** | In progress | Graduated |
 
 👉 Table keezhe **oru vari definition** irukku — list maathinaa adhuvum maarum.
+- Graduated-la: *"Completion rate = graduates from the original cohort intake ÷ census-date headcount. Students reinstated after the census date are excluded."*
 
 ⚠️ Completion-la **reinstate aagi late-aa join panninavanga count illa** — Betty-oda rule.
 

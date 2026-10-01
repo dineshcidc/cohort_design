@@ -13,6 +13,8 @@ import { acenSheet, sheetGaps } from "./acenSheet";
 import { acenPeriods } from "./acenFigures";
 import { useAcenState, submissionFor, sendReport } from "./acenStore";
 import { getProfile } from "../../../config/profile";
+import DownloadPdfButton from "../DownloadPdfButton";
+import { downloadAcenPdf } from "../reportPdf";
 
 /* ============================================================================
    ACEN SCREEN 3 — THE SHEET, LIVE
@@ -32,6 +34,10 @@ import { getProfile } from "../../../config/profile";
    ⚠️ A PDF would be actively worse than nothing. Betty would print it, put it
    beside the keyboard, and type from paper — which is the transcription this
    screen was built to remove, with an extra step in front of it.
+
+   🆕 2026-10-01 — Betty asked for a PDF too: to keep, print or pass on, not
+   to type from. It was one button, as promised below — Download PDF beside the
+   title, built from these same rows (`reportPdf.js`).
 
    🔑 AND IT IS CHEAP TO BE WRONG ABOUT. If question 1 comes back "we send a
    file", every figure here is already in ACEN's order and an export is one
@@ -249,22 +255,32 @@ export default function AcenSheetPage({ year }) {
           ]}
         />
 
-        <h1 className="mt-3 text-h1 font-bold text-ink">
-          {reportYear} Annual Report — the sheet to send
-        </h1>
+        {/* 🆕 DOWNLOAD PDF — Betty, 2026-10-01. The sheet stays a copy
+            sheet; the PDF is the record of it, same rows, same order. */}
+        {/* 🆕 TITLE BLOCK LEFT, DOWNLOAD RIGHT — Dinesh, 2026-10-01. The
+            line under the title ran the full width (since 2026-09-21) and,
+            with the button beside the title, it ran under the button too. It
+            is capped at `max-w-3xl` now, so it breaks into two lines and the
+            button keeps its own column. */}
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div className="min-w-0 max-w-3xl">
+            <h1 className="text-h1 font-bold text-ink">
+              {reportYear} Annual Report — the sheet to send
+            </h1>
+            <p className="mt-1.5 text-sm text-ink-muted">
+              Every figure ACEN asks for, in the order their form asks for it. Copy
+              them across one at a time — the per cent signs are left off on
+              purpose, because ACEN’s form does not want them.
+            </p>
+          </div>
+          <DownloadPdfButton
+            className="shrink-0"
+            build={() =>
+              downloadAcenPdf({ year: reportYear, sections, submission: sent })
+            }
+          />
+        </div>
 
-        {/* 🆕 FULL WIDTH — Dinesh, 2026-09-21. It was capped at `max-w-2xl`,
-            which is the measure for prose a reader settles into. This is one
-            sentence read once on the way to the table, and a short column
-            ending well short of the page edge made the screen look like it
-            began with a narrow block of body copy above a full-width sheet.
-            #26's header needed the same correction: an introduction takes the
-            width of what it introduces. */}
-        <p className="mt-1.5 text-sm text-ink-muted">
-          Every figure ACEN asks for, in the order their form asks for it. Copy
-          them across one at a time — the per cent signs are left off on
-          purpose, because ACEN’s form does not want them.
-        </p>
       </div>
 
       {/* ── ALREADY SENT ───────────────────────────────────────────────────

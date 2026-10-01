@@ -16,6 +16,26 @@ import { acenYearRows } from "./acenYears";
    it is removed. Called here because screen 1 is the way into the module, so
    the archive exists before anything can link to it. */
 import { seedAcen } from "./acenSeed";
+import { acenSheet } from "./acenSheet";
+import { peekAcenState, submissionFor } from "./acenStore";
+import DownloadPdfButton from "../DownloadPdfButton";
+import { downloadAcenPdf } from "../reportPdf";
+
+/* 🆕 Betty, 2026-10-01. A sent year downloads what WENT (the archive's
+   frozen rows); an unsent one downloads today's sheet, marked Draft. Read at
+   the click, so the file is the state at that moment. */
+function downloadYear(row) {
+  const state = peekAcenState();
+  const submission = submissionFor(state, row.year);
+  return row.state === "sent" && submission
+    ? downloadAcenPdf({
+        year: row.year,
+        sections: submission.sheet ?? [],
+        submission,
+        frozen: true,
+      })
+    : downloadAcenPdf({ year: row.year, sections: acenSheet(row.year, state) });
+}
 
 /* ============================================================================
    ACEN SCREEN 1 — THE YEAR LIST
@@ -59,6 +79,9 @@ import { seedAcen } from "./acenSeed";
    #26's rule, and #43's. Those controls act on a TABLE, and there is no table
    here — one row today, and a handful after a decade of filing. A Download
    button on a menu is a promise of something that was never going to happen.
+
+   🆕 2026-10-01 — Betty asked for one, so each year card now has Download
+   PDF in its foot. Filters and search on the open year are still out.
    ========================================================================= */
 
 /* ── THE STATE OF A YEAR, AS ONE CHIP ────────────────────────────────────
@@ -349,7 +372,7 @@ function YearCard({ row }) {
           stays reachable because a figure can be corrected and sent again,
           but somebody arriving at a filed year is almost always asking what
           went, not preparing to resend. */}
-      <div className="border-t border-line-soft bg-surface-sunk px-5 py-3.5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-line-soft bg-surface-sunk px-5 py-3">
         <a
           href={
             row.state === "sent"
@@ -368,6 +391,7 @@ function YearCard({ row }) {
             <ChevronRightIcon size={14} />
           </span>
         </a>
+        <DownloadPdfButton className="ml-auto" build={() => downloadYear(row)} />
       </div>
     </article>
   );

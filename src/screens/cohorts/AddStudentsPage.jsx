@@ -714,7 +714,7 @@ export default function AddStudentsPage({ cohortId }) {
 
                           {door === "original" ? (
                             <td className="py-2.5 pr-5 text-data text-ink-2">
-                              {student.enteredTerm}
+                              {student.enteredTerm ?? "—"}
                             </td>
                           ) : (
                             <>

@@ -21,6 +21,8 @@ import {
 } from "./abnStore";
 /* ⚠️ Demo — the one completed year. `abnSeed.js` says how it is removed. */
 import { seedAbn } from "./abnSeed";
+import DownloadPdfButton from "../DownloadPdfButton";
+import { downloadAbnPdf } from "../reportPdf";
 
 /* ============================================================================
    ABN SCREEN 3 — THE SHEET TO COPY INTO ABN'S FORM
@@ -35,6 +37,10 @@ import { seedAbn } from "./abnSeed";
    ABN's report IS a web form. Nothing is uploaded, nothing is attached. So
    the useful output is every answer, in the portal's order, with a Copy
    button beside each box's worth — never a document to print and retype.
+
+   🆕 2026-10-01 — Betty asked for a download anyway, for the record. The
+   sheet is unchanged; Download PDF beside "Back" writes every module to one
+   file (`reportPdf.js`). Copying is still how the portal gets filled.
 
    ── 🔴 ONE MODULE AT A TIME — Dinesh, 2026-09-24 ────────────────────────
    The first version stacked all sixteen modules down the right, with the
@@ -506,8 +512,8 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
 
   return (
     <Page>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
+        <div className="min-w-0 max-w-3xl">
           <h1 className="text-h2 font-bold text-ink">
             {archive ? `FY ${reportYear} · ${report.name} — what was sent` : `FY ${reportYear} · ${report.name} — the sheet to copy`}
           </h1>
@@ -519,6 +525,20 @@ export default function AbnSheetPage({ year, reportId, archive = false }) {
           </p>
         </div>
         <div className="ml-auto flex shrink-0 flex-wrap items-center gap-3">
+          {/* 🆕 DOWNLOAD PDF — Betty, 2026-10-01. Every module in one file,
+              not just the one on screen: the PDF is the whole report. */}
+          <DownloadPdfButton
+            build={() =>
+              downloadAbnPdf({
+                year: reportYear,
+                report,
+                period: period.label,
+                sections,
+                submission: sent,
+                frozen: archive,
+              })
+            }
+          />
           <a
             href={archive ? "#/reports/abn" : `#/reports/abn/${reportYear}/${reportId}/${firstOpen?.id ?? WORK_MODULES[0].id}`}
             className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-field border border-line-strong bg-surface px-3.5 text-sm font-medium text-ink-2 transition-colors duration-quick ease-out-soft hover:border-ink-faint hover:bg-surface-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"

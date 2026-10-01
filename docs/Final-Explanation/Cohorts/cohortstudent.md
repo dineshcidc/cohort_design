@@ -110,7 +110,7 @@ Add students                                  THIS ADD
 
 | Column | Ex |
 |---|---|
-| Student | Georgia Pemberton · 249110 |
+| Student | Georgia Pemberton · 20249110 |
 | Came from | **1226 ADN · Martin** · left Sem 4 · May 15, 2026 |
 | How they left | **Unsuccessful — nursing** |
 
@@ -185,4 +185,5 @@ Add students                                  THIS ADD
 - Add aanadhu **indha browser tab-la mattum** irukkum. Tab close pannaa poayidum. Database illa
 - Add pannina student **cohort page-la mattum** varuvaanga. **Students list, Tracker, Dashboard-la maaraadhu** — anga innum *"not placed"* / pazhaya count thaan
 - Demo-la ellaa batch-oda census date-um **already poayiduchu**, so Original-la eppovum orange warning varum
-- Students → Add student-la pudhu student create pannaalum inga list-la varaadhu *(adhuvum save aagaadhu)*
+- Students → Add student-la **cohort illaama** create panna pudhu student Students list-la *(Not studying)* varuvaanga, **inga Original intake list-laiyum varuvaanga** *(session mattum, 2026-10-01 muthal)*. Admitted term column-la *"—"*, en-na form-la andha field illa
+- Add student form-laye **cohort choose** pannaa → andha cohort Roster-la Original intake-aa varuvaanga, census **+1** — census date poayiduchu-na warning, block illa *(inga Original door maadhiri-ye)*

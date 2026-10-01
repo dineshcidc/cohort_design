@@ -329,7 +329,7 @@ export default function CohortsGuide() {
       <Section id="c1-page" n="1.1" title="The page" lead="Three parts: header, filter strip, table.">
         <Points
           items={[
-            <><B>Cohorts</B>, and under it what is coming up: <B>&ldquo;2 graduate in December · 6 advance in January&rdquo;</B> — counted from the cohorts, not typed.</>,
+            <><B>Cohorts</B>, and under it what is coming up: <B>&ldquo;2 cohorts graduate in December · 6 advance in January&rdquo;</B> — counted from the cohorts, not typed.</>,
             <><B>+ Create cohort</B> on the right.</>,
             "No number cards here — they are on the Dashboard already.",
             "Clicking any row opens that cohort.",
@@ -421,6 +421,7 @@ export default function CohortsGuide() {
           ]}
         />
         <P>11/12, 36/54 and 14/16 are the client&rsquo;s own figures from their workbook.</P>
+        <P>The note under the table: &ldquo;Completion rate = graduates from the original cohort intake ÷ census-date headcount. Students reinstated after the census date are excluded.&rdquo;</P>
       </Section>
 
       <Section id="c1-qa" n="1.6" title="Questions">
@@ -463,7 +464,7 @@ export default function CohortsGuide() {
             ["1", "Semester · ▮▮▮▮▮ Semester 5 · Graduate · Dec 12", "Semester · Complete · May 9, 2025"],
             ["2", "Active students · 31 of 34 at census", "Graduates · 36 of 54 at census"],
             ["3", "Progression · 94% · semester 4", "Completion · 67% · against original intake"],
-            ["4", "In exception · 3", "In exception · —"],
+            ["4", "With exceptions · 3", "With exceptions · —"],
           ]}
         />
       </Section>
@@ -502,7 +503,7 @@ export default function CohortsGuide() {
         <Table
           head={["Column", "Example"]}
           rows={[
-            ["Student ID", "264021"],
+            ["Student ID", "20264021"],
             ["Name", "Dwayne Ferris"],
             ["Entry", "Original intake  ·  Reinstated · Sem 3"],
             ["Status", "Active · Incomplete · Withdrawal in process …"],
@@ -716,6 +717,7 @@ export default function CohortsGuide() {
         />
         <P>The 8 are the students created on Students → Add student without a cohort — the ones shown as &ldquo;Awaiting placement&rdquo;.</P>
         <P>After the census day, adding original intake raises a frozen number, so an orange note says so: &ldquo;Census closed on Sep 2, 2026, so this raises a frozen figure by 2…&rdquo;. It warns; it does not block — loading existing students at go-live needs exactly this.</P>
+        <P>Students → Add student with a cohort chosen is the same door for one person: original intake, Active students +1, census +1, and the same warning past the census date.</P>
       </Section>
 
       <Section id="c4-reinstated" n="4.3" title="Reinstated joiner" lead="Example: 0527 ADN Traditional (semester 4, 36 students, census 41) + Georgia Pemberton.">
