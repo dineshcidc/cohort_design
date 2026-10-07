@@ -53,7 +53,7 @@ One entry per working day. Newest day at the top.
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
 | **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🏁 **Step 3 Design — Phase 1 MUDINJADHU (2026-09-28).** 📘 **09-29: Final-Explanation 15 file + Developer guide 10 menu pudhu style (English)** · ACEN Betty answers (09-25) · ABN Betty badhil + Betty design review 7 point (09-28) — ellaam UI-la |
 | **Phase 1 scope** | 🟢 **48 screens · 41 done** — 2026-09-25. ACEN **3 → 4** *(🆕 Section 1 General information page)*. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · **ACEN 4** · ABN 3 · Setup 8 · Users & Access 4 · My Profile 1 = **41**. Left: Data Import 6 · Global search 1 = **7** — ❓ **Phase 1-aa nu innum mudivu illa**. ➕ `#/guides/survey-timeline` explanation page *(count-la illa, dev guide maadhiri)* |
-| **App state** | 🧪 **2026-09-30:** BA review **23 / 25 done** (design 20 + decision #4, #19, #31) · 🆕 `#/qa-review` **QA Bugs Review** page (account menu, Developer guide keezhe) · Course popup **nejamaa add aagudhu** (NUR → Nursing 75%, matha ellaam → Academic 70%) · Add student **nejamaa add aagudhu** (placement illaati Not studying, irundhaa Active + roster) · Awaiting placement cohort cell **"—"** · Reports list-la ACEN window + ABN period / due line **poachu** · sidebar logo **128px, ml-9**. 🔧 **2026-09-29:** Graduate completion = on-time original · Advance "Joining" badge illaama · reinstated list adhe program · Testing column poachu · Bridge label (Students, timeline) · program length 1–5 · logo 176px center. 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
+| **App state** | 📄 **2026-10-01:** 🆕 **Download PDF** — ACEN + ABN *(list card foot · copy sheet · archive)*, `jspdf` · student number **8 digit, block** *(demo ID ellaam "20" munnaadi: 264007 → 20264007)* · Add student cohort-oda = **census +1** · Add student cohort illaama → **Original intake pool-la varum** · profile "Not placed" → **"Not assigned"** · dev guide + Final-Explanation pudhu vaarthai. 🧪 **2026-09-30:** BA review **23 / 25 done** (design 20 + decision #4, #19, #31) · 🆕 `#/qa-review` **QA Bugs Review** page (account menu, Developer guide keezhe) · Course popup **nejamaa add aagudhu** (NUR → Nursing 75%, matha ellaam → Academic 70%) · Add student **nejamaa add aagudhu** (placement illaati Not studying, irundhaa Active + roster) · Awaiting placement cohort cell **"—"** · Reports list-la ACEN window + ABN period / due line **poachu** · sidebar logo **128px, ml-9**. 🔧 **2026-09-29:** Graduate completion = on-time original · Advance "Joining" badge illaama · reinstated list adhe program · Testing column poachu · Bridge label (Students, timeline) · program length 1–5 · logo 176px center. 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
 | 🧪 **QA** | ⚠️ **Sheet pinnadi.** 299 case-la **ABN illa**, ACEN 09-23 + **09-25 maatram illa** *(General info, deadline, personal email, survey card, Survey timeline page)*. ABN Betty badhil vandha appuram **orey thadavaiyaa** update |
 | 🧪 **QA sheet** | **2026-09-22.** [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) — **299 case**, padhinoru module, **ABN illa**. `Read Me` sheet-la **prototype limit aaru** |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** |
@@ -61,23 +61,23 @@ One entry per working day. Newest day at the top.
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-10-01 — 🧪 **BA review-la meedhi 2 + dev guide / Final-Explanation vaarthai update**
+> ### ⏭️ 2026-10-02 — ✅ **Commit mudhalla, appuram Betty-ku 8 digit + PDF kaattanum**
 >
-> 🟢 **09-30:** BA review **32 point** (Jessica, Setup › Programs serthu) →
-> **23 done**, 2 pending, 7 dev build. `#/qa-review` page call-ku ready. Course +
-> Add student prototype-la **nejamaa add aagudhu**. Commit ellaam Dinesh
-> pannitaar (`126816b`, working tree clean). Vivaram keezhe **Day 23**.
+> 🟢 **10-01:** Betty-oda **rendu pudhu requirement** mudinjadhu — student number
+> **8 digit** + ACEN / ABN **Download PDF**. Census +1 fix, Original intake pool
+> fix, profile vaarthai, dev guide + Final-Explanation vaarthai update. Build
+> pass, screenshot + PDF check pannitten. ⚠️ **Commit aagala** — 30+ file + 2 pudhu
+> file. Vivaram keezhe **Day 24**.
 >
 > ```
-> 0   ⏸️ BA #14 Not studying → Inactive?  ·  #15 Withdrew → Withdrawn (Betty confirm)
->        #14 mudivu vandhaa: Add student confirm popup-la "Not studying" um maathanum
-> 1   📘 Developer guide + Final-Explanation — pudhu vaarthai: Course catalog · With exceptions ·
->        First / Last name · Create course / Create program · Total (Weekly illa) · "— " cohort cell
-> 2   📤 Dev team-ku — BA dev build 7 point (#7 #9 #10 #13 #17 #27 #30), #/qa-review-la irukku
-> 3   🟡 Add student cohort-oda: mid-semester join "Original intake"-aa count aagudhu — completion-la varanumaa?
-> 4   📤 Betty — design review badhil (Q2 archive, Q7) + Vercel link  ·  Repeats vs non-progression
-> 5   🧪 QA sheet — ABN + ACEN 09-25 + 09-28 + 09-29 + 09-30   ·   🗺️ DESIGN-ROADMAP · ⚠️ Numbers pass
+> 0   ✅ COMMIT — innaikku ellaam (jspdf package.json-la · reportPdf.js · DownloadPdfButton.jsx pudhusu)
+> 1   📤 Betty — 8 digit + Download PDF Vercel link-la kaattanum  ·  design review badhil (Q2 archive, Q7)
+>        ·  Repeats vs non-progression
+> 2   🧪 QA sheet — ABN + ACEN 09-25 + 09-28 + 09-29 + 09-30 + 10-01 (8 digit · PDF · census +1)
+> 3   🗺️ DESIGN-ROADMAP  ·  ⚠️ Numbers pass  ·  ❓ Data Import / Global search scope
 > ```
+>
+> ⏸️ **Vittaachu (Dinesh, 10-01):** BA #14 / #15 *ippadiye irukkattum* · BA dev build 7 = **developer velai, namma illa**.
 >
 > 🔑 **Dev guide epdi use pannanum:** `#/dev/<menu>` → left-la "On this page"
 > → click → andha card. Ovvoru menu-kkum kadaisila **Questions**. English,
@@ -137,12 +137,14 @@ One entry per working day. Newest day at the top.
 | 🎤 ✅ **Developer guide** | 🆕 **2026-09-29 — muzhusaa pudhu style.** 10 menu, English, `explain.jsx` · left rail "On this page" + Q&A. Map style (mapPieces) poachu |
 | 🔬 **Test** | Scratchpad-la, repo-la illa. 09-24 ABN **12 / 12**. 🆕 09-25 ACEN **36 check** + **headless Chrome screenshots** 9 page |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11. 🔴 **Innum odaikkala** |
-| ✅ **Commit** | 🆕 `126816b` (09-30 16:08) — BA review changes, Dinesh 6 commit innaikku. **Working tree clean** |
-| 🧪 **BA review** | 🆕 **2026-09-30 — 23 / 25 done.** `#/qa-review` (account menu). Pending #14, #15. Dev build 7 |
+| ⚠️ **Commit** | Kadaisi `126816b` (09-30 16:08). 🔴 **10-01 velai ellaam commit aagala** |
+| 📄 🆕 **Download PDF** | **2026-10-01, Betty.** ACEN + ABN — list card foot · copy sheet · archive. `src/screens/reports/reportPdf.js` + `DownloadPdfButton.jsx`. Copy sheet rows-la irundhu build aagudhu, screenshot illa. Draft / Sent band |
+| 🔢 🆕 **Student number** | **2026-10-01, Betty — 8 digit, block.** Demo ID 291-um 8 digit, duplicate illa |
+| 🧪 **BA review** | **2026-09-30 — 23 / 25 done.** `#/qa-review` (account menu). #14, #15 **ippadiye** (Dinesh 10-01). Dev build 7 = dev team |
 | 🧪 **QA sheet** | **299 case, ABN illa, ACEN 09-25 illa.** ABN badhil vandha appuram **orey thadavaiyaa** |
 | 📤 **Betty-kku** | ✅ ACEN Q15–19 badhil vandhu UI-la (09-25). ✅ **ACEN UI Vercel link anuppiyaachu** — comment-ku wait. ⏳ **ABN: 3 kelvi + 7 Yes/No** — badhil-ku wait |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
-| ⏭️ **Adutha** | BA #14 / #15 mudivu · dev guide + Final-Explanation vaarthai update · dev team-ku BA dev build 7 · Betty-ku design review badhil · QA sheet · DESIGN-ROADMAP · numbers pass |
+| ⏭️ **Adutha** | Commit · Betty-ku 8 digit + PDF kaattanum · design review badhil · QA sheet · DESIGN-ROADMAP · numbers pass |
 
 **Ellaa module-um oru glance-la**
 
@@ -213,6 +215,96 @@ One entry per working day. Newest day at the top.
 | [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | `exitPoint()` — **set, sequence illa** |
 | [`src/config/navigation.js`](src/config/navigation.js) | 🔴 Setup-ku yen naalu child — muzhu vaadham inga |
 | [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Section 4 **anuppala** |
+
+---
+
+# 📅 2026-10-01 (Day 24) — 📄 **Betty: 8 digit + Download PDF · census +1 · vaarthai update**
+
+> Kaalaila nethu-oda meedhi velai — census fix, dev guide + Final-Explanation
+> vaarthai. Madhiyam Betty **rendu pudhu requirement** anuppinaanga: student
+> number **8 digit**, ACEN / ABN-la **Download PDF** *(copy page-laiyum)*.
+> Rendum mudinjadhu, build pass, screenshot + PDF padichu check pannom.
+>
+> ⚠️ **Commit aagala.** Kadaisi commit innum `126816b`.
+
+---
+
+## PAGUDHI 1 — ⏸️ **Dinesh mudivu**
+
+- BA **#14 / #15** (Inactive? Withdrawn?) — *"venam, ipdiye irukkattum"*
+- BA **dev build 7** — *"developer avanga own code pannuvaanga"* → namma list-la illa
+
+---
+
+## PAGUDHI 2 — 🔧 **Census +1 + Original intake pool** *(nethu-oda open item)*
+
+**Enna thappu:** Students › Add student-la cohort-oda save pannaa, student roster-la **"Original intake"**-aa varuvaanga. Aana **census maaraadhu**. Cohorts › Add students › Original intake-la adhe velai senjaa census **+1**. Orey velai-ku rendu result.
+
+**Mudivu (option A, en recommendation):** census-um **+1**. Client Q8 — go-live-la pazhaiya student-a semester 3 cohort-la load pannuvaanga, avanga nejamaave original member.
+- Panel: *"Added to the roster at semester 3 as original intake, so census goes from 34 to 35."*
+- Census date mudinjirundhaa ⚠ warning varum, block pannaadhu *(Add students page-oda adhe rule)*
+- Confirm popup: *"… Census 34 → 35."*
+- Test: 1226 ADN → students 31 → 32 · census 34 → 35 · roster 31 → 32 ✅
+
+**Pool fix:** cohort illaama create panna student ippo **Original intake list-la varuvaanga** *(munnaadi fixed 8 per mattum)*. Admitted term column **"—"**.
+
+**Profile vaarthai:** "Not placed" → **"Not assigned"** · *"not yet assigned to a cohort"* · Overview *"Not yet assigned to a cohort"* · history status *"Not yet assigned"*.
+
+---
+
+## PAGUDHI 3 — 📘 **Dev guide + Final-Explanation vaarthai** *(rendu agent, parallel)*
+
+- **Dev guide 10 file** — catalog · With exceptions · Total · Create course / program · Enrollment · First / Last name · "—" cell · census +1 · Reports line poachu · "4 total"
+- **Final-Explanation 7 file** — addstudent · studentlist · coursecatalogue · cohortlist · cohortdetail · cohortstudent · Dashboard
+- ⚠️ Agent mudivu: 15-course table-la "Wk" → **"Tot"** *(app vaarthai illa)*
+
+---
+
+## PAGUDHI 4 — 🔢 **Student number 6 → 8 digit** *(Betty)*
+
+- Munnaadi **info box mattum, save aagum**. Ippo **nejamaana validation**: 8 digit illaati red error *"Must be 8 digits, numbers only."*, **Save velai seyyaadhu**
+- Error eppo: field-a vittu pona appuram, illa letter / 9-vadhu digit pottaa udane
+- Hint: *"Must be 8 digits and unique to each student."*
+- **Demo ID ellaam 8 digit** — munnaadi **"20"**: `264007` → `20264007` *(4-digit year + 4)*. 291 student, duplicate illa ✅
+
+---
+
+## PAGUDHI 5 — 📄 **Download PDF — ACEN + ABN** *(Betty)*
+
+| Enga | Button |
+|---|---|
+| ACEN list · ABN list | Ovvoru **year card keezhe, right side** — rendum **orey style** *(Dinesh: ABN row icon venam)* |
+| ACEN copy sheet · archive | Title right side. Subtext **`max-w-3xl`**, rendu line |
+| ABN copy sheet · archive | "Back to the worksheet" pakkathula |
+
+- **Copy sheet rows-la irundhu build aagudhu**, screenshot illa → screen-um PDF-um orey maadhiri
+- Mela band: **Draft** *(manja, "N items still blank")* · **Sent** *(blue, date + yaaru)* · sent-aana live sheet = *"Today's figures…"*
+- **ABN list button = year-oda 3 report orey file-la**, ovvonnum pudhu page, thani band. FY 2025 = 23 page · FY 2026 = 20 page
+- ABN copy sheet button = **17 module-um**, screen-la oru module thaan irundhaalum
+- `jspdf` + `jspdf-autotable` — **click pannaa mattum load aagum**
+- File: `ACEN-Annual-Report-2026-draft.pdf` · `ABN-Annual-Reports-FY2025-sent.pdf`
+- Copy button **apdiye**. PDF = record, print, vera aal-ku kudukka
+
+---
+
+## 🔑 Innaikku kathukittadhu
+
+**jsPDF Helvetica-la oru Latin-1 illaadha character (— ’ →) vandhaa, andha muzhu line-um garbage aagum.** Test panni thaan theriyum. `safe()` ellaa text-aiyum maathudhu, adhunaala PDF-la "—" ippo "-".
+
+**Validation-a maathanumna data-vum maathanum.** Rule 8 digit, demo 6 digit-aave irundhaa ella pazhaiya student-um thappu number maadhiri theriyum.
+
+**Orey velai-ku rendu vazhi irundhaa, rendum orey result kudukkanum.** Census +1 — label "Original intake" sonna adhe number-um nagaranum.
+
+---
+
+## ⏭️ Naalai *(2026-10-02)*
+
+```
+0  ✅ Commit — innaikku ellaam
+1  📤 Betty — 8 digit + PDF Vercel-la · design review badhil (Q2, Q7) · Repeats vs non-progression
+2  🧪 QA sheet — 09-25 → 10-01 maatram
+3  🗺️ DESIGN-ROADMAP · ⚠️ Numbers pass · ❓ Data Import / Global search scope
+```
 
 ---
 
