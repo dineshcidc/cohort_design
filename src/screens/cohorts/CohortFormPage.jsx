@@ -373,26 +373,39 @@ export default function CohortFormPage({ cohortId }) {
                 />
               </Field>
 
-              <Field
-                label="Census headcount"
-                htmlFor="f-census"
-                hint={
-                  editing
-                    ? "Stored, not counted from the roster — a cohort that began before go-live has more original members than rows."
-                    : "Optional now. Counted on the census date, so usually filled in later."
-                }
-              >
-                <input
-                  id="f-census"
-                  type="number"
-                  min="0"
-                  inputMode="numeric"
-                  placeholder="Not yet counted"
-                  className={fieldClass({ filled: form.census !== "", mono: true })}
-                  value={form.census}
-                  onChange={(e) => set("census", e.target.value)}
-                />
-              </Field>
+              {/* 🆕 2026-12-04, client test (1227 PN) — NOT TYPED ON CREATE.
+                  Adding a student as Original intake already adds 1 to the
+                  census (CohortDetailPage). A number typed here AND the
+                  students added after it counted everyone twice: type 30,
+                  add 30, census reads 60. So a new cohort starts at 0 and
+                  counts up; Edit cohort keeps the field for corrections. */}
+              {editing ? (
+                <Field
+                  label="Census headcount"
+                  htmlFor="f-census"
+                  hint="Stored, not counted from the roster — a cohort that began before go-live has more original members than rows."
+                >
+                  <input
+                    id="f-census"
+                    type="number"
+                    min="0"
+                    inputMode="numeric"
+                    placeholder="Not yet counted"
+                    className={fieldClass({ filled: form.census !== "", mono: true })}
+                    value={form.census}
+                    onChange={(e) => set("census", e.target.value)}
+                  />
+                </Field>
+              ) : (
+                <Field
+                  label="Census headcount"
+                  hint="Counted for you. Each student added as Original intake adds 1."
+                >
+                  <p className="flex h-11 items-center rounded-field border border-line bg-surface-alt px-3 font-mono text-sm text-ink-muted">
+                    0
+                  </p>
+                </Field>
+              )}
             </div>
 
             {/* Only once the number has actually CHANGED, and it says what the

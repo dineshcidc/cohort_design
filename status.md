@@ -51,9 +51,9 @@ One entry per working day. Newest day at the top.
 | **Dinesh's role** | UI/UX Designer |
 | **Stack** | Vite + React 19 + Tailwind CSS v4, no UI library |
 | **Process** | **Step 1 Understand → Step 2 Plan → Step 3 Design** |
-| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🏁 **Step 3 Design — Phase 1 MUDINJADHU (2026-09-28).** 📘 **09-29: Final-Explanation 15 file + Developer guide 10 menu pudhu style (English)** · ACEN Betty answers (09-25) · ABN Betty badhil + Betty design review 7 point (09-28) — ellaam UI-la |
+| **Current step** | ✅ Step 1 complete · ✅ Step 2 agreed *(rescoped to Phase 1)* · 🏁 **Step 3 Design — Phase 1 MUDINJADHU (2026-09-28).** 📘 **09-29: Final-Explanation 15 file + Developer guide 10 menu pudhu style (English)** · ACEN Betty answers (09-25) · ABN Betty badhil + Betty design review 7 point (09-28) — ellaam UI-la · 🎨 **10-07: Delivery day — CPM-ku "Logos & Branding" Word doc (6 page) + 2 logo PNG** |
 | **Phase 1 scope** | 🟢 **48 screens · 41 done** — 2026-09-25. ACEN **3 → 4** *(🆕 Section 1 General information page)*. Built: Auth 3 · Shell 1 · Dashboard 1 · Tracker 1 · Cohorts 6 · Students 4 · Analytics 5 · **ACEN 4** · ABN 3 · Setup 8 · Users & Access 4 · My Profile 1 = **41**. Left: Data Import 6 · Global search 1 = **7** — ❓ **Phase 1-aa nu innum mudivu illa**. ➕ `#/guides/survey-timeline` explanation page *(count-la illa, dev guide maadhiri)* |
-| **App state** | 📄 **2026-10-01:** 🆕 **Download PDF** — ACEN + ABN *(list card foot · copy sheet · archive)*, `jspdf` · student number **8 digit, block** *(demo ID ellaam "20" munnaadi: 264007 → 20264007)* · Add student cohort-oda = **census +1** · Add student cohort illaama → **Original intake pool-la varum** · profile "Not placed" → **"Not assigned"** · dev guide + Final-Explanation pudhu vaarthai. 🧪 **2026-09-30:** BA review **23 / 25 done** (design 20 + decision #4, #19, #31) · 🆕 `#/qa-review` **QA Bugs Review** page (account menu, Developer guide keezhe) · Course popup **nejamaa add aagudhu** (NUR → Nursing 75%, matha ellaam → Academic 70%) · Add student **nejamaa add aagudhu** (placement illaati Not studying, irundhaa Active + roster) · Awaiting placement cohort cell **"—"** · Reports list-la ACEN window + ABN period / due line **poachu** · sidebar logo **128px, ml-9**. 🔧 **2026-09-29:** Graduate completion = on-time original · Advance "Joining" badge illaama · reinstated list adhe program · Testing column poachu · Bridge label (Students, timeline) · program length 1–5 · logo 176px center. 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
+| **App state** | 🎨 **2026-10-07:** pudhu `public/brand/cohort-logo.png` **628×364** — tagline **"Tomorrow"** spelling sari *(pazhasu "Tommorrow", 600×316)*. Sidebar + sign-in adhe file padikkudhu, code maatram illa. 📄 **2026-10-01:** 🆕 **Download PDF** — ACEN + ABN *(list card foot · copy sheet · archive)*, `jspdf` · student number **8 digit, block** *(demo ID ellaam "20" munnaadi: 264007 → 20264007)* · Add student cohort-oda = **census +1** · Add student cohort illaama → **Original intake pool-la varum** · profile "Not placed" → **"Not assigned"** · dev guide + Final-Explanation pudhu vaarthai. 🧪 **2026-09-30:** BA review **23 / 25 done** (design 20 + decision #4, #19, #31) · 🆕 `#/qa-review` **QA Bugs Review** page (account menu, Developer guide keezhe) · Course popup **nejamaa add aagudhu** (NUR → Nursing 75%, matha ellaam → Academic 70%) · Add student **nejamaa add aagudhu** (placement illaati Not studying, irundhaa Active + roster) · Awaiting placement cohort cell **"—"** · Reports list-la ACEN window + ABN period / due line **poachu** · sidebar logo **128px, ml-9**. 🔧 **2026-09-29:** Graduate completion = on-time original · Advance "Joining" badge illaama · reinstated list adhe program · Testing column poachu · Bridge label (Students, timeline) · program length 1–5 · logo 176px center. 🏁 **2026-09-28:** ABN **3 report** (ADN · PN Martin · PN Bibb), April due, login eduthaachu · program **ADN + PN** (Embedded = ADN track, Mobility/Transition) · NUR 209 **"E"** · Tracker **NCLEX column** · report "Total" row · Survey timeline sidebar-la irundhu poachu · "Example program" · pudhu Cohort logo. 🎓 **ACEN 100% — 2026-09-25.** Betty Q15–Q19 ellaam UI-la · 🆕 `#/reports/acen/:year/general` *(S1, 4 card accordion)* · 🆕 personal email *(student form + profile)* · 🆕 graduated cohort-la **Six-month employment survey** card · 🆕 sidebar **Guides → Survey timeline**. 🏛️ ABN 09-24 mudinjadhu, Betty badhil-ku wait |
 | 🧪 **QA** | ⚠️ **Sheet pinnadi.** 299 case-la **ABN illa**, ACEN 09-23 + **09-25 maatram illa** *(General info, deadline, personal email, survey card, Survey timeline page)*. ABN Betty badhil vandha appuram **orey thadavaiyaa** update |
 | 🧪 **QA sheet** | **2026-09-22.** [`docs/08-QA/Easy-Cohort-Test-Cases.xlsx`](docs/08-QA/Easy-Cohort-Test-Cases.xlsx) — **299 case**, padhinoru module, **ABN illa**. `Read Me` sheet-la **prototype limit aaru** |
 | **Palette** | 🎨 **Azure Blue `#2A58B2`** on a cool ground `#F6F7F9`. Changed from deep teal 2026-09-04 at the client's request — **colour only, zero UI change.** |
@@ -61,20 +61,24 @@ One entry per working day. Newest day at the top.
 
 ## 👉 NEXT ACTION — start here after a restart
 
-> ### ⏭️ 2026-10-02 — ✅ **Commit mudhalla, appuram Betty-ku 8 digit + PDF kaattanum**
+> ### ⏭️ 2026-10-08 — 🎨 **CPM branding feedback paarunga, appuram meedhi list**
 >
-> 🟢 **10-01:** Betty-oda **rendu pudhu requirement** mudinjadhu — student number
-> **8 digit** + ACEN / ABN **Download PDF**. Census +1 fix, Original intake pool
-> fix, profile vaarthai, dev guide + Final-Explanation vaarthai update. Build
-> pass, screenshot + PDF check pannitten. ⚠️ **Commit aagala** — 30+ file + 2 pudhu
-> file. Vivaram keezhe **Day 24**.
+> 🟢 **10-07 (Delivery day):** CPM ketta **"Logos & Branding – Final Easy Cohort
+> logos and branding assets"** mudinjadhu — Word doc **6 page** + **2 logo PNG**
+> (navy frame kulla). Pudhu correct logo ("Tomorrow") doc-la irukku. Ellaam commit
+> aachu (`7c2801b`), **working tree clean**. Vivaram keezhe **Day 25**.
+>
+> ⚠️ 10-02 → 10-06 status.md-la entry illa. Keezhe list 10-01-la irundhu carry
+> forward — adhula edhaavadhu mudinjirundhaa tick pannidunga.
 >
 > ```
-> 0   ✅ COMMIT — innaikku ellaam (jspdf package.json-la · reportPdf.js · DownloadPdfButton.jsx pudhusu)
-> 1   📤 Betty — 8 digit + Download PDF Vercel link-la kaattanum  ·  design review badhil (Q2 archive, Q7)
+> 0   📤 CPM — branding doc + 2 PNG anuppiyaachaa? feedback vandhaa doc update
+> 1   🎨 Master logo  public/Cohortlogo.png  innum pazhaya "Tommorrow" — periya corrected copy vaanganum
+>        ·  vandhaa doc Section 2.3 + 5.1 note eduthudalaam
+> 2   📤 Betty — 8 digit + Download PDF Vercel link-la kaattanum  ·  design review badhil (Q2 archive, Q7)
 >        ·  Repeats vs non-progression
-> 2   🧪 QA sheet — ABN + ACEN 09-25 + 09-28 + 09-29 + 09-30 + 10-01 (8 digit · PDF · census +1)
-> 3   🗺️ DESIGN-ROADMAP  ·  ⚠️ Numbers pass  ·  ❓ Data Import / Global search scope
+> 3   🧪 QA sheet — ABN + ACEN 09-25 + 09-28 + 09-29 + 09-30 + 10-01 (8 digit · PDF · census +1)
+> 4   🗺️ DESIGN-ROADMAP  ·  ⚠️ Numbers pass  ·  ❓ Data Import / Global search scope
 > ```
 >
 > ⏸️ **Vittaachu (Dinesh, 10-01):** BA #14 / #15 *ippadiye irukkattum* · BA dev build 7 = **developer velai, namma illa**.
@@ -137,14 +141,15 @@ One entry per working day. Newest day at the top.
 | 🎤 ✅ **Developer guide** | 🆕 **2026-09-29 — muzhusaa pudhu style.** 10 menu, English, `explain.jsx` · left rail "On this page" + Q&A. Map style (mapPieces) poachu |
 | 🔬 **Test** | Scratchpad-la, repo-la illa. 09-24 ABN **12 / 12**. 🆕 09-25 ACEN **36 check** + **headless Chrome screenshots** 9 page |
 | ⚠️ **Numbers pass** | Kadaisiyaa 2026-09-11. 🔴 **Innum odaikkala** |
-| ⚠️ **Commit** | Kadaisi `126816b` (09-30 16:08). 🔴 **10-01 velai ellaam commit aagala** |
+| ✅ **Commit** | 🆕 `7c2801b` (10-07 11:04) — branding doc + 2 logo PNG. **Working tree clean** |
+| 🎨 🆕 **Branding delivery** | **2026-10-07, CPM.** [`docs/Easy-Cohort-Logos-and-Branding.docx`](docs/Easy-Cohort-Logos-and-Branding.docx) — 6 page · [`docs/Easy-Cohort-Logo-PNGs/`](docs/Easy-Cohort-Logo-PNGs/) — Full logo 948×564 + Emblem 448×448, navy frame |
 | 📄 🆕 **Download PDF** | **2026-10-01, Betty.** ACEN + ABN — list card foot · copy sheet · archive. `src/screens/reports/reportPdf.js` + `DownloadPdfButton.jsx`. Copy sheet rows-la irundhu build aagudhu, screenshot illa. Draft / Sent band |
 | 🔢 🆕 **Student number** | **2026-10-01, Betty — 8 digit, block.** Demo ID 291-um 8 digit, duplicate illa |
 | 🧪 **BA review** | **2026-09-30 — 23 / 25 done.** `#/qa-review` (account menu). #14, #15 **ippadiye** (Dinesh 10-01). Dev build 7 = dev team |
 | 🧪 **QA sheet** | **299 case, ABN illa, ACEN 09-25 illa.** ABN badhil vandha appuram **orey thadavaiyaa** |
 | 📤 **Betty-kku** | ✅ ACEN Q15–19 badhil vandhu UI-la (09-25). ✅ **ACEN UI Vercel link anuppiyaachu** — comment-ku wait. ⏳ **ABN: 3 kelvi + 7 Yes/No** — badhil-ku wait |
 | ❓ **Ezhu screen scope** | Data Import (6) + Global search (1) — Phase 1-aa? |
-| ⏭️ **Adutha** | Commit · Betty-ku 8 digit + PDF kaattanum · design review badhil · QA sheet · DESIGN-ROADMAP · numbers pass |
+| ⏭️ **Adutha** | CPM branding feedback · master logo corrected copy · Betty-ku 8 digit + PDF kaattanum · design review badhil · QA sheet · DESIGN-ROADMAP · numbers pass |
 
 **Ellaa module-um oru glance-la**
 
@@ -215,6 +220,76 @@ One entry per working day. Newest day at the top.
 | [`src/screens/setup/programmes.js`](src/screens/setup/programmes.js) | `exitPoint()` — **set, sequence illa** |
 | [`src/config/navigation.js`](src/config/navigation.js) | 🔴 Setup-ku yen naalu child — muzhu vaadham inga |
 | [`docs/Clinet-Review/designreview.md`](docs/Clinet-Review/designreview.md) | 📤 **BETTY-ODA PATHTHU FEEDBACK + namma badhil.** Section 4 **anuppala** |
+
+---
+
+# 📅 2026-10-07 (Day 25) — 🎨 **Delivery day: Logos & Branding doc + 2 logo PNG, CPM-ku**
+
+> CPM ketta Phase 1 delivery item: **"Logos & Branding – Final Easy Cohort logos
+> and branding assets."** Word doc + rendu logo PNG mudinjadhu. Naduvula logo-la
+> spelling thappu kandupidichom, Dinesh pudhu correct logo pottaar.
+>
+> ✅ Commit: `d4f7edf` (09:47) + `7c2801b` (11:04). **Working tree clean.**
+
+---
+
+## PAGUDHI 1 — 📄 **Word doc** — [`docs/Easy-Cohort-Logos-and-Branding.docx`](docs/Easy-Cohort-Logos-and-Branding.docx)
+
+**6 page, US Letter, Arial** *(CPM machine-la DM Sans illaama irukkalaam, adhanaala)*. Word-la open panni PDF export panni ellaa page-um check pannom.
+
+| Page | Enna |
+|---|---|
+| 1 | Cover — logo navy panel-la, title, date, Dinesh |
+| 2 | **Brand at a Glance** table + **Logos** 2.1 Full logo |
+| 3 | 2.2 Emblem · 2.3 Master artwork · 2.4 Usage rules |
+| 4 | **Colours** — Azure ramp · Slate neutrals · Success / Warning / Danger, swatch-oda |
+| 5 | **Fonts** — DM Sans + DM Mono, weights, fallback, text size table |
+| 6 | **Asset list** + **Open items** |
+
+- Ellaa value-um **code-la irundhu** — `src/index.css` · `index.html` · `Wordmark.jsx`. Kaila irundhu onnum illa
+- Logo letters **white** → doc-la logo ellaam **navy `#0E2656` panel** kulla
+- Doc build script **scratchpad-la**, repo-la illa. Maathanum-na Word-laye edit pannunga
+
+---
+
+## PAGUDHI 2 — 🔤 **Logo spelling thappu → pudhu logo**
+
+- Pazhaya `cohort-logo.png` (600×316) tagline: **"Track Today , Empower Tommorrow"** ❌
+- Dinesh pudhu logo pottaar: **628×364, "Tomorrow"** ✅ → doc-la cover + 2.1 rendum maathiyaachu
+- ⚠️ **Comma-ku munnaadi space** innum irukku ("Today **,** Empower") — chinna vishayam, doc-la podala. Designer kitta sollalaam
+- ⚠️ **Master `public/Cohortlogo.png` (7096×3548) innum pazhasu** — "Tommorrow". App use pannala. Doc 2.3 + 5.1-la note irukku
+
+---
+
+## PAGUDHI 3 — 🖼️ **2 logo PNG** — [`docs/Easy-Cohort-Logo-PNGs/`](docs/Easy-Cohort-Logo-PNGs/)
+
+| File | Size |
+|---|---|
+| `Easy-Cohort-Full-Logo.png` | 948 × 564 — full logo, tagline-oda |
+| `Easy-Cohort-Emblem.png` | 448 × 448 — C mark, square |
+
+- Navy frame, logo **centre, original size** — enlarge pannala, blur aagaadhu
+- Print / periya size venum-na periya logo file thevai
+
+---
+
+## 🔑 Innaikku kathukittadhu
+
+**Logo image-kulla irukkura text-um proof-read pannanum.** Code-la tagline sari-yaa irundhuchu (`Wordmark.jsx` alt text), aana image-la thappu. Doc-la logo-va periya size-la pottappo thaan kannula pattadhu.
+
+**Doc-la open items-a maraikka vendaam.** Light-background logo illa, vector (SVG) illa, pazhaya `public/favicon.svg` *(use aagala)* — moonum doc 5.1-la Phase 2 item-aa.
+
+---
+
+## ⏭️ Naalai *(2026-10-08)*
+
+```
+0  📤 CPM feedback — branding doc + 2 PNG
+1  🎨 Master logo corrected copy · comma space (designer)
+2  📤 Betty — 8 digit + PDF Vercel-la · design review badhil (Q2, Q7) · Repeats vs non-progression
+3  🧪 QA sheet — 09-25 → 10-01 maatram
+4  🗺️ DESIGN-ROADMAP · ⚠️ Numbers pass · ❓ Data Import / Global search scope
+```
 
 ---
 
