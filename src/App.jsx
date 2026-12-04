@@ -104,6 +104,7 @@ const AUTH_ROUTES = {
    segment count before it tries anything, so `/cohorts/new` beats
    `/cohorts/:id` however this list is arranged. Group by module and leave it
    grouped. */
+   
 const ROUTES = [
   { path: "/dashboard", shell: "dashboard", render: () => <DashboardPage /> },
   /* #8. The Dashboard's queue has linked here since 2026-09-04 — two of its
