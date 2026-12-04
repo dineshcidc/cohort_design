@@ -96,6 +96,7 @@ const AUTH_ROUTES = {
   ),
 };
 
+
 /* ── EVERY SCREEN INSIDE THE SHELL ────────────────────────────────────────
    `shell` is the nav section to light up. `render` receives the matched path
    parameters.
